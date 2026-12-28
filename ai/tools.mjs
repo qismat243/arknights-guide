@@ -1,8 +1,10 @@
+import {findReference,referenceDetail,sections} from '../catalog/browser.mjs';
 import {rehearsal} from '../guideplay/tracks.mjs';
 import {activeId,runAs,hasScope,scopeId} from '../crew/home.mjs';
 import {rosterView,listBoxes} from '../crew/store.mjs';
 import {prepareView,presets,stageMenu} from '../crew/constraints.mjs';
 import {solveCrew} from '../crew/solve.mjs';
+import {directory} from '../library/directory.mjs';
 import {gallery} from '../showcase/catalog.mjs';
 import {changeShelf} from '../showcase/collection.mjs';
 import {challengeTargets} from '../showcase/targets.mjs';
@@ -64,7 +66,8 @@ function define(name,description,properties,required,fn,options={}){
   registry.set(name,{tool,fn,network});
 }
 define('rehearsal','只在选定操作轴后获取跟打画面、出怪位置、技能信号。H7-4 按部署顺序提供三人潜能。',{id,revision,potential:list(int(1,6),3)},['id'],rehearsal);
-define('challenge_targets','查询高难关及首领，优先绝境首领关。仅标记适配的关卡可推演。',{ref,query:str(),mode:str(),adapted:bool,bossOnly:bool,hardOnly:bool,...paging},[],challengeTargets);
+define('challenge_targets','查询高难关及首领，优先绝境首领关。battle 表示可以选关，先用 plan_check 检查模型缺口。',{ref,query:str(),mode:str(),adapted:bool,bossOnly:bool,hardOnly:bool,...paging},[],challengeTargets);
+define('guide_directory','当前档案的攻略目录。按玩法、章节或活动、关卡分组，搜索关卡、首领、干员和标签，独立于求解。',{ref,mode:str(),group:str(),query:str(),mine:bool,saved:bool},[],directory);
 define('gallery','浏览精选与高难存档。tags 是核验标签交集，query 也搜个人标签。',{ref,scope:choice('priority','featured','saved','hidden','all','mine'),stage,query:str(),tags,bossOnly:bool,...paging},[],gallery);
 define('shelf_set','为当前攻略版本保存收藏、隐藏状态与个人标签。个人标签不影响流派认证。',{id,revision,saved:bool,hidden:bool,labels:list(str('',24),12),index:int(0,1e8)},['id'],changeShelf,{write:true});
 define('shortlist','从已保存的高难方案中复算核心，先按少人、自忍、全狙击等整局条件筛选，再取一条。指定 stage 可检查普通关。默认要求当前模型可核验无随机依赖。',
@@ -74,6 +77,8 @@ define('styles','列出忍宗、自闭、自忍、孤岛、无A组等流派、�
 define('style_check','复算已保存的攻略，逐项检查流派、伤害来源、职业、出手、累计格数和实际部署位。仅数值。',{id,revision,
   text:str('例如 忍宗，逻各斯零普攻'),styles:list(str(),24),noBasicBy:list(str(),12),onlySkillBy:list(str(),12)},['id'],
   (db,args)=>{ensure(!(args.text&&(args.styles||args.noBasicBy||args.onlySkillBy)),'请选择一种规则输入方式');return inspectStyles(db,getRecord(args.id,args.revision),args);});
+define('catalog_search','全库检索关卡、干员、技能、模组、敌人和活动。支持用首领名找关卡，用技能或阵营找干员。',{kind:choice(...sections),query:str(),ref,...paging,mode:str(),group:str(),job:str(),rarity:int(1,6),category:str(),level:str(),levelType:str(),boss:bool,map:bool,battle:bool,support:choice('approximate','compile','reference','metadata','story')},[],findReference);
+define('catalog_detail','同一版本的关卡或干员详情，包括地图、敌人、技能全等级、模组、潜能、精英化与基建信息。',{kind:choice(...sections),id:str(),ref,offset:int()},['kind','id'],referenceDetail);
 define('status','查看本地快照、版本差异摘要、在库数量、活动、能模拟的 ID 和待复核数。未联网。',{ref},[],overview);
 define('client_version','只读本机安装与热更新清单。B 服目录不存在时另标对照安装，可核验已适配关卡的场景文件。仅检查资源，不推断通关结论。',{ref,verifyScenes:bool},[],inspectClient);
 define('check','向国服社区数据源查询当前提交，记录最近检查时间，不切换版本。',{},[],()=>syncRemote({check:true}),{write:true,network:true});
@@ -81,8 +86,8 @@ define('sync','按需拉取国服数据。dryRun 可预估差异。仅校验并�
   (_,a)=>syncRemote(a),{write:true,network:true});
 define('diff','比较本地两个快照。默认比较当前与上次导入。',{from:ref,to:ref,kind:choice('file','stage',...entityTypes),...paging},[],delta);
 define('compare','输入唯一 ID，按字段说明关卡、敌人、干员等版本变化。from 默认取上次导入，to 默认激活版本。',{id:str(),from:ref,to:ref,kind:choice('stage',...entityTypes),...paging},['id'],compare);
-define('modes','列出玩法及可记录的玩法条件。adapted 为空表示只能查资料、记攻略。',{ref},[],(db,a)=>({rev:version(db,a.ref),items:modes(db,a.ref)}));
-define('stages','查询活动新关、主线或其他关卡。返回唯一 id。adapted=true 限于已接入近似模型的记录。',
+define('modes','列出玩法及可记录的玩法条件。adapted 是内置专用模型。可通过 catalog_search 的 battle 查询能进入求解流程的作战。',{ref},[],(db,a)=>({rev:version(db,a.ref),items:modes(db,a.ref)}));
+define('stages','查询活动新关、主线或其他关卡。返回唯一 id。adapted=true 仅列出预先适配的地图。其他作战按关卡数据自动构建模拟。',
   {...scope,query:str(),adapted:bool,hasMap:bool,kind:choice('battle','story','metadata','unresolved','map','replacement','submap'),...paging},[],findStages);
 define('stage_detail','查看单关地图、波次、路径、机制、敌人。使用唯一 ID 避免同名歧义。',{...scope,stage,view:choice('brief','map','waves','routes','mechanics','all'),...paging},['stage'],getStage);
 define('stage_enemies','按关卡解析敌人等级和本关属性覆盖，包含只在关内定义的敌人、技能及参数。词条和动态技能另计。',{...scope,stage,id:str('本关敌人引用 ID'),...paging},['stage'],stageEnemies);
@@ -133,7 +138,7 @@ define('player_status','当前本机档案的来源、练度更新时间、数�
 define('player_operators','只读当前玩家已导入的干员练度。按姓名或干员 ID 筛选。',{query:str('',48),...paging},[],(_,args)=>{
   const {items,total}=rosterView({id:scopeId(),...args});return {total,items};
 });
-define('plan_options','查关卡、所支持的预设和限制。非求解入口。',{ref},[],(db,a)=>({stages:stageMenu(db,a.ref),presets}));
+define('plan_options','按关卡 ID 取本次可用的打法和技能。省略 stage 时返回内置模型的选项。',{ref,stage},[],(db,a)=>({stages:stageMenu(db,a.ref,a.stage),presets}));
 define('plan_check','把个人练度、出战、禁用及玩法合并预检。不使用默认阵容替代缺少的干员。',crewRequest,['stage'],prepareView);
 define('plan_solve','使用当前玩家档案解一关并核实流派。示例练度必须显式指定 source=example。locked 锁定 allow 整队。选定后再回放。',{...crewRequest,effort:choice('fast','deep'),budget:int(1,20000),save:bool},['stage'],solveCrew,{write:true});
 export const tools=[...registry.values()].map(v=>v.tool);

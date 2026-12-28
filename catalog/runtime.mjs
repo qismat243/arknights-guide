@@ -1,5 +1,5 @@
-import {adaptedStages,prepareStage} from '../src/stage.js';
-import {profiles,roster} from '../src/roster.js';
+import {adaptedStages,prepareStage,challengeStages,stageModelKeys,applyDifficulty} from '../src/stage.js';
+import {profiles,roster,extraProfiles} from '../src/roster.js';
 import {hero,levelRecord,enemyRecord,validateSnapshot} from '../scripts/normalize.mjs';
 import {reader,revStats,version,row,project,model} from './db.mjs';
 import {ensure} from './source.mjs';
@@ -7,15 +7,20 @@ import {readFileSync,writeFileSync,mkdirSync,renameSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {loadData} from '../src/load.js';
+import {dynamicRuntime} from './compile.mjs';
 import {applyPersonalStats} from '../crew/stats.mjs';
 
 // The packaged subset is only an acceleration index. Fall back to the
 // database for another revision, an extra name, or an invalid file.
 export function stageRuntime(db,s,req){
-  const rosterNames=requestedNames(req);
+  if(!Object.hasOwn(stageModelKeys,s.id)){
+    const rowData=s.hash?s:row(db,'SELECT * FROM stages WHERE rev=? AND id=?',s.rev,s.id);
+    return dynamicRuntime(db,rowData,req);
+  }
+  const rosterNames=[...new Set([...requestedNames(req),...req.extraRoster?Object.keys(extraProfiles):[]])];
   if(Object.values(req.training??{}).some(o=>o?.potential!=null||o?.favor!=null||o?.mastery!=null)){
     const data=makeRuntime(db,s.rev,[s.id],{rosterNames});
-    return applyPersonalStats(db,s.rev,data,req.training);
+    return applyPersonalStats(db,s.rev,data,req.training,req.fieldKits);
   }
   try{
     const snapshot=loadData(), {meta}=snapshot;
@@ -47,9 +52,25 @@ export function makeRuntime(db,ref,ids=Object.keys(adaptedStages),{keepExample=f
   const selected=keepExample?[...ids,'main_02-10']:ids;
   for(const id of selected){
     const s=table[id];
-    ensure(s&&s.levelId&&s.difficulty==='NORMAL'&&(s.code===adaptedStages[id]||keepExample&&id==='main_02-10'),'未适配关卡 '+id);
+    const high=Object.hasOwn(challengeStages,id);
+    ensure(s?.levelId&&s.difficulty===(high?'FOUR_STAR':'NORMAL')&&(s.code===stageModelKeys[id]||keepExample&&id==='main_02-10'),'未适配关卡 '+id);
     const level=rd.level(s.levelId.toLowerCase());
     const entry=levelRecord({id,s},level,zones[s.zoneId]??{});
+    const baseId=high?id.slice(0,-3):id;
+    if(high)applyDifficulty(entry,(level.runes??[]).filter(v=>v.difficultyMask==='FOUR_STAR'));
+    if(['main_00-01','main_00-03'].includes(baseId)){
+      const soldier=entry.enemyRefs.find(o=>o.id==='enemy_1002_nsabr'),patch=soldier?.overwrittenData;
+      const defined=(o)=>Object.entries(o??{}).filter(([k,v])=>v?.m_defined).map(([k])=>k);
+      ensure(patch&&!defined(patch).length&&defined(patch.attributes).join(',')==='def'&&patch.attributes.def.m_value===30&&!patch.skills?.length&&!patch.talentBlackboard?.length,'士兵属性覆盖已改变');
+      soldier.patchedDef=patch.attributes.def.m_value;soldier.overwrittenData=null;
+    }
+    if(baseId==='main_06-01'){
+      for(const ref of entry.enemyRefs){
+        const a=en.find(o=>o.Key===ref.id)?.Value,level=a?.find(v=>v.level===ref.level)?.enemyData;
+        const stat=level?.attributes?.hpRecoveryPerSec;
+        if(stat?.m_defined&&stat.m_value>0)ref.regen=stat.m_value;
+      }
+    }
     entry.topic=row(db,'SELECT topic FROM stages WHERE rev=? AND id=?',rev,id).topic;
     for(const r of entry.enemyRefs)needed.add(r.id);
     if(entry.dream){
@@ -79,7 +100,7 @@ export function makeRuntime(db,ref,ids=Object.keys(adaptedStages),{keepExample=f
     downloadedAt:v.built,manifest:v.digest};
   const out={operators,stages,enemies,ranges,meta};
   validateSnapshot(out);
-  for(const s of stages)if(adaptedStages[s.id]){
+  for(const s of stages)if(stageModelKeys[s.id]){
     prepareStage(out,s.code);
     roster(out,s,{stage:s.code});
   }

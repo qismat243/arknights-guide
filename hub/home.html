@@ -4,19 +4,36 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark"><meta name="ark-local" content="%%TOKEN%%">
 <title>明日方舟 · 作战档案</title><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/portal.css"><link rel="stylesheet" href="/practice.css">
-<link rel="stylesheet" href="/flow.css"><script type="module" src="/portal.js"></script>
+<link rel="stylesheet" href="/flow.css"><link rel="stylesheet" href="/layout.css"><link rel="stylesheet" href="/directory.css"><link rel="stylesheet" href="/database.css"><script type="module" src="/portal.js"></script>
 </head>
 <body>
-<header class="mast" id="mast">
-<div class="wrap mast-inner">
-<a class="brand" href="#home" aria-label="作战档案首页"><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><path fill="#87f3d1" d="M22 2 43 39H29l-5-9h5L22 17 9 39H1Z"/><path fill="#fff" d="m20 26 7 13H13Z"/></svg><span>作战档案<small>明日方舟</small></span></a>
-<nav id="nav"><a href="#plan">生成攻略</a><a href="#home">精选</a><a href="#boss">高难选题</a><a href="#mine">我的攻略</a><a href="#saved">收藏</a><a href="#rules">流派</a></nav>
-<div class="mast-tools"><label id="finder"><span id="searchicon"></span><input id="query" type="search" placeholder="关卡、首领、干员或标签" aria-label="搜索关卡、首领、干员或标签" autocomplete="off"></label>
-<a href="#crew" class="crew-link" id="accountLink">我的干员</a><a class="manage" href="#system"><span>设置</span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M9 5H4v15h15v-5"/></svg></a></div>
-</div>
+<aside id="rail" aria-label="侧栏">
+  <a class="identity" href="#plan" aria-label="作战档案首页"><img src="/logo.svg" alt="" width="34" height="34"><span>作战档案</span></a>
+  <nav id="nav" aria-label="主导航">
+    <a href="#plan" data-icon="plan">生成攻略</a>
+    <a href="#home" data-icon="library">攻略库</a>
+    <a href="#database" data-icon="archive">数据库</a>
+  </nav>
+  <div class="rail-foot">
+    <a href="#system" id="navSettings" data-icon="settings">设置</a>
+    <div class="profile-dock">
+      <a id="accountLink" href="#crew" aria-label="个人信息和我的干员"><span class="profile-icon" data-icon="person"></span><span><b id="playerName">个人信息</b><small id="playerDetail">查看干员</small></span></a>
+      <button id="switchProfile" type="button" aria-label="切换账号" title="切换账号" data-icon="swap"></button>
+    </div>
+  </div>
+</aside>
+<div id="veil" hidden></div>
+<div id="mobileHead"><button type="button" id="menu" aria-label="打开导航" aria-expanded="false" aria-controls="rail" data-icon="menu"></button><a href="#plan"><img src="/logo.svg" width="23" height="23" alt="">作战档案</a><button type="button" data-open-account aria-label="切换账号" data-icon="person"></button></div>
+<div id="pagebody">
+<header id="mast" class="pagebar wrap" hidden>
+  <div class="library-head"><h1>攻略库</h1>
+  <div class="library-tools"><label id="finder"><span id="searchicon"></span><input id="query" type="search" placeholder="关卡、干员、标签" aria-label="搜索攻略" autocomplete="off"></label>
+  <details class="collection-menu"><summary>更多<span data-icon="down"></span></summary><div><a href="#all">全部攻略</a><a href="#boss">高难选题</a><a href="#rules">流派规则</a><a href="#hidden">已隐藏</a><a href="/manage#guides">管理存档</a></div></details></div></div>
+  <div id="collections" aria-label="攻略范围"><a href="#home">推荐</a><a href="#mine">我的攻略</a><a href="#saved">收藏</a><a href="#directory" id="openDirectory">目录</a></div>
 </header>
 <main class="wrap" id="portal" tabindex="-1"><section class="loading">正在核对本地攻略…</section></main>
 <div id="notice" role="status" hidden></div>
 <dialog id="shelfDialog" aria-labelledby="shelfTitle"><form id="shelfForm"><div class="section-title"><h2 id="shelfTitle">个人标签</h2><button type="button" data-cmd="close-tag" class="icon" aria-label="关闭">×</button></div><p id="shelfItem"></p><label>标签，用空格或顿号分开<input name="labels" id="tagInput" maxlength="300" placeholder="例如  周末试打  录制候选"></label><small>仅供搜索和收藏。个人标签不参与流派认证。</small><div class="form-foot"><button class="solid" type="submit">保存到收藏</button></div></form></dialog>
-<footer class="wrap ending"><span>非官方本地工具　·　模拟结果须演习核对　·　<a href="/manage#guides">资料与版本管理</a></span><span id="version"></span></footer>
+<span id="version" hidden></span></div>
+<dialog id="accountPanel" aria-labelledby="profileTitle"></dialog>
 </body></html>

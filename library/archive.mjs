@@ -18,7 +18,11 @@ import {validate718} from '../patriot/checks.js';
 import {card718,page718} from '../patriot/guide.mjs';
 import {FROST,FROST_MODEL} from '../frost/data.mjs';
 import {FIRE,FIRE_MODEL,fireData} from '../starfire/data.mjs';
+import {DYNAMIC,compileStage} from '../catalog/compile.mjs';
 import {validateFire} from '../starfire/solver.mjs';
+import {OPEN_FIRE,OPEN_PATRIOT,openScene} from '../starfire/roster.mjs';
+import {validateOpen} from '../starfire/check-open.mjs';
+import {publishTrack} from '../guideplay/shareable.mjs';
 import {mobilePage} from '../guideplay/portable.mjs';
 import {sceneForTrio} from '../frost/potential.mjs';
 import {validateFrost} from '../frost/checks.mjs';
@@ -114,7 +118,7 @@ export function buildRecord(db,s,input,sim=null){
       Object.assign(summary,{team:new Set(plan.map(a=>a.name)).size,deployments:steps.length,redeployed:again.length,
         movements:again.filter(a=>a.from!==a.cell).length});
     }
-    ensure(request.stage===s.code&&cap(s)==='approximate','模拟结果与关卡不匹配');
+    ensure(request.stage===s.code&&['approximate','compile'].includes(cap(s)),'模拟结果与关卡不匹配');
   }else{
     ensure(notes||input.steps?.length,'请提供攻略说明或步骤');
     ensure(Array.isArray(input.steps??[])&&(input.steps??[]).length<=200,'手工攻略最长 200 步');
@@ -159,9 +163,9 @@ export function buildRecord(db,s,input,sim=null){
   }
   const extra=sim?.model===PATRIOT_MODEL,blackSnake=sim?.model===H8_MODEL;
   if(sim?.main?.style)summary.style=sim.main.style;
-  ensure(!sim||(s.id===FIRE)===(sim.model===FIRE_MODEL),'星火行动模型与关卡不匹配');
-  if(sim?.model===FIRE_MODEL){
-    Object.assign(summary,{team:3,deployments:3,redeployed:0,headless:true,headline:sim.headline,
+  ensure(!sim||(s.id===FIRE)===(sim.model===(request.freeSearch?OPEN_FIRE:FIRE_MODEL)),'星火行动模型与关卡不匹配');
+  if([FIRE_MODEL,OPEN_FIRE,OPEN_PATRIOT].includes(sim?.model)){
+    Object.assign(summary,{team:steps.length,deployments:steps.length,redeployed:0,headless:true,headline:sim.headline,
       phases:sim.main.phases,lowest:sim.main.lowHP,sensitivity:sim.sensitivity??null});
   }
   if(sim?.model===FROST_MODEL){
@@ -174,24 +178,31 @@ export function buildRecord(db,s,input,sim=null){
       }
     }
   }
-  ensure(!sim||(s.id===FROST)===(sim.model===FROST_MODEL),'冰狱模型与关卡不匹配');
+  ensure(!sim||(s.id===FROST&&sim.model!==DYNAMIC)===(sim.model===FROST_MODEL),'冰狱模型与关卡不匹配');
   if(sim?.model===specialModel){
     const f=summary.style.facts;
     Object.assign(summary,{team:f.people,deployments:f.deployments,redeployed:f.redeploys,headless:true});
   }
   ensure(!sim||(s.id===H8)===blackSnake,'黑蛇模型与关卡不匹配');
   if(blackSnake)Object.assign(summary,summaryH(sim));
-  ensure(!sim||(s.id===PATRIOT_ID)===extra,'专用模型和关卡 ID 不匹配');
+  ensure(!sim||(s.id===PATRIOT_ID)===(extra||sim.model===OPEN_PATRIOT),'专用模型和关卡 ID 不匹配');
   const ids=steps.map(p=>p.operatorId).filter(Boolean);
   if(extra){
     ids.push(...sim.reserve.map(u=>u.id));
     Object.assign(summary,{reserve:sim.reserve,team:sim.main.used,phases:sim.main.phases,baselineLow:sim.main.lowHP});
     if(sim.main.devices)Object.assign(summary,{devices:sim.main.devices,finish:sim.main.noInputAfter,manualActions:sim.main.manualActions});
   }
+  if(sim&&(sim.model===DYNAMIC||cap(s)==='compile')){
+    const scene=compileStage(db,s);
+    if(scene.gaps.length){
+      summary.gaps=scene.gaps;
+      summary.provisional=true;
+    }
+  }
   const dep=dependencies(db,s,ids);
   const rec={format:1,kind,title,notes,tags,source,context,request,steps,plan,summary,
     stageId:s.id,stage:s.code,name:s.name,mode:s.mode,group:s.group_id,topic:s.topic,difficulty:s.difficulty,
-    environment:s.environment,rev:s.rev,model:sim?(s.id===FIRE?FIRE_MODEL:extra?PATRIOT_MODEL:blackSnake?H8_MODEL:s.id===FROST?FROST_MODEL:engineFor(request)?specialModel:model):null,dependency:dep};
+    environment:s.environment,rev:s.rev,model:sim?(sim.model===DYNAMIC||cap(s)==='compile'?DYNAMIC:s.id===FIRE||sim.model===OPEN_PATRIOT?sim.model:extra?PATRIOT_MODEL:blackSnake?H8_MODEL:s.id===FROST?FROST_MODEL:engineFor(request)?specialModel:model):null,dependency:dep};
   return {...rec,digest:contentId(rec)};
 }
 export function storeRecord(rec,prior){
@@ -234,7 +245,7 @@ export function recordTrial(db,opts){
 export function freshness(db,g,ref){
   const rev=version(db,ref);
   const changes=[];
-  if(g.model&&g.model!==(g.stageId===FIRE?FIRE_MODEL:g.stageId===PATRIOT_ID?PATRIOT_MODEL:g.stageId===H8?H8_MODEL:g.stageId===FROST?FROST_MODEL:engineFor(g.request)?specialModel:model))changes.push('solver');
+  if(g.model&&g.model!==DYNAMIC&&g.model!==(g.stageId===FIRE?(g.request.freeSearch?OPEN_FIRE:FIRE_MODEL):g.stageId===PATRIOT_ID?(g.request.freeSearch?OPEN_PATRIOT:PATRIOT_MODEL):g.stageId===H8?H8_MODEL:g.stageId===FROST?FROST_MODEL:engineFor(g.request)?specialModel:model))changes.push('solver');
   if(g.rev!==rev){
     const stage=row(db,'SELECT * FROM stages WHERE rev=? AND id=?',rev,g.stageId);
     if(!stage)return {rev,state:'missing',changes:['stage']};
@@ -251,7 +262,7 @@ export function freshness(db,g,ref){
   return {rev,state:changes.length?'review':g.rev===rev?'current':'same-inputs',changes};
 }
 export function canReplay(g){
-  return g.kind==='simulation'&&(g.stageId===FIRE&&g.model===FIRE_MODEL||!g.summary?.headless||(g.stageId===FROST&&g.request?.noModules===true&&g.model===FROST_MODEL));
+  return g.kind==='simulation'&&([FIRE_MODEL,OPEN_FIRE,OPEN_PATRIOT].includes(g.model)||!g.summary?.headless||(g.stageId===FROST&&g.model===FROST_MODEL));
 }
 export function viewRecord(db,g,opts={},trials=records('trials')){
   const reports=trials.filter(t=>t.id===g.id&&t.revision===g.revision).sort((a,b)=>b.recorded.localeCompare(a.recorded));
@@ -279,8 +290,9 @@ export function verifyRecord(db,g,{ref,save=false}={}){
   ensure(g.plan?.length,'文字攻略无可执行模拟计划');
   const s=oneStage(db,{stage:g.stageId,ref:ref??g.rev});
   let result;
-  if(s.id===FIRE)result=validateFire(fireData(db,s.rev),g.request,g.plan);
-  else if(s.id===FROST)result=validateFrost(sceneForTrio(db,s.rev,g.request),g.request,g.plan);
+  if(g.request.freeSearch)result=validateOpen(openScene(db,s.rev,s.id),g.request,g.plan);
+  else if(s.id===FIRE)result=validateFire(fireData(db,s.rev),g.request,g.plan);
+  else if(s.id===FROST&&g.model!==DYNAMIC)result=validateFrost(sceneForTrio(db,s.rev,g.request),g.request,g.plan);
   else if(engineFor(g.request))result=verifySpecial(db,s,g);
   else if(s.id===H8)result=validateH(extractH8(db,s.rev),g.request,g.plan,{n:g.summary?.sensitivity?.total,seed:g.summary?.sensitivity?.seed});
   else if(s.id===PATRIOT_ID)result=validate718(patriotData(db,s.rev),g.request,g.plan);
@@ -288,6 +300,7 @@ export function verifyRecord(db,g,{ref,save=false}={}){
     const rd=stageRuntime(db,s,g.request);
     result=replay(rd,g.request,g.plan,!!g.summary?.style);
     result.grid=stress(rd,g.request,g.plan);
+    if(g.model===DYNAMIC)result.model=DYNAMIC;
   }
   const next=buildRecord(db,s,{...g,request:g.request},result);
   const saved=save?storeRecord(next,{id:g.id,revision:g.revision}):null;
@@ -297,6 +310,7 @@ export function verifyRecord(db,g,{ref,save=false}={}){
 export function recordViewer(db,g,options={}){
   ensure(g.plan?.length,'该记录是攻略笔记，没有可执行时间轴');
   ensure(validStamp(g),'攻略记录摘要错误，无法回放');
+  if(g.model===DYNAMIC||g.request.freeSearch||g.stageId===FROST&&!g.request.noModules)return publishTrack(db,{id:g.id,revision:g.revision,potential:options.potential}).body;
   if(g.stageId===FIRE)return mobilePage(db,g,options.potential);
   ensure(!options.potential,'只有 H7-4 支持按三人潜能重新导出');
   if(g.stageId===FROST&&g.request.noModules)return frostPage(sceneForTrio(db,g.rev,g.request),g);

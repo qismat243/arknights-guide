@@ -1,0 +1,44 @@
+{
+  "a4a8be6de10f69f96490c0d3e7282759b8b0941c": {
+    "building_data": {
+      "sha": "2829301d0d468d9cbddd19ff674c8202b13a4dab",
+      "size": 5439430
+    },
+    "handbook_team_table": {
+      "sha": "0adfb39a6fed4321a59fa4971740ed9d3a5a006d",
+      "size": 10025
+    },
+    "item_table": {
+      "sha": "aad3d3a6667e3c6c987b8a5a7824f3eee685b3b3",
+      "size": 1914440
+    }
+  },
+  "9aeb1e8b025ba6719a299dd915161b92a989af3e": {
+    "building_data": {
+      "sha": "2829301d0d468d9cbddd19ff674c8202b13a4dab",
+      "size": 5439430
+    },
+    "handbook_team_table": {
+      "sha": "0adfb39a6fed4321a59fa4971740ed9d3a5a006d",
+      "size": 10025
+    },
+    "item_table": {
+      "sha": "693f05fd3a9c825b95a03362a71c14b6701c0d58",
+      "size": 1918860
+    }
+  },
+  "947d8064edd40d0b0174d6cb87525d5153944d84": {
+    "building_data": {
+      "sha": "74a1985bd6d7f619f3c832d8c7c9716b4cb121f8",
+      "size": 5443654
+    },
+    "handbook_team_table": {
+      "sha": "0adfb39a6fed4321a59fa4971740ed9d3a5a006d",
+      "size": 10025
+    },
+    "item_table": {
+      "sha": "a94b37388aebb3648b5e4dba4777a08cc4e9dc16",
+      "size": 1925089
+    }
+  }
+}

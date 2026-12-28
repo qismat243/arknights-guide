@@ -25,7 +25,7 @@ const subjects={
   'example-718-device':{title:'爱国者之死 · 双人四枚地雷',detail:'一潜，干员技能不手动开。还有四枚地雷要摆，适合对照两阶段伤害。',moment:'行军姿态结束',at:119},
   'example-718-duo':{title:'高潜双人 · 两步守爱国者',detail:'两人部署后无须额外输入。数值有失败场景，留作纯挂机对照。',moment:'近身四连击'},
 };
-const sourceFiles=['styles/api.mjs','styles/rules.js','styles/parse.mjs','battle-sim.js','src/roster.js','erebus/core.js','frost/checks.mjs',
+const sourceFiles=['catalog/compile.mjs','catalog/enemy.mjs','catalog/runtime.mjs','crew/stats.mjs','src/stage.js','styles/api.mjs','styles/rules.js','styles/parse.mjs','battle-sim.js','src/roster.js','erebus/core.js','frost/checks.mjs',
   'frost/engine.mjs','frost/data.mjs','frost/potential.mjs','erebus/data.mjs','patriot/data.mjs','starfire/data.mjs','starfire/solver.mjs','patriot/engine.js','styles/special.mjs','showcase/catalog.mjs','showcase/headline.js','showcase/targets.mjs','research/precedents.json'];
 const code=contentId(sourceFiles.map(p=>readFileSync(join(project,p),'utf8').replaceAll('\r\n','\n')));
 function cacheAudit(db,g){
@@ -56,7 +56,7 @@ export function qualityFor(g,target,report,team,bench,mapping,fewMax){
   const noRng=report.matched?.includes('不靠随机')===true;
   const teamAll=[...team,...bench],operators=unique(teamAll.map(o=>o.name)),n=operators.length;
   const deployment=g.steps.filter(t=>['deploy','redeploy'].includes(t.action??'deploy'));
-  const plain=pass&&g.stageId===FROST&&g.request.noModules===true&&deployment.length===3&&deployment.every(t=>t.gear==='none'&&!t.module);
+  const plain=pass&&(g.request.fieldKits||g.stageId===FROST&&g.request.noModules===true&&deployment.length===3)&&deployment.length>0&&deployment.every(t=>t.gear==='none'&&!t.module);
   const cells=deployment.map(t=>t.cell);
   const low=pass&&cells.length>0&&cells.every(t=>mapping?.grid[Number(t.slice(1))-1]?.[t.charCodeAt(0)-65]==='m');
   const abyssal=pass&&teamAll.length>0&&teamAll.every(o=>o.faction==='abyssal');
@@ -67,13 +67,13 @@ export function qualityFor(g,target,report,team,bench,mapping,fewMax){
   const strong=pass&&(has('solo')||has('few')||has('relay')||has('island_ninja')||has('one_slot')||has('ninja')||has('profession')||
     has('low_stars')||has('skills_only')||has('no_basics')||has('no_a_team')||has('one_second')||has('one_hit')||has('single_core'));
   const suitable=pass&&(!target?.comparison||n<=target.comparison||topics.some(t=>['profession','ninja','one_slot','low_stars','single_core','no_a_team','skills_only','no_basics'].includes(t.id)));
-  const reason=!pass?'没有可核实的完整通关记录':!target?.eligible?'普通关保留作回归样例':
+  const reason=m.provisional?'未计入全部关键机制，限个人草稿':!pass?'没有可核实的完整通关记录':!target?.eligible?'普通关保留作回归样例':
     !suitable?'同图已有 '+target.comparison+' 人公开先例，当前挑战没有独立突破':!strong?'缺少整局挑战，局部操作只留作研究':
     !noRng?'模型尚未排除随机依赖':g.playtest==='failed'?'此版已有失败反馈':g.playtest==='inconclusive'?'实战反馈待确认':
     g.stale?'关卡或规则版本待复核':null;
   const hasTheme=strong&&suitable;
   const own=g.revision===1&&g.id.startsWith('example-')?subjects[g.id]:null;
-  const kinds=unique([target?.eligible?target.type:null,target?.hard?'高难':null,target?.boss?'首领战':null,target?.title,n&&countLabel(n),
+  const kinds=unique([m.provisional?'战术草稿':null,target?.eligible?target.type:null,target?.hard?'高难':null,target?.boss?'首领战':null,target?.title,n&&countLabel(n),
     has('few')||has('solo')?'少人':null,...topics.map(t=>t.label),...report.matched??[],
     ...(h.classes?.length===1&&n===1?['全'+classLabel[h.classes[0]]]:[]),
     has('profession')?'单职业':null,has('low_stars')?'低星队':null,plain?'零模组':null,
@@ -91,12 +91,12 @@ export function qualityFor(g,target,report,team,bench,mapping,fewMax){
   const evidence={checks:m.checks,grid:m.grid,extra,actions:facts.actions??g.steps.length,matched:report.matched??[],
     peak:facts.peak??null,damageEvents:facts.hitsTaken??null,noRng,noRngMeasured:pass,counts:ops,basics:facts.normalStarts,
     mitigations:facts.mitigations,manual:ops?.manual??null,firstDamage:report.firstDamage??null};
-  const specific=own?.title??(h.ok?h.title.replace(g.stage+' · ',''):g.title);
+  const specific=g.context?.workflow===1?g.title:own?.title??(h.ok?h.title.replace(g.stage+' · ',''):g.title);
   // Compare independent restrictions within one category. A single
   // operator receives no additional bonus for trivially using one slot.
   const restriction=n<=1?4:Math.max(has('island_ninja')?4:0,has('relay')?3:0,has('ninja')?2:0,has('one_slot')?1:0)+
     Number(has('profession')||abyssal)+Number(plain)+Number(has('no_basics')||has('skills_only'))+Number(has('low_stars'));
-  return {headline:{...h,ok:hasTheme,title:hasTheme?(g.stageId===FROST&&own||g.stageId===FIRE&&own?g.title:g.stage+' · '+specific):null,reason:hasTheme?null:reason},title:specific,operators,n,kinds,
+  return {headline:{...h,ok:hasTheme,title:hasTheme?(g.stageId===FROST&&own||g.stageId===FIRE&&own?g.title:specific.startsWith(g.stage+' ')?specific:g.stage+' · '+specific):null,reason:hasTheme?null:reason},title:specific,operators,n,kinds,
     canFeature:!reason,reason,restriction,manual:ops?.manual??0,automated,needsReview:risk||g.stale,evidence,
     text:own?.detail??'',moment:own?.moment,at:own?.at,policies:policy};
 }
@@ -106,12 +106,15 @@ export function assessLibrary(db,args={}){
   for(const g of all){
     const target=index.get(g.stageId);
     if(args.stage&&![g.stageId,g.stage].some(k=>k.toLowerCase()===args.stage.toLowerCase()))continue;
-    if(!args.stage&&!target?.eligible&&!['all','saved','mine','hidden'].includes(args.scope))continue;
-    const shelf=saved.get(stampGuide(g)),info=viewRecord(db,g,{ref},trials),stale=['review','missing'].includes(info.freshness.state);
+    if(g.summary?.provisional&&!['mine','saved','hidden'].includes(args.scope)&&!args.stage)continue;
+    if(!args.stage&&!target?.eligible&&!['all','saved','mine','hidden'].includes(args.scope)&&!(args.scope==='priority'&&g.context?.workflow===1))continue;
+    const shelf=saved.get(stampGuide(g));
+    if(args.scope==='hidden'&&!shelf?.hidden||shelf?.hidden&&args.scope!=='saved'&&args.scope!=='hidden'&&args.scope!=null)continue;
+    const info=viewRecord(db,g,{ref},trials),stale=['review','missing'].includes(info.freshness.state);
     if(shelf&&shelf.guideDigest!==g.digest){errors.push({id:g.id,reason:'收藏对应的内容摘要变化'});continue;}
     if(args.scope==='saved'&&!shelf?.saved||args.scope==='mine'&&g.id.startsWith('example-')&&g.revision===1)continue;
     const common={id:g.id,revision:g.revision,stageId:g.stageId,stage:g.stage,name:g.name,ref:g.rev,target,playtest:info.playtest,
-      stamp:g.saved,kind:g.kind,title:g.title,operators:info.operators,freshness:info.freshness,needsReview:stale,stale,canReplay:info.canReplay,canFollow:false,
+      stamp:g.saved,kind:g.kind,personal:g.context?.basis==='personal',usesEstimates:!!g.context?.assumption,skillGrid:g.context?.skillGrid,controlOnly:!!g.summary?.failed?.length&&g.summary.failed.every(t=>['关闭所有技能收益','无技能组合压力'].includes(t)),provisional:!!g.summary?.provisional,title:g.title,operators:info.operators,freshness:info.freshness,needsReview:stale,stale,canReplay:info.canReplay,canFollow:false,
       shelf:{saved:!!shelf?.saved,hidden:!!shelf?.hidden,index:shelf?.index??0,labels:shelf?.labels??[]},
       example:g.id.startsWith('example-')&&g.revision===1};
     if(!validStamp(g)||g.kind!=='simulation'||!g.plan?.length||!info.hasSource){
@@ -132,7 +135,7 @@ export function assessLibrary(db,args={}){
       const placements=g.steps.map(({name,cell,facing,at})=>({name,cell,facing,at}));
       items.push({...common,...grades,diagram,placements,canFollow:report.cleared===true&&(!g.summary.headless||[FIRE,FROST,H8,PATRIOT_ID].includes(g.stageId)),
         duration:g.summary.time,finish:report.controls?.lastInput,total:g.summary.total,
-        lineup:unique(g.steps.map(o=>o.name)).map(n=>{const a=g.steps.find(v=>v.name===n);return {name:n,potential:a.potential,skill:a.skill??1,level:a.level,gear:a.gear};}),
+        lineup:unique(g.steps.map(o=>o.name)).map(n=>{const a=g.steps.find(v=>v.name===n);return {name:n,operatorId:a.operatorId,potential:a.potential,skill:a.skill??1,skillLevel:a.skillLevel,level:a.level,gear:a.gear};}),
         bench:(g.summary.reserve??[]).map(o=>o.name),
         sequence:contentId([g.stageId,actions.map(a=>[a.name,a.action,a.cell,a.facing,a.at]),g.summary.devices?.map(t=>[t.cell,t.at])]).slice(0,18)});
     }catch(e){
@@ -166,6 +169,7 @@ export function gallery(db,args={}){
   if(args.scope==='featured')list=picks;
   else if(args.scope==='hidden')list=all.filter(c=>c.shelf.hidden);
   const out=list.map(c=>({...c,featured:selected.has(stampGuide(c))})).sort((a,b)=>Number(b.featured)-Number(a.featured)||compareCards(a,b));
+  if(args.scope==='mine')out.sort((a,b)=>String(b.stamp).localeCompare(String(a.stamp)));
   const offset=args.offset??0,limit=args.limit??100;
   return {ref,items:out.slice(offset,offset+limit),total:out.length,offset,errors,picks:picks.map(t=>t.id),
     scope:args.scope??'priority',note:'精选先按高难、首领和整局挑战选题。手工标签、击杀数和观看次数不会增加推荐优先级。模拟和实战分开。'};

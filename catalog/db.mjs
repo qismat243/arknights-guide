@@ -34,7 +34,7 @@ export function version(db,ref){
 }
 export function openDB({path=join(store,'catalog.sqlite'),create=false,write=false}={}){
   if(create)mkdirSync(dirname(path),{recursive:true});
-  if(!existsSync(path)&&!create)throw Error('尚无数据仓库，请先执行 npm run sync 或恢复随项目提供的 store/catalog.sqlite');
+  if(!existsSync(path)&&!create)throw Error('尚无数据仓库。请联网启动一次作战档案，源码版也可执行 npm run restore:data');
   const db=new DatabaseSync(path,{readOnly:!(write||create)});
   db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=10000; PRAGMA trusted_schema=OFF; PRAGMA temp_store=MEMORY;');
   const current=row(db,'PRAGMA user_version').user_version;

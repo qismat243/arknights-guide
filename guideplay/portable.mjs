@@ -21,7 +21,7 @@ export function mobilePage(db,g,potential,{fresh=false}={}){
   // numerical loadout and actual action order.
   single.pool=Object.fromEntries(team.map(o=>[o.name,d.pool[o.name]]));
   const encoded=JSON.stringify({d:single,record:clean,levels}).replaceAll('<','\\u003c');
-  const client='const {makeTeam,simulate718}=(()=>{'+js('patriot/engine.js')+'\nreturn {makeTeam,simulate718}})();\n'+js('guideplay/series.js')+'\n'+js('hub/atlas.js').split('function cover(')[0]+'\n'+js('hub/pocket.js')+'\n'+js('hub/effects.js')+'\n'+js('hub/practice.js').split('async function mount(')[0]+'\n'+read('guideplay/phone.js');
+  const client='const {makeTeam,simulate718}=(()=>{'+js('patriot/engine.js')+'\nreturn {makeTeam,simulate718}})();\n'+js('guideplay/series.js')+'\n'+js('hub/atlas.js').split('function cover(')[0]+'\n'+js('hub/pocket.js')+'\n'+js('hub/effects.js')+'\n'+js('hub/motion.js')+'\n'+js('hub/practice.js').split('async function mount(')[0]+'\n'+read('guideplay/phone.js');
   new Script(client);
   ensure(!/<\/script/i.test(client),'脚本标记错误');
   const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');

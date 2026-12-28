@@ -253,7 +253,7 @@ function makeTeam(d,plan,request={}){
   check(q.stage==null||q.stage===d.code,'关卡编号错误');
   check(q.elite===2,'本专项仅支持精二');
   check(q.maxLeaks==null||q.maxLeaks===0,'只计算零漏怪');
-  const isFire=d.stageId==='hard_07-04';
+  const open=q.freeSearch===true&&['hard_07-04','main_07-16'].includes(d.stageId),isFire=d.stageId==='hard_07-04'||open;
   check(q.strict==null||q.strict===true||isFire,'仅接受摆完挂机');
   check((q.bench??[]).every(n=>['安哲拉','斯卡蒂','归溟幽灵鲨'].includes(n)),'只允许具有编队增益的后备干员');
   const listed=[...plan,...(q.bench??[]).map(name=>({name,reserve:true}))];
@@ -262,7 +262,7 @@ function makeTeam(d,plan,request={}){
   let cost=0,prev=-1;
   for(const [i,p] of listed.entries()){
     const {name}=p,raw=d.pool[name],tr=q.training?.[name]??{};
-    check(Object.keys(p).every(k=>['name','cell','facing','earliest','skillId','reserve'].includes(k)||isFire&&k==='casts'),'只允许已适配的部署或开技');
+    check(Object.keys(p).every(k=>['name','cell','facing','earliest','skillId','reserve'].includes(k)||isFire&&k==='casts'||open&&k==='retreat'),'只允许已适配的部署或开技');
     check(i>=plan.length||!p.reserve,'不能把部署步骤标为编队加成');
     check(Object.hasOwn(d.pool,name)&&raw&&!people.has(name),'7-18 专项未建模或重复干员 '+name);people.add(name);
     check(!q.exclude?.includes(name)&&(!q.allow?.length||q.allow.includes(name))&&!q.banClasses?.includes(raw.job),'不符合限制 '+name);
@@ -287,12 +287,22 @@ function makeTeam(d,plan,request={}){
     check(!p.skillId||p.skillId===skillId,'技能编号不符');
     check(!tr.skill||tr.skill===number,'技能序号不符');
     check(q.allowManualEquipped!==false||p.reserve||skill.type!=='MANUAL','存在手动技能，当前只允许携带自动技能');
-    check(name==='乌尔比安'?raw.number===2&&skill.type==='AUTO'&&skill.recovery==='INCREASE_WITH_TIME'&&skill.duration===-1:first?skill.type==='AUTO'&&skill.params.atk_scale>1:skill.type==='MANUAL','技能机制变更');
+    check(raw.kit?open:name==='乌尔比安'?raw.number===2&&skill.type==='AUTO'&&skill.recovery==='INCREASE_WITH_TIME'&&skill.duration===-1:first?skill.type==='AUTO'&&skill.params.atk_scale>1:skill.type==='MANUAL','技能机制变更');
     const u={i,name,id:raw.id,level:lv,elite:2,skillLevel:sl,trust,potential,gear,mod:mod?.name??'',modId:mod?.id??null,number,
       skillId,skill,baseHp:interp('maxHp')+(b.max_hp??0)+(plus.MAX_HP??0),baseAtk:interp('atk')+(b.atk??0)+(plus.ATK??0),
       def:interp('def')+(b.def??0),res:interp('magicResistance')+(b.magic_resistance??0),baseBlock:low.blockCnt,
       interval:low.baseAttackTime,speed:low.attackSpeed+(b.attack_speed??0),talents:potential>=5?raw.advanced:raw.talents,parts,
       cost:low.cost+(plus.COST??0),reserve:!!p.reserve,role:raw.role};
+    if(open){
+      Object.assign(u,{kit:raw.kit,hunter:!raw.kit,job:raw.job,trait:raw.trait,random:raw.random,nation:raw.nation});
+      check(!q.noModules||gear==='none','不允许使用模组');
+      check(!q.faction||q.faction==='abyssal'&&u.hunter,'阵营限制冲突 '+name);
+      check(!q.onlyClasses?.length||q.onlyClasses.includes(u.job),'职业限制冲突 '+name);
+      if(raw.kit){
+        u.talents=raw.talentsByPot[potential-1];
+        u.def+=plus.DEF??0;u.res+=plus.MAGIC_RESISTANCE??0;u.speed+=plus.ATTACK_SPEED??0;
+      }
+    }
     if(!p.reserve){
       const pos=fromCell(p.cell,width,height),ground=d.grid[height-1-pos.y][pos.x];
       check((ground==='m'&&raw.position==='MELEE'||ground==='h'&&(raw.position==='RANGED'||u.role==='hookmaster'))&&!places.has(p.cell),'站位非法 '+name+' '+p.cell);
@@ -304,12 +314,19 @@ function makeTeam(d,plan,request={}){
       const [dx,dy]=axis[p.facing],range=d.ranges[raw.range].map(a=>[pos.x+a.col*dx-a.row*dy,pos.y+a.col*dy+a.row*dx]);
       Object.assign(u,pos,{cell:p.cell,facing:p.facing,at,high:ground==='h',range:range.filter(([x,y])=>x>=0&&x<width&&y>=0&&y<height)});
       if(isFire){
-        check(!u.high,'星火行动当前限定全地面');
-        check(!p.casts?.length||(!q.strict&&(name==='归溟幽灵鲨'&&number===3||name==='歌蕾蒂娅'&&number===2||name==='幽灵鲨'&&number===1||name==='斯卡蒂'&&number===1)),
+        check(!u.high||open&&!q.groundOnly,'已限定全地面');
+        check(!p.casts?.length||(!q.strict&&(name==='归溟幽灵鲨'&&number===3||name==='歌蕾蒂娅'&&number===2||name==='幽灵鲨'&&number===1||name==='斯卡蒂'&&number===1||open&&skill.type==='MANUAL')),
           '主动技能与当前阵容或挂机条件冲突');
-        u.manual=(p.casts??[]).map(o=>{check(Number.isFinite(o.at)&&o.at>=at&&o.at<900&&(o.after??'start')==='start'&&o.stop==null,'开技时机格式错误');return o.at;});
-        check(u.manual.every((t,k)=>!k||t>u.manual[k-1]),'开技顺序错误');
-        u.skillRange=skill.range?d.ranges[skill.range].map(a=>[pos.x+a.col*dx-a.row*dy,pos.y+a.col*dy+a.row*dx]):u.range;
+        if(open){
+          u.orders=p.casts??[];u.notBefore=p.earliest??0;
+          u.withdraw=p.retreat;
+          check(!u.withdraw||!q.noRetreat&&!q.strict,'禁止撤退');
+        }
+        u.manual=(p.casts??[]).map(o=>{if(open&&o.when)return Infinity;
+          check(Number.isFinite(o.at)&&o.at>=at&&o.at<900&&(o.after??'start')==='start'&&o.stop==null,'开技时机格式错误');return o.at;});
+        check(u.manual.every((t,k)=>!k||open&&!Number.isFinite(t)||t>u.manual[k-1]),'开技顺序错误');
+        const expanded=u.kit==='arts'?'2-2':skill.range;
+        u.skillRange=expanded?d.ranges[expanded].map(a=>[pos.x+a.col*dx-a.row*dy,pos.y+a.col*dy+a.row*dx]):u.range;
       }
     }
     team.push(u);
@@ -340,7 +357,8 @@ function makeTeam(d,plan,request={}){
     // Keep the schedule on the first deployed member so it survives structured cloning.
     team[0].devices=schedule;
   }else check(!q.devices&&!q.maxDevices,'未选择关卡装置，禁用额外操作');
-  check(cost<=(q.maxCost??999)&&prev<=(q.finishBy??600),'超过费用或摆完时间');
+  check(cost<=(q.maxCost??999)&&(open||prev<=(q.finishBy??600)),'超过费用或摆完时间');
+  if(open&&people.has('凛冬'))for(const u of team)if(u.job==='PIONEER')u.cost+=team.find(x=>x.name==='凛冬').talents[0].cost;
   return team;
 }
 function simulate718(d,team,opts={}){
@@ -351,14 +369,15 @@ function simulate718(d,team,opts={}){
     keepAura=true,alwaysTactical=false,stackCap=10,stopEarly=false,bossSpeed=1,collision=.25,
     ignoreGladiiaDamage=false,flatAfter=false,seed=0,swing=0,spDelay=0}=opts;
   check(Number.isInteger(hz)&&hz>=5&&hz<=120,'步频范围错误');
-  const hard=d.stageId==='hard_07-04',place=(x,y)=>cellName(x,y,d.grid.length);
+  const hard=d.stageId==='hard_07-04'||!!team[0]?.orders,place=(x,y)=>cellName(x,y,d.grid.length);
   const dt=1/hz,frames=[],log=[],outcomes=[],deploy=[],hits=[],impacts=[],live=[],down=[],leaks=[],events=[],phases={};
   const members=team.map(u=>({...u,active:false,dead:false,blocked:0,ownKills:0,dealt:0,damageTaken:0,heal:0,min:1,minAt:0,
     ready:0,lock:null,started:null,activated:false,boss1:0,boss2:0,blockedTime:0,peak:0,death:null,sp:0,spLock:0,casts:0,
     due:0,attackInterval:0,atk:0,health:null,max:0,block:0,begins:Infinity,low:null,lowMax:null}));
   const units=members.filter(u=>!u.reserve),get=k=>members.find(u=>u.name===k);
   const manualLog=[],before=[],hpLoss=[];
-  const timing=opts.signal;
+  const timing=opts.signal,open=!!team[0]?.orders;
+  check(!open||!!opts.combat,'自由编队需要对应的战斗规则');
   let cueAt=Infinity,bossHits=0;
   const observeBoss=(u)=>{
     if(!timing||!boss||boss.gone||boss.stage!==1||Number.isFinite(cueAt))return;
@@ -383,7 +402,15 @@ function simulate718(d,team,opts={}){
   const mark=(key,detail,more={})=>{const ev={t:sec(t),key,detail,...more};events.push(ev);if(trace)log.push(ev);};
   const note=(key,detail,more={})=>{if(trace)log.push({t:sec(t),key,detail,...more});};
   const hasCommand=()=>alwaysTactical||!!(boss&&!boss.gone&&(keepAura||boss.stage===1));
+  const tactics=open?opts.combat({members,units,get,opts,dt,hz,regen,heal,output,attackTime,rangeRadius,eps,live,
+    distance,body,armor,restore,free,kill,inRange,mark,stats,
+    canTap:()=>t+eps>=lastInput+(opts.inputGap??.8),
+    get time(){return t},get boss(){return boss},get phases(){return phases},get done(){return done},
+    bossDamage:(u,v)=>{if(boss.stage===1){u.boss1+=v;damage1+=v}else{u.boss2+=v;damage2+=v}},
+    addCost:v=>{balance=Math.min(d.config.maxCost,availableDP()+v);dpTicks=Math.floor((t+eps)/d.config.costIncreaseTime)},
+    effect:(u,v,k)=>{if(capture)hits.push([sec(t),u.x,u.y,v.x,v.y,k])},avoid:()=>{if(audit)audit.avoided++}}):null;
   function stats(u){
+    if(u.kit){tactics.stats(u);return}
     const skill=u.activated?u.skill.params:{};
     const stacks=ulp?.active&&layers?layers:0;
     const hpAdd=stacks?(u===ulp?increase.max_hp:increase['ulpia_t_1[abyssal].max_hp'])*stacks:0;
@@ -395,10 +422,11 @@ function simulate718(d,team,opts={}){
     u.max=max;u.health??=max;
     u.block=u.high?0:u.baseBlock+(skill.block_cnt??0)+(u===ulp&&gainTeam&&stacks>=increase.add_block_cnt_stack_cnt?increase.block_cnt:0);
   }
-  let prev=-1;
+  let prev=-1,lastInput=-Infinity;
   for(const u of units){
     u.due=Math.max(prev+1,u.at+((late===-1||late===u.i)?delay:0)+(opts.extraDelay?.[u.i]??0));prev=u.due;
-    u.attackInterval=Math.max(1/30,Math.round(u.interval*100/(u.speed+aspd)*30*attackTime)/30);
+    if(open)u.asap=(u.notBefore??0)+((late===-1||late===u.i)?delay:0)+(opts.extraDelay?.[u.i]??0);
+    u.attackInterval=Math.max(1/30,Math.round(u.interval*100/(u.speed+(u.kit?0:aspd))*30*attackTime)/30);
     // All routes used by this stage are axis-aligned. Most tests miss the
     // bounding box, so avoid walking the whole range list for those.
     u.minX=Math.min(...u.range.map(p=>p[0]))-rangeRadius-eps*2;
@@ -413,6 +441,7 @@ function simulate718(d,team,opts={}){
     return {...a,targetAt:a.at+delta,at:Infinity,trigger:null,hits:[]};
   });
   let deviceIndex=0,balance=d.config.initialCost,dpTicks=0,previousDevice=-Infinity;
+  if(tactics)balance+=tactics.initialCost;
   const availableDP=()=>Math.min(d.config.maxCost,balance+Math.floor((t+eps)/d.config.costIncreaseTime)-dpTicks);
   function spendDP(amount){
     const before=availableDP();
@@ -430,12 +459,15 @@ function simulate718(d,team,opts={}){
   }
   function hurt(u,atk,type,e,src){
     if(!u?.active)return;
+    if(tactics?.defend(u,type,e,src))return;
     if(u===ulp){
       const n=(u.health/u.max<selfHeal.hp_ratio?selfHeal.value2:selfHeal.value1)*(u.activated?u.skill.params.talent_scale:1)*(u.parts[0]?.heal_scale??1)*heal;
       restore(u,n,'本性的坚守');
     }
-    const loss=type==='true'?atk:(type==='arts'?atk*Math.max(.05,1-u.res/100):body(atk,u.def))*(glad?.active?1-resist:1);
+    const loss=tactics?tactics.damage(u,atk,type,e,glad?.active?resist:0):
+      type==='true'?atk:(type==='arts'?atk*Math.max(.05,1-u.res/100):body(atk,u.def))*(glad?.active?1-resist:1);
     u.health=Math.max(0,u.health-loss);
+    if(tactics)tactics.afterHit(u,e,type,src);
     if(audit&&loss>eps){audit.damageEvents++;if(!hpLoss.length)hpLoss.push({name:u.name,at:sec(t),cause:src,loss:Math.ceil(loss)});}
     u.damageTaken+=loss;
     const ratio=u.health/u.max;
@@ -454,7 +486,7 @@ function simulate718(d,team,opts={}){
     }
   }
   function bonus(u){
-    if(!ulp?.active||!u||(!gainTeam&&u!==ulp)||layers>=Math.min(stackCap,increase.max_stack_cnt))return;
+    if(!ulp?.active||!u||u.kit||(!gainTeam&&u!==ulp)||layers>=Math.min(stackCap,increase.max_stack_cnt))return;
     layers++;
     for(const v of units)stats(v);
     if(layers===increase.max_stack_cnt)mark('满层','乌尔比安 · 血脉的哺养 '+layers+' 层');
@@ -502,7 +534,7 @@ function simulate718(d,team,opts={}){
     if(u===cuttle&&u.parts[0]?.max_dist){
       const m=u.parts[0],r=Math.sqrt(distance(e,u));mult*=1+Math.max(0,Math.min(1,(r-m.min_dist)/(m.max_dist-m.min_dist)))*m.damage_scale;
     }
-    if(specter?.active)mult*=specter.parts[1]?.damage_scale??1;
+    if(specter?.active&&!u.kit)mult*=specter.parts[1]?.damage_scale??1;
     // The pull can change arrival order. For a line toward the defender,
     // project the displacement along the walk only on a straight segment.
     // Never pull the boss or re-route enemies through a wall.
@@ -539,22 +571,25 @@ function simulate718(d,team,opts={}){
       if(u.health<=eps){u.dead=true;u.active=false;u.death=sec(t);down.push(u.name);for(const v of live)if(v.blocker===u)free(v);mark('倒下',u.name+' · 技能流失');return;}
     }
     const second=extraStrike&&!opts.noExtra?body(a*u.skill.params['attack@atk_scale_ex'],armor(e)):0;
-    const amount=((body(a,armor(e))+second)*mult+extra)*(t<e.boostEnd?spec.factor:1),applied=Math.min(e.hp,amount);
+    const amount=tactics?tactics.damageEnemy(u,e,a,mult,second,extra,hook):((body(a,armor(e))+second)*mult+extra)*(t<e.boostEnd?spec.factor:1),applied=Math.min(e.hp,amount);
+    check(!open||Number.isFinite(amount)&&amount>=0,'伤害异常 '+u.name);
     const hp=e.hp;
     if(e===boss&&e.stage===1){
       if(phases.focus==null){phases.focus=sec(t);phases.firstContactCell=place(e.x,e.y);mark('开始输出','爱国者进入火力范围 · '+phases.firstContactCell);}
       u.boss1+=applied;damage1+=applied;
     }
     if(e===boss&&e.stage===2){u.boss2+=applied;damage2+=applied;}
-    if(audit){if(hook||u.activated)u.special+=applied;else u.regular+=applied;}
+    if(audit){if(hook||u.activated||u.specialHit)u.special+=applied;else u.regular+=applied;}
     u.dealt+=applied;e.hp-=amount;
+    if(open&&e===boss&&u===ulp&&e.stage===1&&(d.code==='7-18'||e.x<3.65))phases.anchorHits=(phases.anchorHits??0)+1;
     if(e===boss&&timing)observeBoss(u);
     if(capture)hits.push([sec(t),u.x,u.y,e.x,e.y,hook?4:1]);
     if(e===boss&&trace)note('命中首领',u.name,{from:Math.ceil(hp),to:Math.max(0,Math.ceil(e.hp)),attack:u.atk,amount:Math.round(amount),phase:e.stage});
-    if(e.hp<=eps)kill(e,u);
+    if(e.hp<=eps){kill(e,u);if(u.kit==='liberator'&&e.gone)u.sweepKills++}
   }
   function inRange(u,e){
     if(e.blocker===u)return true;
+    if(u.kit==='stance'&&u.activated)return Math.abs(e.x-u.x)<=rangeRadius+eps&&Math.abs(e.y-u.y)<=rangeRadius+eps;
     if(hard&&u.activated&&u.skillRange!==u.range&&u.skillRange.some(([x,y])=>Math.abs(e.x-x)<=rangeRadius+eps&&Math.abs(e.y-y)<=rangeRadius+eps))return true;
     if(e.x<u.minX||e.x>u.maxX||e.y<u.minY||e.y>u.maxY)return false;
     for(const a of u.range)if(Math.abs(a[0]-e.x)<=rangeRadius+eps&&Math.abs(a[1]-e.y)<=rangeRadius+eps)return true;
@@ -562,6 +597,7 @@ function simulate718(d,team,opts={}){
   }
   function ally(u){
     if(!u.active)return;
+    if(u.kit&&tactics.ally(u,hit,hitDelay,audit))return;
     if(u.lock&&t+eps>=u.lock.due){
       for(const target of u.lock.targets)hit(u,target,u.lock.hook);
       u.lock=null;
@@ -575,8 +611,9 @@ function simulate718(d,team,opts={}){
     }
     if(!targets)return;
     targets.sort((a,b)=>b.rank-a.rank);
-    const limit=u.role==='crusher'||u.role==='centurion'||hard&&u===ghost&&u.activated&&!opts.heavySingle?u.block:hard&&u===glad&&u.activated?u.skill.params['attack@max_target']:1;
+    const limit=u.kit?tactics.targets(u,targets):u.role==='crusher'||u.role==='centurion'||hard&&u===ghost&&u.activated&&!opts.heavySingle?u.block:hard&&u===glad&&u.activated?u.skill.params['attack@max_target']:1;
     const hook=u===glad&&u.number===1&&u.sp+eps>=u.skill.cost&&!opts.noHook;
+    if(u.kit)tactics.windup(u,targets);
     if(hook){u.casts++;u.sp-=u.skill.cost;u.spLock=t+(opts.hookLock??1.25);}
     if(audit)u.starts++;
     u.ready=t+u.attackInterval;u.lock={hook,targets:targets.slice(0,limit).map(x=>x.e),due:t+Math.min(u.attackInterval*.88,hitDelay+(u.high ? .2 : 0))};
@@ -633,7 +670,7 @@ function simulate718(d,team,opts={}){
     }
   }
   function enemyActions(e){
-    if(e.gone||e===boss&&e.stage===0)return;
+    if(e.gone||e===boss&&e.stage===0||open&&t<e.stunned)return;
     march(e);if(e.gone)return;
     if(e.firing&&t+eps>=e.firing.due){
       const shot=e.firing;e.firing=null;
@@ -666,8 +703,10 @@ function simulate718(d,team,opts={}){
     if(e.blocker)targets.push(e.blocker);
     const count=e.tag==='sniper'&&hasCommand()?2:1;
     if(radius>0&&targets.length<count){
+      const focal=tactics?.taunt();
+      if(focal?.active&&focal!==e.blocker&&distance(e,focal)<=radius*radius+eps)targets.push(focal);
       for(let i=units.length-1;i>=0&&targets.length<count;i--){
-        const u=units[i];if(u.active&&u!==e.blocker&&distance(e,u)<=radius*radius+eps)targets.push(u);
+        const u=units[i];if(u.active&&u!==focal&&u!==e.blocker&&distance(e,u)<=radius*radius+eps)targets.push(u);
       }
     }
     if(!targets.length)return;
@@ -747,13 +786,14 @@ function simulate718(d,team,opts={}){
   const maxTime=opts.maxTime??(hard?960:650);
   for(tick=0;tick<=maxTime*hz;tick++){
     t=tick/hz;
-    while(next<units.length&&units[next].due<=t+eps){
+    while(next<units.length&&(open?tactics.canTap()&&t>=Math.max(units[next].asap??0,next?units[next-1].started+1:0)-eps&&availableDP()>=units[next].cost:units[next].due<=t+eps)){
       const u=units[next++];
       u.active=true;if(audit)audit.peak=Math.max(audit.peak,units.filter(s=>s.active).length);u.started=t;u.ready=t+.45;u.begins=u===ulp?t+(u.skill.cost-u.skill.initial)/(1+(ghostBuff.sp_recovery_per_sec??0))+spDelay:Infinity;
+      if(tactics){lastInput=t;tactics.deploy(u)}
       const step={name:u.name,n:u.i+1,cell:u.cell,facing:u.facing,cost:u.cost,operatorId:u.id,level:u.level,elite:2,skillLevel:u.skillLevel,potential:u.potential,
         skillId:u.skillId,skillType:u.skill.type,skillName:u.skill.name,skill:u.number,gear:u.gear,module:u.modId,moduleName:u.mod,trust:u.trust,
         row:u.y,col:u.x,at:sec(t),dp:spendDP(u.cost)};
-      if(hard){u.recharge=t+(u.skill.cost-u.skill.initial)/(1+(ghostBuff.sp_recovery_per_sec??0));before.push({at:sec(t),kills:done,dp:step.dp,index:u.i});}
+      if(hard){u.recharge=t+(u.skill.cost-u.skill.initial)/(1+(u.kit?0:ghostBuff.sp_recovery_per_sec??0));before.push({at:sec(t),kills:done,dp:step.dp,index:u.i});}
       check(step.dp>=u.cost,'回费不足');deploy.push(step);mark('部署',u.name+' '+u.cell,{index:u.i});
     }
     if(wave===1&&spawnIndex===d.waves[0].length&&boss?.stage!==1&&!live.some(e=>e!==boss&&!e.gone&&e.wave===1)){
@@ -764,7 +804,10 @@ function simulate718(d,team,opts={}){
     while(spawnIndex<list.length&&t+eps>=waveStart+list[spawnIndex][raw?'raw':'time'])spawn(list[spawnIndex++]);
     for(const u of units)if(u.active){
       if(!u.activated&&t+eps>=u.begins){u.activated=true;stats(u);mark('技能自动开启',u.name+' · '+u.skill.name);phases.skill=sec(t);}
-      if(hard&&u!==ulp&&u.manual?.length){
+      if(tactics){
+        const log=event=>{lastInput=t;manualLog.push({...event,at:sec(t),index:u.i,name:u.name,cell:u.cell,kills:done,dp:availableDP()})};
+        if(tactics.tick(u,log,ghostBuff.sp_recovery_per_sec??0,aspd))continue;
+      }else if(hard&&u!==ulp&&u.manual?.length){
         if(u.activated&&t+eps>=u.ends){u.activated=false;u.attackInterval=u.basePeriod;stats(u);u.ends=Infinity;}
         const i=u.manualIndex;
         const wanted=timing&&u===ghost&&i<u.manual.length?
@@ -782,11 +825,12 @@ function simulate718(d,team,opts={}){
         }
       }
       if(u===glad&&u.number===1&&t>u.started+eps&&t>=u.spLock)
-        u.sp=Math.min(u.skill.cost*u.skill.params.cnt,u.sp+dt*(1+(ghostBuff.sp_recovery_per_sec??0)));
+        u.sp=Math.min(u.skill.cost*u.skill.params.cnt,u.sp+dt*(1+(tactics?tactics.sp(u,ghostBuff.sp_recovery_per_sec??0):ghostBuff.sp_recovery_per_sec??0)));
       if(u.blocked)u.blockedTime+=dt;
-      if(glad?.active)restore(u,regenPct*u.max*regen*dt,'阿戈尔的波涛');
+      if(!u.kit&&glad?.active)restore(u,regenPct*u.max*regen*dt,'阿戈尔的波涛');
       if(u===specter)restore(u,u.talents[0].hp_recovery_per_sec_by_max_hp_ratio*u.max*regen*dt,'深海再生力');
     }
+    if(tactics)tactics.ongoing();
     specials();
     if(alliesFirst)for(const u of units)ally(u);
     for(const e of live)enemyActions(e);
@@ -798,7 +842,7 @@ function simulate718(d,team,opts={}){
   }
   const total=d.waves[0].length+d.waves[1].length;
   const resolved=spawns===total&&done+leaks.length===total;
-  const performed=!hard||units.every(u=>u.manualIndex===(u.manual?.length??0))&&manualLog.every(x=>x.late<=.2);
+  const performed=!hard||units.every(u=>u.manualIndex===(u.manual?.length??0)&&(!u.withdraw||u.withdrew))&&manualLog.every(x=>x.late<=.2);
   const perfect=resolved&&done===total&&!miss&&deploy.length===units.length&&!!phases.end&&deviceIndex===devices.length&&performed;
   const result={perfect,resolved,eligible:perfect&&down.length===0,total,kills:done,lives:Math.max(0,d.config.maxLifePoint-miss),leaks:leaks.length,
     remaining:total-done-leaks.length,casualties:down,minHpFraction:sec(minimum),min:minimum,lowHP,time:sec(t),firstLeak,firstHit,phases,
@@ -814,7 +858,7 @@ function simulate718(d,team,opts={}){
     const stints=units.filter(u=>u.started!=null).map(u=>({...participant(u),cell:u.cell,kills:u.ownKills,attacks:u.starts,basics:u.starts,
       casts:u.casts+Number(u===ulp&&u.activated),otherDamage:Math.round(u.regular),skillDamage:Math.round(u.special),duration:sec((u.death??t)-u.started)}));
     result.measurements={...audit,complete:result.eligible,stints,reserve:members.filter(u=>u.reserve).map(participant),time:result.time,
-      inputs,actions:inputs.length,nonDeploymentActions:deviceIndex+manualLog.length,rolls:0,noRng:true,firstDamage:hpLoss[0]??null,
+      inputs,actions:inputs.length,nonDeploymentActions:deviceIndex+manualLog.length,rolls:open&&units.some(u=>u.random)?null:0,noRng:!open||!units.some(u=>u.random),firstDamage:hpLoss[0]??null,
       mitigationCoverage:!units.some(u=>u===ghost),damageCoverage:!units.some(u=>u===ghost)};
   }
   if(trace)Object.assign(result,{log,outcomes});

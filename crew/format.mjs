@@ -1,6 +1,6 @@
 import {reader,version,rows,revStats,jobNames} from '../catalog/db.mjs';
 import {ensure} from '../catalog/source.mjs';
-import {profiles} from '../src/roster.js';
+import {profiles,extraProfiles,fieldSkill} from '../src/roster.js';
 
 const cache=new Map();
 export function rosterBook(db,ref){
@@ -15,7 +15,7 @@ export function rosterBook(db,ref){
       .map(t=>({id:t.uniEquipId,letter:t.typeName2,name:t.uniEquipName,level:t.unlockLevel}));
     return {id,name:o.name,label:o.name+(form||o.name==='阿米娅'?' · '+jobNames[o.profession]:''),form,
       job:o.profession,stars:+o.rarity.slice(-1),levels:o.phases.map(p=>p.maxLevel),skills:skillsList,modules,
-      general:!form&&Object.hasOwn(profiles,o.name)};
+      generalSkill:fieldSkill(o.name),general:!form&&(Object.hasOwn(profiles,o.name)||Object.hasOwn(extraProfiles,o.name))};
   });
   const byId=new Map(book.map(o=>[o.id,o])),byName=new Map();
   for(const o of book){byName.set(o.label,o);if(!o.form)byName.set(o.name,o)}

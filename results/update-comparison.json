@@ -4,7 +4,7 @@
   "to": "947d8064edd40d0b0174d6cb87525d5153944d84",
   "before": "fa82b2ec19d0e01dd7b776f5ddb080ced7c50f86f2b2586aed12cbb620394ed9",
   "after": "0f7ae7982d829227e9eb48c772d0be04d7447165829adeb88b56a90cd7290351",
-  "code": "baa0e88eec9cd2770bd085a659283a0b1d550852839c18dd4124bc62158e6c5d",
+  "code": "a053d1b4ae413dfaf3f7c43a74b97ded56dbcf27e471f95fbdb4b240c9f53e00",
   "changed": [
     "battle/buff_template_data.json",
     "excel/activity_table.json",
@@ -1678,5 +1678,5 @@
     }
   ],
   "note": "逐条对比已发布的模拟记录和新版复算结果。按具体版本和操作轴使用。本报告不代表客户端验证，UR-1 涉及改动的机制，继续待核。",
-  "digest": "c4fb2ce4843354710de7194cf7d7b0e93dc8ede78962e2741f17b032f8756bee"
+  "digest": "f845a6c71cccc3e526f032f275dc6313276ad05b0dfdb08ac872575214a2b0a4"
 }

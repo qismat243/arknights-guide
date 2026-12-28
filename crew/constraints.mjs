@@ -1,14 +1,18 @@
-import {oneStage,cap} from '../catalog/query.mjs';
-import {version,rows,jobNames} from '../catalog/db.mjs';
+import {oneStage,cap,mapSummary} from '../catalog/query.mjs';
+import {compileStage} from '../catalog/compile.mjs';
+import {version,rows,reader,jobNames} from '../catalog/db.mjs';
 import {ensure} from '../catalog/source.mjs';
+import {fieldSkill,talentRisk} from '../src/roster.js';
 import {rosterBook} from './format.mjs';
+import {fieldModules} from './stats.mjs';
 import {readBox} from './store.mjs';
 import {scopeId} from './home.mjs';
 import {interpret} from '../styles/parse.mjs';
 import {rulesFor,styleNames,ruleId} from '../styles/rules.js';
-import {dataH8,H8} from '../erebus/data.mjs';
+import {dataH8,H8,specs} from '../erebus/data.mjs';
 import {fastPatriotData,PATRIOT_ID} from '../patriot/data.mjs';
 import {FIRE} from '../starfire/data.mjs';
+import {freeRoster,fireSkills} from '../starfire/roster.mjs';
 import {FROST} from '../frost/data.mjs';
 import {targetIndex} from '../showcase/targets.mjs';
 
@@ -20,32 +24,50 @@ export const presets=[
   ['solo','单人','只编入一名干员，后备也计入。'],
   ['single_core','单核','一名精二六星，其他干员至多三星、精一 55 级。'],
   ['maneuver','换位','至少撤退并再次部署同一人到另一格。'],
-  ['snipers','全狙击','所有编队成员均为狙击干员。']
+  ['snipers','全狙击','所有编队成员均为狙击干员。'],
+  ['line','三狙同排','仅限 H6-2。用三名开服速射手在同一排搜索站位及开技时机。']
 ].map(([id,label,definition])=>({id,label,definition}));
 const uniq=xs=>[...new Set(xs)];
 const challenges={idle:'idle',solo:'solo',single_core:'single_core',relay:'relay',maneuver:'maneuver'};
 const basics=['open','idle','ninja','relay','solo','single_core','maneuver','snipers'];
 const teams={
-  [FIRE]:[['歌蕾蒂娅',1,'X3'],['乌尔比安',2,'Y3'],['归溟幽灵鲨',3,'Y3']],
   [FROST]:[['白金',2,'X3'],['能天使',3,'Y3'],['蓝毒',1,'Y3']]
 };
 const specific={
-  [FIRE]:{modes:['open'],note:'三名深海猎人，全地面。需要归鲨两次手动开技。'},
-  [FROST]:{modes:['open','idle','ninja','snipers'],note:'白金、能天使、蓝毒同排。带模组可挂机，零模组需要两次开技。'},
-  [H8]:{modes:['open','maneuver'],note:'黑蛇平民救援。支持撤退与再部署，只实现一潜和指定模组。'},
-  [PATRIOT_ID]:{modes:['open','idle'],note:'深海猎人专项。后备也占编队人数。地雷版须单独选择。'},
+  [FIRE]:{modes:['open','idle'],note:'自由选人，可限制手动技能、撤退和模组。每人至多部署一次。',skills:fireSkills},
+  [FROST]:{formation:'frost',modes:[...basics,'line'],note:'可按自选名单计算，三狙同排另设专用预设。'},
+  [H8]:{formation:'rescue',skillIds:Object.fromEntries(Object.values(specs).map(([id,n])=>[id,n])),modes:['open','maneuver'],note:'黑蛇平民救援。支持撤退与再部署，只实现一潜和指定模组。'},
+  [PATRIOT_ID]:{skills:fireSkills,modes:['open','idle'],note:'自由编队，支持开技、撤退与严格挂机。地雷战术单独求解。'},
   act47side_01:{modes:['open','idle','solo','single_core'],note:'飞行与浮空地形近似。灼燃模板有更新，先演习。'},
   act56side_01:{modes:['open','idle','solo','single_core'],note:'已适配首关梦境机制，暂不支持换位和自忍。'}
 };
-export function stageMenu(db,ref){
+function stageBans(db,s,rev){
+  if(s.difficulty!=='FOUR_STAR')return [];
+  return (reader(db,rev).level(s.level).runes??[]).filter(t=>t.difficultyMask==='FOUR_STAR'&&t.key==='cbuff_excluded').map(t=>t.professionMask);
+}
+export function stageMenu(db,ref,selected){
   const rev=version(db,ref),index=targetIndex(db,rev);
-  return rows(db,"SELECT id,code,name,topic,mode,hash,difficulty FROM stages WHERE rev=? AND difficulty='NORMAL' AND hash IS NOT NULL",rev)
+  if(selected){
+    const s=oneStage(db,{stage:selected,ref:rev}),m=mapSummary(db,s),kind=cap(s,m),t=index.get(s.id);
+    if(kind==='approximate')return stageMenu(db,ref).filter(x=>x.id===s.id);
+    if(kind!=='compile')return [];
+    const meta={id:s.id,code:s.code,name:s.name,mode:s.mode,topic:s.topic,difficulty:s.difficulty,environment:s.environment,
+      bosses:t?.bosses??[],hard:!!t?.hard,priority:0,modes:basics,note:'按当前关卡、难度与干员数据重新搜索。',generated:true};
+    try{
+      const scene=compileStage(db,s);
+      return [{...meta,bans:scene.challengeRules.excluded,banIds:scene.challengeRules.excludeIds,gaps:scene.gaps,limit:scene.options.characterLimit,total:scene.targets}];
+    }catch(err){
+      if(err instanceof TypeError||err instanceof ReferenceError)throw err;
+      return [{...meta,blocked:err.message}];
+    }
+  }
+  return rows(db,"SELECT id,code,name,topic,mode,hash,level,difficulty FROM stages WHERE rev=? AND hash IS NOT NULL",rev)
     .filter(s=>cap(s)==='approximate').map(s=>{
       const t=index.get(s.id);
-      return {id:s.id,code:s.code,name:s.name,topic:s.topic,mode:s.mode,bosses:t?.bosses??[],hard:t?.hard??false,
+      return {id:s.id,code:s.code,name:s.name,topic:s.topic,mode:s.mode,difficulty:s.difficulty,bosses:t?.bosses??[],hard:t?.hard??false,bans:stageBans(db,s,rev),
         priority:s.id===FIRE?10:s.id===FROST?9:s.id===H8?8:s.id===PATRIOT_ID?7:t?.score??0,
-        ...specific[s.id]??{modes:basics,note:'常规近似模型。使用一技能和无模组状态，支持部分手动开技。'}};
-    }).sort((a,b)=>b.priority-a.priority||a.code.localeCompare(b.code,'zh',{numeric:true}));
+        ...specific[s.id]??{modes:basics,note:'常规数值模型，按无模组计算。'}};
+    }).sort((a,b)=>b.priority-a.priority||Number(a.difficulty==='FOUR_STAR')-Number(b.difficulty==='FOUR_STAR')||a.code.localeCompare(b.code,'zh',{numeric:true}));
 }
 function modeRequest(mode,extras={}){
   ensure(presets.some(t=>t.id===mode),'未知预设');
@@ -128,15 +150,22 @@ export function fixedTeam(code,noModules){
 }
 export function setupRequest(db,args={}){
   const s=oneStage(db,{stage:args.stage,ref:args.ref});
-  ensure(cap(s)==='approximate','该关目前仅有地图和敌人资料。请先适配机制。');
+  const support=cap(s,mapSummary(db,s));
+  ensure(['approximate','compile'].includes(support),'该记录没有独立作战地图、敌人或部署位置。');
   const mode=args.preset??'open',manual=clauses(s.code,args.idea??'');
+  ensure(mode!=='line'||s.id===FROST,'三狙同排仅适用于 H6-2');
+  const oldLine=s.id===FROST&&(mode==='line'||/同排|三速射手/.test(args.idea??'')||
+    mode==='snipers'&&args.locked&&args.allow?.length===3&&teams[FROST].every(([n])=>args.allow.includes(n)));
+  const scene=support==='compile'||s.id===FROST&&!oldLine?compileStage(db,s):null;
   const q=merge(modeRequest(mode,manual),args),id=s.id;
   ensure(!args.core||mode==='single_core'||mode==='open','请先选择单核预设');
   ensure(!args.locked||!q.bench?.length,'锁定出场名单时不能添加后备');
-  ensure(!(s.id===FROST&&q.onlyClasses?.length&&!q.onlyClasses.includes('SNIPER')),'冰狱行动专项仅支持全狙击编队');
+  ensure(!(oldLine&&q.onlyClasses?.length&&!q.onlyClasses.includes('SNIPER')),'冰狱行动专项仅支持全狙击编队');
   ensure(!q.allow?.some(n=>n.includes(' · '))&&!q.required.some(n=>n.includes(' · ')),'请明确干员形态，当前仅能模拟原版阿米娅');
   q.stage=s.code;
   if(specific[id])ensure(specific[id].modes.includes(mode),specific[id].note);
+  const bans=scene?.challengeRules.excluded??stageBans(db,s,s.rev);
+  if(bans.length)q.banClasses=uniq([...q.banClasses??[],...bans]);
   const styles=rulesFor(q).ids;
   const constraints={required:q.required.slice(),allow:q.allow?.slice(),exclude:q.exclude.slice(),onlyClasses:q.onlyClasses?.slice(),
     maxOperators:q.maxOperators,minOperators:q.minOperators,maxRarity:q.maxRarity,minRarity:q.minRarity,banClasses:q.banClasses?.slice(),
@@ -164,22 +193,23 @@ export function setupRequest(db,args={}){
   const issues=[],info=[],included=[],skips=[];
   const assumptionNote=({confirmed:'仅使用已录入的数值。',minimum:'缺失的技能按 1 级、信赖按 0% 试算。',standard:'缺失的技能按精一及以上 7 级、未精英化 4 级，缺失的信赖按 100% 试算。',specialized:'缺失的技能按精二所用技能专精上限、精一 7 级、未精英化 4 级，缺失的信赖按 100% 试算。'})[policy];
   if(local&&borrowed.size)info.push(assumptionNote+' 仅本次计算生效，模组不做推测。');
-  const permit=o=>o&&(!q.allow?.length||q.allow.includes(o.name))&&!q.exclude.includes(o.name)&&
+  const permit=o=>o&&!scene?.challengeRules.excludeIds.includes(o.id)&&(!q.allow?.length||q.allow.includes(o.name))&&!q.exclude.includes(o.name)&&
     (!q.onlyClasses?.length||q.onlyClasses.includes(o.job))&&!q.banClasses?.includes(o.job)&&
     o.stars<=(q.maxRarity??6)&&o.stars>=(q.minRarity??1);
   const addIssue=(name,reason)=>issues.push({name,reason});
+  if(scene?.gaps.length)info.push('以下机制没有计入，结果只作战术草稿。'+scene.gaps.join('、'));
+  if(bans.length)info.push('突袭禁用'+bans.map(k=>jobNames[k]).join('、')+'。');
   const train={};
-  if(id===FIRE||id===FROST){
+  if(id===FIRE||id===PATRIOT_ID&&q.challenge!=='device'&&!q.bench?.length){
+    freeRoster({book,owned,local,q,included,train,permit,skips});
+    if(!included.some(n=>['SPECIAL','WARRIOR','PIONEER','TANK'].includes(book.byName.get(n).job)))addIssue('地面位','当前搜索需要至少一名地面干员');
+    if((q.minOperators??1)>q.maxOperators||q.required.length>q.maxOperators)addIssue('人数','超过本关部署位、操作次数或选定的上限');
+    if(!q.maxOperators)addIssue('操作次数','没有可用的部署操作');
+  }else if(oldLine){
     const idle=q.strict||q.challenge==='idle'||styles.some(k=>['idle','no_manual','after_setup'].includes(k));
-    if(id===FIRE){
-      ensure(!idle&&!styles.includes('ninja'),'H7-4 三地面专项需承伤且手动开技，不能按挂机或忍宗通过。');
-      if(q.onlyClasses?.length)ensure(['SPECIAL','WARRIOR'].every(j=>q.onlyClasses.includes(j)),'H7-4 需要特种和近卫');
-      q.faction='abyssal';q.groundOnly=true;
-    }else{
-      ensure(!(idle&&q.noModules),'H6-2 无模组需要手动开技');
-      q.noModules=!!q.noModules||!idle;
-      q.onlyClasses=['SNIPER'];
-    }
+    ensure(!(idle&&q.noModules),'H6-2 无模组需要手动开技');
+    q.noModules=!!q.noModules||!idle;
+    q.onlyClasses=['SNIPER'];
     const fixed=fixedTeam(id,!!q.noModules);
     if(id===FROST)ensure(!q.faction&&!q.groundOnly,'该关不支持深海或全地面');
     ensure(!q.required.some(n=>!fixed.some(o=>o.name===n)),'必上名单超出该关的三人专项范围');
@@ -198,7 +228,6 @@ export function setupRequest(db,args={}){
       train[name]=use(u,skill,gear);
     }
     if(id===FROST&&q.challenge==='idle')delete q.challenge;
-    if(id===FIRE&&q.challenge==='idle')throw Error('该关需要手动开技');
   }else if(id===PATRIOT_ID||id===H8){
     const patriot=id===PATRIOT_ID;
     const pool=Object.values(patriot?fastPatriotData(db,s.rev).pool:dataH8(db,s.rev).pool);
@@ -221,26 +250,53 @@ export function setupRequest(db,args={}){
     if(patriot)for(const n of ['歌蕾蒂娅','乌尔比安'])if(!included.includes(n))addIssue(n,skips.find(t=>t.name===n)?.reason??'该关两名必需干员之一被排除');
     if(!patriot)info.push('仅使用该关已适配的技能、模组及一潜面板。');
   }else{
-    ensure(!q.noModules&&!q.groundOnly&&!q.faction,'普通关当前使用无模组基础形态。');
+    const noGear=q.noModules;
+    delete q.noModules;
+    q.extraRoster=true;
+    q.fieldKits=true;
+    const rules=rulesFor(q),noLuck=rules.ids.includes('no_rng');
+    const characters=noLuck?reader(db,s.rev).table('character_table'):null;
+    if(q.groundOnly){
+      q.onlyClasses=intersect(q.onlyClasses,['TANK','WARRIOR','PIONEER','SPECIAL'],'全地面');
+      constraints.onlyClasses=q.onlyClasses.slice();
+      delete q.groundOnly;
+    }
+    ensure(!q.faction,'常规搜索暂不支持该阵营限制。');
     if(q.bench?.length===0)delete q.bench;
-    if(!q.maxOperators)q.maxOperators=Math.max(4,q.required.length);
+    if(!q.maxOperators)q.maxOperators=Math.max(q.required.length,Math.min(scene?.options.characterLimit??mapSummary(db,s)?.characterLimit??8,12));
+    if(!local&&!['single_core','solo','relay'].includes(q.challenge)){q.elite??=2;q.level??=90;q.skillLevel??=7}
+    if(!['maneuver','relay'].includes(q.challenge)&&q.required.length>(scene?.options.characterLimit??mapSummary(db,s)?.characterLimit??12))addIssue('出战','人数超过可同时部署的干员数量');
     if(q.challenge==='solo')q.maxOperators=1;
     for(const op of book.book){
       if(!op.general||!permit(op))continue;
       const x=owned.get(op.id);
+      if(local&&!x)continue;
+      const isSupport=q.challenge==='single_core'&&op.stars!==6;
+      const elite=x?.elite??Math.min(op.levels.length-1,isSupport?1:q.elite??2);
+      const level=x?.level??Math.min(isSupport?55:q.level??90,op.levels[elite]);
+      if(op.name==='乌尔比安'&&elite===0){skips.push({name:op.name,reason:'需要解锁二技能'});continue}
+      if(q.challenge==='relay'&&!['SNIPER','CASTER','SUPPORT'].includes(op.job))continue;
+      if(q.challenge==='single_core'&&(isSupport?op.stars>3||elite>1||level>55:elite!==2||q.core&&op.name!==q.core))continue;
+      if(styles.includes('no_medic')&&op.job==='MEDIC')continue;
+      if(noLuck){
+        const active=(characters[op.id].talents??[]).map(o=>o?.candidates?.filter(t=>t&&(t.requiredPotentialRank??0)<(x?.potential??1)).findLast(t=>{
+          const e=+t.unlockCondition.phase.at(-1);
+          return e<elite||e===elite&&t.unlockCondition.level<=level;
+        })).filter(Boolean).map(t=>({name:t.name,params:Object.fromEntries((t.blackboard??[]).map(b=>[b.key,b.value]))}));
+        const risk=talentRisk(active);
+        if(risk.randomTalent&&!(risk.blessingOnly&&(rules.slots===1||rules.limit===1))){
+          skips.push({name:op.name,reason:'含随机效果，已按条件排除'});continue;
+        }
+      }
       if(!local){included.push(op.name);continue}
-      if(!x)continue;
       if(x.skillLevel==null){skips.push({name:op.name,reason:'技能等级未知，请先补录，或开启估算'});continue}
-      if(q.challenge==='single_core'&&(op.stars===6?x.elite!==2:op.stars>3||x.elite>1||x.level>55))continue;
       if(x.elite>(q.elite??2)||x.level>(q.level??90)||x.skillLevel>(q.skillLevel??7))continue;
-      if(q.challenge==='relay'&&(!['SNIPER','CASTER','SUPPORT'].includes(op.job)))continue;
       if(x.trust==null){skips.push({name:op.name,reason:'信赖未知，请先补录，或开启估算'});continue}
-      const tr={elite:x.elite,level:x.level,potential:x.potential,skillLevel:Math.max(1,x.skillLevel??1),mastery:x.mastery[0]??0,favor:x.trust??0};
+      const tr={elite:x.elite,level:x.level,potential:x.potential,skillLevel:Math.max(1,x.skillLevel??1),mastery:x.mastery[fieldSkill(op.name,x.elite)-1]??0,favor:x.trust??0};
+      if(!noGear&&fieldModules.has(op.name)&&x.modules.X&&x.trust>=[0,0,50,100][x.modules.X])tr.module='X'+x.modules.X;
       train[op.name]=tr;included.push(op.name);
     }
-    if(local){q.elite??=2;q.level??=90;q.skillLevel??=7;info.push('常规关使用一技能，按无模组计算。请卸下模组。');
-
-    }
+    if(local){q.elite??=2;q.level??=90;q.skillLevel??=7;info.push('技能和模组以本次阵容为准。只计入已建模且有等级记录的模组。')}
     if(q.challenge==='single_core')q.elite??=2;
     if(q.challenge==='idle'&&q.prefer==='show')q.strict=true;
     if(id==='act47side_01'||id==='act56side_01'){
@@ -255,11 +311,11 @@ export function setupRequest(db,args={}){
   q.allow=included;
   delete q.exclude;
   const labels=uniq([mode==='open'?null:presets.find(o=>o.id===mode)?.label,...constraints.styles.map(x=>styleNames[x]),q.onlyClasses?.length===1?'全'+jobNames[q.onlyClasses[0]]:null]).filter(Boolean);
-  return {stage:s,q,constraints,box,book,issues,info,skips,labels,mode,owned,policy,borrowed,assumptionNote};
+  return {stage:s,q,scene,constraints,box,book,issues,info,skips,labels,mode,owned,policy,borrowed,assumptionNote};
 }
 export function prepareView(db,args={}){
   const data=setupRequest(db,args);
   const {stage,q,box,issues,info,skips,labels}=data;
   return {stage:stage.code,id:stage.id,rev:stage.rev,labels,issues,info,skips:skips.slice(0,35),available:q.allow.length,
-    ready:!issues.length,revision:box?.revision,required:q.required,maxOperators:q.maxOperators,source:box?'personal':'example'};
+    candidates:q.allow,usesEstimates:q.allow.some(k=>data.borrowed.has(k)),gaps:data.scene?.gaps??[],goal:data.scene?.targets,ready:!issues.length,revision:box?.revision,required:q.required,maxOperators:q.maxOperators,source:box?'personal':'example'};
 }

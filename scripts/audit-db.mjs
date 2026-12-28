@@ -7,8 +7,8 @@ import {gitId,sha256,contentId,levelFile,supportedPath,required} from '../catalo
 import {findStages,findEntities,entityTypes,oneStage,getStage,cap} from '../catalog/query.mjs';
 import {makeRuntime} from '../catalog/runtime.mjs';
 import {examples,buildRecord} from '../library/archive.mjs';
-import {adaptedStages,prepareStage} from '../src/stage.js';
-import {profiles,roster} from '../src/roster.js';
+import {adaptedStages,addedStages,challengeStages,prepareStage} from '../src/stage.js';
+import {profiles,extraProfiles,roster} from '../src/roster.js';
 import {replay,stress} from '../solver.js';
 import {simulate} from '../battle-sim.js';
 import {viewer} from '../src/viewer.js';
@@ -52,17 +52,24 @@ const allRoster=makeRuntime(db,active,['main_01-07'],{rosterNames:everyName});
 assert.equal(allRoster.operators.length,everyName.length);
 console.log('已读取全部可获取干员面板与技能',everyName.length,'名。');
 assert.equal(runtime.stages.length,ids.length);
-assert.equal(findEntities(db,{ref:active,kind:'operator',modeled:true,limit:1}).total,Object.keys(profiles).length);
+assert.equal(findEntities(db,{ref:active,kind:'operator',modeled:true,limit:1}).total,Object.keys({...profiles,...extraProfiles}).length);
 for(const id of ids){
   const s=oneStage(db,{stage:id,ref:active});assert.equal(cap(s),'approximate');
   const ctx=prepareStage(runtime,s.code);
   const stage=getStage(db,{stage:id,ref:active});
   assert.equal(stage.summary.nominalTargets,ctx.total,id+' 目标数异常');
 }
-console.log('当前模拟范围',ids.length,'关，',Object.keys(profiles).length,'名干员。');
+console.log('内置模型',ids.length,'关，常规个人求解池',Object.keys({...profiles,...extraProfiles}).length,'名干员。');
 const list=examples().filter(g=>g.stageId!=='main_07-16'&&!g.request.challenge),reqs=json('requests/collection.json');
 assert.equal(new Set(list.map(x=>x.id)).size,list.length);
-assert.equal(new Set(list.map(x=>x.stageId)).size,ids.length);
+assert.deepEqual([...new Set(list.map(x=>x.stageId))].sort(),ids.filter(id=>!Object.hasOwn(addedStages,id)).sort());
+const challenge=makeRuntime(db,active,Object.keys(challengeStages));
+for(const [id,code] of Object.entries(challengeStages)){
+  const stage=getStage(db,{ref:active,stage:id}),ctx=prepareStage(challenge,code);
+  assert.equal(ctx.s.id,id);
+  assert.equal(stage.difficulty,'FOUR_STAR');assert.equal(stage.support,'approximate');
+  assert.equal(ctx.s.options.maxLifePoint,1);assert.equal(ctx.total,stage.summary.nominalTargets);
+}
 assert.equal(list.length,reqs.length);
 let checks=0,grids=0,good=0,sky=0;
 const dataCache=new Map(),pages={'DS-1':[],'UR-1':[]};

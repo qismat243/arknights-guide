@@ -14,7 +14,7 @@ function encode(v){return JSON.stringify(v).replace(/</g,'\\u003c').replace(/\u2
 export function viewer(db,s,cards,info={}){
   if(!cards.length)return report(s,db.meta,cards,info);
   const base=['styles/rules.js','src/stage.js','src/roster.js','battle-sim.js','src/request.js'];
-  const worker=bundle([...base,'src/checks.js','src/refine.js','src/relay.js','solver.js','player/worker.js']);
+  const worker=bundle([...base,'src/checks.js','src/lanes.js','src/refine.js','src/relay.js','solver.js','player/worker.js']);
   const library=bundle([...base,'src/playback.js','src/diagram.js']);
   const ui=bundle(['player/icons.js','player/board.js','player/app.js','player/actions.js','player/timing.js']);
   const css=read('player/theme.css');

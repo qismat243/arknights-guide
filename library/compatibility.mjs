@@ -5,12 +5,13 @@ import {revStats,project} from '../catalog/db.mjs';
 import {contentId} from '../catalog/source.mjs';
 import {join} from 'node:path';
 
-const sources=['crew/stats.mjs','crew/archive.mjs','battle-sim.js','src/roster.js','src/stage.js','src/checks.js','solver.js',
+const sources=['crew/stats.mjs','crew/archive.mjs','battle-sim.js','src/roster.js','src/stage.js','src/lanes.js','src/relay.js','src/refine.js','src/checks.js','solver.js',
   'patriot/data.mjs','patriot/engine.js','patriot/checks.js','styles/rules.js','styles/special.mjs',
+  'starfire/check-open.mjs','starfire/field.js','starfire/roster.mjs',
   'starfire/data.mjs','starfire/solver.mjs','starfire/routes.mjs','starfire/search.mjs',
   'erebus/data.mjs','erebus/core.js','erebus/adapter.mjs','frost/data.mjs','frost/classic.mjs',
   'frost/engine.mjs','frost/potential.mjs','frost/checks.mjs','frost/frame-check.mjs',
-  'catalog/indexer.mjs','catalog/query.mjs','catalog/runtime.mjs','scripts/normalize.mjs',
+  'catalog/compile.mjs','catalog/enemy.mjs','catalog/indexer.mjs','catalog/query.mjs','catalog/runtime.mjs','scripts/normalize.mjs',
   'scripts/check-upgrade.mjs','library/archive.mjs','library/compatibility.mjs'];
 export const signature=()=>contentId(sources.map(p=>readFileSync(join(project,p),'utf8').replaceAll('\r\n','\n')));
 const path=join(project,'results','update-comparison.json');

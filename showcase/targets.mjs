@@ -11,7 +11,7 @@ export function targetIndex(db,ref){
   const k=rev+':'+fingerprint;
   if(cache.has(k))return cache.get(k);
   const bosses=new Map(rows(db,"SELECT id,name FROM entities WHERE rev=? AND kind='enemy' AND json_extract(brief,'$.levelType')='BOSS'",rev).map(x=>[x.id,x.name]));
-  const src=rows(db,`SELECT s.id,s.mode,s.topic,s.group_id,s.code,s.name,s.level,s.hash,s.difficulty,s.environment,m.summary
+  const src=rows(db,`SELECT s.id,s.mode,s.topic,s.group_id,s.code,s.name,s.level,s.hash,s.difficulty,s.kind,s.environment,m.summary
     FROM stages s JOIN maps m ON m.hash=s.hash WHERE s.rev=? AND s.kind='battle'`,rev);
   const index=new Map();
   for(const s of src){
@@ -26,7 +26,7 @@ export function targetIndex(db,ref){
     const prior=topicPolicy(s.id);
     index.set(s.id,{stageId:s.id,stage:s.code,name:s.name,mode:s.mode,topic:s.topic,environment:s.environment,difficulty:s.difficulty,
       type,title,hard,boss,bosses:names,eligible:story&&(boss||hard),score:!story?0:hard&&boss?4:hard?3:boss?2:0,
-      adapted:cap(s)==='approximate',nominal:m.nominalTargets,waves:m.waveCount,flags:m.flags,comparison:prior.comparison,source:prior.source});
+      adapted:cap(s)==='approximate',battle:['approximate','compile'].includes(cap(s,m)),nominal:m.nominalTargets,waves:m.waveCount,flags:m.flags,comparison:prior.comparison,source:prior.source});
   }
   if(cache.size>2)cache.clear();cache.set(k,index);
   return index;
@@ -41,7 +41,7 @@ export function challengeTargets(db,args={}){
   const offset=args.offset??0,limit=args.limit??24;
   const items=list.slice(offset,offset+limit);
   return {rev:ref,offset,total:list.length,adapted:list.filter(o=>o.adapted).length,items,
-    note:'按关卡出怪记录和敌人表中的 BOSS 字段选题。区分作战环境和复刻。标为资料的关卡没有推演结论，不宣称当前正在开放。'};
+    note:'按关卡出怪记录和敌人表中的 BOSS 字段选题。区分作战环境和复刻。选择关卡后按当前数据检查机制并搜索。'};
 }
 export function stageSketch(db,stage,rev){
   const s=oneStage(db,{stage,ref:rev}),l=reader(db,s.rev).level(s.level);

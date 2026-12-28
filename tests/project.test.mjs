@@ -13,7 +13,7 @@ import {makeRuntime} from '../catalog/runtime.mjs';
 import {inspectClient} from '../catalog/client.mjs';
 import {prepareStage,label} from '../src/stage.js';
 import {supportedStages as adaptedStages} from '../catalog/query.mjs';
-import {profiles} from '../src/roster.js';
+import {profiles,extraProfiles} from '../src/roster.js';
 import {stressGrid} from '../src/checks.js';
 import {recording,frameAt} from '../src/playback.js';
 import {saveGuide,recordTrial,listGuides,viewRecord,getRecord,verifyRecord,freshness,recordViewer} from '../library/archive.mjs';
@@ -89,7 +89,7 @@ dataTest('关卡、干员与多玩法均有独立资料索引',()=>{
   const data=revStats(db,ref).stats;
   assert.equal(data.levelFiles,data.mapOnly+data.mapsWithNamedRefs);
   assert.equal(data.operator,data.obtainable+data.special+data.form);
-  assert.equal(findEntities(db,{ref,modeled:true,limit:1}).total,Object.keys(profiles).length);
+  assert.equal(findEntities(db,{ref,modeled:true,limit:1}).total,Object.keys({...profiles,...extraProfiles}).length);
   assert.equal(findStages(db,{ref,adapted:true}).total,Object.keys(adaptedStages).length);
   assert.equal(modes(db,ref).find(m=>m.mode==='rogue').adapted.length,0);
   assert(findStages(db,{ref,mode:'肉鸽',kind:'replacement'}).total>0);
@@ -185,7 +185,8 @@ exampleTest('表内出怪预览按波计时，不把非计数对象和分支当�
 });
 both('批量计算保留歧义和未适配状态，批量复核不会默认修改文件',async()=>{
   const b=await call('solve_batch',{ref:pinned,stages:['1-7','DS-1','act56side_ex08','2-10'],request:{maxOperators:4,maxRarity:3},budget:3,finalists:1});
-  assert.equal(b.counts.candidate,1);assert.equal(b.counts.error,1);assert.equal(b.counts.unsupported,2);
+  assert.equal(b.counts.candidate,1);assert.equal(b.counts.error,1);assert.equal(b.counts.unsupported,1);
+  assert.equal(b.counts.not_found,1);assert.equal(b.items[3].stageId,'main_02-10');assert(b.items[3].search.screened>0);
   assert.equal(b.items[0].steps.length,4);assert.equal(b.items[0].saved,null);
   const t=await call('solve_batch',{ref:pinned,group:'act47sre',limit:2,offset:12});
   assert.equal(t.total,17);assert.equal(t.next,14);assert.equal(t.counts.unsupported,2);

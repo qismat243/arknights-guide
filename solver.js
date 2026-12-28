@@ -2,6 +2,7 @@ import {prepareStage,rangeCells,tileFits,cellId,arrows} from './src/stage.js';
 import {roster} from './src/roster.js';
 import {simulate,planUnits,naturalSchedule} from './battle-sim.js';
 import {scenarios,stressGrid} from './src/checks.js';
+import {laneOpeners} from './src/lanes.js';
 import {refineLayouts} from './src/refine.js';
 import {rulesFor,usingStyles} from './styles/rules.js';
 import {relayLayouts,maneuverLayouts} from './src/relay.js';
@@ -147,12 +148,13 @@ function lex(a,b){
   for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];
   return 0;
 }
-function layouts(ctx,ops,q,budget){
+function layouts(ctx,ops,q,budget,lanes=false){
   const items=ops.filter(o=>q.maxOperators>1||!q.required.length||q.required.includes(o.name))
     .map(o=>({o,options:choices(ctx,o),merit:rankOp(o)})).filter(v=>v.options.length);
   const must=items.filter(x=>q.required.includes(x.o.name));
   if(must.length!==q.required.length)return [];
   const size=Math.min(ctx.s.options.characterLimit,ops.length,q.maxOperators);
+  const opening=lanes&&size>1?laneOpeners(ctx,items,q,Math.ceil(budget*.7)):[];
   const low=items.filter(x=>x.o.rarity<=3),all=items;
   const groups=[all],batches=[];
   if(q.challenge!=='single_core'&&low.length&&low.length<all.length&&must.every(x=>low.includes(x)))groups.unshift(low);
@@ -320,6 +322,11 @@ function layouts(ctx,ops,q,budget){
   }
   // Interleave sizes and low-star pools to avoid spending every trial on one size.
   const out=[],seen=new Set();
+  if(opening.length)for(const p of opening){
+    try{checkPlan(ctx,ops,q,p)}catch{continue}
+    seen.add(signature(p));out.push(p);
+    if(out.length>=budget)return out;
+  }
   for(let i=0;i<Math.max(0,...batches.map(b=>b.length));i++)for(const b of batches){
     const p=b[i];
     if(!p||seen.has(signature(p)))continue;
@@ -329,28 +336,31 @@ function layouts(ctx,ops,q,budget){
   return out;
 }
 
-export function solve(db,request,{budget=1800,finalists=30,solutions=3,seeds=[],seed=731,gate}={}){
+export function solve(db,request,{budget=1800,finalists=30,solutions=3,seeds=[],seed=731,gate,useLanes=false}={}){
   if(![budget,finalists,solutions].every(v=>Number.isSafeInteger(v)&&v>=1))throw Error('搜索预算必须是正整数');
   const ctx=prepareStage(db,request.stage),{q,ops,excluded}=roster(db,ctx.s,request);
   const relay=q.challenge==='relay',moving=q.challenge==='maneuver',timed=relay||moving;
   const rules=usingStyles(q)?rulesFor(q):null;
   const singleLane=rules&&(rules.slots===1||rules.cells===1);
   const init=budget<100||timed?budget:Math.ceil(budget*.7);
-  const base=relay||singleLane?[]:layouts(ctx,ops,q,init);
+  const adaptive=useLanes||ctx.s.dynamic;
+  const base=relay||singleLane?[]:layouts(ctx,ops,q,init,adaptive&&!timed);
   const trials=relay||singleLane?relayLayouts(ctx,ops,q,choices,init):moving?maneuverLayouts(ctx,ops,q,choices,base,init):base,seen=new Set(),ranking=[],confirmed=[],pool=[];
   let sampled=0,closest=null;
+  const attempts=new Set(),formed=new Set(),passedTeams=new Set();
   const screen=(plan,validate=false)=>{
     const key=signature(plan);if(seen.has(key)||seen.size>=budget)return;
     if(validate||rules||q.challenge==='single_core'){try{checkPlan(ctx,ops,q,plan);}catch{return;}}
-    seen.add(key);
+    seen.add(key);attempts.add(teamKey(plan));formed.add(plan.map(p=>[p.name,p.row,p.col,p.facing].join('@')).join('|'));
     const a=simulate(ctx,ops,plan,{hz:10,...(gate?{audit:q}:{})});
     const passed=accept(q,a);
     const value=a.kills*100-a.casualties.length*65+(a.firstLeak??240)*.06+a.minHpFraction*3+a.closest;
     const candidate={plan,rating:value,leak:a.leaked[0]};
-    if(!closest||value>closest.value)closest={value,kills:a.kills,leaks:a.leaks,down:a.casualties.length,firstLeak:a.firstLeak};
+    if(!closest||value>closest.value)closest={value,kills:a.kills,leaks:a.leaks,down:a.casualties.length,firstLeak:a.firstLeak,
+      reason:a.leaked[0]?a.leaked[0].name+'漏过防线':a.casualties[0]?a.casualties[0]+'倒下':a.remaining?'未完成清场':'未满足操作限制',total:a.total};
     if(passed&&(!gate||gate(a,plan))){
       const b=simulate(ctx,ops,plan,{hz:12,raw:true,enemySpeed:1.1,delay:3,enemyHp:1.08,slow:1.1});
-      sampled++;
+      sampled++;passedTeams.add(teamKey(plan));
       const rating=b.kills*10-b.casualties.length*15+b.minHpFraction+b.closest*.2+a.minHpFraction+a.closest*.2+
         (timed?(accept(q,b)?18:0)+(a.actions.some(x=>x.action==='skill')?5:0)+(moving&&a.actions.some(x=>x.action==='redeploy')?8:0):0);
       candidate.rating=ctx.total*100+100+rating;candidate.leak=b.leaked[0];
@@ -360,7 +370,7 @@ export function solve(db,request,{budget=1800,finalists=30,solutions=3,seeds=[],
   };
   for(const p of seeds.slice(0,16))pool.push(screen(p,true));
   for(const p of trials)pool.push(screen(p,timed));
-  const refined=seen.size>=budget||timed||rules?0:refineLayouts({ctx,ops,q,choices,initial:pool,budget:budget-seen.size,seed,offer:p=>screen(p,true)});
+  const refined=seen.size>=budget||timed||rules&&!adaptive?0:refineLayouts({ctx,ops,q,choices,initial:pool,budget:budget-seen.size,seed,offer:p=>screen(p,true)});
   // Reserve a fraction of high-accuracy checks for each distinct size & team.
   const perGroup=new Map(),perTeam=new Map();
   for(const item of ranking.sort((a,b)=>b.rating-a.rating)){
@@ -391,7 +401,7 @@ export function solve(db,request,{budget=1800,finalists=30,solutions=3,seeds=[],
   return {format:'idle-solutions/2',source:db.meta.commit,model:db.meta.model??'unknown',request:exportRequest,
     available:ops.map(o=>o.name),skipped:excluded,
     stage:{code:ctx.s.code,name:ctx.s.name,total:ctx.total,counts:ctx.counts},
-    search:{budget,screened:seen.size,refined,screenPass:sampled,checked:Math.min(ranking.length,finalists),stressRuns:tested,
+    search:{budget,teams:attempts.size,validTeams:passedTeams.size,layouts:formed.size,screened:seen.size,refined,screenPass:sampled,checked:Math.min(ranking.length,finalists),stressRuns:tested,
       qualifying:confirmed.length,robust:confirmed.filter(x=>x.allPassed).length,closest:confirmed.length?null:closest},
     solutions:selected,warning:selected.length?'近似模型，需用演习核对':'在当前搜索预算内未找到满足条件的零漏怪解。没有证明无解。'};
 }

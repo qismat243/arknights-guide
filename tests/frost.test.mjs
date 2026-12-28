@@ -123,7 +123,9 @@ check('AI 选题先看高难、人数、流派和职业，兼容存档、复算�
     assert.equal((await call('solve',{ref,text})).state,'unsupported',text);
   }
   await assert.rejects(call('shortlist',{topics:['临时编造的规则']}));
-  await assert.rejects(call('export_replay',{id:record.id}),/数值/);
+  const exported=await call('export_replay',{id:record.id});
+  const mobile=readFileSync(exported.file,'utf8');
+  assert(mobile.includes('战斗进度')&&mobile.includes('三狙同排')&&!mobile.includes('ark-local'));
   assert.equal(personal('guides').length,0);
 });
 
@@ -224,7 +226,7 @@ check('零模组回放取自同一份数值计划，操作前后费用、退场�
   assert.equal(Math.max(...data.ends),data.last);
   assert.equal(data.tracks[28].points.at(-1),126);
   assert.equal((await call('guide_read',{id:record.id})).canReplay,true);
-  assert.equal((await call('guide_read',{id:'example-h62-marksmen'})).canReplay,false);
+  assert.equal((await call('guide_read',{id:'example-h62-marksmen'})).canReplay,true);
   assert.throws(()=>frostPage(scene,{...record,summary:{actions:[]}}),/存档/);
 });
 

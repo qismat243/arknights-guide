@@ -10,7 +10,7 @@ export function interpret(text){
     if(['深海猎人','纯深海','全深海猎人','深海队','纯深海猎人','海队'].includes(clause)){set('faction','abyssal');continue;}
     if(['无后备','不带挂件','不带后备'].includes(clause)){set('bench',[]);continue;}
     if(['单人自忍','自忍单人'].includes(clause)){rest.push('单人');styles.add('relay');continue;}
-    if(['无模组','不带模组','零模组','禁模组','禁止模组'].includes(clause)){marks.lineChallenge=true;set('noModules',true);continue;}
+    if(['无模组','不带模组','零模组','禁模组','禁止模组'].includes(clause)){set('noModules',true);continue;}
     if(['同排','同排忍宗','三步','开服三速射手','三速射手','全速射手'].includes(clause)){
       if(clause==='三步')set('maxActions',3);
       else{
@@ -46,6 +46,7 @@ export function interpret(text){
     else rest.push(clause);
   }
   const q=parseRequest(rest.join('，'));
+  if(extra.noModules&&!['H6-2','H7-4'].includes(q.stage))throw Error('零模组专项仅接入 H6-2、H7-4');
   if(marks.lineChallenge){
     if(q.stage!=='H6-2')throw Error('同排与速射手专项仅接入 H6-2');
     delete marks.lineChallenge;

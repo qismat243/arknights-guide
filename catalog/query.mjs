@@ -1,8 +1,9 @@
+import {resolveEnemy} from './enemy.mjs';
 import {row,rows,reader,version,asMode,modeNames,objBrief} from './db.mjs';
 import {buildType,passType,clean} from './indexer.mjs';
 import {ensure,contentId} from './source.mjs';
-import {adaptedStages} from '../src/stage.js';
-import {profiles} from '../src/roster.js';
+import {stageModelKeys,challengeStages} from '../src/stage.js';
+import {profiles,extraProfiles} from '../src/roster.js';
 import {enemyRecord} from '../scripts/normalize.mjs';
 
 export const entityTypes=['operator','enemy','skill','module','event','rogueItem','tile'];
@@ -12,9 +13,20 @@ const limit=(n=12)=>{ensure(Number.isInteger(n)&&n>=1&&n<=100,'limit 限 1–100
 const offset=(n=0)=>{ensure(Number.isInteger(n)&&n>=0,'offset 应为非负整数');return n;};
 const opt=(o,k)=>Object.hasOwn(o,k)&&o[k]!==null&&o[k]!=='';
 const simple=s=>typeof s==='string'&&s.trim().length>0&&s.length<=256;
-export const supportedStages={...adaptedStages,'main_07-16':'7-18','hard_06-02':'H6-2','hard_07-04':'H7-4','hard_08-04':'H8-4'};
+export const supportedStages={...stageModelKeys,'main_07-16':'7-18','hard_06-02':'H6-2','hard_07-04':'H7-4','hard_08-04':'H8-4'};
 export const curated=Object.keys(supportedStages);
-export const cap=s=>supportedStages[s.id]===s.code&&s.difficulty==='NORMAL'&&!!s.hash?'approximate':s.hash?'reference':s.kind==='story'?'story':'metadata';
+export const builtIn=s=>supportedStages[s.id]===s.code&&s.difficulty===(Object.hasOwn(challengeStages,s.id)?'FOUR_STAR':'NORMAL')&&!!s.hash?'approximate':s.hash?'reference':s.kind==='story'?'story':'metadata';
+// The old list now identifies packaged models only. Eligibility for a
+// fresh search depends on a stage's battle data, never on saved guides.
+export function searchStage(s,m){
+  if(!s.hash||!s.code||!['battle','replacement'].includes(s.kind))return false;
+  if(!m&&s.summary)m=typeof s.summary==='string'?JSON.parse(s.summary):s.summary;
+  return !m||!!(m.shape&&m.nominalTargets>0&&m.ground+m.high>0&&m.characterLimit>0);
+}
+export function cap(s,m){
+  const level=builtIn(s);
+  return level==='reference'&&searchStage(s,m)?'compile':level;
+}
 const stageBrief=s=>({...objBrief(s),support:cap(s)});
 export const rules={
   main:['difficulty','environment','ban','roster','level','autoSkills','maxOperators','maxLeaks','finishBy'],
@@ -44,9 +56,9 @@ function common(db,opts){
   if(opts.kind)add('kind',opts.kind);
   if(opts.hasMap!=null)terms.push(opts.hasMap?'hash IS NOT NULL':'hash IS NULL');
   if(opts.adapted!=null){
-    const matching=curated.map(()=>'(id=? AND code=?)').join(' OR ');
-    terms.push((opts.adapted?'':'NOT ')+"(hash IS NOT NULL AND difficulty='NORMAL' AND ("+matching+'))');
-    for(const id of curated)args.push(id,supportedStages[id]);
+    const matching=curated.map(()=>'(id=? AND code=? AND difficulty=?)').join(' OR ');
+    terms.push((opts.adapted?'':'NOT ')+"(hash IS NOT NULL AND ("+matching+'))');
+    for(const id of curated)args.push(id,supportedStages[id],Object.hasOwn(challengeStages,id)?'FOUR_STAR':'NORMAL');
   }
   return {rev,terms,args};
 }
@@ -114,32 +126,6 @@ export function previewMap(l){
   return {legend:'左上 A1。S 地面入口，F 空中入口，E 蓝门，m 近战，h 高台，+ 两用，. 仅通行，# 不可部署，! 预置或禁止。特殊地形见 special。',symbols,markers,special,...groups};
 }
 const branches=v=>items(v).length?items(v):Object.values(v??{}).filter(Boolean);
-// Follow the level's explicit useDb switch. An undefined patch inherits,
-// an explicit zero or false overrides, and a level-only enemy has no base.
-function unwrap(o){
-  if(o==null)return undefined;
-  if(Array.isArray(o))return o;
-  if(typeof o!=='object')return o;
-  if('m_defined' in o)return o.m_defined?o.m_value:undefined;
-  return Object.fromEntries(Object.entries(o).flatMap(([k,v])=>{
-    const value=unwrap(v);
-    return value===undefined?[]:[[k,value]];
-  }));
-}
-function resolveEnemy(ref,table){
-  let base={},patch={};
-  if(ref.useDb){
-    const entry=table.find(x=>x.Key===ref.id);
-    ensure(entry,'缺少公用敌人 '+ref.id);
-    const levels=entry.Value;
-    ensure(levels.some(e=>e.level===ref.level),'缺少敌人等级 '+ref.id);
-    base=unwrap(levels.find(e=>e.level===0)?.enemyData)??{};
-    patch=unwrap(levels.find(e=>e.level===ref.level)?.enemyData)??{};
-  }
-  const local=unwrap(ref.overwrittenData)??{};
-  return {id:ref.id,level:ref.level,usesDatabase:!!ref.useDb,hasOverrides:!!ref.overwrittenData,overrides:local,
-    data:{...base,...patch,...local,attributes:{...base.attributes,...patch.attributes,...local.attributes}}};
-}
 export function stageEnemies(db,opts){
   const s=oneStage(db,opts);
   ensure(s.hash,'该关卡没有可读地图');
@@ -157,13 +143,17 @@ export function getStage(db,opts){
   const out={rev:s.rev,...stageBrief(s),source:s.source,fingerprint:s.fp,details:JSON.parse(s.details),summary,
     constraints:rules[s.mode]??rules.main,
     verification:cap(s)==='approximate'?'可做近似模拟，未实测':s.kind==='unresolved'?'源表指向的地图缺失，禁止映射为同名普通关':s.hash?'仅供分析及保存攻略，未适配模拟':'此记录无单一地图'};
+  if(s.hash){
+    out.support=cap(s,summary);
+    if(out.support==='compile')out.verification='可根据原始关卡数据搜索。应用实际难度和编队后检查未建模的机制。';
+  }
   if(s.id==='hard_06-02'&&cap(s)==='approximate'){
     out.verification='H6-2 开服三速射手同排忍宗专项，仅适配指定技能、模组和第四行，未实战。';
     out.constraints=['onlyClasses','styles','training','onlyCells','maxOperators','maxActions','maxTime','finishBy','no_rng'];
   }
   if(s.id==='hard_07-04'&&cap(s)==='approximate'){
-    out.verification='H7-4 深海猎人专项，三地面、两次开技，复活与投枪分阶段计算。无后备。实战待验。';
-    out.constraints=['training','onlyCells','styles','maxOperators','maxActions','maxTime','no_rng'];
+    out.verification='H7-4 支持自由编队、手动开技、撤退或严格挂机，分阶段计算重生和投枪。每人至多部署一次，实战待验。';
+    out.constraints=['allow','required','exclude','onlyClasses','noRetreat','noModules','groundOnly','training','onlyCells','styles','maxOperators','maxActions','maxTime','no_rng'];
   }
   if(s.id==='hard_08-04'&&cap(s)==='approximate'){
     out.verification='H8-4 黑蛇双阶段、平民无伤、撤退换位专项。触发能量聚合体的解不予通过，未实战';
@@ -215,7 +205,7 @@ export function getStage(db,opts){
 }
 function entityBrief(x){
   return {kind:x.kind,id:x.id,name:x.name,category:x.category,owner:x.owner,rarity:x.rarity,
-    ...JSON.parse(x.brief),...(x.kind==='operator'?{modeled:x.category==='obtainable'&&Object.hasOwn(profiles,x.name)}:{})};
+    ...JSON.parse(x.brief),...(x.kind==='operator'?{modeled:x.category==='obtainable'&&(Object.hasOwn(profiles,x.name)||Object.hasOwn(extraProfiles,x.name))}:{})};
 }
 export function findEntities(db,opts={}){
   const rev=version(db,opts.ref),kind=opts.kind??'operator';
@@ -226,7 +216,7 @@ export function findEntities(db,opts={}){
   for(const k of ['category','owner','rarity'])if(opt(opts,k)){terms.push(k+'=?');args.push(opts[k]);}
   if(opts.modeled!=null){
     ensure(kind==='operator','仅干员可筛选 modeled');
-    const names=Object.keys(profiles);
+    const names=Object.keys({...profiles,...extraProfiles});
     terms.push((opts.modeled?'':'NOT ')+"(category='obtainable' AND name IN ("+names.map(()=>'?').join(',')+'))');args.push(...names);
   }
   const sql=' FROM entities WHERE '+terms.join(' AND ');

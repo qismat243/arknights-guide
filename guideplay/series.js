@@ -1,7 +1,7 @@
 // Pure data adapter shared by the offline player and the live library.
 // Coordinates in all visible frames start at A1 at the upper left.
 export function patriotSeries(d,record,team,z){
-  const hard=d.stageId==='hard_07-04',H=d.grid.length;
+  const open=!!record.request.freeSearch,hard=d.stageId==='hard_07-04'||open,H=d.grid.length;
   const low=y=>+(H-1-y).toFixed(3);
   const enemies=Object.fromEntries(Object.values(d.enemies).map(e=>[e.tag,{name:e.name,max:e.maxHp}]));
   const phases=z.phases;
@@ -28,8 +28,25 @@ export function patriotSeries(d,record,team,z){
   const group=Object.fromEntries(units.map(a=>[a.name,a]));
   const layout=hard&&group['歌蕾蒂娅']?.cell==='B5'&&group['乌尔比安']?.cell==='D3'&&group['归溟幽灵鲨']?.cell==='D5';
   const anchor=phases.firstContactCell??'D4';
+  const calls=new Map();
   const annotations=actions.map((t,i)=>{
     const fee='部署前 '+t.dp+' 费';
+    if(open){
+      const a=record.plan[t.index],k=calls.get(t.name)??0;
+      const order=t.action==='retreat'?a.retreat:a.casts?.[k];
+      if(t.action==='skill')calls.set(t.name,k+1);
+      const gate=d.code==='7-18'?'H7':String.fromCharCode(65+Math.floor(order?.x??3))+'4';
+      const hint={hit:(d.code==='7-18'?'爱国者靠近防线后，':'爱国者靠近 D4 后，')+'数乌尔比安命中首领第 '+order?.hits+' 下',ready:'技能图标亮起',approach:'爱国者从上方进入 H7',entry:'爱国者从右侧走进 '+gate,
+        break:'爱国者第一条血清空',rise:'爱国者重新站起',phase:'二阶段无敌快结束',kills:'击杀数到 '+order?.kills,health:'血量降到 '+Math.round(100*(order?.ratio??0))+'%'};
+      const land=t.action==='deploy',target=t.action==='retreat'?'撤退':land?'部署':'开技';
+      const where=order?.when==='hit'?[d.code==='7-18'?'H7':'D4',group['乌尔比安']?.cell]:['entry','approach'].includes(order?.when)?[gate]:[];
+      const signal=hint[order?.when]??t.kills+' 杀';
+      const prompt=land?(t.dp===t.cost?'费用够 '+t.cost+'，亮卡就下':fee+'，约 '+t.kills+' 杀'):
+        signal+'时'+(order?.delay>=1.5?'稍等一下再':'')+target+'，约 '+t.kills+' 杀';
+      const key=land?t.dp+' 费':({ready:'亮技能',rise:'复活',break:'一阶段结束',phase:'无敌将结束',entry:'进入 '+gate,approach:'进入 H7',hit:'第 '+order?.hits+' 击'})[order?.when]??t.kills+' 杀';
+      return {kind:land?'费用':target,key,target,trigger:prompt,detail:prompt,focus:[t.cell,...where].filter(Boolean),
+        start:Math.max(0,(t.cueAt??t.at)-3.5),cue:t.cueAt,caution:land?'先看费用，再对照击杀数。':'先看首领动作和技能状态，击杀数仅供参考。'};
+    }
     if(hard&&t.action==='deploy'){
       const at={B5:'下方蓝门右边第一格，朝右守下路。',D3:'上路蓝门向右数三格，朝下。赶在第一只上路猎犬通过前落地。',D5:'乌尔比安下方隔一格，朝上。两人之间留出 D4。'};
       const norm=!!history,urgent=t.name==='乌尔比安';
@@ -49,10 +66,10 @@ export function patriotSeries(d,record,team,z){
     if(t.action==='device')return {kind:'放地雷',trigger:'费用到 '+t.dp+'，放地雷',detail:'点亮干扰地雷，放在 '+t.cell+'。'+(i===actions.length-1?'这是最后一次操作。':'按顺序逐枚放置。'),key:t.dp+' 费',target:'放置前',focus:[t.cell],caution:'地雷要提前充能。费用显示的是放置前的余额，花费 '+t.cost+'。'};
     return {kind:'费用',trigger:t.dp===t.cost?'攒到 '+t.dp+' 费就下':fee,detail:t.cell==='G7'?'在祭坛下方两格朝右，挡住下路。':t.cell==='B7'?'下方蓝门的右邻，朝上看左侧通道。':'按地图编号放下，确认箭头。',key:t.dp+' 费',target:'落地前',focus:[t.cell],caution:'先核对编队增益和潜能。未部署干员同样要编入队伍。'};
   });
-  const blurb=hard?'三名深海猎人只站地面。'+(layout?'爱国者进两人之间，':'')+'远程位投枪没有目标。':'爱国者有两条血。请核对后备和装置，避免漏掉编队加成。';
+  const blurb=open?'按当前编队和练度推演，开技与撤退以画面信号为准。':hard?'三名深海猎人只站地面。'+(layout?'爱国者进两人之间，':'')+'远程位投枪没有目标。':'爱国者有两条血。请核对后备和装置，避免漏掉编队加成。';
   return {id:record.id,revision:record.revision,code:d.code,title:record.title,name:d.name,rev:d.rev,model:d.model,grid:d.grid,
     hits:(z.hits??[]).map(([t,x,y,a,b,k])=>[t,x,low(y),a,low(b),k]),gridH:H,units,bench:team.filter(t=>t.reserve).map(t=>({name:t.name,level:t.level,gear:t.gear,potential:t.potential,skill:t.number})),frames,actions,
     total:z.total,time:z.time,bossName:enemies.boss.name,enemies,annotations,phases,highlights,contacts,peaks,
     eligible:z.eligible,kills:z.kills,leaks:z.leaks,down:z.casualties,low:z.minHpFraction,firstLeak:z.leaked[0],warnings,proof:history,
-    note:blurb,modelRisk:hard?'仇恨、拐角、提拉和攻速有近似。替身触发按失格处理。':'以关卡装置和实际进度为准。',fire:hard,signal:record.signal};
+    note:blurb,modelRisk:hard?'仇恨、拐角、提拉和攻速有近似。替身触发按失格处理。':'以关卡装置和实际进度为准。',fire:hard&&!open,signal:record.signal,...open?{labels:units.length+' 人 · '+(actions.length===units.length?'摆完挂机':actions.some(a=>a.action==='retreat')?'手动撤退':'手动开技')}:{}};
 }

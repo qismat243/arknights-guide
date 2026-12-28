@@ -1,6 +1,8 @@
+import {chooseStage,unmodeled} from './stage-select.js';
 import {esc as e,cover,icon,clock,dirs} from './atlas.js';
-const links=()=>document.getElementById('accountLink');
 const el=(p,k)=>p.querySelector('#'+k);
+const drafts=new Map();
+export const forgetDrafts=()=>drafts.clear();
 const uniq=xs=>[...new Set(xs)];
 const token=document.querySelector('meta[name=ark-local]').content;
 const request=async(path,action,body={})=>{
@@ -24,11 +26,6 @@ const src={file:'表格导入',manual:'手动维护',screenshots:'截图识别',
 const cls={PIONEER:'先锋',WARRIOR:'近卫',TANK:'重装',SNIPER:'狙击',CASTER:'术师',MEDIC:'医疗',SUPPORT:'辅助',SPECIAL:'特种'};
 const geom={PIONEER:'M4 8 18 2M4 14 19 8M4 20 19 14',WARRIOR:'m5 4 14 14 1 3-4-1L3 7ZM4 11l7-7',TANK:'M12 3 21 7 18 17 12 22 6 17 3 7ZM12 7v10',SNIPER:'M5 4q12 3 14 15M4 20 18 6M6 5l12 13',CASTER:'M8 4a4 4 0 1 0 .1.1M11 11l10 10M14 11l7 7',MEDIC:'M12 2v20M3 6l18 12M21 6 3 18',SUPPORT:'M4 4h16v16H4ZM7 4v16M17 4v16M8 6l8 12',SPECIAL:'M12 3 2 21h20ZM12 10l-3 6h6Z'};
 const badge=(o)=>'<svg aria-hidden="true" class="occ" viewBox="0 0 24 24"><path d="'+(geom[o]??geom.SPECIAL)+'" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="bevel"/></svg>';
-function statusBar(D){
-  return '<div class="profile-line"><div><b>'+e(D.profile?.label??'本机访客')+'</b> '+pill(D.profile?D.profile.server+' · '+D.profile.count+' 人':'未导入')+'</div><div class="profile-buttons">'+
-  (D.players.length?sel('profile-choice',[['','本机访客'],...D.players.map(a=>[a.id,a.label+' · '+a.server])],D.active??''):'')+
-    link('森空岛扫码','/connect','bordered')+btn('导入干员表','import','solid')+'</div></div>';
-}
 function renderMessage(root,key,text,kind=''){const node=el(root,key);if(node){node.hidden=!text;node.textContent=text;node.className='flow-info '+kind}}
 function formModal(root,title,content,actions){
   const d=document.createElement('dialog');d.className='flow-dialog';
@@ -49,7 +46,7 @@ function gearText(op){
 }
 function crewLabel(o,t){
   if(!t)return '未录入';
-  if(t.skillLevel==null)return t.shownSkill?'当前 S'+t.shownSkill+' · 等级待核':'技能待核';
+  if(t.skillLevel==null)return t.shownSkill?'S'+t.shownSkill+' '+(o.skills[t.shownSkill-1]?.name??''):'技能未录入';
   if(!o.skills?.length)return '无技能';
   const s=t.mastery?.map((n,i)=>n?'S'+(i+1)+'专'+n:'').filter(Boolean)??[];
   return '技能 '+t.skillLevel+(s.length?' · '+s.join(' '):'');
@@ -98,16 +95,17 @@ export async function mount(root,ctx){
   const sheets=new Map();
   let observer;
   const close=()=>{
+    if(!closed&&ctx.page==='plan'&&activeStage)remember();
     signal.abort();closed=true;clearTimeout(timer);modal?.close();observer?.disconnect();
     for(const promise of sheets.values())promise.then(url=>{if(url)URL.revokeObjectURL(url)});
     sheets.clear();
   };
   const live=()=>ctx.active()&&!closed;
   const [D,V]=await Promise.all([account('info'),ctx.page!=='system'?account('crew'):null]);
-  if(!live())return {close};
+  if(!live()){close();return {close}}
   if(V&&((D.profile?.id??null)!==(V.profile?.id??null)||D.profile?.revision!==V.profile?.revision||D.ref!==V.ref))throw Error('档案已更新，请重新加载');
   profile=D.profile;
-  links().textContent='我的干员'+(profile?' · '+profile.count:'');
+  ctx.syncProfile?.(D);
   document.getElementById('version').textContent='国服快照　'+D.ref.slice(0,8);
   const owned=new Map((V?.owned??[]).map(o=>[o.id,o]));
   const portrait=(o,small=false)=>{
@@ -135,21 +133,53 @@ export async function mount(root,ctx){
     const x=owned.get(a.id),y=owned.get(b.id);return Number(!!y)-Number(!!x)||(y?.elite??0)-(x?.elite??0)||(y?.level??0)-(x?.level??0)||b.stars-a.stars||a.name.localeCompare(b.name,'zh-CN');
   });
   const byId=new Map(all.map(o=>[o.id,o]));
-  const reload=async(message='')=>{modal?.close();ctx.reset();if(message)ctx.toast(message);await ctx.route()};
+  const reload=async(message='')=>{modal?.close();ctx.reset();if(message)ctx.toast(message);if(ctx.page==='crew'&&ctx.id)history.replaceState(null,'','#crew');await ctx.route()};
   const rowText=(x)=>x.name+'　'+tier(x.elite)+' '+x.level+'　'+x.potential+' 潜';
+  let scanIndex=0;
+  async function inspectUpload(){
+    const d=modal,n=++scanIndex,file=el(d,'import-file').files[0],paste=el(d,'import-text').value.trim();
+    preview=null;
+    const button=d.querySelector('[data-do=saveImport]'),previewBox=el(d,'import-preview');
+    button.disabled=true;previewBox.replaceChildren();
+    renderMessage(d,'modal-msg','');
+    if(!file&&!paste)return;
+    previewBox.textContent='正在核对名单…';
+    try{
+      const data=file?await readUpload(file):{format:'json',data:paste};
+      const res=await account('preview',{...data,assumeTrust:false});
+      if(!d.open||!live()||n!==scanIndex)return;
+      preview=res;
+      previewBox.innerHTML='<b>识别到 '+res.operators.length+' 名干员</b>'+
+        (res.absent?'<span>　未拥有 '+res.absent+' 名</span>':'')+
+        (res.skipped.length?'<p class="warn">跳过 '+res.skipped.length+' 行</p>'+res.skipped.slice(0,4).map(t=>'<p>第 '+t.row+' 行　'+e(t.reason)+'</p>').join(''):'')+
+        (res.unknownTrust||res.unknownSkills?'<p>'+[res.unknownTrust?'信赖未知 '+res.unknownTrust+' 人':'',res.unknownSkills?'技能待核 '+res.unknownSkills+' 人':''].filter(Boolean).join('，')+'</p>':'')+
+        '<details><summary>预览名单</summary>'+res.operators.map(v=>'<p>'+e(rowText(v))+'</p>').join('')+'</details>';
+      button.disabled=false;
+    }catch(err){if(live()&&d.open&&n===scanIndex){previewBox.replaceChildren();renderMessage(d,'modal-msg',err.message,'warn')}}
+  }
   function showImport(){
     preview=null;
-    modal=formModal(root,'导入干员表',
-      '<p class="subtle">支持一图流 Excel、MAA 干员识别 JSON、CSV 和本工具导出的 JSON。只保留可识别的练度字段，请不要粘贴登录凭据。</p>'+
-      field('选择本机文件','<input type="file" id="import-file" accept=".xlsx,.csv,.json,.txt,.tsv">')+
-      '<div class="editor-grid">'+field('档案名','<input id="import-label" value="'+e(profile?.label??'我的 B 服')+'" maxlength="35">')+
+    modal=formModal(root,'导入干员',
+      field('JSON、CSV 或 XLSX','<input type="file" id="import-file" accept=".xlsx,.csv,.json,.txt,.tsv">')+
+      '<details class="paste-text"><summary>粘贴名单</summary><textarea aria-label="名单内容" id="import-text" rows="4" placeholder="粘贴干员表格或 JSON"></textarea></details>'+
+      (profile?field('保存到',sel('import-mode',[['new','新建账号'],['merge','合并到当前账号'],['replace','替换当前练度']],'new')):'')+
+      '<div class="editor-grid">'+field('账号名称','<input id="import-label" value="'+e(profile?'账号 '+(D.players.length+1):'我的 B 服')+'" maxlength="35">')+
       field('服务器',sel('import-server',[['B服','B服'],['官服','官服'],['个人','其他']],profile?.server??'B服'))+'</div>'+
-      (profile?field('保存位置',sel('import-mode',[['new','新建独立档案'],['merge','合并到当前档案'],['replace','替换当前练度，保留上版']],'new')):'')+
-      check('assume-trust','缺失信赖时，按我确认的 100% 录入',false)+
-      '<div id="import-preview" class="preview-list"></div>',
-      btn('检查文件','preview')+btn('确认导入','saveImport','solid','disabled'));
-    on(el(modal,'import-file'),'change',()=>{preview=null;modal.querySelector('[data-do=saveImport]').disabled=true;el(modal,'import-preview').replaceChildren()});
-    on(el(modal,'assume-trust'),'change',()=>{preview=null;modal.querySelector('[data-do=saveImport]').disabled=true;el(modal,'import-preview').replaceChildren()});
+      '<div id="import-preview" class="preview-list" role="status"></div>',
+      btn('取消','dismiss')+btn('确认导入','saveImport','solid','disabled'));
+    const d=modal,label=el(d,'import-label'),channel=el(d,'import-server'),newLabel=label.value;
+    if(profile)on(el(d,'import-mode'),'change',ev=>{
+      const locked=ev.target.value!=='new';label.disabled=channel.disabled=locked;
+      label.value=locked?profile.label:newLabel;if(locked)channel.value=profile.server;
+    });
+    let pasted=0;
+    on(el(d,'import-file'),'change',()=>{clearTimeout(pasted);el(d,'import-text').value='';void inspectUpload()});
+    on(el(d,'import-text'),'input',()=>{
+      clearTimeout(pasted);el(d,'import-file').value='';scanIndex++;preview=null;
+      d.querySelector('[data-do=saveImport]').disabled=true;
+      pasted=setTimeout(()=>{if(d.open&&live())void inspectUpload()},220);
+    });
+    d.addEventListener('close',()=>{if(live()&&location.hash==='#crew/import')history.replaceState(null,'','#crew')},{once:true});
   }
   function edit(id){
     unit=byId.get(id);if(!unit)return;
@@ -157,20 +187,23 @@ export async function mount(root,ctx){
     modal=formModal(root,(t?'编辑 ':'录入 ')+unit.label,
       (!profile?'<div class="editor-grid">'+field('档案名','<input id="import-label" value="我的 B 服" maxlength="35">')+
         field('服务器',sel('import-server',[['B服','B服'],['官服','官服'],['个人','其他']],'B服'))+'</div>':'')+
-      editFields(unit,t),link('查看干员资料','/manage#entity/operator/'+encodeURIComponent(id),'bordered')+btn('保存练度','saveUnit','solid'));
+      editFields(unit,t),link('查看干员资料','#database/operator/'+encodeURIComponent(id),'bordered')+btn('保存练度','saveUnit','solid'));
     on(el(modal,'edit-elite'),'change',ev=>{
       const level=el(modal,'edit-level'),max=unit.levels[+ev.target.value];level.max=max;level.value=Math.min(Number(level.value),max);
     });
   }
   function crew(){
-    const now=V.owned,groups=[['已录入',now.length],['六星',now.filter(o=>byId.get(o.id)?.stars===6).length],['精二',now.filter(o=>o.elite===2).length],['技能等级待核',profile?.unknownSkills??0]];
-    root.innerHTML='<div class="flow-title"><div><div class="overline">ROSTER　/　个人档案</div><h1>我的干员</h1></div>'+link('生成攻略','#plan','solid')+'</div>'+statusBar(D)+
-      (profile?'<div class="roster-stat">'+groups.map(([k,n])=>'<div><span>'+k+'</span><b>'+n+'</b></div>').join('')+'</div>'+
-        (now.some(o=>o.observed)?'<p class="subtle">截图中识别到 '+now.filter(o=>o.shownSkill).length+' 个携带技能、'+now.filter(o=>o.shownModule&&o.shownModule!=='none').length+' 个已装备模组分支。点击干员补录等级、专精和信赖。</p>':'')+
-        '<div class="crew-tools"><p class="subtle">'+e(src[profile.source]??'本地档案')+' · 第 '+profile.revision+' 版　'+date(profile.updated)+'　·　账号数据保存在这台电脑</p><div class="flow-actions">'+btn('导出练度','exportBox','link')+
-        (profile.revision>1?btn('撤回上次修改','undo','link'):'')+btn('切换到访客','logout','link')+btn('移除练度','forget','link danger')+'</div></div>':
-        '<div class="flow-info"><b>没有森空岛也能用。</b> 浏览下方干员资料，点击一个名字填写练度即可创建档案，或直接使用示例编队。</div>')+
-      tools()+'<div class="op-grid" id="roster"></div>';
+    const now=V.owned,groups=[['干员',now.length],['六星',now.filter(o=>byId.get(o.id)?.stars===6).length],['精二',now.filter(o=>o.elite===2).length]];
+    root.innerHTML='<div class="flow-title"><h1>个人信息</h1><div class="flow-actions">'+btn(icon('loop',17)+'切换账号','accounts','bordered')+
+      '<details class="account-more"><summary aria-label="账号管理">'+icon('dot',21)+'</summary><div>'+
+      '<a href="/connect">森空岛扫码</a>'+btn('导入练度','import','link')+(profile?btn('修改名称','rename','link')+btn('导出练度','exportBox','link')+
+      (profile.revision>1?btn('撤回上次修改','undo','link'):'')+btn('移除练度','forget','link danger'):'')+'</div></details></div></div>'+
+      (profile?'<section class="operator-summary"><div><b>'+e(profile.label)+'</b><span>'+e(profile.server)+'</span></div><div class="summary-counts">'+
+        groups.map(([k,n])=>'<span>'+k+' <b>'+n+'</b></span>').join('')+'</div></section>':
+        '<section class="no-account"><h2>本机访客</h2><p>导入名单或点选干员，建立自己的档案。</p><div class="flow-actions">'+link('森空岛扫码','/connect')+btn('导入练度','import','solid')+'</div></section>')+
+      '<h2 class="crew-title">我的干员</h2>'+tools()+'<div class="op-grid" id="roster"></div>';
+    const more=root.querySelector('.account-more');
+    on(document,'click',ev=>{if(!ev.target.closest('.account-more summary'))more.open=false});
     if(!profile)$('owned-filter').value='all';
     function filter(){
       let data=optionList(root,all),v=$('owned-filter').value;
@@ -179,10 +212,10 @@ export async function mount(root,ctx){
       if(v==='modeled')data=data.filter(o=>o.general);
       $('total').textContent=data.length+' 名';
       $('roster').innerHTML=data.map(o=>{
-        const t=owned.get(o.id),g=t?gearText(t):'';
+        const t=owned.get(o.id),g=t?Object.keys(t.modules).length?gearText(t):t.shownModule&&t.shownModule!=='none'?({D:'Δ',A:'α',B:'β'})[t.shownModule]??t.shownModule:'':'';
         return btn(portrait(o)+'<span class="ophead">'+badge(o.job)+'<span class="opstars">'+'★'.repeat(o.stars)+'</span><small>'+e(cls[o.job])+'</small></span><b>'+tableName(o)+'</b>'+
           '<span class="level">'+(t?tier(t.elite)+' <strong>'+t.level+'</strong>  ·  '+t.potential+' 潜':'录入练度')+'</span>'+
-          '<small>'+e(crewLabel(o,t))+'</small><small>'+e(g)+(t?.trust!=null?'　'+t.trust+'%':'')+'</small>',
+          (t?'<small class="card-skill">'+e(crewLabel(o,t))+'</small>':'')+(g?'<span class="card-gear" title="截图分支或已录入的模组">'+e(g)+'</span>':''),
           'edit','op-card tier-'+o.stars+(t?'':' vacant'),'data-id="'+e(o.id)+'"');
       }).join('')||'<p class="subtle">没有符合筛选的干员。</p>';
       showFaces($('roster'));
@@ -200,76 +233,119 @@ export async function mount(root,ctx){
   }
   function showPicks(){
     if(!$('selections'))return;
-    $('selections').innerHTML=chosen()||'<span class="subtle">未指定干员，允许求解器自由选人</span>';
+    $('selections').innerHTML=chosen()||btn(icon('plus',18)+'选择干员','picker','choose-roster');
     $('allow-group').hidden=!allowed.size;
-    $('selected-num').textContent=uniq([...required,...allowed]).length+' 人已选';
+    const valid=allowed.size+required.size>0;$('lock-wrap').hidden=!valid;$('pick-more').hidden=!valid&&!excluded.size;if(!valid)$('locked').checked=false;
   }
   const listByKey=key=>({required,allow:allowed,exclude:excluded})[key];
+  const stageSkill=o=>activeStage.skills?.[o.name]??activeStage.skillIds?.[o.id]??(!activeStage.skills&&!activeStage.skillIds&&o.general?(source()==='personal'&&owned.get(o.id)?.elite===0?1:o.generalSkill??1):null);
+  function blocked(op){
+    if(!stageSkill(op))return '此关暂未适配';
+    if(activeStage.bans?.includes(op.job)||activeStage.banIds?.includes(op.id))return '本关禁用';
+    if($('class').value&&op.job!==$('class').value||mode==='snipers'&&op.job!=='SNIPER')return '职业不符';
+    if(+$('rarity').value&&op.stars>+$('rarity').value)return '星级超限';
+    if(source()==='personal'){
+      const x=owned.get(op.id);
+      if(!x)return '未拥有';
+      if((activeStage.skills||activeStage.skillIds)&&x.elite<2)return '本关需要精二';
+      if(assumption==='confirmed'&&(x.skillLevel==null||x.trust==null))return '待补练度';
+    }
+    if(checkView?.id===activeStage.id){
+      const omitted=checkView.skips?.find(s=>s.name===op.name);
+      if(omitted)return omitted.reason;
+      if(!allowed.size&&!$('locked').checked&&!excluded.has(op.name)&&!$('idea').value.trim()&&checkView.candidates&&!checkView.candidates.includes(op.name))return '与当前条件冲突';
+    }
+    return '';
+  }
   function openPicker(){
     const personal=source()==='personal';
     const filter=()=>{
       const allowedList=all.filter(o=>!o.form&&(!personal||owned.has(o.id)));
-      const rows=optionList(modal,allowedList);
-      el(modal,'total').textContent=rows.length+' 人';
+      const query=el(modal,'keyword').value.trim();
+      const rows=optionList(modal,allowedList).filter(o=>query||!blocked(o)||required.has(o.name)||allowed.has(o.name)||excluded.has(o.name))
+        .sort((a,b)=>Number(!!blocked(a))-Number(!!blocked(b)));
+      el(modal,'total').textContent=rows.filter(o=>!blocked(o)).length+' 人可选';
       el(modal,'oper-list').innerHTML=rows.map(o=>{
         const t=owned.get(o.id);
         const set=['required','allow','exclude'].find(n=>listByKey(n).has(o.name));
         const val=set?({required:'必上',allow:'备选',exclude:'禁用'})[set]:'';
-        return btn((personal?portrait(o,true):badge(o.job))+'<span><b>'+e(o.name)+'</b><small>'+e((personal&&t?tier(t.elite)+' '+t.level+' · '+t.potential+'潜':cls[o.job]+' · '+o.stars+'星'))+'</small></span><em>'+e(val)+'</em>',
-          'pickop','pickop '+(set?'mark-'+set:''),'data-name="'+e(o.name)+'" aria-pressed="'+!!set+'"');
-      }).join('')||'<p class="subtle">没有可选干员。请检查档案或筛选条件。</p>';
+        const why=blocked(o),k=stageSkill(o);
+        const skill=activeStage.code==='H6-2'&&o.name==='蓝毒'&&mode==='idle'?1:k;
+        const mark=why||(personal&&t?tier(t.elite)+' '+t.level:cls[o.job]+' · '+o.stars+'星')+(o.skills?.length?' · S'+skill:'');
+        return btn((personal?portrait(o,true):badge(o.job))+'<span><b>'+e(o.name)+'</b><small>'+e(mark)+'</small></span><em>'+e(val)+'</em>',
+          'pickop','pickop '+(set?'mark-'+set:''),'data-name="'+e(o.name)+'" aria-pressed="'+!!set+'" '+(why&&!set?'disabled':'')+' title="'+e(why||o.skills?.[skill-1]?.name||o.name)+'"');
+      }).join('')||'<p class="subtle">'+(query?'没有找到这名干员。':'没有符合限制的干员。请检查练度或筛选条件。')+'</p>';
       showFaces(el(modal,'oper-list'));
       el(modal,'picker-picked').innerHTML=chosen();
       for(const b of modal.querySelectorAll('[data-do="mode"]'))b.classList.toggle('sel',b.dataset.key===whichSet);
       showPicks();
     };
-    modal=formModal(root,'选择出战干员',
-      '<div class="choice-bar">'+[['required','必须上场'],['allow','允许挑选'],['exclude','禁止编入']].map(([k,v])=>btn(v,'mode','chip','data-key="'+k+'"')).join('')+'</div>'+
-      '<p class="subtle">点选干员设定条件，再点同一项取消。指定备选后，只从必上和备选中组队。当前仅适配原版阿米娅。</p>'+
+    modal=formModal(root,activeStage.code+'　选择干员',
+      '<div class="choice-bar">'+[['required','必须上场'],['allow','备选范围'],['exclude','禁止编入']].map(([k,v])=>btn(v,'mode','chip','data-key="'+k+'"')).join('')+'</div>'+
+      '<p class="subtle">只指定必上时，系统会自动补人。选了备选后，只在这两组里找。</p>'+
       tools(true)+'<div id="picker-picked" class="selection"></div><div class="picker-grid" id="oper-list"></div>',
       btn('清空选人','clearPicks','bordered')+btn('完成选择','dismiss','solid'));
     picker=filter;for(const key of ['keyword','job','stars'])on(el(modal,key),'input',filter);filter();
+    el(modal,'keyword').focus();
   }
   function selectMode(value){
     mode=value;
     root.querySelectorAll('[data-do=preset]').forEach(b=>{
       b.classList.toggle('sel',b.dataset.key===mode);b.setAttribute('aria-pressed',String(b.dataset.key===mode));
     });
-    $('mode-desc').textContent=D.presets.find(t=>t.id===mode)?.definition??'';
     $('core-wrap').hidden=mode!=='single_core';
+    const limited=mode==='line'&&activeStage.formation==='frost';
+    $('pair-limits').hidden=$('line-note').hidden=$('pick-area').hidden=$('slot-head').hidden=limited;
+    if(limited)$('line-note').textContent='白金、能天使、蓝毒　·　搜索站位与开技时机';
     scheduleCheck();
   }
-  function pickStage(){
+  function pickStage(resuming=false){
+    const restored=resuming?currentDraft:null;
     const current=$('stage').value;
     activeStage=D.stages.find(o=>o.id===current)??D.stages[0];
     $('stage-code').textContent=activeStage.code;
+    $('change-level').title='搜索关卡号、名称、活动或首领';
     $('stage-topic').textContent=activeStage.topic;
-    $('stage-name').textContent=activeStage.name;
-    $('stage-boss').textContent=activeStage.bosses.length?'首领　'+activeStage.bosses.join(' / '):'标准作战';
-    $('stage-about').href='/manage#stage/'+encodeURIComponent(activeStage.id);
-    $('stage-note').textContent=activeStage.note;
+    const badgeName=activeStage.difficulty==='FOUR_STAR'?'突袭':activeStage.difficulty==='SIX_STAR'?'险地':activeStage.environment==='TOUGH'?'磨难':activeStage.environment==='NORMAL'?'标准':'';
+    $('stage-name').textContent=(badgeName?badgeName+'　':'')+activeStage.name;
+    $('stage-boss').textContent=activeStage.bosses.length?'首领　'+activeStage.bosses.join(' / '):'';
+    $('stage-boss').hidden=!activeStage.bosses.length;
+    $('stage-about').href='#database/stage/'+encodeURIComponent(activeStage.id);
     const selected=activeStage.id;
     $('stage-art').innerHTML='<span class="subtle">加载地形…</span>';
     account('map',{stage:selected}).then(d=>{
       if(!live()||selected!==activeStage.id)return;
       $('stage-art').innerHTML=cover({stage:activeStage.code,diagram:d,placements:[]},{hero:true});
-      $('grid-size').textContent=d.grid[0].length+' × '+d.grid.length+'　/　地形预览';
+      $('stage-art').title=d.grid[0].length+' × '+d.grid.length;
     }).catch(()=>{if(live()&&$('stage-art')&&activeStage?.id===selected)$('stage-art').textContent='暂未读到地图'});
     $('result').innerHTML='';
-    $('nomodule-wrap').hidden=activeStage.code!=='H6-2';$('noModules').checked=false;
+    $('nomodule-wrap').hidden=activeStage.formation==='rescue';if(!resuming)$('noModules').checked=false;
     root.querySelectorAll('[data-do=preset]').forEach(b=>{
       const ok=activeStage.modes.includes(b.dataset.key);b.classList.toggle('unavailable',!ok);
-      b.title=ok?'':activeStage.note;
+      b.hidden=!ok;b.disabled=!ok;b.title=D.presets.find(z=>z.id===b.dataset.key)?.definition??'';
     });
-    selectMode(mode);
+    const solo=activeStage.modes.length===1;
+    $('stage-plan-mode').textContent=activeStage.formation==='rescue'?'救援与换位':'打法';
+    const cap=['hard_07-04','main_07-16'].includes(activeStage.id)?9:12;
+    for(const x of $('limit').options)x.disabled=x.hidden=Number(x.value)>cap;
+    if(Number($('limit').value)>cap)$('limit').value='0';
+    $('limit').options[0].textContent=cap<12?'不限（最多 '+cap+' 人）':'不限';
+    $('class').querySelectorAll('option').forEach(o=>{o.disabled=!!activeStage.bans?.includes(o.value)});
+    root.querySelector('.modes').hidden=solo;root.querySelector('.plan-input>.panel-title').hidden=solo;
+    const concern=activeStage.blocked||activeStage.gaps?.length&&('试算缺少'+activeStage.gaps.slice(0,2).join('、')+(activeStage.gaps.length>2?'等机制':'')+'，仅输出战术草稿。');
+    $('stage-scope').hidden=!solo&&!concern;
+    $('stage-scope').textContent=concern||activeStage.note||'';
+    selectMode(activeStage.modes.includes(mode)?mode:'open');
+    if(restored){currentDraft=restored;showSolution(restored,false)}
   }
   function payload(){
-    const limit=+$('limit').value,stars=+$('rarity').value,maxActions=+$('max-actions').value;
+    const limit=mode==='line'?3:+$('limit').value,stars=+$('rarity').value,maxActions=+$('max-actions').value;
     const q={ref:D.ref,stage:$('stage').value,source:source(),preset:mode,
       prefer:$('goal').value,noRng:$('rng').checked,noRetreat:$('noRetreat').checked,noManual:$('noManual').checked,
-      noModules:$('noModules').checked,assumption:$('approx').value,
+      noModules:$('noModules').checked,assumption,
       required:[...required],exclude:[...excluded],allow:allowed.size||$('locked').checked?uniq([...allowed,...required]):[],locked:$('locked').checked,
       effort:$('depth').value,idea:$('idea').value.trim()};
+    if(mode==='line')Object.assign(q,{allow:[],required:[],exclude:[],locked:false});
     if(profile&&q.source==='personal')q.revision=profile.revision;
     if(mode==='single_core'&&$('core').value)q.core=$('core').value;
     if(limit)q.maxOperators=limit;if(stars)q.maxRarity=stars;if(maxActions)q.maxActions=maxActions;
@@ -289,14 +365,36 @@ export async function mount(root,ctx){
       (v.info??[]).map(t=>'<p>'+e(t)+'</p>').join('')+
       (skips.length?'<details><summary>未纳入或需注意的干员</summary>'+skips.map(o=>'<p>'+e(o.name+' · '+o.reason)+'</p>').join('')+'</details>':'');
   }
+  let checkView=null,assumption=profile?.unknownSkills||profile?.unknownTrust?'standard':'confirmed';
+  function detailsView(){
+    const v=checkView;if(!v)return;
+    const canEstimate=source()==='personal'&&!!(profile?.unknownSkills||profile?.unknownTrust);
+    const issues=v.issues??[],skips=v.skips??v.skipped??[];
+    const names=uniq(issues.concat(skips).map(t=>t.name)).filter(n=>all.some(o=>o.name===n&&owned.has(o.id)));
+    const choices=[['confirmed','按已录入练度'],['standard','技能 7 级，信赖 100%'],['specialized','精二技能专精上限，信赖 100%'],['minimum','技能 1 级，信赖 0%']];
+    modal=formModal(root,'核对练度',
+      (canEstimate?field('缺少的练度',sel('estimate-choice',choices,assumption))+'<p>试算仅补未知值，模组等级保持原样。</p>':'')+
+      '<div class="check-detail">'+previewText({...v,info:v.ready?v.info:[]})+'</div>'+
+      (names.length?'<div class="selection">'+names.map(n=>link(e(n)+'　补录','#crew/'+encodeURIComponent(all.find(o=>o.name===n&&owned.has(o.id)).id),'chip')).join('')+'</div>':''),
+      btn('返回','dismiss')+(canEstimate?btn('应用','applyEstimate','solid'):''));
+  }
+  function hint(v){
+    const problems=uniq((v.issues??[]).map(o=>o.name)).filter(n=>byId.size&&all.some(a=>a.name===n));
+    const count=v.available??0;
+    const available=source()==='personal'&&(profile?.unknownSkills||profile?.unknownTrust);
+    const text=v.ready?(v.usesEstimates?count+' 人 · 含估算':count+' 人可选'):problems.length?problems.slice(0,3).join('、')+(problems.length>3?' 等':'')+' 需核对':available?'补录或试算练度':'查看限制';
+    return btn(e(text)+icon('next',16),'issueDetails','link'+(!v.ready?' warn':''));
+  }
   async function runPreview(n){
     if(!live()||n!==sequence||busy)return;
     const {effort,...q}=payload();
     try{
       const v=await ctx.api('plan_check',q,D.active??'guest');
       if(!live()||n!==sequence)return;
-      $('explain').innerHTML=previewText(v);
+      checkView=v;$('explain').innerHTML=hint(v);
       $('go').disabled=!v.ready;
+      $('go').innerHTML=icon('play',19)+(activeStage.gaps?.length?'试算草稿':v.usesEstimates?'开始试算':'开始计算');
+      if(modal?.open&&picker&&el(modal,'oper-list'))picker();
     }catch(err){
       if(live()&&n===sequence){$('explain').textContent=err.message;$('go').disabled=true}
     }
@@ -304,97 +402,152 @@ export async function mount(root,ctx){
   function scheduleCheck(){
     if(busy||!$('go'))return;
     clearTimeout(timer);
-    $('result').innerHTML='';
-    $('go').disabled=true;$('explain').textContent='正在核对名单与规则…';
-    $('guest-note').hidden=source()!=='example';
-    $('estimate-wrap').hidden=source()!=='personal'||!(profile?.unknownSkills||profile?.unknownTrust);
+    currentDraft=null;$('result').innerHTML='';
+    checkView=null;$('go').disabled=true;$('explain').textContent='核对中…';
+    const missing=source()==='personal'&&(profile?.unknownSkills||profile?.unknownTrust);
+    $('estimate-run').hidden=!missing;
+    $('estimate-run').textContent=({confirmed:'仅用已录入练度',standard:'缺失练度按七级、信赖 100% 试算',specialized:'缺失项按精二专精上限、信赖 100% 试算',minimum:'缺失项按技能 1 级、信赖 0% 试算'})[assumption];
+    $('go').innerHTML=icon('play',19)+(activeStage.gaps?.length?'试算草稿':missing&&assumption!=='confirmed'?'开始试算':'开始计算');
     const n=++sequence;
+    if(activeStage.blocked){$('explain').textContent='无法建立完整路线';return}
     timer=setTimeout(()=>void runPreview(n),320);
   }
-  function showSolution(s){
-    const v=$('result');
-    if(!s.saved){v.innerHTML='<div class="result-empty"><b>暂时没有合格的解法</b><p>'+e(s.note)+'</p>'+(s.issues?.length?previewText(s):'')+'</div>';return}
-    const x=s.saved,ref='#watch/'+x.id+'/'+x.revision,hold=a=>a?.[1]?a.join(' / '):'未测';
-    const actionText=t=>({deploy:'部署',redeploy:'再部署',skill:'开技能',retreat:'撤退',device:'放地雷',stop:'关技能'})[t.action]??'操作';
-    const stamp=s.audit.counts;
-    v.innerHTML='<article class="flow-result"><div class="result-top"><div><div class="overline">模拟全清　/　'+e(s.kills)+' 只敌人</div><h2>'+e(s.title)+'</h2></div>'+
-      '<span class="num verdict">'+clock(s.time)+'</span></div>'+
-      '<div class="pills">'+s.tags.filter(v=>!['模拟通过','需复核'].includes(v)).slice(0,9).map(t=>pill(t)).join('')+'</div>'+
-      '<div class="result-data"><div><small>手动操作</small><b>'+s.actions.length+' 步</b></div><div><small>专项检查</small><b>'+hold(s.checks)+'</b></div><div><small>交叉检查</small><b>'+hold(s.grid)+'</b></div></div>'+
-      (s.switchSkill?.length?'<p class="warn">开局前　'+e(s.switchSkill.join('，'))+'</p>':'')+
-      (s.estimates?.length?'<p class="warn">估算使用了未确认练度　'+e(s.estimates.join('、'))+'。'+e(s.estimateText??'')+'</p>':'')+
-      '<p>'+e(s.state==='fragile'?'已保存为待复核候选。先演习，再记录实战。':'数值验证通过，仍需演习核对。')+'</p>'+
-      '<div class="flow-actions">'+link(icon('play',17)+'动态跟打',ref+'/plan','solid')+link('手机打开',ref+'/phone')+link('记录与依据','#mine')+'</div>'+
-      '<details><summary>查看动作与风险</summary>'+
-      s.actions.map((t,i)=>'<div class="action-row"><span class="num">'+(i+1)+'</span><b>'+e(actionText(t)+' · '+t.name)+'</b><span>'+e(t.cell+' '+(dirs[t.facing]??''))+'</span><small>'+e(t.dp!=null&&['deploy','redeploy','device'].includes(t.action)?t.dp+' 费':t.kills!=null?t.kills+' 杀':clock(t.at))+'</small></div>').join('')+
-      '<p>部署位峰值 '+e(s.audit.peak)+'　·　撤退 '+stamp.retreats+'　·　再部署 '+stamp.redeployments+'　·　'+e(s.search?.screened??s.search?.generated??0)+' 组初筛</p>'+
-      '<p>'+e(s.risks?.length?'未通过的条件　'+s.risks.join('、'):s.note)+'</p></details></article>';
-    v.focus({preventScroll:true});window.scrollTo({top:Math.max(0,v.getBoundingClientRect().top+window.scrollY-90),behavior:'smooth'});
+  function searchText(s){
+    const r=s.search??{};
+    if(!r.screened)return '';
+    const n=r.teams?'搜索 '+r.teams+' 队，'+r.screened+' 个方案':'已试 '+r.screened+' 个方案';
+    return n+(r.screenPass!=null?'，'+r.screenPass+' 个通过初筛':'');
   }
-  function plan(){
-    const st=D.stages.find(s=>s.id===ui.stage||s.code===ui.stage)??D.stages[0];
+  function showSolution(s,move=true){
+    const v=$('result');
+    if(!s.saved){
+      const near=s.search?.closest;
+      const closest=near?.total&&s.search.method!=='formation'?'最佳尝试 '+near.kills+'/'+near.total+'，'+near.reason+'。':'';
+      v.innerHTML='<div class="result-empty"><b>本轮未找到符合条件的解法</b><p>'+e([searchText(s),closest||s.note].filter(Boolean).join('。'))+'</p>'+(s.issues?.length?previewText(s):'')+'</div>';
+      if(move)v.scrollIntoView({block:'nearest'});return;
+    }
+    const x=s.saved,ref='#watch/'+x.id+'/'+x.revision,hold=a=>a?.[1]?a.join(' / '):'未测';
+    const tag=s.state==='draft'?'战术草稿':s.usesEstimates?'含估算':s.risks?.length?'查看复测':s.estimates?.length?'核对练度':s.state==='fragile'?'查看复测':'模拟通过';
+    const notes=[s.gaps?.length?'未计入 '+s.gaps.join('、'):null,...s.switchSkill??[],s.estimateText,s.checkNote].filter(Boolean);
+    v.innerHTML='<article class="answer-line"><div class="answer-brief"><h2>'+e(s.stage)+'　'+e(s.team.join('、'))+'</h2>'+
+      '<div>'+e(s.kills+'/'+s.total+' 击杀　'+s.actions.length+' 步　'+clock(s.time))+'</div>'+(searchText(s)?'<div class="search-summary">'+e(searchText(s))+'</div>':'')+'</div>'+
+      '<div class="answer-tools">'+btn(e(tag),'proofResult',['fragile','draft'].includes(s.state)?'link warn':'link')+
+      link(icon('play',18)+'播放攻略',ref+'/plan','solid')+'</div></article>';
+    const b=v.querySelector('[data-do=proofResult]');
+    b.onclick=()=>{
+      modal=formModal(root,'复核结果',
+        '<div class="check-detail"><p>'+e(s.title)+'</p>'+notes.map(z=>'<p>'+e(z)+'</p>').join('')+
+        '<p>复测 '+hold(s.checks)+'　交叉复测 '+hold(s.grid)+(s.search?.minHP!=null?'　最低血量 '+Math.round(100*s.search.minHP)+'%':'')+'</p><p>'+e(s.risks?.length?'未通过的条件　'+s.risks.join('、'):s.note)+'</p></div>',
+        link('我的攻略','#mine')+link('手机打开',ref+'/phone','solid'));
+    };
+    if(move){v.focus({preventScroll:true});v.scrollIntoView({block:'nearest',behavior:'smooth'})}
+  }
+  const stashKey=(D.active??'guest')+'/'+D.ref;
+  const bag=drafts.get(stashKey)??{last:'',stages:new Map()};
+  let currentDraft=null;
+  function remember(){
+    if(ctx.page!=='plan'||!activeStage||!$('go'))return;
+    const stage=activeStage.id,fields={};
+    for(const id of ['goal','source','core','limit','class','rarity','depth','max-actions','noModules','rng','noRetreat','noManual','locked','idea','provider']){
+      const field=$(id);if(field)fields[id]=field.type==='checkbox'?field.checked:field.value;
+    }
+    const version=profile?.revision??0;
+    const fresh={fields,version,mode,allowed:[...allowed],required:[...required],excluded:[...excluded],assumption,result:currentDraft};
+    bag.last=stage;bag.stages.set(stage,fresh);
+    if(drafts.size>7)drafts.delete(drafts.keys().next().value);
+    drafts.set(stashKey,bag);
+  }
+  function restore(id){
+    if(ctx.fresh){
+      history.replaceState(null,'','#plan/'+encodeURIComponent(id));
+      bag.stages.delete(id);showPicks();return;
+    }
+    const entry=bag.stages.get(id);
+    if(!entry){showPicks();return}
+    for(const [k,v] of Object.entries(entry.fields)){
+      if(!$(k)||k==='provider')continue;
+      if($(k).type==='checkbox')$(k).checked=v;
+      else if($(k).tagName!=='SELECT'||[...$(k).options].some(o=>o.value===v))$(k).value=v;
+    }
+    allowed=new Set(entry.allowed);required=new Set(entry.required);excluded=new Set(entry.excluded);
+    if(entry.version===(profile?.revision??0)){
+      assumption=entry.assumption;
+      currentDraft=entry.result;
+    }
+    mode=entry.mode;showPicks();
+  }
+  function openStages(filter='all',keyword=''){
+    modal=chooseStage(root,{api:ctx.api,active:live,selected:activeStage?.id??ui.stage,ref:D.ref,filter,keyword});
+  }
+  async function plan(){
+    const selected=ui.stage||bag.last;
+    let st=D.stages.find(s=>s.id===selected);
+    if(!st&&selected){
+      try{
+        const resp=await ctx.api('plan_options',{stage:selected,ref:D.ref});
+        if(!live())return;
+        st=resp.stages[0];
+      }catch(err){if(live())ctx.toast(err.message)}
+      if(!st){await unmodeled(root,ctx,D.ref,selected,openStages);return}
+      D.stages.push(st);
+    }
+    st??=D.stages[0];
+    if(!st){root.innerHTML='<button class="bordered" id="change-level">搜索或切换关卡</button>';on($('change-level'),'click',()=>openStages());return}
     const srcOpt=profile?[['personal',profile.label+' · '+profile.count+' 人'],['example','示例练度']]:[['example','示例练度']];
-    root.innerHTML='<div class="flow-title"><div><div class="overline">OPERATIONS　/　本机推演</div><h1>生成攻略</h1></div><div class="flow-actions">'+
-      link('切换档案','#crew','bordered')+link('干员与地图','/manage#stages','bordered')+'</div></div>'+
-      '<div class="planner"><div class="scenario"><div class="scene-top"><small id="stage-topic"></small><a id="stage-about" href="/manage#stages">关卡资料 '+icon('door',14)+'</a></div>'+
+    root.innerHTML='<div class="flow-title"><h1>生成攻略</h1></div>'+
+      '<div class="planner"><section class="scenario"><div class="scene-top"><span id="stage-topic"></span><a class="link" id="stage-about" href="#database/stage">关卡详情 '+icon('next',15)+'</a></div>'+
       '<div class="scene-heading"><h2 id="stage-code"></h2><strong id="stage-name"></strong></div><div id="stage-boss"></div>'+
-      '<div id="stage-art"></div><div id="grid-size"></div>'+
-      '<div class="scene-controls">'+field('选择关卡　·　已适配 '+D.stages.length+' 关',sel('stage',D.stages.map(s=>[s.id,s.code+'　'+s.name]),st.id))+
-      '<p id="stage-note" class="subtle"></p>'+field('出战档案',sel('source',srcOpt,profile?'personal':'example'))+
-      '<p id="guest-note" class="subtle">当前用示例练度，'+link('导入我的干员','#crew','link')+' 后可按账号计算。</p>'+
-      '<div class="flow-actions">'+link('全部关卡与资料','/manage#stages','link')+link('检查更新','#system','link')+'</div></div></div>'+
-      '<div class="order"><div class="panel-title"><b>打法预设</b>'+link('规则口径','#rules','link')+'</div>'+
-      '<div class="modes">'+D.presets.map(o=>btn(e(o.label),'preset','chip','data-key="'+o.id+'"')).join('')+'</div>'+
-      '<p class="subtle" id="mode-desc"></p><div class="twoc">'+field('人数上限',sel('limit',[['0','不限'],...numberOptions(1,12,' 人')],0))+
+      '<div id="stage-art"></div><div class="scene-controls"><input type="hidden" id="stage" value="'+e(st.id)+'">'+
+      '<button class="open-stages" id="change-level" aria-label="搜索或切换关卡" type="button">'+icon('search',19)+'<span>搜索或切换关卡</span>'+icon('next',16)+'</button>'+field('练度',sel('source',srcOpt,profile?'personal':'example'))+btn('','issueDetails','estimate-run','id="estimate-run" hidden')+'</div></section>'+
+      '<section class="order plan-input"><div class="panel-title"><b id="stage-plan-mode">打法</b>'+link('流派规则','#rules','link')+'</div>'+
+      '<div id="stage-scope" hidden></div><div class="modes">'+D.presets.map(o=>btn(e(o.label),'preset','chip','data-key="'+o.id+'" title="'+e(o.definition)+'"')).join('')+'</div>'+
+      '<div id="line-note" hidden></div><div class="twoc" id="pair-limits">'+field('人数上限',sel('limit',[['0','不限'],...numberOptions(1,12,' 人')],0))+
       field('优先考虑',sel('goal',[['auto','关卡推荐'],['safe','稳定'],['few','少人'],['show','观赏性'],['low','低星'],['early','早摆完']],'auto'))+'</div>'+
-      '<div class="panel-title"><b>出战干员</b><span id="selected-num"></span></div><div class="selection" id="selections"></div>'+
-      '<div class="selection-bar">'+btn(icon('plus',15)+'选干员','picker')+check('locked','锁定整队，每人都上',false)+'</div><p class="subtle" hidden id="allow-group">备选名单生效，只从必上＋备选中挑人。</p>'+
-      '<div id="core-wrap" hidden>'+field('指定核心',sel('core',[['','自动'],...all.filter(o=>o.stars===6&&!o.form&&(!profile||owned.has(o.id))).map(o=>[o.name,o.name])],''))+'</div>'+
-      '<div class="more-conditions"><details><summary>更多限制与搜索强度</summary><div class="twoc">'+
+      '<div id="slot-head" class="panel-title"><b id="slot-header">出战干员</b>'+btn('调整','picker','link','id="pick-more" hidden')+'</div>'+
+      '<div id="pick-area"><div class="selection" id="selections"></div><div class="selection-bar" id="lock-wrap" hidden>'+check('locked','锁定整队',false)+'<span hidden id="allow-group">仅从必上和备选中组队</span></div></div>'+
+      '<div id="core-wrap" hidden>'+field('指定核心',sel('core',[['','自动'],...all.filter(o=>o.stars===6&&!o.form).map(o=>[o.name,o.name])],''))+'</div>'+
+      '<div class="more-conditions"><details><summary>更多限制</summary><div class="twoc">'+
         field('职业',sel('class',[['','不限'],...Object.entries(cls)],''))+field('星级上限',sel('rarity',[['0','不限'],...numberOptions(1,6,' 星')],0))+
         field('操作上限',sel('max-actions',[['0','不限'],...numberOptions(1,30,' 步')],0))+field('搜索强度',sel('depth',[['fast','标准'],['deep','深入搜索']],'fast'))+
         '</div><div class="choice-bar">'+check('rng','不靠随机',false)+check('noManual','禁手动技能',false)+check('noRetreat','禁撤退',false)+
         '<span id="nomodule-wrap">'+check('noModules','零模组',false)+'</span></div></details></div>'+
-        '<div id="estimate-wrap" hidden>'+field('截图缺失项　·　只用于本次推演',sel('approx',[['confirmed','仅用已填数值'],['standard','试算　技能 7 级 / 信赖 100%'],['specialized','试算　精二所用技能专精上限 / 信赖 100%'],['minimum','试算　技能 1 级 / 信赖 0%']],'confirmed'))+'</div>'+
-      '<div class="panel-title"><label for="idea"><b>补充想法</b></label>'+link('模型设置','#system','link')+'</div>'+
-      '<textarea id="idea" placeholder="例如 最多3人，必带克洛丝，禁用医疗" maxlength="480"></textarea>'+
-      '<div class="model-line">'+sel('provider',[['local','本机规则'],['deepseek','DeepSeek Harness'],['codex','Codex CLI'],['compatible','兼容接口']],'local')+
-      btn('请 AI 拆解','suggest','bordered','disabled')+'</div><small id="model-tip">本机规则只接受短句。需要理解自然语言时，可选择模型。</small><div id="proposals"></div>'+
-      '<div class="check-area" id="explain" role="status"></div><div class="launch">'+btn(icon('play',19)+'开始计算','solve','solid','id="go" disabled')+
-      '<small>只保存通过核验的方案。点击跟打时再生成动态画面。</small></div></div></div><section id="result" tabindex="-1"></section>';
-    showPicks();pickStage();
-    on($('stage'),'change',pickStage);
+      '<div class="ideas"><textarea aria-label="补充想法" id="idea" placeholder="还有什么要求？例如，禁用医疗" maxlength="480"></textarea>'+
+        '<div class="model-line">'+sel('provider',[['local','本机规则'],['deepseek','DeepSeek Harness'],['codex','Codex CLI'],['compatible','兼容接口']],'local')+
+        btn('AI 拆解','suggest','bordered','disabled hidden')+'</div></div><div id="proposals"></div>'+
+      '<div class="launch"><div id="explain" role="status"></div>'+btn(icon('play',19)+'开始计算','solve','solid','id="go" disabled')+
+      '</div></section></div><section id="result" tabindex="-1"></section>';
+    $('provider').setAttribute('aria-label','模型来源');restore(st.id);pickStage(true);
+    on($('change-level'),'click',()=>openStages());
     on($('provider'),'change',()=>{
       const local=$('provider').value==='local';root.querySelector('[data-do=suggest]').disabled=local;
-      $('model-tip').textContent=local?'仅按本机规则解析短句。':'只发送关卡、打法预设和上方文字，不发送完整档案。选择建议后可继续调整。';
+      const button=root.querySelector('[data-do=suggest]');button.hidden=local;button.title='只发送关卡、预设和输入的文字';
     });
-    for(const key of ['limit','rarity','max-actions','class','approx','rng','noManual','noRetreat','noModules','depth','locked','core','goal','source','idea']){
+    for(const key of ['limit','rarity','max-actions','class','rng','noManual','noRetreat','noModules','depth','locked','core','goal','source','idea']){
       on($(key),'input',scheduleCheck);
     }
   }
   async function system(){
     const [M,ver]=await Promise.all([model('status'),account('versions')]);if(!live())return;models=M;
-    root.innerHTML='<div class="flow-title"><div><div class="overline">SETTINGS　/　运行环境</div><h1>模型与资料</h1></div>'+link('返回生成攻略','#plan','solid')+'</div>'+
-      '<div class="settings-grid"><section class="order"><h2>模型调用</h2><p>模拟和动态回放可完全在本机完成。模型负责把自然语言转成几组可检验的条件。确认方案后再计算。</p>'+
-      field('选择模型来源',sel('ai-choice',Object.entries(M).map(([k,v])=>[k,v.name]),platform))+
+    root.innerHTML='<div class="flow-title"><h1>设置</h1></div>'+
+      '<div class="prefs"><section class="prefs-section"><h2>模型</h2>'+
+      field('调用方式',sel('ai-choice',Object.entries(M).map(([k,v])=>[k,v.name]),platform))+
       '<div id="connection"></div><p id="config-msg" hidden></p>'+
-      '<details><summary>让 Codex 直接使用本项目</summary><p>在项目文件夹里打开 Codex，告诉它关卡和限制。也可在终端执行以下命令获取 MCP 配置。</p><code>node ai/cli.mjs config</code><p>例如「用我的练度解 SK-1，自忍，最多三人。先报一个方案，等我选中再生成动态回放」。</p></details></section>'+
-      '<section class="order"><h2>关卡与干员数据</h2><div class="result-data"><div><small>关卡文件</small><b>'+D.count+'</b></div><div><small>可获取干员</small><b>'+D.operatorCount+'</b></div><div><small>已适配关卡</small><b>'+D.stages.length+'</b></div></div>'+
-      '<p>国服社区快照 <code>'+e(D.ref.slice(0,8))+'</code><br>最后检查 '+date(ver.last)+'　·　'+(ver.available?'检测到更新':'本机共 '+ver.history.length+' 个版本')+'</p>'+
-      (!ver.history.some(r=>r.rev===ver.examples)?'<div class="flow-info"><b>精选攻略所需的旧版资料尚未载入</b><p>可先生成自己的攻略。补充历史版本后可播放示例，不会切换当前快照。</p>'+btn('补充示例数据','installExamples','bordered')+'</div>':'')+
-      '<div class="twoc">'+field('中枢运行期间',sel('policy',[['check','只检查更新'],['sync','同步并校验'],['manual','手动更新']],D.sync.mode))+
-      field('检查间隔',sel('hours',[[6,'每 6 小时'],[12,'每 12 小时'],[24,'每天'],[72,'每 3 天'],[168,'每周']],D.sync.hours))+'</div>'+
-      '<div class="flow-actions">'+btn('保存设置','settings','bordered')+btn('立即检查','checkData','bordered')+btn('同步数据','syncData','solid')+'</div>'+
-      '<p class="subtle">自动检查只涉及公开关卡、干员等资料。个人练度需主动扫码或重新导入。新关需单独适配，旧攻略和旧版本会保留。</p>'+
+      '<details class="cli-config"><summary>连接 Codex 与 MCP</summary><code>node ai/cli.mjs config</code></details></section>'+
+      '<section class="prefs-section"><h2>数据库</h2>'+
+      '<div class="pref-row"><span>国服 '+e(D.ref.slice(0,8))+'</span><span>'+e(ver.available?'有可用更新':ver.last?'上次检查 '+date(ver.last):'尚未检查')+'</span></div>'+
+      (!ver.history.some(r=>r.rev===ver.examples)?btn('补充示例数据','installExamples','bordered'):'')+
+      '<div class="twoc">'+field('更新方式',sel('policy',[['check','仅检查'],['sync','自动同步'],['manual','手动更新']],D.sync.mode))+
+      field('运行期间',sel('hours',[[6,'每 6 小时'],[12,'每 12 小时'],[24,'每天'],[72,'每 3 天'],[168,'每周']],D.sync.hours))+'</div>'+
+      '<div class="flow-actions">'+btn('保存','settings','bordered')+btn('检查更新','checkData','bordered')+btn('立即同步','syncData','solid')+'</div>'+
       '<p id="update-msg" class="flow-info" '+(ver.failed||ver.syncing?'':'hidden')+'>'+e(ver.syncing?'正在同步…':ver.reason??'')+'</p>'+
-      '<div class="flow-actions">'+link('查看版本差异','/manage#versions','link')+link('干员资料','/manage#entities','link')+link('地图资料','/manage#stages','link')+'</div></section></div>';
+      '<details class="cli-config"><summary>版本与维护</summary><div class="flow-actions">'+link('版本对比','/manage#versions','link')+link('存档管理','/manage#guides','link')+'</div></details></section></div>';
     const connection=()=>{
       platform=$('ai-choice').value;const v=models[platform],codex=platform==='codex';
-      $('connection').innerHTML='<p class="flow-info">'+e(codex?v.ready?'已找到 Codex CLI，使用本机登录。':'请安装 Codex CLI 并登录。':platform==='deepseek'?v.ready?'本机已配置 DeepSeek Key。':'已内置 DeepSeek Harness 官方模型组件，使用前需配置自己的 Key。':v.ready?'模型主机　'+v.host:'启动前设置 ARK_MODEL_BASE_URL 指向兼容接口。')+'</p>'+
+      $('connection').innerHTML='<p class="flow-info">'+e(codex?v.ready?'已找到 Codex CLI，使用本机登录。':'请安装 Codex CLI 并登录。':platform==='deepseek'?v.ready?'本机已配置 DeepSeek Key。':'连接 DeepSeek 需要自己的密钥。':v.ready?'模型主机　'+v.host:'启动前设置 ARK_MODEL_BASE_URL 指向兼容接口。')+'</p>'+
         field('模型名','<input id="model-name" value="'+e(localStorage.getItem('ark-model-'+platform)??v.model)+'" placeholder="'+(codex?'沿用 Codex 默认模型':'请输入模型名')+'" maxlength="100">')+
-        (!codex?field('本次运行的 API Key','<input id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="留空则沿用已配置的密钥">'):'')+
-        '<div class="flow-actions">'+btn('保存模型选择','setKey','solid')+(!codex?btn('清除本次密钥','clearKey','bordered'):'')+'</div>'+
-        '<p class="subtle">'+(codex?'只读临时对话，使用已登录的 Codex 额度。':'输入的密钥仅在当前服务进程保留。也可在启动前配置 '+(platform==='deepseek'?'DEEPSEEK_API_KEY':'ARK_MODEL_API_KEY')+'。模型调用可能收费。')+'</p>';
+        (!codex?field('API Key','<input id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="留空则沿用已配置的密钥">'):'')+
+        '<div class="flow-actions">'+btn('保存','setKey','solid')+(!codex?btn('清除密钥','clearKey','bordered'):'')+'</div>'+
+        '<p class="subtle">'+(codex?'只读临时对话，使用已登录的 Codex 额度。':'密钥仅本次有效，调用可能产生费用。')+'</p>';
     };
     on($('ai-choice'),'change',connection);connection();
   }
@@ -405,33 +558,35 @@ export async function mount(root,ctx){
   }
   async function action(b){
     const k=b.dataset.do,op=b.dataset.name,key=b.dataset.key;
-    if(k==='dismiss')return modal.close();
+    if(k==='dismiss'){if(ctx.page==='crew'&&ctx.id)history.replaceState(null,'','#crew');return modal.close()}
+    if(k==='accounts')return ctx.openAccount();
+    if(k==='rename'){
+      modal=formModal(root,'修改名称',field('账号名称','<input id="newname" value="'+e(profile.label)+'" maxlength="35">'),btn('取消','dismiss')+btn('保存','changeName','solid'));return;
+    }
+    if(k==='changeName'){
+      await account('rename',{id:profile.id,revision:profile.revision,label:el(modal,'newname').value.trim(),expectedProfile:D.active});
+      return reload('名称已更新');
+    }
     if(k==='edit')return edit(b.dataset.id);
     if(k==='import')return showImport();
-    if(k==='preview'){
-      const data=await readUpload(el(modal,'import-file').files[0]);
-      preview=await account('preview',{...data,assumeTrust:el(modal,'assume-trust').checked});
-      el(modal,'import-preview').innerHTML='<b>可入库 '+preview.operators.length+' 人</b> · 未拥有 '+preview.absent+' · 跳过 '+preview.skipped.length+
-        '<p>信赖未知 '+preview.unknownTrust+' 人，技能待核 '+preview.unknownSkills+' 人。</p>'+
-        preview.skipped.slice(0,6).map(v=>'<p>第 '+v.row+' 行　'+e(v.reason)+'</p>').join('')+
-        preview.operators.slice(0,8).map(v=>'<p>'+e(rowText(v))+'</p>').join('');
-      modal.querySelector('[data-do=saveImport]').disabled=false;return;
-    }
     if(k==='saveImport'||k==='saveUnit'){
       const manual=k==='saveUnit',mode=manual?'merge':$('import-mode')?.value??'new',up=mode!=='new'&&!!profile;
       if(!manual&&!preview)throw Error('请先检查导入文件');
       if(!manual&&preview.skipped.length&&mode==='replace')throw Error('预览中存在无效行，请合并有效行或新建档案。');
       const name=$('import-label')?.value??profile?.label,server=$('import-server')?.value??profile?.server;
-      const saved=await account('store',{manual,label:name,server,mode:up?mode:'replace',
-        ...(up?{id:profile.id,revision:profile.revision}:{}),operators:manual?[captureEditor(modal,unit)]:preview.operators});
+      const original=unit&&owned.get(unit.id);
+      const prior=original?.observed?{observed:true,shownModule:original.shownModule,shownSkill:original.shownSkill}:{};
+      const saved=await account('store',{manual,label:name,server,mode:up?mode:'replace',expectedProfile:D.active??'guest',
+        ...(up?{id:profile.id,revision:profile.revision}:{}),operators:manual?[{...prior,...captureEditor(modal,unit)}]:preview.operators});
       return reload('已保存 '+saved.count+' 名干员');
     }
-    if(k==='exportBox')return download(await account('portable'),'我的干员.json');
+    if(k==='exportBox')return download(await account('portable',{expectedProfile:D.active}),'我的干员.json');
     if(k==='undo'||k==='forget'){
       if(!confirm(k==='undo'?'还原上一次导入或编辑前的练度？':'移除当前档案的练度及上一版？此操作无法撤销。已生成的本地攻略仍保留在数据目录。'))return;
-      await account(k,{id:profile.id,revision:profile.revision});return reload('档案已更新');
+      await account(k,{id:profile.id,revision:profile.revision,expectedProfile:D.active});return reload('档案已更新');
     }
-    if(k==='logout'){await account('choose',{id:null});return reload('已切换到访客')}
+    if(k==='issueDetails'){if(!checkView&&$('estimate-run')===b)checkView={issues:[],skips:[],available:0};return detailsView()}
+    if(k==='applyEstimate'){assumption=el(modal,'estimate-choice').value;modal.close();scheduleCheck();return}
     if(k==='preset'){selectMode(key);return}
     if(k==='picker')return openPicker();
     if(k==='mode'){whichSet=key;return picker()}
@@ -450,16 +605,21 @@ export async function mount(root,ctx){
       const initial=b.innerHTML;const tic=performance.now();
       const setProgress=()=>{b.textContent='正在推演　'+((performance.now()-tic)/1000).toFixed(1)+' 秒'};
       setProgress();const tracking=setInterval(setProgress,300);
-      $('explain').textContent='按当前练度筛选、模拟并核对操作。未生成画面。';
-      root.querySelectorAll('input,select,textarea,[data-do]').forEach(node=>{if(!node.disabled){node.disabled=true;node.dataset.lockedForRun='yes'}});
+      $('result').innerHTML='';currentDraft=null;root.querySelector('.planner').classList.add('solving');
+      $('explain').textContent=mode==='line'?'正在搜索站位与时机…':'正在搜索阵容与站位…';
+      root.querySelectorAll('input,select,textarea,button').forEach(node=>{if(!node.disabled){node.disabled=true;node.dataset.lockedForRun='yes'}});
       try{
         const r=await ctx.api('plan_solve',{...q,save:true},D.active??'guest');
         if(!live())return;
-        $('explain').textContent=r.saved?'已入库，未渲染。选择动态跟打即可播放。':r.note;
-        showSolution(r);
+        $('explain').innerHTML=checkView?hint(checkView):'';
+        currentDraft=r;showSolution(r);remember();
       }finally{
         busy=false;clearInterval(tracking);b.innerHTML=initial;
-        if(live())for(const node of root.querySelectorAll('[data-locked-for-run]')){node.disabled=false;delete node.dataset.lockedForRun}
+        if(live())root.querySelector('.planner')?.classList.remove('solving');
+        if(live()){
+          for(const node of root.querySelectorAll('[data-locked-for-run]')){node.disabled=false;delete node.dataset.lockedForRun}
+          if(!currentDraft)$('explain').innerHTML=checkView?hint(checkView):'';
+        }
       }
       return;
     }
@@ -496,7 +656,7 @@ export async function mount(root,ctx){
       const name=$('model-name').value.trim();
       if(name)localStorage.setItem('ark-model-'+platform,name);else localStorage.removeItem('ark-model-'+platform);
       localStorage.setItem('ark-selected-provider',platform);
-      renderMessage(root,'config-msg',k==='clearKey'?'本次输入的 Key 已清除。环境变量不受影响。':'已保存选择。仅主动点击「请 AI 拆解」才会调用模型。');return;
+      renderMessage(root,'config-msg',k==='clearKey'?'本次输入的 Key 已清除。环境变量不受影响。':'模型选择已保存。');return;
     }
     if(k==='settings'){
       await account('settings',{mode:$('policy').value,hours:+$('hours').value});return renderMessage(root,'update-msg','更新设置已保存。');
@@ -520,19 +680,16 @@ export async function mount(root,ctx){
   }
   on(root,'click',async ev=>{
     const b=ev.target.closest('button[data-do]');if(!b||b.disabled||busy)return;
-    const id=b.dataset.do;const lock=['preview','saveImport','saveUnit','suggest','checkData','syncData','installExamples','settings','solve','setKey'].includes(id);
+    const id=b.dataset.do;const lock=['saveImport','saveUnit','suggest','checkData','syncData','installExamples','settings','solve','setKey'].includes(id);
     if(lock)b.disabled=true;
     try{await action(b)}catch(err){warning(err.message)}finally{if(lock)b.disabled=false}
   });
   if(ctx.page==='plan'){
-    plan();
+    await plan();if(!live())return {close};
     const p=localStorage.getItem('ark-selected-provider');
-    if(p&&['deepseek','compatible','codex'].includes(p)){$('provider').value=p;$('provider').dispatchEvent(new Event('change'))}
+    if($('provider')&&p&&['deepseek','compatible','codex'].includes(p)){$('provider').value=p;$('provider').dispatchEvent(new Event('change'))}
   }
-  if(ctx.page==='crew')crew();
+  if(ctx.page==='crew'){crew();if(ui.stage==='import')showImport();else if(byId.has(ui.stage))edit(ui.stage)}
   if(ctx.page==='system'){platform=localStorage.getItem('ark-selected-provider')||'deepseek';await system()}
-  if($('profile-choice'))on($('profile-choice'),'change',async ev=>{
-    await account('choose',{id:ev.target.value||null});await reload('已切换本地档案');
-  });
   return {close};
 }

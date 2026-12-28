@@ -26,8 +26,12 @@ const paths={
   dot:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'
 };
 export const icon=(k,n=19)=>'<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">'+(paths[k]??'')+'</svg>';
-export function xy(cell){return [(cell||'A1').charCodeAt(0)-65,Number((cell||'A1').slice(1))-1]}
-export const cellName=(x,y)=>String.fromCharCode(65+Math.round(x))+(Math.round(y)+1);
+export function xy(cell){
+  const a=/^([A-Z]+)(\d+)$/.exec(cell||'A1');return a?[[...a[1]].reduce((n,c)=>26*n+c.charCodeAt(0)-64,0)-1,+a[2]-1]:[0,0];
+}
+export function cellName(x,y){
+  let out='';for(let n=Math.round(x)+1;n>0;n=Math.floor((n-1)/26))out=String.fromCharCode(65+(n-1)%26)+out;return out+(Math.round(y)+1);
+}
 export const colors={fire:'#7ceacf',ice:'#81c9ff',black:'#ff9079',ore:'#f8ca77',ash:'#cfa7ff'};
 export const accent=code=>code==='H7-4'?'fire':code==='H8-4'?'black':code==='7-18'?'ore':code==='H6-2'?'ice':'ash';
 const polygon=(points,fill,stroke='',extra='')=>'<polygon points="'+points.map(p=>p.join(',')).join(' ')+'" fill="'+fill+'" '+(stroke?'stroke="'+stroke+'" stroke-width="1"':'')+' '+extra+'/>';

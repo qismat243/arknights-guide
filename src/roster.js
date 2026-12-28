@@ -13,10 +13,27 @@ export const profiles={
   '白雪':'splash','空爆':'splash','煌':'multiStrike','暴行':'multiStrike','山':'dualStrike','蓝毒':'dualStrike',
   '陨星':'splashStrike','寒芒克洛丝':'base','白面鸮':'medic','调香师':'medic','夜莺':'medic','棘刺':'lord'
 };
+// The original lightweight snapshot has a pinned roster. New plans can
+// use extra S1 kits when the matching data exists in the active revision.
+export const extraProfiles={
+  乌尔比安:'crusher',斩业星熊:'retaliate',逻各斯:'execute',史尔特尔:'strike',提丰:'base',伊芙利特:'line',耀骑士临光:'extend',纯烬艾雅法拉:'medic',
+  百炼嘉维尔:'multi',幽灵鲨:'multi',斯卡蒂:'base',安哲拉:'base',风笛:'charger',深律:'food',
+  星极:'base',微风:'medic',苇草:'charger',贾维:'charge',青枳:'charge',红隼:'charge',焰尾:'charge',
+  四月:'strike',杰克:'strike',止颂:'strike',艾丝黛尔:'multi',布洛卡:'multi',石英:'multi',铎铃:'multi',
+  莱恩哈特:'splash',天火:'splash',守林人:'base',安比尔:'base',拜松:'base',炎狱炎熔:'splash',
+  芙兰卡:'base',铸铁:'base',梓兰:'slow',波登可:'slow',真理:'slow'
+};
 const expect=(x,m)=>{if(!x)throw Error(m);};
 const integer=(x,a,b,name)=>expect(Number.isInteger(x)&&x>=a&&x<=b,name+' 应为 '+a+' 到 '+b+' 的整数');
 const checkKeys=(x,keys)=>{for(const k of Object.keys(x))expect(keys.includes(k),'无法识别的约束 '+k);};
-export function training(o,{elite=1,level=40,skillLevel=7,mastery=0}={}){
+export const fieldSkill=(name,elite=2)=>elite>0&&['煌','乌尔比安'].includes(name)?2:1;
+export function talentRisk(activeTalents){
+  const blessing=activeTalents.some(t=>t.name==='天使的祝福');
+  const otherRandom=activeTalents.some(a=>a.name==='占卜'||
+    Object.keys(a.params).some(k=>/prob|dodge|random|chance|evasion|sp_min/.test(k)&&a.params[k]!==0));
+  return {randomTalent:blessing||otherRandom,blessingOnly:blessing&&!otherRandom};
+}
+export function training(o,{elite=1,level=40,skillLevel=7,mastery=0,fieldKits=false}={}){
   integer(elite,0,2,'精英阶段');integer(level,1,90,'等级');integer(skillLevel,1,7,'技能等级');
   const e=Math.min(elite,o.phases.length-1),p=o.phases[e];
   level=Math.min(level,p.maxLevel);
@@ -30,39 +47,50 @@ export function training(o,{elite=1,level=40,skillLevel=7,mastery=0}={}){
   // Use the active talent tier. Random stat choice and random recipient
   // are not expressed by a probability key in the CN blackboard.
   const activeTalents=o.talents.map(ts=>ts.findLast(v=>e>v.phase||e===v.phase&&level>=v.level)).filter(Boolean);
-  const blessing=activeTalents.some(t=>t.name==='天使的祝福');
-  const otherRandom=activeTalents.some(a=>a.name==='占卜'||
-    Object.keys(a.params).some(k=>/prob|dodge|random|chance|evasion|sp_min/.test(k)));
-  const randomTalent=blessing||otherRandom;
+  const risk=talentRisk(activeTalents);
   if(['芬','凛冬','空爆'].includes(o.name))cost+=t.cost??0;
   if(['克洛丝','能天使','安德切尔','杰西卡'].includes(o.name))speed+=t.attack_speed??0;
   if(['米格鲁','黑角','蛇屠箱'].includes(o.name))def=Math.floor(def*(1+(t.def??0)));
   if(['卡缇','黑角','泡普卡'].includes(o.name))hp=Math.floor(hp*(1+(t.max_hp??0)));
   if(['史都华德','香草','芙蓉','玫兰莎','翎羽','泡普卡','银灰','推进之王','艾雅法拉'].includes(o.name))atk=Math.floor(atk*(1+(t.atk??0)));
-  const first=o.skills[0];
+  const slot=fieldKits?fieldSkill(o.name,e):1;
+  const first=o.skills[slot-1];
   const sl=first?Math.min(skillLevel+(e===2&&skillLevel===7?mastery:0),e===0?4:e===1?7:10,first.levels.length):0;
   const skill=first?{id:first.id,name:first.name,type:first.type,level:sl,...first.levels[sl-1]}:null;
-  const kind=profiles[o.name];
+  const kind=o.name==='煌'&&slot===2?'saw':profiles[o.name]??extraProfiles[o.name];
+  const special=Object.hasOwn(extraProfiles,o.name)||fieldKits&&['煌','闪灵','夜莺','塞雷娅'].includes(o.name);
+  if(kind==='retaliate')expect(skill?.type==='AUTO'&&skill.duration===-1&&skill.recovery==='INCREASE_WHEN_TAKEN_DAMAGE'&&skill.params.atk_scale>0&&skill.sp>0,'恶业苦果机制变化');
+  if(kind==='crusher')expect(slot===2&&skill?.params.block_cnt>0&&skill.params.talent_scale>0,'乌尔比安需要二技能');
+  if(kind==='saw')expect(skill?.range&&skill.params.def>0,'煌二技能机制变化');
+  if(fieldKits&&o.name==='闪灵')speed+=talents[1]?.attack_speed??0;
+  if(o.name==='四月')cost+=t.cost??0;
+  if(['石英','铎铃','幽灵鲨'].includes(o.name))hp=Math.floor(hp*(1+(t.max_hp??0)));
+  if(['石英','波登可'].includes(o.name))atk=Math.floor(atk*(1+(t.atk??0)));
+  if(o.name==='拜松')def+=t.def??0;
+  if(o.name==='真理')def=Math.floor(def*(1+(t.def??0)));
+  if(kind==='slow')speed+=t.attack_speed??0;
   expect(kind,'未建模该干员 '+o.name);
   if(['strike','lordStrike','armor','multiStrike','dualStrike','splashStrike'].includes(kind))expect(skill?.type==='AUTO'&&skill.recovery==='INCREASE_WHEN_ATTACK'&&skill.params.atk_scale>0&&skill.sp>0,o.name+' 一技能变更');
   else if(kind==='charge')expect(skill?.type==='AUTO'&&skill.recovery==='INCREASE_WITH_TIME'&&skill.params.cost>0&&skill.sp>0,o.name+' 一技能变更');
   else if(kind==='food')expect(skill?.type==='AUTO'&&skill.recovery==='INCREASE_WITH_TIME'&&skill.params.heal_scale>0&&skill.sp>0,o.name+' 一技能变更');
-  else expect(!skill||skill.type==='MANUAL',o.name+' 未建模的非手动技能');
+  else if(['execute','extend','saw','crusher'].includes(kind)||o.name==='纯烬艾雅法拉')expect(skill.type==='AUTO'&&skill.duration===-1&&skill.recovery==='INCREASE_WITH_TIME'&&skill.sp>0&&skill.params.atk>0,o.name+' 永续技能变化');
+  else if(kind!=='retaliate')expect(!skill||skill.type==='MANUAL',o.name+' 未建模的非手动技能');
   return {
-    name:o.name,id:o.id,profession:o.profession,position:o.position,rarity:o.rarity,kind,randomTalent,blessingOnly:blessing&&!otherRandom,
-    ...(o.profileStats?{profileStats:o.profileStats}:{}),
-    antiAir:['SNIPER','CASTER'].includes(o.profession)||['lord','lordStrike'].includes(kind),
+    name:o.name,id:o.id,profession:o.profession,position:o.position,rarity:o.rarity,kind,...risk,...(fieldKits?{slot,fieldKits:true}:{}),
+    ...(o.profileStats?{profileStats:o.profileStats,trait:o.trait}:{}),
+    ...(special?{ability:t,second:talents[1]??{},permanent:skill.type==='AUTO'&&skill.duration===-1,longest:o.subProfession==='longrange',sluggish:kind==='slow' ? .8:0}:{}),
+    antiAir:['SNIPER','CASTER','SUPPORT'].includes(o.profession)||['lord','lordStrike'].includes(kind),
     flyingFirst:o.subProfession==='fastshot',airScale:['巡林者','流星'].includes(o.name)?t.atk_scale??1:1,
-    healCount:o.subProfession==='ringhealer'?3:1,res:calc('magicResistance'),
-    elite:e,level,respawnTime:calc('respawnTime'),rangeId:p.rangeId,airBlock:calc('blockCnt'),stats:{atk,hp,def,cost,block:o.position==='MELEE'?calc('blockCnt'):0,
-      interval:lo.baseAttackTime*100/speed,arts:o.profession==='CASTER'},skill,
+    healCount:o.subProfession==='ringhealer'?3:1,res:calc('magicResistance')+(o.name==='深律'?t['baslin_t[self].magic_resistance']??0:o.name==='苇草'?t.magic_resistance??0:0),
+    elite:e,level,respawnTime:calc('respawnTime')+(o.name==='四月'?t.respawn_time??0:o.name==='斯卡蒂'?talents[1]?.respawn_time??0:0),rangeId:p.rangeId,airBlock:calc('blockCnt'),stats:{atk,hp,def,cost,block:o.position==='MELEE'?calc('blockCnt'):0,
+      interval:lo.baseAttackTime*100/speed,arts:o.profession==='CASTER'||o.subProfession==='artsfghter'||kind==='slow'},skill,
     armored:o.name==='史都华德'&&e>0, prefersRanged:o.name==='安德切尔'&&e>0,
     dpBonus:o.name==='德克萨斯'?t.cost??0:0,initialBoost:o.name==='炎熔'?t.sp??0:0
   };
 }
 export function roster(db,s,request){
   checkKeys(request,['stage','maxOperators','minOperators','maxRarity','maxLeaks','required','allow','exclude','elite','level',
-    'skillLevel','training','allowManualEquipped','finishBy','maxCost','noDeaths','prefer','strict','minRarity','banClasses','label','challenge','core','supportStars','minRedeploys','maxRedeploys','requireMove','noRetreat',...styleKeys]);
+    'skillLevel','training','allowManualEquipped','extraRoster','fieldKits','finishBy','maxCost','noDeaths','prefer','strict','minRarity','banClasses','label','challenge','core','supportStars','minRedeploys','maxRedeploys','requireMove','noRetreat',...styleKeys]);
   const style=usingStyles(request)?rulesFor(request):null;
   if(style)request={...request,required:style.required,maxOperators:Math.min(request.maxOperators??4,style.limit)};
   const maneuver=request.challenge==='maneuver'||!request.challenge&&(request.requireMove||request.minRedeploys!=null||request.strict===false||request.prefer==='show'&&!request.strict&&!request.noRetreat);
@@ -100,10 +128,10 @@ export function roster(db,s,request){
   expect(q.training&&typeof q.training==='object'&&!Array.isArray(q.training),'练度覆盖应按干员名填写');
   for(const [name,opt] of Object.entries(q.training)){
     expect(opt&&typeof opt==='object'&&!Array.isArray(opt),'练度覆盖无效');
-    checkKeys(opt,['elite','level','skillLevel','potential','favor','mastery']);
+    checkKeys(opt,['elite','level','skillLevel','potential','favor','mastery','module']);
     const base=db.operators.find(o=>o.name===name);
-    if(opt.potential!=null||opt.favor!=null||opt.mastery!=null){
-      expect(base?.profileStats&&base.profileStats.potential===opt.potential&&base.profileStats.favor===opt.favor&&base.profileStats.mastery===opt.mastery,'缺少个人练度对应的数据 '+name);
+    if(opt.potential!=null||opt.favor!=null||opt.mastery!=null||opt.module!=null){
+      expect(base?.profileStats&&base.profileStats.potential===opt.potential&&base.profileStats.favor===opt.favor&&base.profileStats.mastery===opt.mastery&&base.profileStats.module===opt.module,'缺少个人练度对应的数据 '+name);
     }
     expect(db.operators.some(o=>o.name===name),'未知干员 '+name);
     if('level' in opt)integer(opt.level,1,90,'等级');
@@ -113,17 +141,26 @@ export function roster(db,s,request){
   }
   for(const field of ['required','exclude','allow','banClasses']){
     const a=q[field];expect(Array.isArray(a)&&new Set(a).size===a.length,field+' 请使用无重复的列表');
-    for(const x of a)expect(db.operators.some(o=>field==='banClasses'?o.profession===x:o.name===x),'未知干员或职业 '+x);
+    for(const x of a)expect(field==='banClasses'?['SNIPER','CASTER','WARRIOR','TANK','MEDIC','SPECIAL','SUPPORT','PIONEER'].includes(x):db.operators.some(o=>o.name===x),'未知干员或职业 '+x);
   }
   const ops=[],excluded=[];
   for(const o of db.operators){
+    if(s.challengeRules?.excluded.includes(o.profession)||s.challengeRules?.excludeIds?.includes(o.id))continue;
     if(o.rarity>q.maxRarity||o.rarity<q.minRarity||q.banClasses.includes(o.profession)||q.exclude.includes(o.name)||q.allow.length&&!q.allow.includes(o.name))continue;
     if(style&&(style.onlyClasses.length&&!style.onlyClasses.includes(o.profession)||style.ids.includes('no_medic')&&o.profession==='MEDIC'))continue;
-    if(!Object.hasOwn(profiles,o.name)){excluded.push(o.name);continue;}
+    if(!Object.hasOwn(profiles,o.name)&&!(q.extraRoster&&Object.hasOwn(extraProfiles,o.name))){excluded.push(o.name);continue;}
     const support=core&&o.rarity!==6,opt=q.training[o.name]??{};
     if(core&&(support?o.rarity>(q.supportStars??3):q.core&&o.name!==q.core))continue;
     if(support)expect((opt.elite??1)<=1&&(opt.level??1)<=55,'单核的辅助练度至多精一55 '+o.name);
+    if(o.name==='乌尔比安'&&(!q.fieldKits||!(opt.elite??q.elite)))continue;
     const x=training(o,{...q,...(support?{elite:1,level:Math.min(55,q.level)}:{}),...opt});
+    for(const buff of s.challengeRules?.players??[]){
+      if(buff.job&&buff.job!==x.profession||buff.place!=='ALL'&&buff.place!==x.position||buff.ids?.length&&!buff.ids.includes(o.id))continue;
+      if(buff.respawn)x.respawnTime*=buff.respawn;
+      if(buff.block&&x.position==='MELEE')x.stats.block=Math.max(0,x.stats.block+buff.block);
+      if(buff.attack_speed>0)x.stats.interval/=buff.attack_speed;
+      for(const [key,field]of [['scale','cost'],['atk','atk'],['def','def'],['max_hp','hp']])if(buff[key]!=null)x.stats[field]=Math.round(x.stats[field]*buff[key]);
+    }
     if(core&&!support&&x.elite!==2)continue;
     if(style){
       if(style.ids.includes('no_rng')&&x.randomTalent&&!(x.blessingOnly&&(style.slots===1||style.limit===1)))continue;

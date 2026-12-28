@@ -34,9 +34,9 @@ function getArgs(name,words){
   }
   if(name==='player_operators')return {query:raw};
   if(name==='shortlist')return {stage:raw};
-  if(name==='challenge_targets'||name==='gallery')return {query:raw};
+  if(['guide_directory','challenge_targets','gallery'].includes(name))return {query:raw};
   if(name==='hunt_read'||name==='hunt_save')return {run:raw};
-  if(name==='stage_detail')return {stage:raw};
+  if(name==='stage_detail'||name==='plan_options')return {stage:raw};
   if(name==='entity_detail'||name==='guide_read'||name==='export_replay'||name==='revalidate')return {id:raw};
   if(['guide_list','stages','entities'].includes(name))return {query:raw};
   if(name==='diff')return {kind:raw};

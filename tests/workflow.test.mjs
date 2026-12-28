@@ -125,7 +125,8 @@ use('未知项只影响本轮推演，缺失模组、冲突条件和非法部署
   await assert.rejects(call('plan_check',{...base,allow:['蓝毒'],locked:true,exclude:['蓝毒']}));
   await assert.rejects(call('plan_check',{...base,required:['塞雷娅']}),/未拥有/);
   await assert.rejects(call('plan_check',{...base,idea:'1-7，自忍'}),/关卡/);
-  await assert.rejects(call('plan_check',{...base,preset:'idle'}),/手动/);
+  await assert.rejects(call('plan_check',{...base,preset:'idle',idea:'同排'}),/手动/);
+  assert.equal((await call('plan_check',{...base,preset:'idle',assumption:'standard'})).ready,true);
   const d=sceneForTrio(db,undefined,{noModules:true,training:{蓝毒:{level:55,skillLevel:7}}});
   assert.equal(d.pool.B.level,55);assert.equal(d.pool.B.cycle,76);assert(d.pool.B.atk<610);
   assert.throws(()=>prepareFrost(compileFrost(d,{roster:'BEP'}),classicPreset),/技能未就绪/);

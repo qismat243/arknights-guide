@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {lanOptions,openTransfer} from './share.mjs';
 import {tools,call,failure} from '../ai/tools.mjs';
+import {listBoxes} from '../crew/store.mjs';
 import {readSheet} from '../crew/portraits.mjs';
 import {createLogin} from '../crew/skland.mjs';
 import {activeId,runAs,personalFolder} from '../crew/home.mjs';
@@ -16,7 +17,7 @@ import {recordUpdate,updateState} from '../crew/control.mjs';
 import {modelAccess} from '../ai/tactics.mjs';
 
 const allowed=new Set(tools.map(x=>x.name));
-const intensive=new Set(['plan_solve','plan_check','plan_options','mobile','account','gallery','challenge_targets','rehearsal','shortlist','hunt','hunt_save','solve','simulate','solve_batch','revalidate_batch','render','revalidate','export_replay','sync','check','entity_detail','client_version','stage_enemies','compare']);
+const intensive=new Set(['catalog_detail','plan_solve','plan_check','plan_options','mobile','account','guide_directory','gallery','challenge_targets','rehearsal','shortlist','hunt','hunt_save','solve','simulate','solve_batch','revalidate_batch','render','revalidate','export_replay','sync','check','entity_detail','client_version','stage_enemies','compare']);
 function runTask(name,args,profile=activeId()){
   if(!intensive.has(name))return runAs(profile,()=>call(name,args));
   return new Promise((resolve,reject)=>{
@@ -31,7 +32,7 @@ const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Re
 const shellCSP="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:";
 const playerCSP="default-src 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:";
 const asset=new Map([['/app.js',['hub/app.js','text/javascript']],['/theme.css',['hub/theme.css','text/css']],['/logo.svg',['hub/logo.svg','image/svg+xml']]]);
-for(const name of ['flow.js','flow.css','effects.js','link.js','atlas.js','pocket.js','portal.js','practice.js','portal.css','practice.css'])asset.set('/'+name,['hub/'+name,name.endsWith('.css')?'text/css':'text/javascript']);
+for(const name of ['layout.css','directory.js','directory.css','shell.js','stage-select.js','database.js','database.css','data-detail.js','maps.js','motion.js','portrait.js','flow.js','flow.css','effects.js','link.js','atlas.js','pocket.js','portal.js','practice.js','portal.css','practice.css'])asset.set('/'+name,['hub/'+name,name.endsWith('.css')?'text/css':'text/javascript']);
 asset.set('/transfer.js',['guideplay/transfer.js','text/javascript']);
 const read=file=>readFile(new URL('../'+file,import.meta.url),'utf8');
 export function createHub({networks=lanOptions,login=createLogin(),ai=modelAccess(),refresh=false}={}){
@@ -96,6 +97,7 @@ export function createHub({networks=lanOptions,login=createLogin(),ai=modelAcces
             res.writeHead(200,{...headers,'Content-Length':content.length,'Content-Type':'image/jpeg','Content-Security-Policy':"default-src 'none'"});
             return res.end(content);
           }
+          if(body.action==='accounts')return json(200,listBoxes());
           if(body.action==='updating')return json(200,{updating});
           if(body.action==='installExamples'){
             if(updating)throw Error('正在更新资料，请稍候。');

@@ -31,7 +31,10 @@ export function appendAccount(folder,name,record){
   ensure(['guides','trials','shelf'].includes(sub),'不能写入该项');
   return use(db=>{
     const sql='INSERT INTO entries(collection,record_key,guide_id,revision,recorded,body) VALUES(?,?,?,?,?,?)';
-    try{db.prepare(sql).run(sub,name,record.id,record.revision,record.saved??record.recorded??record.at,JSON.stringify(record));}
+    // A shelf's saved property is a boolean. Its timestamp lives in at.
+    const time=({guides:record.saved,shelf:record.at,trials:record.recorded})[sub];
+    ensure(typeof time==='string'&&Number.isFinite(Date.parse(time)),'记录时间缺失');
+    try{db.prepare(sql).run(sub,name,record.id,record.revision,time,JSON.stringify(record));}
     catch(e){if(String(e.message).includes('UNIQUE'))throw Error('同一版记录已保存，请刷新列表');throw e}
     return name;
   },true);

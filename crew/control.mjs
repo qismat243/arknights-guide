@@ -8,6 +8,8 @@ import {oneStage} from '../catalog/query.mjs';
 import {ensure} from '../catalog/source.mjs';
 import {join} from 'node:path';
 import {portraitIndex} from './portraits.mjs';
+import {loadReference} from '../catalog/reference.mjs';
+import {remoteTree} from '../catalog/source.mjs';
 import {addExamples,pinnedCatalog} from '../catalog/pinned.mjs';
 
 export const policyPath=()=>join(home(),'updates.json');
@@ -40,7 +42,19 @@ export async function accountAction(action,args={}){
   }
   const db=openDB();
   try{
+    if(action==='reference'){
+      const rev=version(db,args.ref);
+      let state=await loadReference(rev);
+      if(state==='no_manifest')state=await loadReference(rev,{pins:(await remoteTree(rev)).references});
+      ensure(state!=='no_manifest','该版本暂时缺少扩展表');
+      return {state};
+    }
     if(action==='preview')return preview(db,args);
+    if(action==='rename'){
+      ensure(args.id&&activeId()===args.id,'账号已切换，请刷新');
+      const box=readBox(args.id);
+      return saveBox(db,{id:box.id,label:args.label,revision:args.revision,operators:box.operators,activate:false},{source:box.source});
+    }
     if(action==='store'){
       ensure(!(args.id&&activeId()!==args.id),'已切换档案，请先刷新。');
       return saveBox(db,args,{source:args.manual?'manual':'file'});
@@ -56,7 +70,7 @@ export async function accountAction(action,args={}){
         operatorCount:r.stats.obtainable,count:r.stats.levelFiles,stages:stageMenu(db),presets,jobNames};
     }
     if(action==='crew'){
-      const b=rosterBook(db),actor=activeId()?readBox():null;
+      const b=rosterBook(db),id=activeId(),actor=id?readBox(id):null;
       return {ref:b.rev,all:b.book,portraits:portraitIndex(actor?.id),profile:actor?boxSummary(actor):null,owned:actor?.operators??[]};
     }
     throw Error('未知的本机操作');

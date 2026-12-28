@@ -13,12 +13,12 @@ function button(label,fn,css='solid'){
 }
 function reset(stage=1){
   clearTimeout(timer);clearInterval(clock);body.replaceChildren();footer.replaceChildren();
-  document.querySelectorAll('.progress i').forEach((s,i)=>s.classList.toggle('on',i<stage));
+  document.querySelectorAll('.phase').forEach((s,i)=>{s.classList.toggle('on',i<stage);if(i===stage-1)s.setAttribute('aria-current','step');else s.removeAttribute('aria-current')});
 }
 const cancel=()=>{if(session)request('cancel').catch(()=>{});session='';};
-function startPage(msg='授权后可选择 B 服或官服角色'){
+function startPage(msg='森空岛登录'){
   reset();hint.textContent=msg;
-  body.append(el('p','请只扫描本人在这台电脑生成的登录码，确认授权对象是森空岛。'));
+  body.append(el('p','只扫描自己生成的登录码，并在手机上确认授权对象为森空岛。'));
   const start=button('生成森空岛登录码',startLogin);start.id='start';footer.append(start);
 }
 function failed(msg){cancel();startPage(msg||'登录失败，请重试')}

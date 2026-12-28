@@ -4,7 +4,7 @@ import {domain,searchSpecial,validateSpecial,runWard,runDrop} from './special.mj
 import {interpret,normalizeStyles,stylePlan} from './parse.mjs';
 import {styleNames,styleReport,styleCatalog,styleVersion,usingStyles,rulesFor,timingRules,inputRules} from './rules.js';
 import {dataH8,H8} from '../erebus/data.mjs';
-import {FROST} from '../frost/data.mjs';
+import {FROST,FROST_MODEL} from '../frost/data.mjs';
 import {sceneForTrio} from '../frost/potential.mjs';
 import {auditTrio,readTrio} from '../frost/checks.mjs';
 import {layoutH,runH} from '../erebus/core.js';
@@ -13,6 +13,8 @@ import {roster} from '../src/roster.js';
 import {fastPatriotData,PATRIOT_ID} from '../patriot/data.mjs';
 import {FIRE,fireData} from '../starfire/data.mjs';
 import {fireRun} from '../starfire/solver.mjs';
+import {openRun} from '../starfire/check-open.mjs';
+import {sceneForFire,isHunter} from '../starfire/roster.mjs';
 import {makeTeam,simulate718} from '../patriot/engine.js';
 
 export const specialModel=STYLE_MODEL;
@@ -20,7 +22,7 @@ export const engineFor=q=>q?.challenge==='drop'||q?.challenge==='phalanx';
 export function categories(db){
   return {version:styleVersion,items:styleCatalog,timingRules,objectives:{few_actions:'解手，最少操作',fast_clear:'竞速，尽早清完',low_stars:'压星，降低总星数',show:'观赏优先'},
     rules:'使用 styles 叠加。noBasicBy 和 onlySkillBy 是个人限制，同名干员的多次部署合并检查，必须出场。未建模的限制返回未知或未支持。',
-    available:{starfire:'H7-4 深海猎人三地面，双阶段和撤场失败检查。',frost:'H6-2，白金、能天使与蓝毒，同排忍宗。可选无模组手动版或带模组三步版。单独的纯数值搜索和复算。',drop:'落地即撤，纯近战、无环境伤害的常规图。二技能满级一潜，满信赖，指定模组。',phalanx:'阵法术师一技能。无A组只接入部分名单，不允许把可普攻者临时无目标当作其成员。'},
+    available:{starfire:'H7-4 支持按名单选人、开技、撤退和严格挂机。历史三人案可单独复算。',frost:'H6-2，白金、能天使与蓝毒，同排忍宗。可选无模组手动版或带模组三步版。单独的纯数值搜索和复算。',drop:'落地即撤，纯近战、无环境伤害的常规图。二技能满级一潜，满信赖，指定模组。',phalanx:'阵法术师一技能。无A组只接入部分名单，不允许把可普攻者临时无目标当作其成员。'},
     pool:styleRoster(db).pool.map(o=>({name:o.name,job:o.job,special:o.type,level:o.level,gear:o.gear,skill:o.skill})),
     examples:['H6-2，全狙击，同排忍宗，三步','0-8，孤岛忍宗，快活队，禁普攻，一秒流，最多3人','SK-1，忍宗，纯狙击，双岛','SK-2，无A组，忍宗，双岛，纯术师','H8-4，逻各斯零普攻，不凹概率']};
 }
@@ -87,11 +89,11 @@ export function inspectStyles(db,g,args){
   const allowed=['stage','styles','noModules','noBasicBy','onlySkillBy','maxSlots','minTiles','maxTiles','maxActions','maxStars','onlyClasses','onlyCells','maxTime','challenge','minOperators','maxOperators','maxRarity','minRarity','maxRedeploys','minRedeploys','noRetreat','requireMove','banClasses','noDeaths','maxLeaks','allowManualEquipped','finishBy','groundOnly','faction','bench'];
   ensure(Object.keys(q).every(k=>allowed.includes(k))&&(!q.challenge||['relay','solo','rescue'].includes(q.challenge)),'请只指定流派和要检查的个人规则');
   let report,cleared,inputs,civilians=null,firstDamage=null;
-  if(q.noModules&&g.stageId!==FROST)return {state:'unsupported',note:'该关缺少模组核对'};
-  if(g.stageId===FIRE){
-    const d=fireData(db,g.rev),z=fireRun(d,g.request,g.plan,{signal:g.request.fireSignal});
+  if(q.noModules&&g.stageId!==FROST&&g.stageId!==FIRE&&!g.request.freeSearch)return {state:'unsupported',note:'该关缺少模组核对'};
+  if(g.stageId===FIRE||g.request.freeSearch){
+    const d=sceneForFire(db,g.rev,g.request),z=g.request.freeSearch?openRun(d,g.request,g.plan):fireRun(d,g.request,g.plan,{signal:g.request.fireSignal});
     inputs=z.actions;report=styleReport(q,z.measurements);cleared=z.eligible;firstDamage=z.measurements.firstDamage;
-  }else if(g.stageId===FROST){
+  }else if(g.stageId===FROST&&g.model===FROST_MODEL){
     const d=sceneForTrio(db,g.rev,g.request),p=readTrio(d,g.plan),a=auditTrio(d,p,q);
     report=a.report;cleared=a.x.ok;inputs=a.x.actions;
     const plain=!!d.noModules&&p.every(o=>d.pool[o.code].gear==='none'&&!d.pool[o.code].mod);
@@ -130,9 +132,11 @@ export function inspectStyles(db,g,args){
   const check=(label,pass,actual)=>report.checks.push({rule:'limit',label,pass,actual});
   if(q.challenge==='rescue')check('平民无伤',civilians==null?null:civilians===0,civilians);
   if(q.bench?.length===0)check('无后备',!g.summary.reserve?.length,g.summary.reserve?.length??0);
-  if(q.faction)check('深海猎人',q.faction==='abyssal'&&(g.stageId===FIRE||g.stageId===PATRIOT_ID)?true:null);
+  if(q.faction)check('深海猎人',q.faction==='abyssal'&&(g.stageId===FIRE||g.stageId===PATRIOT_ID)?g.steps.every(t=>isHunter(t.name)):null);
+  if(q.noModules&&(g.stageId===FIRE||g.request.freeSearch))check('零模组',g.steps.every(t=>t.gear==='none'));
   if(q.groundOnly){
-    const high=g.stageId===FIRE?false:g.stageId===PATRIOT_ID?g.steps.some(t=>fastPatriotData(db,g.rev).grid[+t.cell.slice(1)-1][t.cell.charCodeAt(0)-65]==='h'):null;
+    const grid=g.stageId===FIRE?fireData(db,g.rev).grid:g.stageId===PATRIOT_ID?fastPatriotData(db,g.rev).grid:null;
+    const high=grid?g.steps.some(t=>grid[+t.cell.slice(1)-1][t.cell.charCodeAt(0)-65]==='h'):null;
     check('全地面',high==null?null:!high);
   }
   if(q.minOperators!=null||q.maxOperators!=null)check('编队人数',facts.people>=(q.minOperators??1)&&facts.people<=(q.maxOperators??12),facts.people);

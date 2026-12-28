@@ -4,6 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {join,dirname} from 'node:path';
 import {parse,sha256,gitId,ensure,commitOK,manifest,archiveReader,remoteTree,remoteHead,remoteZip,remoteFile,contentId,remoteMetadata} from './source.mjs';
 import {openDB,store,row,run,rows,transaction,getMeta,setMeta,revStats,snapshotFiles,version,fileBytes,indexRevision} from './db.mjs';
+import {loadReference} from './reference.mjs';
 import {indexRelease} from './indexer.mjs';
 
 export function measure(db,m){
@@ -134,7 +135,7 @@ export async function syncRemote({check=false,dryRun=false,ref=null,dbPath,force
     let head={commit:ref};
     if(ref)ensure(commitOK(ref),'指定版本请用完整国服提交号');
     else{
-      head=await remoteHead(lastKnown?etag:null);
+      head=await remoteHead(lastKnown?etag:null,{systemProxy:!dbPath});
       if(head.notModified){ensure(lastKnown,'没有可用的缓存版本');head.commit=lastKnown;}
       transaction(db,()=>{
         setMeta(db,'remote',head.commit);setMeta(db,'lastChecked',new Date().toISOString());
@@ -155,10 +156,10 @@ export async function syncRemote({check=false,dryRun=false,ref=null,dbPath,force
     const bulk=forceArchive||!current||diff.needed.length>100||diff.bytes>130e6;
     if(dryRun)return {state:'preview',...summary,transfer:bulk?'zip':'delta',example:[...diff.added,...diff.changed].slice(0,20)};
     const meta=metadata??await remoteMetadata(m.commit).catch(()=>({}));
-    let read,network=0,transfer=bulk?'zip':'delta',fallback;
+    let read,archive,network=0,transfer=bulk?'zip':'delta',fallback;
     if(bulk){
       progress({phase:'archive'});
-      const archive=await remoteZip(m.commit);
+      archive=await remoteZip(m.commit);
       read=r=>archive.read(r);
     }else{
       const cache=join(dbPath?dirname(dbPath):store,'.incoming');
@@ -177,12 +178,14 @@ export async function syncRemote({check=false,dryRun=false,ref=null,dbPath,force
         if(nonRecoverable(e))throw e;
         progress({phase:'fallback',reason:e.code??e.message});
         transfer='delta+zip';fallback='单文件超时或连接失败，改用同提交归档';
-        const archive=await remoteZip(m.commit);
+        archive=await remoteZip(m.commit);
         read=r=>archive.read(r);
       }
     }
     progress({phase:'install'});
-    return {...install(db,m,read,meta,current,activate),diff:summary,transfer,fallback,downloadedObjects:network,archiveRequests:transfer==='delta'?0:1};
+    const installed=install(db,m,read,meta,current,activate);
+    const reference=await loadReference(m.commit,{pins:m.references,archive,base:dbPath?dirname(dbPath):store}).catch(()=>'unavailable');
+    return {...installed,diff:summary,transfer,fallback,reference,downloadedObjects:network,archiveRequests:transfer==='delta'?0:1};
   }finally{db.close();}
 }
 export function delta(db,{from,to,kind='stage',limit=20,offset=0}={}){

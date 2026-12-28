@@ -4,21 +4,25 @@
 
 ## 按档案出攻略
 
-优先调用 `player_status`，然后 `plan_options` 与 `plan_check`。无档案时可显式使用 `source: "example"`。有档案时默认只用已录入值。未知技能和信赖的估算模式分别为 `minimum`、`standard`、`specialized`，请说明假设。模组级别不做推断。MCP 的 `plan_solve` 只有 `save:true` 才入库，CLI 的同名命令默认保存。选定后再用 `rehearsal` 或网页的动态跟打。
+优先调用 `player_status`，用 `catalog_search` 的 `kind:"stage",battle:true` 找到唯一关卡 ID。给 `plan_options` 传这个 ID，再用 `plan_check` 查候选池及缺失机制。只看不带关卡参数的内置列表会漏掉可动态建模的地图。无档案时可显式使用 `source: "example"`。有档案时默认只用已录入值。未知技能和信赖的估算模式分别为 `minimum`、`standard`、`specialized`，请说明假设。模组级别不做推断。MCP 的 `plan_solve` 只有 `save:true` 才入库，CLI 的同名命令默认保存。选定后再用 `rehearsal` 或网页的动态跟打。
 
 ```powershell
 node ai/cli.mjs player_status
 node ai/cli.mjs player_operators 白金
-node ai/cli.mjs plan_options
+node ai/cli.mjs catalog_search '{"kind":"stage","query":"H5-2","battle":true}'
+node ai/cli.mjs plan_options hard_05-02
+node ai/cli.mjs plan_solve '{"stage":"hard_05-02","source":"example","maxOperators":3,"preset":"idle","noRng":true,"save":false}'
 node ai/cli.mjs plan_check "H6-2，全狙击"
 node ai/cli.mjs plan_solve '{"stage":"H6-2","source":"example","preset":"snipers","noModules":true,"allow":["白金","能天使","蓝毒"],"locked":true}'
 ```
 
 设置页面提供 DeepSeek Harness 的官方模型适配器，使用自配 Key。也可在启动前设置 `DEEPSEEK_API_KEY` 和可选的 `ARK_DEEPSEEK_MODEL`。兼容接口使用 `ARK_MODEL_BASE_URL`、`ARK_MODEL_NAME` 和可选的 `ARK_MODEL_API_KEY`。根地址应含 API 前缀，程序会追加 `/chat/completions`。使用 Codex 时可通过 `ARK_CODEX_BIN` 指向已安装 CLI 的可执行程序。不要提交本地配置或密钥。
 
+`plan_solve` 重新计算，不读旧方案作种子。核对 `search.teams`、`screened`、`screenPass`、`cacheHit` 和 `libraryAttempts`。显示 `draft` 时须说明 `gaps`，不可称作可靠通关。若 `skillGrid` 存在，分别报告保留技能、关闭技能的检查。次数不能当胜率。详见[个人求解与数据范围](SEARCH.md)。
+
 ## 命令行
 
-观赏性优先时，先定整局核心。用 shortlist 挑已存高难方案，或用 hunt 批量搜索 H7-4、H6-2、H8-4。查看[选题和流派](批量与流派.md)。普通求解用 solve。默认不生成回放，玩家明确选定后才为支持的模型调用 export_replay。
+观赏性优先时，先定整局核心。用 shortlist 挑已存高难方案，或用 hunt 批量搜索 H7-4、H6-2、H8-4。查看[选题和流派](批量与流派.md)。个人求解用 plan_solve，旧版回归和存档复用可用 solve。默认不生成回放，玩家明确选定后才为支持的模型调用 export_replay。
 
 每次输出一份 JSON。格式为 `node ai/cli.mjs 工具名 参数`。省略工具名列出帮助，`node ai/cli.mjs help solve` 返回结构定义。可以用 UTF-8 文件 `--file` 或标准输入 `--stdin`。以下示例按 PowerShell 7 编写。
 
@@ -55,6 +59,8 @@ node ai/cli.mjs guide_read example-h62-marksmen
 
 ## H7-4 调用边界
 
+个人求解使用 `plan_solve`。它允许自由选人、禁用指定干员或强制摆完挂机，当前只支持指定的精二技能池。H7-4 和普通 7-18 的自由编队模型不做同人重部署。后面的 `hunt` 和 `solve` 段落针对老版三人专项。
+
 默认 `hunt` 从 H7-4 开始，预算 1,400，按需可设置到 24,000 套站位。用 `requests/H7-4-hunt.json` 固定 4,800 套。常规 `solve` 先重算已选三人阵，潜能写在 request.training 内。若没有通关，按原条件用 hunt 进一步搜索。非零漏怪、挂机、忍宗、老干员、指定禁用或单职业与本专项不兼容时，应返回不支持。
 
 玩家要看选中的方案再用 `export_replay` 或 `rehearsal`。前者输出单文件，后者提供详细画面，数据很大，不能拿来给批次排序。潜能数组顺序是当前攻略部署顺序。触发信号看 actions 的 cueAt 和 signal。at 含假定的反应延迟，部署前读 dp，击杀数只辅助核对。见 [H7-4](H7-4.md)。
@@ -72,7 +78,7 @@ tool_timeout_sec = 480
 
 该进程通过标准输入输出收发逐行 JSON-RPC，不经过 HTTP。不宜用会往标准输出写提示的 npm 包装器作为客户端命令。支持 [MCP 工具协议](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) 的 initialize、tools/list、tools/call，以及 [逐请求版本发现](https://modelcontextprotocol.io/specification/2026-07-28/server/discover)。工具错误返回 `isError`。未提供任意命令、通用 SQL 或任意文件读写工具。
 
-## 38 个工具
+## 41 个工具
 
 | 目的 | 调用 | 关键参数 |
 | --- | --- | --- |
@@ -81,6 +87,7 @@ tool_timeout_sec = 480
 | 查本地状态 | status、modes、client_version | ref、verifyScenes，客户端只读资源 |
 | 在线更新 | check、sync | dryRun、forceArchive。默认保留旧版 |
 | 比较版本 | diff、compare | diff 按分类汇总，compare 用 id 查具体字段。两者接受 from、to、kind |
+| 搜全库及看详情 | catalog_search、catalog_detail | kind、query、id、ref、battle、mode、job、rarity。用技能或阵营搜干员，用首领名搜关卡 |
 | 查关卡 | stages、stage_detail、stage_enemies、spawn_timeline | query、mode、group、environment、difficulty、stage、view、id 或从 1 开始的 wave |
 | 查资料 | entities、entity_detail | kind 可选 operator、skill、module、enemy、event、rogueItem、tile |
 | 求解 | solve、solve_batch、simulate | request、stage 或 group、plan、save、exportReplay |
@@ -90,6 +97,7 @@ tool_timeout_sec = 480
 | 筛已有高难攻略 | shortlist | topics、stage、job、noRng、fewMax、ref |
 | 观赏性批量计算 | hunt、hunt_read、hunt_save | profile、text 或 request、budget、finalists、workers、run、key、useLibrary、force |
 | 自限规则及复核 | styles、style_check | id、revision、text 或 styles、noBasicBy、onlySkillBy |
+| 分类目录 | guide_directory | mode、group、query、mine、saved |
 | 查存档 | guide_list、guide_read | id、revision、stage、query、tag、mine、needsReview、history |
 | 写存档 | guide_save、record_trial | title、notes、steps、context、prior 或 result、note |
 | 复算和导出 | revalidate、revalidate_batch、export_replay | id、revision、ref、original、save |

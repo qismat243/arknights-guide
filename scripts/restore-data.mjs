@@ -3,6 +3,7 @@ import {join} from 'node:path';
 import {project,openDB,getMeta,version,schema,revStats} from '../catalog/db.mjs';
 import {repo,ensure} from '../catalog/source.mjs';
 import {syncRemote,switchTo} from '../catalog/sync.mjs';
+import {loadReference} from '../catalog/reference.mjs';
 import {readPins,encodePins} from '../catalog/pinned.mjs';
 const lock=JSON.parse(readFileSync(join(project,'catalog.lock.json'),'utf8'));
 ensure(lock.repository===repo&&lock.region==='zh_CN'&&lock.schema===schema&&lock.format===1,'发布锁与数据源不匹配');
@@ -23,6 +24,7 @@ for(const [n,rev] of selected.entries()){
       if(phases[p.phase])console.log('  '+phases[p.phase]+'…');
       if(p.phase==='file'&&p.done%8===0&&p.done!==lastDone){lastDone=p.done;console.log('  补充差异数据 '+p.done+'/'+p.total)}
     }});
+  if(!state.reference)await loadReference(rev).catch(()=>console.log('  扩展资料暂不可用，可在数据库中补充。'));
   console.log('  '+(state.state==='installed'?'已导入':'本机已有'));
 }
 const b=openDB({write:true});

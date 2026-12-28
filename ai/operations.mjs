@@ -4,15 +4,15 @@ import {randomUUID} from 'node:crypto';
 import {personalFolder} from '../crew/home.mjs';
 import {project,model,status,modeNames,row,rows,version} from '../catalog/db.mjs';
 import {ensure,contentId} from '../catalog/source.mjs';
-import {oneStage,cap,findStages,findEntities,decodeCell,getStage} from '../catalog/query.mjs';
+import {oneStage,cap,mapSummary,findStages,findEntities,decodeCell,getStage} from '../catalog/query.mjs';
 import {stageRuntime} from '../catalog/runtime.mjs';
+import {compileStage,dynamicRuntime,DYNAMIC} from '../catalog/compile.mjs';
 import {canReplay,buildRecord,storeRecord,examples,getRecord,verifyRecord,listGuides,allGuides,recordViewer,personal} from '../library/archive.mjs';
 import {reuse,skipFailed} from '../library/fast.mjs';
 import {replay,stress,solve,compareSolutions} from '../solver.js';
 import {interpret as parseRequest} from '../styles/parse.mjs';
 import {usingStyles,rulesFor,styleNames} from '../styles/rules.js';
 import {engineFor,routeStyle,runSpecial,specialModel} from '../styles/api.mjs';
-import {profiles} from '../src/roster.js';
 import {viewer} from '../src/viewer.js';
 import {PATRIOT_ID,fastPatriotData} from '../patriot/data.mjs';
 import {settings718,search718} from '../patriot/search.mjs';
@@ -52,12 +52,12 @@ export function overview(db,{ref}={}){
   for(const c of counts)(diff[c.kind]??={})[c.change]=c.n;
   const guides=allGuides(),review=listGuides(db,{ref:rev,freshness:'review',limit:1}).total;
   const missing=listGuides(db,{ref:rev,freshness:'missing',limit:1}).total;
-  return {...info,latest,adapted,modeledOperators:Object.keys(profiles).length,
+  return {...info,latest,adapted,modeledOperators:findEntities(db,{ref:rev,kind:'operator',modeled:true,limit:1}).total,
     specialModels:{'H7-4':FIRE_MODEL,'H6-2':FROST_MODEL,'H8-4':H8_MODEL,drop:specialModel,phalanx:specialModel},
-    challenges:{starfire:'H7-4 深海三人，三地面，按画面信号开技',frost:'H6-2 开服三速射手同排忍宗，零模组手动支持按需回放，带模组三步可在线跟打，暂不单独导出',drop:'落地技能专项，纯数值',phalanx:'阵法术师无A组，纯数值',maneuver:'常规多人部署、撤退换位与部分手动一技能',rescue:'H8-4 平民无伤，多次开技、撤退与换位',idle:'指定挂机',solo:'单人编队',single_core:'精二六星带低星',relay:'高台自忍，允许部分手动一技能和换人',device:'7-18 双人使用关卡装置'},
+    challenges:{starfire:'H7-4 深海三人，三地面，按画面信号开技',frost:'H6-2 开服三速射手同排忍宗，零模组手动支持按需回放，带模组三步可在线跟打并通过 export_replay 导出',drop:'落地技能专项，纯数值',phalanx:'阵法术师无A组，纯数值',maneuver:'常规多人部署、撤退换位与部分手动一技能',rescue:'H8-4 平民无伤，多次开技、撤退与换位',idle:'指定挂机',solo:'单人编队',single_core:'精二六星带低星',relay:'高台自忍，允许部分手动一技能和换人',device:'7-18 双人使用关卡装置'},
     guides:{total:guides.length,playable:guides.filter(canReplay).length,review,missing},
     previous:row(db,'SELECT previous FROM changes WHERE rev=? LIMIT 1',rev)?.previous??null,diff,
-    policy:'仅按需检查国服社区数据。时间为数据源记录，不代表 B 服的实时开放状态。只模拟已适配的关卡与难度。'};
+    policy:'仅按需检查国服社区数据。时间为数据源记录，不代表 B 服的实时开放状态。adapted 为内置模型，另可按关卡数据即时建模。用 plan_check 检查缺失机制。'};
 }
 function scope(db,args,parsed){
   let req=parsed??(args.text?parseRequest(args.text):{...args.request});
@@ -65,7 +65,8 @@ function scope(db,args,parsed){
   const stage=args.stage??req.stage;
   const s=oneStage(db,{stage,ref:args.ref,group:args.group,topic:args.topic,mode:args.mode,difficulty:args.difficulty,environment:args.environment});
   if(req.stage)ensure([s.id,s.code,s.name].some(x=>x.toLowerCase()===req.stage.toLowerCase()),'文本或 request 与所选关卡不一致');
-  if(cap(s)!=='approximate'){
+  const engine=cap(s,mapSummary(db,s));
+  if(!['compile','approximate'].includes(engine)){
     const detail=getStage(db,{stage:s.id,ref:s.rev});
     return {blocked:{state:'unsupported',stageId:s.id,code:s.code,topic:s.topic,name:s.name,rev:s.rev,
       support:cap(s),note:detail.verification,flags:detail.summary?.flags,terrains:detail.summary?.terrains,
@@ -73,6 +74,23 @@ function scope(db,args,parsed){
   }
   req.stage=s.code;
   const unsupported=note=>({blocked:{state:'unsupported',stageId:s.id,code:s.code,rev:s.rev,note,solutions:[]}});
+  if(engine==='compile'||args.scene?.dynamic){
+    let stage;
+    try{stage=args.scene??compileStage(db,s);}
+    catch(err){if(err instanceof TypeError||err instanceof ReferenceError)throw err;return unsupported(err.message)}
+    if(stage.gaps.length&&!args.previewUnmodeled)return {...unsupported('未包含'+stage.gaps.slice(0,3).join('、')+'。用 plan_solve 可继续计算临时战术草稿。'),stage};
+    if(!!req.core&&req.challenge!=='single_core'||req.devices||req.maxDevices||req.bench?.length||req.fireSignal||req.faction||req.groundOnly||
+      ['rescue','frost','starfire','device','drop','phalanx'].includes(req.challenge))return unsupported('该作战无法使用选定的专用战术。');
+    if(req.noModules)delete req.noModules;
+    if(usingStyles(req)){
+      const route=routeStyle(db,s,req);
+      if(route.blocked)return route;
+      if(route.special)return unsupported('本关不支持此专用战术。');
+      req=route.q;
+    }
+    req.elite??=2;req.level??=90;
+    return {s,req,data:dynamicRuntime(db,s,req,stage),gaps:stage.gaps};
+  }
   if(s.id===FIRE){
     if(args.text&&/老干员|经典干员/.test(args.text))return unsupported('此专项用到乌尔比安，不能声称符合老干员限制。');
     const data=fireData(db,s.rev);
@@ -151,11 +169,11 @@ function packageSolution(db,s,req,sol,args,source){
   const spec=engineFor(req)?'按绑定的技能、站位与操作轴执行。仅数值推演，实际出怪或技能生效时刻可能不同。':boss?(req.devices?'部署后按装置表操作。'+req.devices.map(m=>m.at+' 秒 '+m.cell).join('、')+'。':'按步骤指定的技能和模组部署，不开手动技能，不放地雷。')+(reserves?'只编队不部署的干员为'+reserves+'。':'')+
     (complete(sol)?'':'部分模拟场景失败，先核对时序。'):req.challenge==='maneuver'?'按操作顺序执行。返场干员沿用首次练度，等冷却和费用满足后再次部署。':req.challenge==='relay'?'依次部署、开技和撤退。场上最多一人，全程不得受伤。按操作轴执行。':
     req.challenge==='single_core'?'一位精二六星核心，辅助最高 '+(req.supportStars??3)+' 星精一 55，携带一技能，不手动开启。':null;
-  const notes=args.notes??spec??(complete(sol)?'按时间依次部署，携带一技能，不点技能或装置。':'模型存在失败场景。请先核对部署窗口、漏怪和倒下记录。');
+  const notes=args.notes??(req.fieldKits&&!['relay','maneuver'].includes(req.challenge)?'按阵容页的技能和模组依次部署。无需手动开技或使用装置。':spec)??(complete(sol)?'按时间依次部署，携带一技能，不点技能或装置。':'模型存在失败场景。请先核对部署窗口、漏怪和倒下记录。');
   const title=args.title??(s.code+' · '+(usingStyles(req)&&req.styles?.length?req.styles.map(k=>styleNames[k]??k).join(' / '):challenge??(boss?sol.main.used+' 人 '+sol.plan.length+' 步':new Set(sol.plan.map(p=>p.name)).size+' 人'))+' · '+[...new Set(sol.plan.map(p=>p.name))].join(' / '));
   const rules=usingStyles(req)?rulesFor(req).ids.map(k=>styleNames[k]):[];
   const tags=[...new Set([modeNames[s.mode],challenge??'摆完挂机',...rules,complete(sol)?'模拟通过':'需复核'])];
-  const rec=buildRecord(db,s,{request:req,title,source,notes,context:args.context,tags:args.tags??tags.slice(0,24)},sol);
+  const rec=buildRecord(db,s,{request:req,title,source,notes,context:args.context,tags:args.tags??tags.slice(0,24)},args.scene?.dynamic?{...sol,model:DYNAMIC}:sol);
   const saved=args.save?storeRecord(rec,args.prior):null;
   return {title,notes,source,kind:rec.kind,robust:complete(sol),summary:rec.summary,steps:rec.steps,
     ...(args.includePlan?{plan:rec.plan,request:req,record:rec}:{}),
@@ -196,7 +214,7 @@ function runTrio(db,s,req,d,args,manual=false){
   const replay=args.exportReplay&&d.noModules&&solutions[0]?.summary.eligible?
     exportHTML(frostPage(d,{...solutions[0],rev:s.rev,model:d.model})):null;
   return {stageId:s.id,code:s.code,name:s.name,rev:s.rev,model:d.model,state,request:req,total:36,rendered:!!replay,...(replay?{replay}:{}),
-    warning:warning+(d.noModules?' 三人不带模组，蓝毒二技能手动释放。详见 summary.actions。':' 带模组三步版暂不导出回放。')+
+    warning:warning+(d.noModules?' 三人不带模组，蓝毒二技能手动释放。详见 summary.actions。':' 选定后用 export_replay 生成带模组的手机回放。')+
       (solutions.length?'':'本轮未找到满足约束的结果。'),...(manual?solutions[0]:{solutions,search})};
 }
 function runCategory(db,s,req,g,args,manual){
@@ -305,10 +323,10 @@ export function compute(db,args){
 }
 function computeInternal(db,args,fast,{s,req,data}){
   if(s.id===FIRE)return runFire(db,s,req,data,args,false);
-  if(s.id===FROST)return runTrio(db,s,req,data,args);
+  if(s.id===FROST&&!data?.stages?.[0]?.dynamic)return runTrio(db,s,req,data,args);
   if(engineFor(req))return runCategory(db,s,req,data,args,false);
   const n=args.solutions??1;
-  const stored=args.useLibrary===false?[]:skipFailed(allGuides().filter(g=>g.stageId===s.id&&g.kind==='simulation'&&
+  const stored=args.useLibrary===false||data?.stages?.[0]?.dynamic?[]:skipFailed(allGuides().filter(g=>g.stageId===s.id&&g.kind==='simulation'&&
     (g.request?.challenge??'idle')===(req.challenge??'idle')),personal('trials'),s.rev);
   if(s.id===H8)return runRescue(db,s,req,data,args,{stored,fast,n});
   if(fast&&!args.includePlan&&stored.length&&!usingStyles(req)){
@@ -318,7 +336,7 @@ function computeInternal(db,args,fast,{s,req,data}){
   if(s.id===PATRIOT_ID)return runPatriot(db,s,req,data,{...args,solutions:n,
     budget:args.budget??(fast?48:360),finalists:args.finalists??(fast?Math.max(2,n):7),fast},false);
   const relay=['maneuver','relay'].includes(req.challenge);
-  const res=solve(data,req,{budget:args.budget??(fast?relay?180:120:1000),finalists:args.finalists??(fast?Math.max(relay?6:3,n):18),solutions:n,gate:args.gate,seeds:stored.map(g=>g.plan)});
+  const res=solve(data,req,{budget:args.budget??(fast?relay?180:120:1000),finalists:args.finalists??(fast?Math.max(relay?6:3,n):18),solutions:n,useLanes:args.useLanes,gate:args.gate,seeds:stored.map(g=>g.plan)});
   const seen=new Set(),candidates=[];
   function add(x,source){
     const k=keyOf(x.plan);
@@ -346,9 +364,11 @@ function computeInternal(db,args,fast,{s,req,data}){
   const ranked=candidates.sort((a,b)=>compareSolutions(a.x,b.x,res.request));
   const viable=ranked.some(a=>complete(a.x))?ranked.filter(a=>complete(a.x)):ranked;
   const chosen=viable.slice(0,n);
-  const solutions=chosen.map(({x,source})=>packageSolution(db,s,res.request,x,args,source));
+  const compiled=data.stages[0].dynamic;
+  const solutions=chosen.map(({x,source})=>packageSolution(db,s,res.request,x,args,compiled?'关卡数据搜索 · '+DYNAMIC:source));
+  if(compiled&&args.useLanes)for(const [i,{x}] of chosen.entries())solutions[i].gridChecks=x.grid.cases.map(c=>({ok:c.ok,off:!!c.settings.skipSkills}));
   const output={state:!chosen.length?'not_found':complete(chosen[0].x)?'candidate':'fragile',stageId:s.id,topic:s.topic,...res.stage,
-    rev:s.rev,model,request:res.request,search:{...res.search,libraryAttempts:attempted,candidates:ranked.length},
+    rev:s.rev,model:compiled?DYNAMIC:model,request:res.request,search:{...res.search,libraryAttempts:attempted,candidates:ranked.length},
     availableCount:res.available.length,unmodeled:res.skipped,solutions,
     warning:chosen.length?warning:'在本次预算内未找到满足约束的解，不能据此断言无解。'};
   if(args.exportReplay&&chosen.length){

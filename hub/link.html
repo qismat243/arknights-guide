@@ -3,16 +3,66 @@
 <meta name="ark-local" content="%%TOKEN%%"><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/portal.css">
 <title>森空岛扫码 · 作战档案</title>
 <style>
-body{min-height:100vh;display:grid;place-items:center;padding:24px 14px;background:radial-gradient(ellipse at 50% 18%,#203840 0%,transparent 63%),var(--base)}
-main{width:min(100%,610px)}.label{font:700 14px var(--num);color:var(--mint);letter-spacing:2px}
-h1{font-size:clamp(24px,5vw,34px);letter-spacing:.01em;margin:8px 0 12px}p{color:#bdcbd3;font-size:16px;line-height:1.8;margin:8px 0}section{background:#121e28;border:1px solid #344d59;border-radius:10px;padding:clamp(16px,4vw,30px);margin:22px 0 18px}
-a{color:var(--mint)}button{min-height:46px}#start,.role{width:100%;margin-top:15px}.role{padding:14px 16px;display:flex;justify-content:space-between;text-align:left;gap:10px;background:#203341;border-radius:5px}.role b{white-space:normal;overflow-wrap:anywhere}
-.role:hover{background:#2a4455}.sub{font-size:14px;line-height:1.65;color:var(--sub)}.row-line{margin-top:18px;gap:12px}#status{color:var(--gold);font-size:16px;font-weight:650}.qr{display:grid;place-items:center;margin:auto}.qr svg{width:min(245px,100%);background:white;display:block}
-#list{max-height:30vh;overflow:auto;margin-top:14px;font-size:14px}.slot{padding:9px 2px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px}.role small{color:var(--mint)}.ok{font-size:52px;font-family:var(--num);color:var(--mint)}.banner{display:flex;justify-content:space-between;align-items:center}.banner a{font-size:14px}.progress{margin:15px 0;display:flex;gap:4px}.progress i{background:#304250;flex:1;height:3px}.progress i.on{background:var(--mint)}
-</style><script type="module" src="/link.js"></script></head><body><main>
-<div class="banner"><div class="label">作战档案　/　个人编队</div><a href="/#crew">跳过登录，直接选人</a></div><div class="progress"><i class="on"></i><i></i><i></i></div>
-<h1>用森空岛同步干员</h1><p>先在森空岛的「我的角色」绑定明日方舟 B 服角色。扫码后，选择角色并核对练度。</p>
-<section id="box"><div id="status" role="status">等待开始</div><div id="body"></div><div id="actions"></div></section>
-<p class="sub">非官方只读接入。开始登录后，本机通过 skland-kit 连接鹰角、森空岛及设备验证服务。登录凭证只在本次导入时暂存于内存，导入后清除。仅保存练度、档案名和本机角色标识。不会操作游戏、上传至 GitHub 或自动调用模型。</p>
-<p class="sub"><a href="https://customer-service.hypergryph.com/app/skland/question/ART176759521161909512843765" target="_blank" rel="noopener noreferrer">查看鹰角的角色绑定说明</a>　·　<a href="/#crew">改用干员表</a></p>
-</main></body></html>
+:root{--base:#121618;--mint:#7ee6d3;--line:#374144;font:16px/1.55 'Segoe UI','Microsoft YaHei UI','Microsoft YaHei',sans-serif}
+body{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;position:relative;isolation:isolate;margin:0}
+body:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#121618 7%,transparent 60%),linear-gradient(#90b3ad0a 1px,transparent 1px),linear-gradient(90deg,#90b3ad0a 1px,transparent 1px);background-size:auto,42px 42px,42px 42px;pointer-events:none}
+header,footer{padding:24px 5vw;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#b7c5c8}
+header a{display:inline-flex;align-items:center;gap:13px;font-size:16px}
+header .identity{color:#f2f5f5;font-size:22px;font-weight:700}
+a:hover{color:var(--mint)}
+main{width:min(91%,1000px);margin:auto;display:grid;grid-template-columns:45% minmax(0,1fr);background:#1d2326;border-block:1px solid #374144;box-shadow:0 14px 45px #0002}
+.intro{background:#d7dee0;color:#172127;display:flex;flex-direction:column;padding:clamp(28px,4vw,52px);position:relative;overflow:hidden}
+.intro:before{content:"";position:absolute;inset:0;background:linear-gradient(#4352540b 1px,transparent 1px),linear-gradient(90deg,#4352540b 1px,transparent 1px);background-size:24px 24px}
+.intro>*{position:relative}
+h1{font-size:clamp(31px,3.6vw,44px);font-weight:750;letter-spacing:.01em;line-height:1.24;margin:0 0 16px}
+p{font-size:16px;line-height:1.8;letter-spacing:.02em;color:#bdcbd3;margin:8px 0}
+.intro p{color:#425057;margin:0 0 26px}
+.phase{display:flex;align-items:center;padding:16px 0;gap:16px;position:relative;font-size:18px;font-weight:650;opacity:.6;border-top:1px solid #a9b5bb}
+.phase:last-child{border-bottom:1px solid #a9b5bb}
+.phase i{font:650 22px/1 var(--num);color:#324247}
+.phase.on{opacity:1}
+.phase.on i{color:#006c61}
+.phase[aria-current=step]:after{content:"";width:0;height:0;margin-left:auto;border:7px solid transparent;border-left:9px solid #047d6c}
+#box{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,52px);min-height:410px;min-width:0}
+button,#actions a,.role{min-height:47px;border-radius:2px;font-size:16px}
+#actions .solid{background:var(--mint);color:#0c302a;font-weight:700}
+#actions .solid:hover{background:#a8f5e8}
+#start,.role{width:100%;margin-top:17px}
+.role{padding:14px 16px;display:flex;justify-content:space-between;text-align:left;gap:10px;background:#29343a}
+.role b{white-space:normal;overflow-wrap:anywhere}.role:hover{background:#34424a}
+.sub,footer{font-size:14px;line-height:1.65;color:var(--sub)}
+.row-line{margin-top:18px;gap:12px}#status{font-size:21px;line-height:1.45;color:#f1f5f6;font-weight:650}
+#status:before{content:"";display:inline-block;height:19px;width:4px;transform:skew(-13deg);margin-right:12px;vertical-align:-2px;background:var(--mint)}
+.qr{display:grid;place-items:center;margin:22px auto}.qr svg{width:min(230px,100%);background:white;display:block}
+#list{max-height:30vh;overflow:auto;margin-top:14px;font-size:14px}.slot{padding:9px 2px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px}.role small{color:var(--mint)}.ok{font-size:52px;font-family:var(--num);color:var(--mint)}
+#box details{margin-top:20px}summary{cursor:pointer;color:#bfcad0;font-size:15px}details p{font-size:14px}details a{color:var(--mint)}
+.local{margin:20px 0 0;display:flex;justify-content:space-between;gap:12px;color:#c6d5d8;font-size:15px}
+footer{width:min(91%,1000px);padding:23px 0;margin:auto;flex-wrap:wrap}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+@media(max-width:780px){
+  header{padding:18px 4.5vw}.identity img{width:29px}.identity{gap:9px}header .identity{font-size:18px}
+  main{grid-template-columns:minmax(0,1fr)}.intro,#box{padding:23px}h1{font-size:29px;margin-bottom:10px}
+  .intro p{margin-bottom:16px;font-size:15px}#box{min-height:295px}#status{font-size:18px}
+  .progress{display:flex;gap:12px;justify-content:space-between}.phase{gap:5px;font-size:14px;padding:9px 0 0}.phase i{font-size:16px}.phase:last-child{border-bottom:none}.phase[aria-current=step]:after{display:none}
+  footer{gap:8px}#actions .row-line{flex-wrap:wrap}.local{margin-top:15px}
+}
+</style><script type="module" src="/link.js"></script></head>
+<body>
+<header><a class="identity" href="/#plan"><img width="35" height="35" src="/logo.svg" alt="">作战档案</a><a href="/#crew">个人档案　→</a></header>
+<main>
+<section class="intro">
+<h1>同步我的干员</h1><p>使用森空岛 App 扫码。B 服请先在「我的角色」中绑定游戏角色。</p>
+<div class="progress" aria-label="登录进度">
+<div class="phase on"><i>01</i>扫码登录</div>
+<div class="phase"><i>02</i>选择角色</div>
+<div class="phase"><i>03</i>核对练度</div></div>
+</section>
+<section id="box"><div id="status" role="status">森空岛登录</div><div id="body"></div><div id="actions"></div>
+<div class="local"><a href="/#crew">使用已有档案</a><a href="/#crew/import">导入干员表　↗</a></div>
+<details><summary>登录及隐私说明</summary>
+<p>非官方只读接入。本机通过 skland-kit 连接鹰角、森空岛和设备验证服务。凭据只在本次导入时暂存于内存，导入后清除。仅保存练度、档案名与本机角色标识。不会操作游戏、上传至 GitHub 或自动调用模型。</p>
+<a href="https://customer-service.hypergryph.com/app/skland/question/ART176759521161909512843765" target="_blank" rel="noopener noreferrer">角色绑定说明　↗</a></details>
+</section>
+</main>
+<footer><span>仅在本机保存档案</span><span>官服　/　B 服</span></footer>
+</body></html>

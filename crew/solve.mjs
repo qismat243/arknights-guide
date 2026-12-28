@@ -4,14 +4,16 @@ import {contentId,ensure} from '../catalog/source.mjs';
 import {compute} from '../ai/operations.mjs';
 import {setupRequest} from './constraints.mjs';
 import {inspectStyles} from '../styles/api.mjs';
-import {storeRecord} from '../library/archive.mjs';
+import {changeShelf,libraryState} from '../showcase/collection.mjs';
+import {buildRecord,storeRecord} from '../library/archive.mjs';
 import {scopeId,activeId} from './home.mjs';
 import {readBox} from './store.mjs';
 import {classifyTeam} from '../showcase/headline.js';
 import {topicPolicy} from '../showcase/entry.mjs';
 import {jobNames} from '../catalog/db.mjs';
 import {FIRE} from '../starfire/data.mjs';
-import {huntFire,readFire} from '../starfire/batch.mjs';
+import {findOpen} from '../starfire/find.mjs';
+import {isHunter} from '../starfire/roster.mjs';
 import {FROST} from '../frost/data.mjs';
 import {PATRIOT_ID} from '../patriot/data.mjs';
 import {H8} from '../erebus/data.mjs';
@@ -19,7 +21,7 @@ import {H8} from '../erebus/data.mjs';
 const uniq=xs=>[...new Set(xs)];
 const protect=(value,message)=>{if(!value)throw Error(message)};
 const zero=(n)=>n===0;
-const presetTitle={relay:'自忍接力',idle:'摆完挂机',single_core:'单核',solo:'单人',ninja:'忍宗',snipers:'全狙击',maneuver:'换位'};
+const presetTitle={line:'三狙同排',relay:'自忍接力',idle:'摆完挂机',single_core:'单核',solo:'单人',ninja:'忍宗',snipers:'全狙击',maneuver:'换位'};
 function verifyChoice(c,g,a){
   const q=c.constraints,steps=g.steps,more=g.summary.reserve??[];
   const people=uniq([...steps,...more].map(t=>t.name)),active=uniq(steps.map(t=>t.name)),all=people.map(n=>c.book.byName.get(n));
@@ -58,10 +60,11 @@ function materialize(c,item,a,validated,source){
   const policy=topicPolicy(g.stageId);
   const theme=classifyTeam({stage:g.stage,team:attack,bench:bench.map(n=>c.book.byName.get(n)),audit:a,
     complete:true,singleCore:g.request.challenge==='single_core',fewMax:policy.fewMax});
-  const primary=presetTitle[c.mode]??(g.stageId===FIRE?'深海夹击':g.stageId===H8?'平民救援':g.stageId===FROST?'同排忍宗':g.request.challenge==='device'?'干扰地雷':a.controls.idle?'摆完挂机':a.matched.includes('自忍')?'自忍接力':'手动战术');
-  const tags=uniq([primary,...a.matched,...theme.topics.map(t=>t.label),...(c.q.onlyClasses?.length===1?['全'+jobNames[c.q.onlyClasses[0]]]:[]),
-    ...(g.stageId===FIRE?['深海猎人','全地面']:[]),source==='personal'?'我的练度':'示例练度',item.robust?'模拟通过':'需复核']);
-  const title=g.stage+' · '+primary+' · '+people.length+' 人'+(bench.length?'（含后备 '+bench.length+'）':'')+' · '+active.join(' / ');
+  const primary=presetTitle[c.mode]??(g.request.freeSearch?(a.controls.idle?'摆完挂机':a.controls.counts.retreats?'撤退避枪':'分阶段开技'):g.stageId===H8?'平民救援':g.stageId===FROST&&!c.scene?'同排忍宗':g.request.challenge==='device'?'干扰地雷':a.controls.idle?'摆完挂机':a.matched.includes('自忍')?'自忍接力':'手动战术');
+  const level=c.stage.difficulty==='FOUR_STAR'?'突袭':c.stage.difficulty==='SIX_STAR'?'险地':c.stage.environment==='TOUGH'&&c.stage.mode!=='hard'?'磨难':c.stage.environment==='EASY'?'剧情体验':'';
+  const tags=uniq([primary,...(level?[level]:[]),...a.matched,...theme.topics.map(t=>t.label),...(c.q.onlyClasses?.length===1?['全'+jobNames[c.q.onlyClasses[0]]]:[]),
+    ...(g.request.freeSearch?[...(people.every(isHunter)?['深海猎人']:[]),...(attack.every(o=>['TANK','PIONEER','SPECIAL','WARRIOR'].includes(o.job))?['全地面']:[])]:[]),source==='personal'?'我的练度':'示例练度',item.robust?'模拟通过':'需复核']);
+  const title=g.stage+(level?' '+level:'')+' · '+primary+' · '+people.length+' 人'+(bench.length?'（含后备 '+bench.length+'）':'')+' · '+active.join(' / ');
   const request=trim(g,people);
   const h={...g,title,request,tags:tags.slice(0,24),
     notes:g.notes+' '+(source==='personal'?'按本机个人档案复算。':'使用示例练度。')+' 数值模拟，实战待验。',
@@ -89,19 +92,22 @@ export async function solveCrew(db,args){
   const started=performance.now(),c=setupRequest(db,args),s=c.stage,personal=!!c.box;
   const base={source:personal?'personal':'example',stage:s.code,stageId:s.id,ref:s.rev,
     revision:c.box?.revision,labels:c.labels,issues:c.issues,skipped:c.skips.slice(0,36),info:c.info,available:c.q.allow.length};
+  const gaps=c.scene?.gaps??[];
+  if(gaps.length)base.gaps=gaps;
   if(c.issues.length)return fail('incompatible','当前名单或练度不符合该关条件。',base);
   const deep=args.effort==='deep',seek={stage:s.id,ref:s.rev,request:c.q,save:false,includePlan:true,exportReplay:false,
-    effort:deep?'deep':'fast',solutions:1,useLibrary:true};
+    effort:deep?'deep':'fast',solutions:1,useLibrary:false,previewUnmodeled:true,useLanes:true,scene:c.scene};
   if(args.budget!=null)seek.budget=args.budget;
   let search={},answer;
   try{
-    if(deep&&s.id===FIRE){
-      const r=await huntFire(db,{stage:s.code,ref:s.rev,budget:args.budget??4800,profile:'precision',workers:5,finalists:6,samples:192},c.q);
-      if(!r.winner)return fail(r.state,r.note??'预算内未找到方案',{...base,search:r.stats});
-      const selected=readFire({run:r.run}).item;
-      const {evaluate}=await import('../ai/operations.mjs');
-      const checked=evaluate(db,{...seek,plan:selected.plan,request:selected.request});
-      answer={...checked,solutions:[checked]};search={...r.stats,elapsedMs:r.elapsedMs,run:r.run};
+    if(c.q.freeSearch){
+      const found=await findOpen(db,s,c.q,seek);
+      search=found.search;
+      if(!found.sim)return fail('not_found',found.note,{...base,search});
+      const {sim,request}=found;
+      const record=buildRecord(db,s,{request,title:s.code+' · 自由编队',source:'数值搜索',
+        notes:'在个人限制内组合部署与开技，按场上信号行动。模拟采用近似路径、攻击前摇和仇恨选择。'},sim);
+      answer={solutions:[{record,robust:sim.allPassed}]};
     }else{
       answer=compute(db,seek);search=answer.search??{};
     }
@@ -117,12 +123,35 @@ export async function solveCrew(db,args){
   catch(e){return fail('no_verified',e.message,{...base,search})}
   const estimates=c.box?c.box.operators.filter(o=>validated.people.includes(o.name)&&(o.skillLevel==null||o.trust==null||o.unconfirmed)).map(o=>o.name):[];
   const guide=materialize(c,raw,audit,validated,base.source);
+  if(gaps.length){
+    guide.tags=uniq(['战术草稿','需复核',...guide.tags.filter(t=>t!=='模拟通过')]).slice(0,24);
+    guide.title='草稿 · '+guide.title;
+    guide.notes='战术草稿，未计算'+gaps.join('、')+'。'+guide.notes;
+    guide.context.gaps=gaps;
+    delete guide.digest;guide.digest=contentId(guide);
+  }
+  if(search.screened!=null){
+    const proof={};
+    for(const key of ['method','screened','screenPass','teams','layouts','checked','stressRuns','validTeams','minHP','effort','budget'])
+      if(search[key]!=null)proof[key]=search[key];
+    guide.context.search=proof;
+    delete guide.digest;guide.digest=contentId(guide);
+  }
+  const usesEstimates=estimates.some(n=>c.borrowed.has(n));
   if(estimates.length){
     guide.tags=uniq(['练度待确认','需复核',...guide.tags.filter(t=>t!=='模拟通过')]).slice(0,24);
-    guide.context.assumption=c.policy;
-    guide.context.estimateText=estimates.some(n=>c.borrowed.has(n))?c.assumptionNote:'截图数值待核对。';
-    guide.notes+=' 练度待确认，'+estimates.join('、')+' 有未知字段。'+guide.context.estimateText;
+    if(usesEstimates)guide.context.assumption=c.policy;
+    guide.context.estimateText=usesEstimates?c.assumptionNote:'等级与潜能来自截图，请对照游戏。';
+    guide.notes+=' '+estimates.join('、')+'。'+guide.context.estimateText;
     guide.context.estimates=estimates;
+    delete guide.digest;guide.digest=contentId(guide);
+  }
+  if(guide.request.fieldKits&&c.scene&&guide.summary.grid?.[1]===96&&raw.gridChecks){
+    const groups=flag=>raw.gridChecks.filter(o=>o.off===flag);
+    const pair=a=>[a.filter(o=>o.ok).length,a.length];
+    guide.context.skillGrid={enabled:pair(groups(false)),disabled:pair(groups(true))};
+    const z=guide.context.skillGrid;
+    guide.context.checkNote='保留技能 '+z.enabled.join('/')+'，强制关闭技能 '+z.disabled.join('/')+'。关闭技能用于对照。';
     delete guide.digest;guide.digest=contentId(guide);
   }
   // Recheck after reducing training to participants only. This prevents a
@@ -137,8 +166,12 @@ export async function solveCrew(db,args){
   if(args.save===true){
     if(personal&&activeId()&&scopeId()!==activeId())throw Error('已切换档案，本次结果未保存。');
     const row=storeRecord(guide);
+    if(row.duplicate){
+      const shelf=libraryState().get(row.id+'@'+row.revision);
+      if(shelf?.hidden)changeShelf(db,{id:row.id,revision:row.revision,index:shelf.index,hidden:false});
+    }
     saved={id:row.id,revision:row.revision,duplicate:!!row.duplicate,watch:'/#watch/'+row.id+'/'+row.revision,record:'/manage#guide/'+row.id+'/'+row.revision};
   }
-  return {...base,estimates,estimateText:guide.context.estimateText,state:raw.robust&&!estimates.length?'candidate':'fragile',rendered:false,...out,search:{...search,elapsedMs:Math.round(performance.now()-started),rendered:0},
-    saved,note:'按当前战斗模型复算。通过的检查组数不代表实战胜率。'};
+  return {...base,estimates,usesEstimates,estimateText:guide.context.estimateText,checkNote:guide.context.checkNote,state:gaps.length?'draft':raw.robust&&!estimates.length?'candidate':'fragile',rendered:false,...out,search:{...search,elapsedMs:Math.round(performance.now()-started),rendered:0},
+    saved,note:gaps.length?'仅完成基础战斗试算。缺少 '+gaps.join('、')+'。':'按当前战斗模型复算。通过的检查组数不代表实战胜率。'};
 }

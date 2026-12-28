@@ -50,9 +50,11 @@ export function planUnits(ctx,ops,plan){
     const mask=new Uint8Array(s.grid.length*s.grid[0].length);
     for(const id of range)mask[id]=1;
     const raised=!!s.sky&&tileAt(s,row,col).tileKey==='tile_balloon';
-    const stats=prior?{...op.stats,cost:Math.floor(op.stats.cost*(1+.5*Math.min(2,pass-1)))}:
+    let stats=prior?{...op.stats,cost:Math.floor(op.stats.cost*(1+.5*Math.min(2,pass-1)))}:
       raised?{...op.stats,block:op.airBlock}:op.stats;
-    return {...op,stats,raised,row,col,loc,mask,idx,facing,earliest:action.earliest??0,cell:label(s,action),
+    const terrain=s.dynamic?tileAt(s,row,col):null;
+    if(terrain&&(terrain.defAdd||terrain.defScale!==1))stats={...stats,def:Math.round((stats.def+terrain.defAdd)*terrain.defScale)};
+    return {...op,...(terrain?{tileHeal:terrain.heal,conceal:terrain.conceal,ore:terrain.ore}:{}),stats,raised,row,col,loc,mask,idx,facing,earliest:action.earliest??0,cell:label(s,action),
       ...(timed?{skillAt:action.skillAt,retreatAt:action.retreatAt}:{}),
       ...(prior?{pass,previous:prior.index,baseCost:op.stats.cost}:{}),
       lucid:!!s.dream&&tileAt(s,row,col).tileKey.startsWith('tile_act56side_dream_'),
@@ -102,6 +104,7 @@ export function naturalSchedule(s,units){
 export function simulate(ctx,ops,plan,variant={}){
   const units=planUnits(ctx,ops,plan);
   const {s,events}=ctx;
+  const waves=ctx.waves;let currentWave=0,waveStart=0,endWave=null;
   const {
     hz=30,raw=false,delay=0,lateIndex=-1,skipSkills=false, enemyHp=1,enemySpeed=1,enemyAtk=1,
     output=1,slow=1,windup=.38,exitPad=.35,trace=false,rangeLoss=0,swap=false,
@@ -128,47 +131,231 @@ export function simulate(ctx,ops,plan,variant={}){
     u.sp=(u.skill?.initial??0)+(timed?u.initialBoost:0);u.ready=0;u.lock=null;u.asleepUntil=0;u.extraSP=0;u.sleeps=0;
     u.interval=Math.round(stats.interval*slow*30)/30;
   }
+  // Supplemental S1 kits and deterministic portions of passives. No
+  // proc damage, dodge, or random blessing is credited to a solution.
+  const extended=units.some(u=>u.ability);
+  const auraUnits=units.filter(u=>u.fieldKits&&['夜莺','闪灵'].includes(u.name));
+  const isAbyssal=u=>['幽灵鲨','斯卡蒂','安哲拉','乌尔比安'].includes(u.name);
+  const vitality=(u,max)=>{
+    const factor=max/u.stats.hp;
+    u.hp*=factor;u.stats={...u.stats,hp:max};
+  };
+  const first=n=>units.find(u=>u.name===n);
+  const skadi=extended?first('斯卡蒂')?.ability?.atk??0:0;
+  const andreana=extended?first('安哲拉')?.ability?.attack_speed??0:0;
+  const bagpipe=extended?first('风笛')?.second?.sp??0:0;
+  const draco=extended?units.filter(u=>u.kind==='line'):[];
+  const skyfire=extended?units.filter(u=>u.name==='天火'):[];
+  const estelles=extended?units.filter(u=>u.name==='艾丝黛尔'):[];
+  const support=extended?units.filter(u=>u.name==='纯烬艾雅法拉'):[];
+  for(const u of units)if(extended){
+    if(isAbyssal(u)){
+      u.stats={...u.stats,atk:Math.floor(u.stats.atk*(1+skadi))};u.interval=Math.round(30*u.interval*100/(100+andreana))/30;
+    }
+    if(u.kind==='crusher'){u.initialHP=u.stats.hp;u.initialATK=u.stats.atk;u.stacks=0}
+    if(u.profession==='PIONEER'&&u.skill)u.sp=Math.min(u.skill.sp,u.sp+bagpipe);
+  }
+  // Track the permanent aura separately from stack and skill HP bonuses.
+  // Store the pre-aura maximum so a redeploy never compounds it.
+  let auraDirty=true;
+  function setBaseHealth(u,base){
+    u.battleHealth=base;
+    vitality(u,Math.floor(base*(1+(u.auraHP??0))));
+  }
+  function updateAuras(){
+    if(!auraDirty||!support.length)return;
+    for(const u of units)if(u.active){
+      const gain=support.reduce((m,v)=>v.active&&v.mask[u.loc]?Math.max(m,v.second.max_hp??0):m,0);
+      if((u.auraHP??0)!==gain){
+        u.auraHP=gain;setBaseHealth(u,u.battleHealth??u.stats.hp);
+      }
+    }
+    auraDirty=false;
+  }
+  const healBonus=(u,n)=>{
+    if(u.kind==='crusher')return n*(u.trait?.heal_scale??1);
+    if(u.name!=='百炼嘉维尔'||!u.second.hp_ratio)return n;
+    return n*(u.hp/u.stats.hp<u.second.hp_ratio?u.second.heal_scale_2:u.second.heal_scale_1);
+  };
+  const resolveGuard=u=>Math.min(1,Math.max(0,(1-u.hp/u.stats.hp)/(1-(u.second.min_hp_ratio??.3))));
+  function attackValue(u){
+    let base=u.stats.atk;
+    if(u.ability){
+      const a=u.ability;
+      if(u.kind==='saw'&&t-u.start>=u.second['huang_t_2[e_002_atk].interval']){
+        base*=1+u.second['huang_t_2[e_002_atk].atk']/(1+(u.casts?u.skill.params.atk:0));
+      }
+      if(u.kind==='retaliate')base*=1+(u.second.min_atk??0)*resolveGuard(u)/(1+(u.casts?u.skill.params.atk:0));
+      if(u.name==='塞雷娅')base*=1+(a.atk??0)*(u.stacks??0);
+      if(u.name==='百炼嘉维尔')base*=1+(a.atk??0)+(a.atk_add??0)*u.blocked;
+      if(u.name==='布洛卡'&&u.blocked>=(a.cnt??Infinity))base*=1+a.atk;
+      if(u.name==='止颂'&&u.pain>t)base*=1+(u.second.atk??0);
+      if(u.name==='铎铃'&&u.hp>u.stats.hp*.5)base*=1+(a.atk??0);
+      if(u.name==='莱恩哈特')base*=1+(a.atk??0)*Math.min(a.max_valid_stack_cnt??0,live.filter(x=>u.mask[x.loc]&&!x.gone&&!x.inTransit).length);
+    }
+    return base;
+  }
+  function supplement(u){
+    const talent=u.ability,skill=u.skill;
+    if(u.name==='塞雷娅')u.stacks=Math.min(talent.max_stack_cnt??0,Math.floor((t-u.start)/(talent.interval??20)));
+    if(u.kind==='retaliate'&&u.hp<=0&&t+eps>=u.recoverAt){
+      u.hp=Math.min(u.stats.hp,u.hp+dt*u.stats.hp*talent['hsgma2_t_1[heal].hp_recovery_per_sec_by_max_hp_ratio']);
+    }
+    if(u.permanent&&!u.casts&&!skipSkills&&(skill.recovery==='INCREASE_WHEN_TAKEN_DAMAGE'?u.sp:u.sp+t-u.start)+eps>=skill.sp){
+      u.casts++;u.buffUntil=Infinity;
+      if(skill.range){
+        const cells=rangeCells(s,ctx.ranges[skill.range],u.row,u.col,u.facing);
+        u.mask=new Uint8Array(s.grid.length*s.grid[0].length);for(const k of cells)u.mask[k]=1;
+      }
+      if(u.kind==='crusher'){
+        u.stats={...u.stats,block:u.stats.block+skill.params.block_cnt};
+        setBaseHealth(u,Math.floor((u.initialHP+u.stacks*(u.second.max_hp??0))*(1+skill.params.max_hp)));
+      }
+      if(u.name==='纯烬艾雅法拉')u.healCount++;
+      note(t,'技能自动开启',u.name+' '+u.skill.name);
+    }
+    if(u.kind==='execute'&&u.buffUntil>t){
+      const threshold=attackValue(u)*(1+skill.params.atk)*output*skill.params['attack@kill_atk_scale'];
+      for(const e of live)if(!e.gone&&!e.inTransit&&(!e.hidden||e.blocker)&&u.mask[e.loc]&&e.hp<threshold){
+        // The secondary random hit is never counted.
+        u.skillDamage+=e.hp;u.dmg+=e.hp;
+        if(capture)hits.push([t,u.col,u.row,e.col,e.row,'skill',u.idx]);
+        kill(e,u);
+      }
+    }
+    if(u.name==='幽灵鲨'&&u.hp<u.stats.hp&&talent.hp_recovery_per_sec_by_max_hp_ratio){
+      u.hp=Math.min(u.stats.hp,u.hp+u.stats.hp*talent.hp_recovery_per_sec_by_max_hp_ratio*dt);heals++;
+    }
+    if(u.name==='青枳'&&!u.raisedHp&&t-u.start>=(talent.interval??Infinity)){
+      u.raisedHp=true;u.stats={...u.stats,hp:Math.floor(u.stats.hp*(1+talent.max_hp))};u.hp*=1+talent.max_hp;
+    }
+  }
   function incDP(n){dp=Math.min(cfg.maxCost,dp+n);}
   function unbind(e){
     if(e.blocker){e.blocker.blocked--;e.blocker=null;}
   }
   function kill(e,u){
     e.gone=true;unbind(e);kills++;if(u)u.kills++;else externalKills++;
+    if(u?.kind==='crusher'&&u.stacks<u.second.max_stack_cnt){
+      const b=u.second;u.stacks++;
+      u.stats={...u.stats,atk:u.initialATK+u.stacks*b.atk};
+      setBaseHealth(u,Math.floor((u.initialHP+u.stacks*b.max_hp)*(u.casts?1+u.skill.params.max_hp:1)));
+      for(const a of units)if(isAbyssal(a)&&a!==u){
+        a.stats={...a.stats,atk:a.stats.atk+b['ulpia_t_1[abyssal].atk']};
+        setBaseHealth(a,(a.battleHealth??a.stats.hp)+b['ulpia_t_1[abyssal].max_hp']);
+      }
+    }
+    if(u?.name==='史尔特尔'&&u.lock?.skill)u.sp=u.skill.sp;
+    for(const v of estelles)if(v.active&&v.hp<v.stats.hp&&v.ability.hp_ratio&&Math.abs(v.row-e.row)<=1.5&&Math.abs(v.col-e.col)<=1.5){
+      v.hp=Math.min(v.stats.hp,v.hp+v.stats.hp*v.ability.hp_ratio);heals++;
+    }
     if(e.doze||e.refund)after.push({e,u,at:t+deathDelay});
     if(!noBonusDP&&u?.kind==='charger')incDP(1);
     if(trace)resultEnemies.push({n:e.idx,name:e.name,spawn:round(e.spawn),at:round(t),outcome:'kill',by:u?.name??'自然损耗',remaining:round(e.left)});
   }
   function strike(e,u,scale,times=1){
-    if(e.gone)return;
-    const hit=u.stats.atk*output*scale*(e.flying?u.airScale:1);
-    const armor=(e.def+(e.blocker?e.blockArmor:0))*(t<e.armorUntil?e.armorScale:1);
-    const damage=(u.stats.arts?arts(hit,e.magicResistance):physical(hit,armor))*times;
+    if(e.gone||e.inTransit)return;
+    if(u.kind==='saw'&&e.blocker&&u.trait?.atk_scale)scale*=u.trait.atk_scale;
+    const hit=attackValue(u)*output*scale*(e.flying?u.airScale:1)*(u.ore&&t<u.oreUntil?1+u.ore.atk:1);
+    let aura=0;
+    if(hasDefenseDrone)for(const enemy of live){
+      if(enemy===e||!enemy.armorBuff||enemy.inTransit||enemy.gone)continue;
+      if(sq(e.row-enemy.row,e.col-enemy.col)<=enemy.auraRadius**2)aura=Math.max(aura,enemy.armorBuff);
+    }
+    let armor=(e.def+aura+(e.blocker?e.blockArmor:0))*(t<e.armorUntil?e.armorScale:1);
+    if(u.name==='耀骑士临光')armor*=1-(u.second.def_penetrate??0);
+    if(u.name==='提丰'){
+      const x=u.ability;
+      u.chain=t-u.previousHit<=(x.duration??0)?Math.min(x.max_stack_cnt??0,(u.chain??0)+1):0;
+      u.previousHit=t;armor*=1-u.chain*(x.def_penetrate??0);
+    }
+    if(u.sluggish)e.slowUntil=t+u.sluggish;
+    if(u.kind==='execute'&&u.second.duration){e.marked=t+u.second.duration;e.resistDelta=u.second.magic_resistance;e.flatMagic=u.second.atk_addition}
+    let res=e.magicResistance+(t<e.marked?e.resistDelta:0);
+    const f=draco.find(v=>v.active&&v.mask[e.loc]);if(f)res*=1+(f.ability.magic_resistance??0);
+    if(u.name==='史尔特尔')res=Math.max(0,res-(u.ability.magic_resist_penetrate_fixed??0));
+    const magicBoost=e.blocker&&skyfire.find(k=>k.active)?.ability.damage_scale||1;
+    const aimed=u.name==='守林人'&&e.radius>0?hit*(u.ability.atk_scale??1):hit;
+    const damage=(u.stats.arts||u.kind==='retaliate'&&u.casts?arts(aimed+(t<e.marked?e.flatMagic:0),res)*magicBoost:physical(aimed,armor))*times;
     if(styleRequest){
       if(u.lock?.skill||u.buffUntil>t)u.skillDamage+=Math.min(e.hp,damage);
       else u.normalDamage+=Math.min(e.hp,damage);
     }
     u.dmg+=Math.min(e.hp,damage);
     e.hp-=damage;
+    if(e.rage&&e.hp<=e.maxHp*enemyHp*e.atHp)e.enraged=true;
     if(e.hp<=eps)kill(e,u);
   }
   function heal(u,v,scale){
-    const value=Math.min(v.stats.hp-v.hp,u.stats.atk*output*scale);
+    if(v.kind==='retaliate'&&v.hp<=0)return;
+    const amount=attackValue(u)*output*scale*(u.permanent&&u.casts?1+u.skill.params.atk:1);
+    const value=Math.min(v.stats.hp-v.hp,healBonus(v,amount));
+    if(u.name==='纯烬艾雅法拉'&&u.ability.heal_scale){
+      const a=u.ability;
+      (v.warmth??=[]).push({hp:healBonus(v,amount*a.heal_scale),next:t+1,until:t+a.duration});
+      if(v.warmth.length>a.max_stack_cnt)v.warmth.shift();
+    }
     if(value>eps)heals++;
     v.hp+=value;u.heal+=value;
   }
-  function hurt(u,e){
-    const loss=e.arts?arts(e.atk*enemyAtk,u.res):physical(e.atk*enemyAtk,u.stats.def);
+  function hurt(u,e,grenade=false){
+    const attack=e.atk*enemyAtk*(e.enraged?1+e.rage:1)*(grenade ? .26:1);
+    let defense=Math.max(0,u.stats.def+(u.erosion??0))*(t<u.exposedUntil ? .5:1);
+    if(u.name==='百炼嘉维尔')defense*=1+(u.ability.def??0)+(u.ability.def_add??0)*u.blocked;
+    if(u.name==='布洛卡'&&u.blocked>=(u.ability.cnt??Infinity))defense*=1+u.ability.def;
+    if(u.name==='止颂'&&!e.trueDamage){
+      u.pain=t+(u.second.add_atk_duration??0);
+    }
+    let res=u.res;
+    if(u.kind==='saw'&&u.casts)defense*=1+u.skill.params.def;
+    if(u.name==='塞雷娅'&&u.ability)defense*=1+(u.stacks??0)*(u.ability.def??0);
+    if(u.kind==='retaliate'){
+      res+=resolveGuard(u)*(u.second.min_magic_resistance??0);
+      if(u.casts)defense*=1+u.skill.params.def;
+      u.recoverAt=t+(u.ability['hsgma2_t_1[heal].interval']??5);
+    }
+    for(const a of auraUnits)if(a.active&&a.mask[u.loc]){
+      defense+=a.ability.def??0;res+=a.ability.magic_resistance??0;
+    }
+    const loss=e.trueDamage?e.atk:(e.arts?arts(attack,Math.min(100,res)):physical(attack,defense))*(u.name==='止颂'&&u.blocked&&e.blocker!==u?1-(u.ability.damage_resistance??0):1);
+    if(grenade)u.exposedUntil=t+5;
+    if(e.pierce)u.erosion=(u.erosion??0)+e.pierce;
+    if(e.stun&&e.shots%e.stunEvery===0){
+      u.asleepUntil=Math.max(u.asleepUntil,t+e.stun);u.lock=null;
+      for(const foe of live)if(foe.blocker===u)unbind(foe);
+      note(t,'晕眩',u.name+' · '+e.stun+' 秒');
+    }
     if(loss>0)damageEvents++;
-    u.hp=Math.max(0,u.hp-loss);
-    u.low=Math.min(u.low,u.hp);lowest=Math.min(lowest,u.hp/u.stats.hp);
-    if(u.hp<=eps){
-      u.dead=true;u.active=false;u.leftAt=t;activeCount--;down.push(u.name);note(t,'倒下',u.name);
+    u.hp-=loss;
+    if(u.name==='煌'&&u.ability){
+      const a=u.ability;
+      if(u.lifeEnd==null&&u.hp<=a.hp_ratio*u.stats.hp){
+        u.hp=Math.min(u.stats.hp,Math.max(1,u.hp)+a['huang_t_1[heal].hp_ratio']*u.stats.hp);
+        u.lifeEnd=t+a['huang_t_1[lock].duration'];heals++;note(t,'紧急除颤',u.name);
+      }
+      if(t<u.lifeEnd)u.hp=Math.max(u.hp,a['huang_t_1[lock].min_hp_ratio']*u.stats.hp);
+    }
+    const floor=u.kind==='retaliate'?-u.stats.hp*(u.ability.max_minus_hp_ratio??0):0;
+    u.hp=Math.max(floor,u.hp);
+    u.low=Math.min(u.low,u.hp);lowest=Math.min(lowest,Math.max(0,u.hp/u.stats.hp));
+    if(u.kind==='crusher'&&u.hp>eps&&loss>0&&u.ability.value1){
+      const a=u.ability,amount=(u.hp<a.hp_ratio*u.stats.hp?a.value2:a.value1)*(u.casts?u.skill.params.talent_scale:1);
+      u.hp=Math.min(u.stats.hp,u.hp+healBonus(u,amount));heals++;
+    }
+    if(u.kind==='retaliate'&&!e.trueDamage&&e.idx!=null&&!e.gone&&u.hp>floor+eps){
+      if(u.casts){
+        if(capture)hits.push([t,u.col,u.row,e.col,e.row,'skill',u.idx]);
+        strike(e,u,(1+u.skill.params.atk)*u.skill.params.atk_scale);
+      }else u.sp++;
+    }
+    if(u.hp<=floor+eps){
+      auraDirty=true;u.dead=true;u.active=false;u.leftAt=t;activeCount--;down.push(u.name);note(t,'倒下',u.name);
       for(const foe of live)if(foe.blocker===u)unbind(foe);
     }
   }
   function hitOrHeal(u,lock){
     const target=lock.target,skill=lock.skill;
-    if(target.gone||target.dead)return;
+    if(target.gone||target.dead||target.inTransit)return;
     if(capture)hits.push([t,u.col,u.row,target.col,target.row,lock.heal?'heal':skill||u.buffUntil>t?'skill':'normal',u.idx]);
     if(lock.heal){
       heal(u,target,skill?u.skill.params.heal_scale:1);
@@ -183,7 +370,9 @@ export function simulate(ctx,ops,plan,variant={}){
     let mul=skill?u.skill.params.atk_scale:1;
     if(u.buffUntil>t)mul*=1+(u.skill.params.atk??0);
     if((k==='lord'||k==='lordStrike')&&target.blocker!==u)mul*=.8;
-    if(k==='splash'||k==='splashStrike'){
+    if(k==='line'){
+      for(const e of live)if(!e.gone&&u.mask[e.loc])strike(e,u,mul);
+    }else if(k==='splash'||k==='splashStrike'){
       for(const e of live)if(!e.gone&&sq(e.row-target.row,e.col-target.col)<=1.05*1.05)strike(e,u,mul);
     }else{
       strike(target,u,mul,skill?u.skill.params.times??1:1);
@@ -194,26 +383,26 @@ export function simulate(ctx,ops,plan,variant={}){
     let v=null,pri=-Infinity;
     if(u.kind==='medic'||(u.kind==='food'&&!skipSkills&&u.sp+eps>=u.skill.sp)){
       for(const a of units){
-        if(!a.active||a.hp>=a.stats.hp)continue;
+        if(!a.active||a.hp>=a.stats.hp||a.kind==='retaliate'&&a.hp<=0)continue;
         if(u.kind==='food'&&u.name!=='古米'&&a.hp>=a.stats.hp/2)continue;
         if(!(u.kind==='food'?u.healRange.has(a.loc):u.mask[a.loc]))continue;
         if(!v||a.hp/a.stats.hp<v.hp/v.stats.hp)v=a;
       }
       if(v){
-        const healOthers=u.healCount>1?units.filter(a=>a!==v&&a.active&&a.hp<a.stats.hp&&u.mask[a.loc])
+        const healOthers=u.healCount>1?units.filter(a=>a!==v&&a.active&&a.hp>0&&a.hp<a.stats.hp&&u.mask[a.loc])
           .sort((a,b)=>a.hp/a.stats.hp-b.hp/b.stats.hp).slice(0,u.healCount-1):null;
         return {target:v,heal:true,skill:u.kind==='food',healOthers};
       }
       if(u.kind==='medic')return null;
     }
-    const others=['multi','multiStrike','dualStrike'].includes(u.kind)?[]:null;
+    const others=['multi','multiStrike','dualStrike','saw','crusher'].includes(u.kind)?[]:null;
     for(const e of live){
-      if(e.gone||e.flying&&!u.antiAir&&e.blocker!==u)continue;
+      if(e.gone||e.inTransit||e.hidden&&!e.blocker||e.flying&&!u.antiAir&&e.blocker!==u)continue;
       const blocked=e.blocker===u;
       if(!blocked && !(u.mask[e.loc] || (aimBlocked&&e.blocker&&u.mask[e.blocker.loc])))continue;
       if(!blocked&&rangeLoss>0&&Math.abs(e.fraction-.5)<rangeLoss&&u.mask[e.a]!==u.mask[e.b])continue;
       // Prefer own blocked enemies, then the operator's trait, then shortest path to exit.
-      const val=(blocked?100000:0)+(u.flyingFirst&&e.flying?50000:0)+(u.armored?e.def*10:0)+(u.prefersRanged&&e.radius>0?2000:0)-e.left+(swap?e.idx:-e.idx)*.00001;
+      const val=(blocked?100000:0)+(e.taunt??0)*10000+(u.longest?-e.def*10:0)+(u.name==='提丰'?(e.mass??0)*1000:0)+(u.flyingFirst&&e.flying?50000:0)+(u.armored?e.def*10:0)+(u.prefersRanged&&e.radius>0?2000:0)-e.left+(swap?e.idx:-e.idx)*.00001;
       if(others)others.push({e,val});
       if(val>pri){v=e;pri=val;}
     }
@@ -251,6 +440,15 @@ export function simulate(ctx,ops,plan,variant={}){
   }
   function updateUnit(u){
     if(!u.active)return;
+    if(extended&&support.length&&u.warmth&&u.hp>0){
+      for(const a of u.warmth)if(t+eps>=a.next&&t<=a.until+eps){a.next+=1;u.hp=Math.min(u.stats.hp,u.hp+a.hp);heals++}
+    }
+    if(u.ability)supplement(u);
+    if(u.ore&&t+eps>=u.oreNext&&t<=u.oreUntil+eps){
+      u.oreNext+=1;hurt(u,{atk:u.ore.damage,trueDamage:true});
+      if(!u.active)return;
+    }
+    if(u.tileHeal&&u.hp<u.stats.hp){u.hp=Math.min(u.stats.hp,u.hp+dt*u.tileHeal*u.stats.hp);heals++}
     if(u.lucid&&u.nextDream<=t+eps){
       dreamBonus(u,s.dream.bonus);u.nextDream+=s.dream.period;
     }
@@ -280,10 +478,17 @@ export function simulate(ctx,ops,plan,variant={}){
     if(!lock.heal)u.basics++;
     if(lock.skill){u.sp-=u.skill.sp;u.casts++;}
     u.ready=t+(u.buffUntil>t?Math.round(u.stats.interval*slow*30/(1+(u.skill.params.attack_speed??0)/100))/30:u.interval);
+    if(u.kind==='saw'&&t-u.start>=u.second['huang_t_2[e_002_atk_speed].interval']){
+      u.ready=t+Math.round(u.interval*30/(1+u.second['huang_t_2[e_002_atk_speed].attack_speed']/100))/30;
+    }
+    if(u.name==='星极'&&u.ability.interval)u.ready=t+(u.ready-t)/(1+Math.min(u.ability.max_stack_cnt,Math.floor((t-u.start)/u.ability.interval))*u.ability.attack_speed/100);
+    if(u.name==='铸铁'&&u.kills>=(u.ability.times??Infinity))u.ready=t+(u.ready-t)/(1+u.ability.attack_speed/100);
+    if(u.ore&&t<u.oreUntil)u.ready=t+(u.ready-t)/(1+u.ore.attack_speed/100);
+    if(hasFrostDrone&&live.some(e=>e.speedDown&&!e.gone&&!e.inTransit&&sq(u.col-e.col,u.row-e.row)<=e.auraRadius**2))u.ready=t+2*(u.ready-t);
     u.lock={...lock,due:t+Math.min(u.interval*.88,windup+(u.position==='RANGED' ? .13 : 0))};
   }
   function tryBlock(e,a,b){
-    if(e.flying&&(!s.sky||noAirBlock))return;
+    if(e.ghost||e.flying&&(!s.sky||noAirBlock))return;
     for(const u of units){
       if(!u.active||u.asleepUntil>t+eps||u.stats.block<=u.blocked)continue;
       if(e.flying){
@@ -297,8 +502,20 @@ export function simulate(ctx,ops,plan,variant={}){
       return;
     }
   }
+  const hasDefenseDrone=!!s.dynamic&&events.some(a=>a.enemy.armorBuff);
+  const hasFrostDrone=!!s.dynamic&&events.some(a=>a.enemy.speedDown);
   function move(e){
     const path=e.path;
+    if(e.drain&&t+eps>=e.drainAt){
+      e.drainAt+=1;e.hp-=e.drain;
+      if(e.hp<=eps){kill(e,null);return}
+    }
+    if(e.inTransit){
+      if(t+eps<e.arrive)return;
+      e.inTransit=false;e.node++;e.frac=0;e.waitEnd=null;
+      const point=path[e.node];e.row=point.y??point.row;e.col=point.x??point.col;e.loc=point.id;
+    }
+    if(e.regen)e.hp=Math.min(e.maxHp*enemyHp,e.hp+dt*e.regen);
     if(e.soda){
       while(e.nextDamage<=t+eps){
         if(!noDecay)e.hp-=12;
@@ -312,17 +529,26 @@ export function simulate(ctx,ops,plan,variant={}){
     }
     if(!e.blocker){
       const wait=e.waits[e.node]??0;
-      if(wait>0&&e.waitDone!==e.node){
-        if(e.waitEnd==null)e.waitEnd=t+wait;
+      const deadline=e.deadlines?.[e.node];
+      const absolute=e.waveWaits?.[e.node];
+      if((wait>0||deadline!=null||absolute!=null)&&e.waitDone!==e.node){
+        if(e.waitEnd==null)e.waitEnd=Math.max(t+wait,deadline==null?0:e.fragmentStart+deadline,absolute==null?0:e.waveStart+absolute);
         if(t+eps>=e.waitEnd){e.waitDone=e.node;e.waitEnd=null;}
       }
+      const portal=e.portals?.[e.node];
+      if(portal&&e.waitEnd==null){
+        e.inTransit=true;e.firing=null;
+        e.arrive=Math.max(t+portal.delay,e.fragmentStart+(portal.fragment??0),e.waveStart+(portal.wave??0));
+        return;
+      }
       if(e.waitEnd==null&&t>e.spawn+eps&&!(e.firing&&t<e.firing.due)){
-        const travel=dt*e.speed*(e.soda?1+.3*e.stacks*sodaRamp:1);
+        const travel=dt*e.speed*(t<e.slowUntil ? .2:1)*(e.soda?1+.3*e.stacks*sodaRamp:1);
         e.frac+=travel/(path[e.node].distance??1);
         while(e.frac>=1&&e.node<path.length-1){
           const extra=(e.frac-1)*(path[e.node].distance??1);
           e.node++;e.frac=extra/(path[e.node].distance??1);
-          if(e.waits[e.node])break;
+          if(e.portals?.[e.node]){e.frac=0;break}
+          if(e.waits[e.node]||e.deadlines?.[e.node]!=null||e.waveWaits?.[e.node]!=null)break;
         }
       }
       e.left=path[e.node]?.distance?path[e.node].remaining-e.frac*path[e.node].distance:path.length-1-e.node-e.frac;
@@ -341,42 +567,68 @@ export function simulate(ctx,ops,plan,variant={}){
       e.loc=a.distance?cellId(s,Math.round(e.row),Math.round(e.col)):e.frac<.5?a.id:b.id;
       tryBlock(e,a,b);
     }
+    if(s.ore&&!e.flying&&!e.inTransit){
+      const ore=s.tiles[s.grid[s.grid.length-1-Math.round(e.row)]?.[Math.round(e.col)]]?.ore;
+      if(ore&&!e.ore){
+        e.ore=ore;e.oreUntil=t+ore.duration;e.oreNext=t+1;
+        e.noOreAtk=e.atk;e.noOreInterval=e.interval;
+        e.atk*=1+ore.atk;e.interval/=1+ore.attack_speed/100;
+      }
+      if(e.ore&&t+eps>=e.oreNext&&t<=e.oreUntil+eps){
+        e.hp-=e.ore.damage;e.oreNext+=1;
+        if(e.hp<=0){kill(e,null);return}
+      }
+      if(e.ore&&t>=e.oreUntil){e.atk=e.noOreAtk;e.interval=e.noOreInterval;e.ore=null}
+    }
+    if(e.noAttack||e.inTransit)return;
     if(e.bomb&&e.nextBlast<=t+eps){
       if(!e.blocker)blasts.push({at:t+bombDelay,row:e.row,col:e.col,atk:e.atk*2});
       e.nextBlast+=2.5;
     }
     if(e.firing&&t+eps>=e.firing.due){
-      const v=e.firing.target;
+      const v=e.firing.target,secondary=e.firing.secondary,grenade=e.firing.grenade;
+      e.shots=(e.shots??0)+1;
+      if(secondary?.active){
+        if(capture)hits.push([t,e.col,e.row,secondary.col,secondary.row,'enemy',secondary.idx]);
+        hurt(secondary,e);
+      }
       if(v.active){
         if(capture)hits.push([t,e.col,e.row,v.col,v.row,'enemy',v.idx]);
-        hurt(v,e);
-        if(e.cross)for(const other of units)if(other.active&&sq(other.col-v.col,other.row-v.row)===1){
-          hurt(other,e);
+        hurt(v,e,grenade);
+        if(e.cross||grenade||e.splash)for(const other of units)if(other!==v&&other.active&&sq(other.col-v.col,other.row-v.row)<=(e.cross?1:2)){
+          hurt(other,e,grenade);
           if(capture)hits.push([t,v.col,v.row,other.col,other.row,'enemy',other.idx]);
         }
       }
       e.firing=null;
     }
-    if(e.ready>t+eps||e.firing)return;
+    if(e.gone||e.ready>t+eps||e.firing)return;
     let target=e.blocker;
     if(!target&&e.radius>0){
       for(let idx=units.length-1;idx>=0;idx--){
         const u=units[idx];
-        if(u.active&&sq(u.row-e.row,u.col-e.col)<=e.radius*e.radius){target=u;break;}
+        if(u.active&&(!u.conceal||u.blocked)&&sq(u.row-e.row,u.col-e.col)<=e.radius*e.radius){target=u;break;}
       }
     }
     if(target){
-      e.firing={target,due:t+.38};
+      let secondary=null;
+      if(e.twoTargets){
+        for(let j=units.length-1;j>=0;j--){
+          const u=units[j];
+          if(u!==target&&u.active&&(!u.conceal||u.blocked)&&sq(u.row-e.row,u.col-e.col)<=e.radius*e.radius){secondary=u;break}
+        }
+      }
+      e.firing={target,secondary,due:t+.38,grenade:e.skull&&!e.blocker};
       e.ready=t+e.interval;
     }
   }
 
-  const maxTicks=Math.round((events.at(-1).time+180)*hz);
+  const maxTicks=Math.round((waves?Math.min(3600,events.at(-1).time+Math.max(240,80*waves.length)):events.at(-1).time+180)*hz);
   for(let tick=0;tick<=maxTicks;tick++){
     t=tick/hz;
     while(t+eps>=nextDP){incDP(1);nextDP+=cfg.costIncreaseTime;}
     if(timed)for(const u of units)if(u.active&&u.retreatAt!=null&&t+eps>=u.retreatAt){
-      u.active=false;u.retired=true;u.leftAt=t;u.lock=null;activeCount--;
+      auraDirty=true;u.active=false;u.retired=true;u.leftAt=t;u.lock=null;activeCount--;
       for(const e of live)if(e.blocker===u)unbind(e);
       const refund=returnedDP(u);incDP(refund);
       actions.push({action:'retreat',at:round(t),name:u.name,index:u.idx,cell:u.cell,refund,kills});
@@ -390,29 +642,39 @@ export function simulate(ctx,ops,plan,variant={}){
       const old=units[u.previous];
       if(old&&(!old.retired||t+eps<old.leftAt+u.respawnTime))break;
       const movement=old?{pass:u.pass,from:old.cell,cooldown:u.respawnTime,waited:round(t-old.leftAt)}:{};
-      u.active=true;u.start=t;u.ready=t+.45;u.nextDream=t+(s.dream?.period??Infinity);
+      if(u.ore){u.oreNext=t+1;u.oreUntil=t+u.ore.duration}
+      auraDirty=true;u.active=true;u.start=t;u.ready=t+.45;u.nextDream=t+(s.dream?.period??Infinity);
       if(timed||styleRequest)peakSlots=Math.max(peakSlots,++activeCount);
       if(timed){
         actions.push({action:old?'redeploy':'deploy',at:round(t),name:u.name,index:u.idx,cell:u.cell,facing:u.facing,cost:u.cost,kills,...movement});
       }
       steps.push({n:nextUnit+1,name:u.name,operatorId:u.id,elite:u.elite,level:u.level,skillId:u.skill?.id??null,
-        ...(u.profileStats?{potential:u.profileStats.potential,favor:u.profileStats.favor,gear:'none',skill:u.skill?1:null}:{}),
+        ...(u.profileStats?{potential:u.profileStats.potential,favor:u.profileStats.favor,gear:u.profileStats.module??'none',skill:u.skill?(u.slot??1):null}:u.fieldKits?{skill:u.skill?u.slot:null,gear:'none'}:{}),
         skillName:u.skill?.name??null,skillType:u.skill?.type??null,skillLevel:u.skill?.level??0,cost:u.cost,dp,
         cell:u.cell,row:u.row,col:u.col,facing:u.facing,at:round(t),...movement});
       note(t,old?'再部署':'部署',u.name+' '+u.cell+arrows[u.facing]);
       dp-=u.cost;nextUnit++;
     }
+    if(waves&&currentWave+1<waves.length&&nextSpawn===waves[currentWave].to){
+      endWave??=t;
+      const w=waves[currentWave],blocked=live.some(e=>!e.gone&&!e.dontBlock&&e.wave===currentWave);
+      if(!blocked||w.wait>=0&&t+eps>=endWave+w.wait){
+        waveStart=t+w.postDelay;currentWave++;endWave=null;note(t,'波次',String(currentWave+1));
+      }
+    }
     while(nextSpawn<events.length){
       const a=events[nextSpawn];
-      if(t+eps<(raw?a.rawTime:a.time))break;
+      if(waves?(a.wave!==currentWave||t+eps<waveStart+(raw?a.rawOffset:a.offset)):t+eps<(raw?a.rawTime:a.time))break;
       const o=a.enemy;
-      live.push({...o,idx:nextSpawn+1,path:a.path,route:a.route,waits:a.waits,
+      live.push({...o,idx:nextSpawn+1,path:a.path,route:a.route,waits:a.waits,deadlines:a.deadlines,fragmentStart:waveStart+(raw?a.rawFragment:a.fragmentStart),
+        ...(waves?{wave:currentWave,waveStart,dontBlock:a.dontBlock,waveWaits:a.waveWaits,portals:a.portals,drainAt:t+1}:{}),
         spawn:t,hp:o.maxHp*enemyHp,armorUntil:-1,node:0,frac:0,blocker:null,
         nextBlast:t+bombPhase,nextDamage:t+.1,nextSpeed:t+.5,stacks:0,
-        speed:o.moveSpeed*cfg.moveMultiplier*enemySpeed*(1+speedShift*(nextSpawn%2?1:-1)),
+        speed:(a.path[0].static?0:o.moveSpeed)*cfg.moveMultiplier*enemySpeed*(1+speedShift*(nextSpawn%2?1:-1)),
         interval:o.baseAttackTime*100/o.attackSpeed,ready:t+.3,gone:false,firing:null});
       nextSpawn++;
     }
+    if(support.length)updateAuras();
     resolveEffects();
     for(const e of live)if(!e.gone)move(e);
     for(const u of units)updateUnit(u);
@@ -420,10 +682,11 @@ export function simulate(ctx,ops,plan,variant={}){
     if(capture){
       frames.push({
         tick,dp,kills,leaks:leaks.length,spawned:nextSpawn,
-        allies:units.map(u=>u.active?[Math.ceil(u.hp),u.blocked,u.casts,Math.max(0,round(u.asleepUntil-t)),...(timed?[u.buffUntil>t?'buff':'active']:[])]:u.dead?[0,0,u.casts,0]:u.retired?[0,0,u.casts,0,'retired']:null),
-        foes:live.map(e=>[e.idx,e.col,e.row,Math.ceil(e.hp),e.blocker?.idx??-1])
+        allies:units.map(u=>u.active?[Math.ceil(u.hp),u.blocked,u.casts,Math.max(0,round(u.asleepUntil-t)),...(timed||u.permanent||u.battleHealth!=null?[u.buffUntil>t?'buff':'active']:[]),...((u.kind==='crusher'||u.battleHealth!=null)?[u.stats.hp]:[])]:u.dead?[0,0,u.casts,0]:u.retired?[0,0,u.casts,0,'retired']:null),
+        foes:(waves?live.filter(e=>!e.inTransit):live).map(e=>[e.idx,e.col,e.row,Math.ceil(e.hp),e.blocker?.idx??-1])
       });
     }
+    if(variant.stopEarly&&(leaks.length||down.length&&variant.noDeaths!==false))break;
     if(nextSpawn===events.length&&live.length===0&&!after.length&&!blasts.length)break;
   }
   const resolved=nextSpawn===events.length&&!live.length&&!after.length&&!blasts.length&&kills+leaks.length===events.length;
@@ -435,7 +698,7 @@ export function simulate(ctx,ops,plan,variant={}){
       otherDamage:Math.round(u.normalDamage),skillDamage:Math.round(u.skillDamage),kills:u.kills})),
     peak:peakSlots,actions:timed?actions.length:steps.length,time:round(t),nonDeploymentActions:actions.filter(a=>!['deploy','redeploy'].includes(a.action)).length,
     damageEvents,heals,blocks:blockedEvents,externalKills,avoided:0,
-    damageCoverage:!s.sky&&!s.dream,mitigationCoverage:!s.sky&&!s.dream,
+    damageCoverage:!s.sky&&!s.dream&&!s.gaps?.length,mitigationCoverage:!s.sky&&!s.dream&&!s.gaps?.length,
     inputs:timed?actions:steps.map(x=>({name:x.name,at:x.at,action:'deploy'})),
     noRng:units.every(u=>u.randomTalent===false||u.blessingOnly===true&&peakSlots===1)?true:null}):null;
   return {perfect,resolved,kills,total:events.length,leaks:leaks.length,lives:Math.max(0,cfg.maxLifePoint-miss),

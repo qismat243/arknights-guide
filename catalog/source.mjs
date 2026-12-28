@@ -44,6 +44,8 @@ export function manifest(raw){
   files.sort((a,b)=>a.path<b.path?-1:a.path===b.path?0:1);
   return {commit:raw.sha,files,digest:contentId(files)};
 }
+export const referenceKinds=['item_table','building_data','handbook_team_table'];
+const isReference=path=>referenceKinds.some(k=>path==='excel/'+k+'.json');
 export function archiveReader(input,commit){
   ensure(commitOK(commit),'应指定完整的国服提交号');
   const data=Buffer.isBuffer(input)?input:readFileSync(input);
@@ -58,7 +60,7 @@ export function archiveReader(input,commit){
     ensure(u32(pos)===0x02014b50,'ZIP 目录记录无效');
     const nameLen=u16(pos+28);
     const path=data.subarray(pos+46,pos+46+nameLen).toString('utf8');
-    if(path.startsWith(start)&&supportedPath(path.slice(start.length))){
+    if(path.startsWith(start)&&(supportedPath(path.slice(start.length))||isReference(path.slice(start.length)))){
       const rel=path.slice(start.length);
       ensure(!index.has(rel),'ZIP 包含同名条目 '+rel);
       index.set(rel,{offset:u32(pos+42),method:u16(pos+10),compressed:u32(pos+20),size:u32(pos+24)});
@@ -66,7 +68,7 @@ export function archiveReader(input,commit){
     pos+=46+nameLen+u16(pos+30)+u16(pos+32);
   }
   ensure(pos===at&&index.size,'ZIP 与所选提交或目录不匹配');
-  return {size:index.size,read(row){
+  return {size:[...index.keys()].filter(supportedPath).length,read(row){
     const entry=index.get(row.path);
     ensure(entry&&entry.size===row.size&&entry.size<=128*1024*1024,'ZIP 缺少文件或长度不符 '+row.path);
     const {offset,method,compressed,size}=entry;
@@ -129,7 +131,25 @@ export async function getRemote(url,{etag,limit=128*1024*1024,timeout=120000,att
     }
   }
 }
-export async function remoteHead(etag){
+// GitHub's public upload-pack advertisement works with the Windows system
+// proxy. It requires neither the Git program nor a logged-in account.
+export function advertisedMaster(bytes){
+  const text=bytes.toString('latin1');
+  const match=/(?:^|\n)[a-f\d]{4}([a-f\d]{40}) refs\/heads\/master(?:\x00|\r?\n)/i.exec(text);
+  const commit=match?.[1]?.toLowerCase();
+  ensure(text.startsWith('001e# service=git-upload-pack')&&commitOK(commit),'无法解析国服 Git 分支公告');
+  return commit;
+}
+export async function remoteHead(etag,{systemProxy=false}={}){
+  if(systemProxy&&process.platform==='win32'&&process.env.ARK_TRANSPORT!=='node'){
+    try{
+      const bytes=await windowsContent('https://github.com/'+repo+'.git/info/refs?service=git-upload-pack',1024*1024,16000);
+      return {commit:advertisedMaster(bytes),etag:null};
+    }catch(e){
+      if(/\b(403|429)\b/.test(String(e.stderr))){const err=Error('GitHub 限流或暂不可用，保留当前版本');err.code='UPSTREAM_LIMIT';throw err;}
+      if(process.env.ARK_TRANSPORT==='powershell'||/超出限制/.test(e.message))throw e;
+    }
+  }
   const res=await getRemote(api+'/git/ref/heads/master',{etag,limit:1024*1024,timeout:20000});
   if(res.notModified)return res;
   const commit=parse(res.body).object?.sha;
@@ -148,7 +168,9 @@ export async function remoteTree(commit){
     }
   }
   body??=(await getRemote(url,{limit})).body;
-  const x=manifest(parse(body));
+  const raw=parse(body),x=manifest(raw);
+  x.references=Object.fromEntries(raw.tree.filter(o=>o.type==='blob'&&o.path.startsWith(prefix)&&isReference(o.path.slice(prefix.length))).map(o=>
+    [o.path.split('/').at(-1).slice(0,-5),{sha:o.sha,size:o.size}]));
   ensure(x.commit===commit,'文件树与提交不一致');
   return x;
 }
@@ -163,6 +185,12 @@ export async function remoteMetadata(commit){
 export async function remoteZip(commit){
   ensure(commitOK(commit),'提交号格式不正确');
   return archiveReader(await content('https://codeload.github.com/'+repo+'/zip/'+commit,{limit:256*1024*1024,timeout:420000,attempts:2}),commit);
+}
+export async function remoteReference(commit,key,pin){
+  ensure(commitOK(commit)&&referenceKinds.includes(key)&&commitOK(pin.sha)&&Number.isSafeInteger(pin.size)&&pin.size>0&&pin.size<32*1024*1024,'不支持的资料来源');
+  const data=await content('https://raw.githubusercontent.com/'+repo+'/'+commit+'/'+prefix+'excel/'+key+'.json',{limit:pin.size,timeout:25000,attempts:2});
+  ensure(gitId(data)===pin.sha,'资料表校验失败 '+key);
+  return data;
 }
 export async function remoteFile(commit,row){
   ensure(commitOK(commit)&&supportedPath(row.path),'非数据仓库文件');

@@ -106,7 +106,7 @@ export function solveClassic(d,q,{manual,budget,effort,solutions=1,useLibrary=tr
     if(a.eligible&&a.checks.at(-1).ok){results.push(a);return true;}
     return false;
   }
-  if(custom&&useLibrary&&budget>=6&&(q.maxActions??5)>=5){
+  if((custom||!useLibrary)&&budget>=6&&(q.maxActions??5)>=5){
     const checks=[{},{delay:1},{delay:-1},{reset:true},{bless:false},{raw:true},{skillLag:-.4},{skillLag:.4}];
     const cache=checks.map(opt=>compileFrost(d,{...opt,roster}));
     const selected=[];

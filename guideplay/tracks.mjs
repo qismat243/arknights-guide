@@ -3,10 +3,13 @@ import {getRecord,viewRecord} from '../library/archive.mjs';
 import {signature} from '../library/compatibility.mjs';
 import {validStamp} from '../library/fast.mjs';
 import {ensure,contentId} from '../catalog/source.mjs';
-import {FIRE,fireData} from '../starfire/data.mjs';
+import {FIRE} from '../starfire/data.mjs';
+import {sceneForFire} from '../starfire/roster.mjs';
+import {makeOpenTeam} from '../starfire/check-open.mjs';
+import {fieldRules} from '../starfire/field.js';
 import {PATRIOT_ID,fastPatriotData} from '../patriot/data.mjs';
 import {makeTeam,simulate718} from '../patriot/engine.js';
-import {FROST} from '../frost/data.mjs';
+import {FROST,FROST_MODEL} from '../frost/data.mjs';
 import {sceneForTrio} from '../frost/potential.mjs';
 import {readTrio} from '../frost/checks.mjs';
 import {frameCheck} from '../frost/frame-check.mjs';
@@ -29,14 +32,14 @@ function reference(g,d,plan){
 }
 export function actorData(db,g,levels,{fresh=false}={}){
   ensure(g.kind==='simulation'&&(fresh||validStamp(g))&&g.plan.length,'需要一份完整且未损坏的数值记录');
-  const part=g.stageId===FIRE,d=part?fireData(db,g.rev):fastPatriotData(db,g.rev);
+  const part=g.stageId===FIRE,d=part||g.request.freeSearch?sceneForFire(db,g.rev,g.request):fastPatriotData(db,g.rev);
   ensure(g.model===d.model,'数值版本已变更，先复核原方案');
   const q=structuredClone(g.request);
   if(levels){
-    ensure(part&&levels.length===3&&levels.every(t=>Number.isInteger(t)&&t>=1&&t<=6),'按部署顺序填写三人潜能，范围 1 到 6');
+    ensure(part&&!q.freeSearch&&levels.length===3&&levels.every(t=>Number.isInteger(t)&&t>=1&&t<=6),'按部署顺序填写三人潜能，范围 1 到 6');
     g.steps.forEach((s,i)=>q.training[s.name].potential=levels[i]);
   }
-  const team=makeTeam(d,g.plan,q);
+  const team=q.freeSearch?makeOpenTeam(d,q,g.plan):makeTeam(d,g.plan,q);
   const record={id:g.id,revision:g.revision,title:g.title,signal:q.fireSignal,plan:g.plan,request:q,
     proof:part&&team.every((a,i)=>a.potential===g.steps[i].potential)?reference(g,d,g.plan):null};
   if(record.proof){
@@ -54,8 +57,12 @@ export function actorData(db,g,levels,{fresh=false}={}){
 }
 export function recordSeries(db,g,levels){
   const {d,record,team}=actorData(db,g,levels);
-  const z=simulate718(d,team,{capture:true,trace:true,frameSkip:3,signal:record.signal});
+  const z=simulate718(d,team,{combat:fieldRules,capture:true,trace:true,frameSkip:3,signal:record.signal});
   if(!levels)ensure(z.eligible&&z.kills===g.summary.total&&z.steps.every((s,i)=>s.cell===g.steps[i].cell&&s.at===g.steps[i].at&&s.dp===g.steps[i].dp),'已保存的结果需先重新核对');
+  if(g.request.freeSearch){
+    const a=g.summary.actions;
+    ensure(z.actions.length===a.length&&z.actions.every((v,i)=>v.at===a[i].at&&v.name===a[i].name&&v.action===a[i].action&&v.cell===a[i].cell&&v.kills===a[i].kills),'操作或触发时机发生变化，需重新计算');
+  }
   return patriotSeries(d,record,team,z);
 }
 function frostSeries(db,g){
@@ -153,10 +160,10 @@ function snakeSeries(db,g){
 export function rehearsal(db,args){
   const g=getRecord(args.id,args.revision);
   ensure(validStamp(g)&&g.kind==='simulation','这条记录没有有效模拟');
-  ensure(!args.potential||g.stageId===FIRE,'暂只支持星火行动三人潜能重算');
+  ensure(!args.potential||g.stageId===FIRE&&!g.request.freeSearch,'暂只支持星火行动三人潜能重算');
   let data;
   if(g.stageId===FIRE||g.stageId===PATRIOT_ID)data=recordSeries(db,g,args.potential);
-  else if(g.stageId===FROST)data=frostSeries(db,g);
+  else if(g.stageId===FROST&&g.model===FROST_MODEL)data=frostSeries(db,g);
   else if(g.stageId===H8)data=snakeSeries(db,g);
   else data=commonSeries(db,g);
   const card=viewRecord(db,g);
@@ -169,9 +176,13 @@ export function rehearsal(db,args){
       if(!row){notes.push(u.name+' 不在当前档案中');continue}
       if(row.shownSkill&&u.skill&&row.shownSkill!==u.skill)notes.push(u.name+' 从 S'+row.shownSkill+' 换成 S'+u.skill+(u.skillName?'「'+u.skillName+'」':''));
       if(row.shownModule&&row.shownModule!=='none'&&u.gear==='none')notes.push(u.name+' 卸下模组');
-      if(row.level!==u.level||row.elite!==u.elite||row.potential!==(u.potential??1))notes.push(u.name+' 的练度已变，请复算');
+      if(u.gear&&u.gear!=='none'&&row.shownModule&&row.shownModule!==u.gear[0])notes.push(u.name+' 装备 '+u.gear);
+      if(row.level!==u.level||row.elite!==u.elite||row.potential!==(u.potential??1)||
+        row.skillLevel!=null&&u.skill&&u.skillLevel!==row.skillLevel+(row.mastery[u.skill-1]??0)||
+        row.trust!=null&&u.favor!=null&&Math.min(row.trust,100)!==Math.min(u.favor,100)||
+        u.gear&&u.gear!=='none'&&(!row.modules[u.gear[0]]||row.modules[u.gear[0]]!==+u.gear[1]))notes.push(u.name+' 的练度已变，请复算');
     }
     if(notes.length)data.prepare=[...new Set(notes)];
   }
-  return {...data,status:{freshness:card.freshness.state,playtest:args.potential?'unverified':card.playtest,changed:!!args.potential},approval:args.potential?null:g.digest};
+  return {...data,stageId:g.stageId,status:{freshness:card.freshness.state,playtest:args.potential?'unverified':card.playtest,changed:!!args.potential},approval:args.potential?null:g.digest};
 }
