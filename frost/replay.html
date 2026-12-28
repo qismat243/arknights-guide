@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>H6-2 · 零模组同排忍宗｜五步演习</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+<header>
+<div class="heading"><span class="emblem"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 24 16 5 27 24H5ZM10 27h12M16 13v8m-4-4h8"/></svg></span>
+<div><div class="sup">绝境作战　/　冰狱行动-2</div><h1>H6-2 <span>零模组 · 开服三狙同排忍宗</span></h1></div></div>
+<div class="flag"><i></i> 数值模拟 · 待演习</div>
+</header>
+<div class="layout">
+<section class="visual">
+<div class="topbar"><div class="left"><span id="mode">布阵预览</span><span id="meta">左上角 A1，含外圈</span></div><div class="facts"><span>余费 <b id="dp">10</b></span><span>已清 <b id="kills">0 / 36</b></span></div></div>
+<div class="board" id="map"><canvas id="board" width="1560" height="1010" aria-label="关卡示意图，蓝毒 F4 向右，能天使 H4 向下，白金 C4 向下"></canvas></div>
+<div class="mapbar"><span><i class="gate red"></i>入口</span><span><i class="gate blue"></i>保护目标</span><span><i class="height"></i>高台</span><label><input id="range" type="checkbox"> 攻击范围</label><label><input id="ghost" type="checkbox" checked> 预显站位</label></div>
+<div class="transport">
+<div class="track"><input id="seek" type="range" min="0" step="1" value="0" aria-label="战斗时间"><div id="markers"></div></div>
+<div class="controls">
+<button id="play" class="accent" aria-label="播放或暂停">▶ 播放</button>
+<button id="before" aria-label="后退五秒">−5s</button><button id="after" aria-label="前进五秒">+5s</button>
+<div class="clock"><b id="time">00:00.0</b><span id="length"></span></div>
+<select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+<button id="reset">开局</button>
+</div></div>
+<div class="cue" aria-live="polite"><span id="when"></span><div><strong id="now"></strong><div id="tip"></div></div></div>
+</section>
+<aside>
+<div class="aside-head"><h2 id="stepsTitle">五步操作</h2><label><input type="checkbox" id="hold"> 到点暂停</label></div>
+<div class="loadout">仅带这三人，精二满级，满信赖，专三<br><strong>三人都卸下模组</strong>，<span id="pot">按一潜演示</span></div>
+<div id="steps"></div>
+<div class="actions"><button id="next">下个操作 <span>→</span></button><button id="climax">双门慢放</button></div>
+<div id="roster"></div>
+<div class="fine" id="note"></div>
+</aside>
+</div>
+<footer><span>点操作跳转，点地图上的干员查看射程。方向按屏幕上下左右。</span><span>空格 播停　← → 微调 1 秒　1–5 跳转</span></footer>
+</main>
+<script type="application/json" id="payload">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body></html>

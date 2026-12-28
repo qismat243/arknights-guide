@@ -1,0 +1,5 @@
+{
+  "stage": "1-7", "maxOperators": 3, "maxLeaks": 0,
+  "elite": 2, "level": 40, "skillLevel": 7, "prefer": "safe",
+  "allow": ["能天使", "杰西卡", "蛇屠箱"]
+}

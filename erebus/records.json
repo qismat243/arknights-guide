@@ -1,0 +1,6712 @@
+[
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "五人 · 双换位",
+    "notes": "塔露拉先在 J4 清无人机，撤退后换到 J5。斩业星熊先守 H6 再去 J2。两轮都在黑蛇血条清空约 2 秒后开逻各斯，约 6 秒后开斩业星熊。 星熊技能自然结束，两人分别间隔 75 和 73 秒再部署。",
+    "tags": [
+      "绝境作战",
+      "平民无伤",
+      "手动开技",
+      "撤退",
+      "再部署",
+      "换位",
+      "模拟通过"
+    ],
+    "source": "路线和技能窗口搜索 · H8-4/1.2",
+    "context": {},
+    "request": {
+      "stage": "H8-4",
+      "challenge": "rescue",
+      "maxOperators": 5,
+      "maxLeaks": 0,
+      "noDeaths": true,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 10,
+      "trust": true,
+      "minRedeploys": 2,
+      "requireMove": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "塔露拉",
+        "operatorId": "char_4247_oxi",
+        "action": "deploy",
+        "at": 13,
+        "cell": "J4",
+        "facing": "W",
+        "row": 4,
+        "col": 9,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": null,
+        "gear": "none",
+        "gearName": "",
+        "skillId": "skchr_oxi_3",
+        "skillName": "日冕重烈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 23,
+        "dp": 23
+      },
+      {
+        "n": 2,
+        "name": "逻各斯",
+        "operatorId": "char_4133_logos",
+        "action": "deploy",
+        "at": 34,
+        "cell": "I5",
+        "facing": "W",
+        "row": 3,
+        "col": 8,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_logos",
+        "gear": "D3",
+        "gearName": "来自河谷的笔盒",
+        "skillId": "skchr_logos_3",
+        "skillName": "延异视阈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 21,
+        "dp": 21
+      },
+      {
+        "n": 3,
+        "name": "纯烬艾雅法拉",
+        "operatorId": "char_1016_agoat2",
+        "action": "deploy",
+        "at": 50,
+        "cell": "K3",
+        "facing": "W",
+        "row": 5,
+        "col": 10,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_003_agoat2",
+        "gear": "Y3",
+        "gearName": "想要留下的生命",
+        "skillId": "skchr_agoat2_1",
+        "skillName": "无声润物",
+        "skillType": "AUTO",
+        "skillLevel": 10,
+        "skill": 1,
+        "pass": 1,
+        "cost": 16,
+        "dp": 16
+      },
+      {
+        "n": 4,
+        "name": "斩业星熊",
+        "operatorId": "char_1044_hsgma2",
+        "action": "deploy",
+        "at": 76,
+        "cell": "H6",
+        "facing": "W",
+        "row": 2,
+        "col": 7,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_hsgma2",
+        "gear": "X3",
+        "gearName": "无迹",
+        "skillId": "skchr_hsgma2_3",
+        "skillName": "地狱变相",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 26,
+        "dp": 37
+      },
+      {
+        "n": 5,
+        "name": "乌尔比安",
+        "operatorId": "char_4145_ulpia",
+        "action": "deploy",
+        "at": 100,
+        "cell": "H4",
+        "facing": "W",
+        "row": 4,
+        "col": 7,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_003_ulpia",
+        "gear": "Y3",
+        "gearName": "“前路”",
+        "skillId": "skchr_ulpia_2",
+        "skillName": "必须维系的界限",
+        "skillType": "AUTO",
+        "skillLevel": 10,
+        "skill": 2,
+        "pass": 1,
+        "cost": 24,
+        "dp": 35
+      },
+      {
+        "n": 6,
+        "name": "塔露拉",
+        "operatorId": "char_4247_oxi",
+        "action": "redeploy",
+        "at": 134,
+        "cell": "J5",
+        "facing": "W",
+        "row": 3,
+        "col": 9,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": null,
+        "gear": "none",
+        "gearName": "",
+        "skillId": "skchr_oxi_3",
+        "skillName": "日冕重烈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 2,
+        "cost": 34,
+        "dp": 58,
+        "from": "J4",
+        "waited": 75,
+        "cooldown": 70
+      },
+      {
+        "n": 7,
+        "name": "斩业星熊",
+        "operatorId": "char_1044_hsgma2",
+        "action": "redeploy",
+        "at": 198,
+        "cell": "J2",
+        "facing": "S",
+        "row": 6,
+        "col": 9,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_hsgma2",
+        "gear": "X3",
+        "gearName": "无迹",
+        "skillId": "skchr_hsgma2_3",
+        "skillName": "地狱变相",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 2,
+        "cost": 39,
+        "dp": 88,
+        "from": "H6",
+        "waited": 73,
+        "cooldown": 70
+      }
+    ],
+    "plan": [
+      {
+        "name": "塔露拉",
+        "cell": "J4",
+        "facing": "W",
+        "earliest": 13,
+        "casts": [
+          {
+            "after": "start",
+            "at": 22
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 59
+        }
+      },
+      {
+        "name": "逻各斯",
+        "cell": "I5",
+        "facing": "W",
+        "earliest": 34,
+        "casts": [
+          {
+            "after": "start",
+            "at": 68
+          },
+          {
+            "after": "first",
+            "at": 2
+          },
+          {
+            "after": "second",
+            "at": 2
+          }
+        ]
+      },
+      {
+        "name": "纯烬艾雅法拉",
+        "cell": "K3",
+        "facing": "W",
+        "earliest": 50,
+        "casts": []
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "H6",
+        "facing": "W",
+        "earliest": 76,
+        "casts": [
+          {
+            "after": "start",
+            "at": 89
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 125
+        }
+      },
+      {
+        "name": "乌尔比安",
+        "cell": "H4",
+        "facing": "W",
+        "earliest": 100,
+        "casts": []
+      },
+      {
+        "name": "塔露拉",
+        "cell": "J5",
+        "facing": "W",
+        "earliest": 134,
+        "casts": [
+          {
+            "after": "start",
+            "at": 175
+          },
+          {
+            "after": "open",
+            "at": 6
+          }
+        ]
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "J2",
+        "facing": "S",
+        "earliest": 198,
+        "casts": [
+          {
+            "after": "first",
+            "at": 6
+          },
+          {
+            "after": "second",
+            "at": 6
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 39,
+      "total": 39,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 439.2,
+      "finish": 198,
+      "checks": [
+        32,
+        32
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.11,
+      "manualActions": 11,
+      "actions": [
+        {
+          "action": "deploy",
+          "at": 13,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 0,
+          "dp": 23,
+          "cost": 23
+        },
+        {
+          "action": "skill",
+          "at": 22,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 0,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "start",
+          "delta": 22,
+          "until": 58,
+          "late": 0
+        },
+        {
+          "action": "deploy",
+          "at": 34,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 7,
+          "dp": 21,
+          "cost": 21
+        },
+        {
+          "action": "deploy",
+          "at": 50,
+          "name": "纯烬艾雅法拉",
+          "code": "E",
+          "index": 2,
+          "pass": 1,
+          "cell": "K3",
+          "facing": "W",
+          "kills": 11,
+          "dp": 16,
+          "cost": 16
+        },
+        {
+          "action": "retreat",
+          "at": 59,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 11,
+          "dp": 20,
+          "refund": 11,
+          "readyAt": 129,
+          "after": "start",
+          "delta": 59
+        },
+        {
+          "action": "skill",
+          "at": 68,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 12,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "start",
+          "delta": 68,
+          "until": 98,
+          "late": 0
+        },
+        {
+          "action": "deploy",
+          "at": 76,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "H6",
+          "facing": "W",
+          "kills": 12,
+          "dp": 37,
+          "cost": 26
+        },
+        {
+          "action": "skill",
+          "at": 89,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "H6",
+          "facing": "W",
+          "kills": 16,
+          "skill": "地狱变相",
+          "number": 3,
+          "after": "start",
+          "delta": 89,
+          "until": 121,
+          "late": 0
+        },
+        {
+          "action": "deploy",
+          "at": 100,
+          "name": "乌尔比安",
+          "code": "U",
+          "index": 4,
+          "pass": 1,
+          "cell": "H4",
+          "facing": "W",
+          "kills": 20,
+          "dp": 35,
+          "cost": 24
+        },
+        {
+          "action": "retreat",
+          "at": 125,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "H6",
+          "facing": "W",
+          "kills": 25,
+          "dp": 49,
+          "refund": 13,
+          "readyAt": 195,
+          "after": "start",
+          "delta": 125
+        },
+        {
+          "action": "redeploy",
+          "at": 134,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 5,
+          "pass": 2,
+          "cell": "J5",
+          "facing": "W",
+          "kills": 25,
+          "dp": 58,
+          "cost": 34,
+          "from": "J4",
+          "cooldown": 70,
+          "waited": 75
+        },
+        {
+          "action": "skill",
+          "at": 175,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 5,
+          "pass": 2,
+          "cell": "J5",
+          "facing": "W",
+          "kills": 30,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "start",
+          "delta": 175,
+          "until": 211,
+          "late": 0
+        },
+        {
+          "action": "redeploy",
+          "at": 198,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 6,
+          "pass": 2,
+          "cell": "J2",
+          "facing": "S",
+          "kills": 38,
+          "dp": 88,
+          "cost": 39,
+          "from": "H6",
+          "cooldown": 70,
+          "waited": 73
+        },
+        {
+          "action": "skill",
+          "at": 227.9,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 38,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "first",
+          "delta": 2,
+          "until": 257.9,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 231.9,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 6,
+          "pass": 2,
+          "cell": "J2",
+          "facing": "S",
+          "kills": 38,
+          "skill": "地狱变相",
+          "number": 3,
+          "after": "first",
+          "delta": 6,
+          "until": 263.9,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 279.9,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 5,
+          "pass": 2,
+          "cell": "J5",
+          "facing": "W",
+          "kills": 38,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "open",
+          "delta": 6,
+          "until": 315.9,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 319.67,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 38,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "second",
+          "delta": 2,
+          "until": 349.67,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 323.67,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 6,
+          "pass": 2,
+          "cell": "J2",
+          "facing": "S",
+          "kills": 38,
+          "skill": "地狱变相",
+          "number": 3,
+          "after": "second",
+          "delta": 6,
+          "until": 355.67,
+          "late": 0
+        }
+      ],
+      "peakSlots": 5,
+      "split": [
+        {
+          "name": "塔露拉",
+          "kills": 12
+        },
+        {
+          "name": "逻各斯",
+          "kills": 6
+        },
+        {
+          "name": "纯烬艾雅法拉",
+          "kills": 0
+        },
+        {
+          "name": "斩业星熊",
+          "kills": 6
+        },
+        {
+          "name": "乌尔比安",
+          "kills": 5
+        },
+        {
+          "name": "塔露拉",
+          "kills": 9
+        },
+        {
+          "name": "斩业星熊",
+          "kills": 0
+        }
+      ],
+      "lastAction": 323.67,
+      "sceneDigest": "466395f67fc1ae68bd3f5943a62bb45b04a1d11d0dd80d2fc60cf321a22302e9",
+      "baseline": "7dd1c5feb66ff6de3a8bf3d2be630f5994536290a748f134975712cf07ceaa08",
+      "team": 5,
+      "deployments": 7,
+      "redeployed": 2,
+      "movements": 2,
+      "evacuated": 12,
+      "civHit": 0,
+      "deadCiv": 0,
+      "phases": {
+        "start": 0,
+        "boss": 142.47,
+        "block1": 217.97,
+        "first": 225.9,
+        "wave2": 225.93,
+        "rain1": 230.9,
+        "return": 258.9,
+        "open": 273.9,
+        "block2": 258.9,
+        "second": 317.67,
+        "wave3": 317.7,
+        "rain2": 322.67,
+        "end": 350.67
+      },
+      "baselineLow": 0.32,
+      "lowest": {
+        "at": 295.9,
+        "name": "逻各斯",
+        "hp": 624,
+        "max": 1942,
+        "cause": "灼息"
+      },
+      "missing": [],
+      "invalid": null,
+      "unsupportedSummons": 0,
+      "rain": [
+        {
+          "at": 230.9,
+          "created": 60,
+          "clean": 50,
+          "blocked": 10,
+          "civil": 0,
+          "pass": 0
+        },
+        {
+          "at": 322.67,
+          "created": 60,
+          "clean": 50,
+          "blocked": 10,
+          "civil": 0,
+          "pass": 0
+        }
+      ],
+      "sensitivity": {
+        "seed": 818441,
+        "total": 164,
+        "held": 164,
+        "failed": [],
+        "first": [
+          218.23,
+          243.57
+        ],
+        "second": [
+          299.17,
+          342.8
+        ],
+        "worst": 0.19
+      }
+    },
+    "stageId": "hard_08-04",
+    "stage": "H8-4",
+    "name": "狂夜行动-4",
+    "mode": "hard",
+    "group": "main_8",
+    "topic": "第八章 · 怒号光明",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "H8-4/1.2",
+    "dependency": {
+      "hash": "9dbaa40ef1468ec02209c1f227b7b0f674b6813475739d99f5999417792f49eb",
+      "stamps": {
+        "stage:hard_08-04": "8adb59036010a8f90ea90ecc59bf910f3381e17634722b7f26e202d1aab6eaaa",
+        "skill:sktok_flame": "87095c5b15d2b8826823b8edfb7600324afb126c93a0a7374159fa1416d9d9cc",
+        "devices:H8-4": "79330b46f60a4b5b2f35b1cff247a910fbb2b57c951af7d3665ae41a316b8314",
+        "tile:tile_empty": "custom",
+        "enemy:enemy_3001_upeopl": "e73b50ba99d4884861193e8ce2061bc4f95dd99f21e6e85b34485f81e22d8606",
+        "enemy:enemy_1112_emppnt_2": "bbce98c6ab4d9008d89816eb6830c068dac8d984abd4283dabcc8e2f8f8d8f7a",
+        "enemy:enemy_1107_uoffcr_2": "bf286063f23d2bc826eb673f4d6e4d23f7c53b2a06dbec35324ac69779098e81",
+        "enemy:enemy_1108_uterer_2": "835c6bffa7fdee0353244eb2f410827ddb2a3704b8815f4222d9fcd82c96cf9e",
+        "enemy:enemy_1110_uamord_2": "04e743e0424b5796c2e062548f461ee7d864bf30703e36f6b8ff3b9fc5ff0b3b",
+        "enemy:enemy_1515_bsnake": "b97ef54827b29bf611ed767fecb4c8d72d10195ae315fe53870850184e6d9f08",
+        "operator:char_4247_oxi": "49c76946ca90f37f257da1949a633b212918d924560b397aaa0ace5d3c61c227",
+        "operator:char_4133_logos": "673654d8044851feaddd34eb7adc5dec793105171d4e3fd366e0ee04431e0551",
+        "operator:char_1016_agoat2": "0952a942df127a2e0611bc8d4965150344ef35cedbe8a8207b3e40c148c56c4f",
+        "operator:char_1044_hsgma2": "b5799f1cbc0b965e7b47fa98e26fae06f05e732f5db108eb255284702fb9a6d3",
+        "operator:char_4145_ulpia": "0fbb3bb0618744a0b98011469b0102143ab2ae8fa1838ec3e5b9849ca0f35c74",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "3948278b61a7feaabfa3911f4090faf7160eb26da546afb55a7056646bb05895",
+    "id": "example-h84-duet",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "五人 · 星熊转线",
+    "notes": "保留塔露拉在 J4。斩业星熊清掉下路后撤退，去 J2 拦截第 2 行火雨。第一轮落地后等够技力再开。",
+    "tags": [
+      "绝境作战",
+      "平民无伤",
+      "手动开技",
+      "撤退",
+      "再部署",
+      "换位",
+      "模拟通过"
+    ],
+    "source": "路线和技能窗口搜索 · H8-4/1.2",
+    "context": {},
+    "request": {
+      "stage": "H8-4",
+      "challenge": "rescue",
+      "maxOperators": 5,
+      "maxLeaks": 0,
+      "noDeaths": true,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 10,
+      "trust": true,
+      "minRedeploys": 1,
+      "requireMove": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "塔露拉",
+        "operatorId": "char_4247_oxi",
+        "action": "deploy",
+        "at": 13,
+        "cell": "J4",
+        "facing": "W",
+        "row": 4,
+        "col": 9,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": null,
+        "gear": "none",
+        "gearName": "",
+        "skillId": "skchr_oxi_3",
+        "skillName": "日冕重烈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 23,
+        "dp": 23
+      },
+      {
+        "n": 2,
+        "name": "逻各斯",
+        "operatorId": "char_4133_logos",
+        "action": "deploy",
+        "at": 34,
+        "cell": "I5",
+        "facing": "W",
+        "row": 3,
+        "col": 8,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_logos",
+        "gear": "D3",
+        "gearName": "来自河谷的笔盒",
+        "skillId": "skchr_logos_3",
+        "skillName": "延异视阈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 21,
+        "dp": 21
+      },
+      {
+        "n": 3,
+        "name": "纯烬艾雅法拉",
+        "operatorId": "char_1016_agoat2",
+        "action": "deploy",
+        "at": 50,
+        "cell": "K3",
+        "facing": "W",
+        "row": 5,
+        "col": 10,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_003_agoat2",
+        "gear": "Y3",
+        "gearName": "想要留下的生命",
+        "skillId": "skchr_agoat2_1",
+        "skillName": "无声润物",
+        "skillType": "AUTO",
+        "skillLevel": 10,
+        "skill": 1,
+        "pass": 1,
+        "cost": 16,
+        "dp": 16
+      },
+      {
+        "n": 4,
+        "name": "斩业星熊",
+        "operatorId": "char_1044_hsgma2",
+        "action": "deploy",
+        "at": 76,
+        "cell": "H6",
+        "facing": "W",
+        "row": 2,
+        "col": 7,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_hsgma2",
+        "gear": "X3",
+        "gearName": "无迹",
+        "skillId": "skchr_hsgma2_3",
+        "skillName": "地狱变相",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 26,
+        "dp": 26
+      },
+      {
+        "n": 5,
+        "name": "乌尔比安",
+        "operatorId": "char_4145_ulpia",
+        "action": "deploy",
+        "at": 100,
+        "cell": "H4",
+        "facing": "W",
+        "row": 4,
+        "col": 7,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_003_ulpia",
+        "gear": "Y3",
+        "gearName": "“前路”",
+        "skillId": "skchr_ulpia_2",
+        "skillName": "必须维系的界限",
+        "skillType": "AUTO",
+        "skillLevel": 10,
+        "skill": 2,
+        "pass": 1,
+        "cost": 24,
+        "dp": 24
+      },
+      {
+        "n": 6,
+        "name": "斩业星熊",
+        "operatorId": "char_1044_hsgma2",
+        "action": "redeploy",
+        "at": 192,
+        "cell": "J2",
+        "facing": "S",
+        "row": 6,
+        "col": 9,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_hsgma2",
+        "gear": "X3",
+        "gearName": "无迹",
+        "skillId": "skchr_hsgma2_3",
+        "skillName": "地狱变相",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 2,
+        "cost": 39,
+        "dp": 99,
+        "from": "H6",
+        "waited": 72,
+        "cooldown": 70
+      }
+    ],
+    "plan": [
+      {
+        "name": "塔露拉",
+        "cell": "J4",
+        "facing": "W",
+        "earliest": 13,
+        "casts": [
+          {
+            "after": "start",
+            "at": 22
+          },
+          {
+            "after": "start",
+            "at": 162
+          },
+          {
+            "after": "open",
+            "at": 12
+          }
+        ]
+      },
+      {
+        "name": "逻各斯",
+        "cell": "I5",
+        "facing": "W",
+        "earliest": 34,
+        "casts": [
+          {
+            "after": "start",
+            "at": 68
+          },
+          {
+            "after": "first",
+            "at": 2
+          },
+          {
+            "after": "second",
+            "at": 2
+          }
+        ]
+      },
+      {
+        "name": "纯烬艾雅法拉",
+        "cell": "K3",
+        "facing": "W",
+        "earliest": 50,
+        "casts": []
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "H6",
+        "facing": "W",
+        "earliest": 76,
+        "casts": [
+          {
+            "after": "start",
+            "at": 89
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 120
+        }
+      },
+      {
+        "name": "乌尔比安",
+        "cell": "H4",
+        "facing": "W",
+        "earliest": 100,
+        "casts": []
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "J2",
+        "facing": "S",
+        "earliest": 192,
+        "casts": [
+          {
+            "after": "first",
+            "at": 5
+          },
+          {
+            "after": "second",
+            "at": 5
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 39,
+      "total": 39,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 402.47,
+      "finish": 192,
+      "checks": [
+        32,
+        32
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.05,
+      "manualActions": 10,
+      "actions": [
+        {
+          "action": "deploy",
+          "at": 13,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 0,
+          "dp": 23,
+          "cost": 23
+        },
+        {
+          "action": "skill",
+          "at": 22,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 0,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "start",
+          "delta": 22,
+          "until": 58,
+          "late": 0
+        },
+        {
+          "action": "deploy",
+          "at": 34,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 7,
+          "dp": 21,
+          "cost": 21
+        },
+        {
+          "action": "deploy",
+          "at": 50,
+          "name": "纯烬艾雅法拉",
+          "code": "E",
+          "index": 2,
+          "pass": 1,
+          "cell": "K3",
+          "facing": "W",
+          "kills": 11,
+          "dp": 16,
+          "cost": 16
+        },
+        {
+          "action": "skill",
+          "at": 68,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 12,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "start",
+          "delta": 68,
+          "until": 98,
+          "late": 0
+        },
+        {
+          "action": "deploy",
+          "at": 76,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "H6",
+          "facing": "W",
+          "kills": 12,
+          "dp": 26,
+          "cost": 26
+        },
+        {
+          "action": "skill",
+          "at": 89,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "H6",
+          "facing": "W",
+          "kills": 16,
+          "skill": "地狱变相",
+          "number": 3,
+          "after": "start",
+          "delta": 89,
+          "until": 121,
+          "late": 0
+        },
+        {
+          "action": "deploy",
+          "at": 100,
+          "name": "乌尔比安",
+          "code": "U",
+          "index": 4,
+          "pass": 1,
+          "cell": "H4",
+          "facing": "W",
+          "kills": 20,
+          "dp": 24,
+          "cost": 24
+        },
+        {
+          "action": "retreat",
+          "at": 120,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "H6",
+          "facing": "W",
+          "kills": 23,
+          "dp": 33,
+          "refund": 13,
+          "readyAt": 190,
+          "after": "start",
+          "delta": 120
+        },
+        {
+          "action": "skill",
+          "at": 162,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 26,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "start",
+          "delta": 162,
+          "until": 198,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 191.17,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 38,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "first",
+          "delta": 2,
+          "until": 221.17,
+          "late": 0
+        },
+        {
+          "action": "redeploy",
+          "at": 192,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 5,
+          "pass": 2,
+          "cell": "J2",
+          "facing": "S",
+          "kills": 38,
+          "dp": 99,
+          "cost": 39,
+          "from": "H6",
+          "cooldown": 70,
+          "waited": 72
+        },
+        {
+          "action": "skill",
+          "at": 200,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 5,
+          "pass": 2,
+          "cell": "J2",
+          "facing": "S",
+          "kills": 38,
+          "skill": "地狱变相",
+          "number": 3,
+          "after": "first",
+          "delta": 5,
+          "until": 232,
+          "late": 5.83
+        },
+        {
+          "action": "skill",
+          "at": 249.17,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 38,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "open",
+          "delta": 12,
+          "until": 285.17,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 280.93,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 38,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "second",
+          "delta": 2,
+          "until": 310.93,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 283.93,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 5,
+          "pass": 2,
+          "cell": "J2",
+          "facing": "S",
+          "kills": 38,
+          "skill": "地狱变相",
+          "number": 3,
+          "after": "second",
+          "delta": 5,
+          "until": 315.93,
+          "late": 0
+        }
+      ],
+      "peakSlots": 5,
+      "split": [
+        {
+          "name": "塔露拉",
+          "kills": 24
+        },
+        {
+          "name": "逻各斯",
+          "kills": 6
+        },
+        {
+          "name": "纯烬艾雅法拉",
+          "kills": 0
+        },
+        {
+          "name": "斩业星熊",
+          "kills": 6
+        },
+        {
+          "name": "乌尔比安",
+          "kills": 2
+        },
+        {
+          "name": "斩业星熊",
+          "kills": 0
+        }
+      ],
+      "lastAction": 283.93,
+      "sceneDigest": "466395f67fc1ae68bd3f5943a62bb45b04a1d11d0dd80d2fc60cf321a22302e9",
+      "baseline": "838120ace7381b8c2e551ce275a0a9ff75853cc23aaeca7f656e45b6e9f6d42f",
+      "team": 5,
+      "deployments": 6,
+      "redeployed": 1,
+      "movements": 1,
+      "evacuated": 12,
+      "civHit": 0,
+      "deadCiv": 0,
+      "phases": {
+        "start": 0,
+        "boss": 142.47,
+        "first": 189.17,
+        "wave2": 189.2,
+        "rain1": 194.17,
+        "return": 222.17,
+        "open": 237.17,
+        "block2": 250.93,
+        "second": 278.93,
+        "wave3": 278.97,
+        "rain2": 283.93,
+        "end": 311.93
+      },
+      "baselineLow": 0.14,
+      "lowest": {
+        "at": 257.17,
+        "name": "纯烬艾雅法拉",
+        "hp": 241,
+        "max": 1737,
+        "cause": "引爆"
+      },
+      "missing": [],
+      "invalid": null,
+      "unsupportedSummons": 0,
+      "rain": [
+        {
+          "at": 194.17,
+          "created": 60,
+          "clean": 50,
+          "blocked": 10,
+          "civil": 0,
+          "pass": 0
+        },
+        {
+          "at": 283.93,
+          "created": 60,
+          "clean": 50,
+          "blocked": 10,
+          "civil": 0,
+          "pass": 0
+        }
+      ],
+      "sensitivity": {
+        "seed": 818441,
+        "total": 164,
+        "held": 164,
+        "failed": [],
+        "first": [
+          188.63,
+          195.47
+        ],
+        "second": [
+          268.8,
+          289.57
+        ],
+        "worst": 0.03
+      }
+    },
+    "stageId": "hard_08-04",
+    "stage": "H8-4",
+    "name": "狂夜行动-4",
+    "mode": "hard",
+    "group": "main_8",
+    "topic": "第八章 · 怒号光明",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "H8-4/1.2",
+    "dependency": {
+      "hash": "9dbaa40ef1468ec02209c1f227b7b0f674b6813475739d99f5999417792f49eb",
+      "stamps": {
+        "stage:hard_08-04": "8adb59036010a8f90ea90ecc59bf910f3381e17634722b7f26e202d1aab6eaaa",
+        "skill:sktok_flame": "87095c5b15d2b8826823b8edfb7600324afb126c93a0a7374159fa1416d9d9cc",
+        "devices:H8-4": "79330b46f60a4b5b2f35b1cff247a910fbb2b57c951af7d3665ae41a316b8314",
+        "tile:tile_empty": "custom",
+        "enemy:enemy_3001_upeopl": "e73b50ba99d4884861193e8ce2061bc4f95dd99f21e6e85b34485f81e22d8606",
+        "enemy:enemy_1112_emppnt_2": "bbce98c6ab4d9008d89816eb6830c068dac8d984abd4283dabcc8e2f8f8d8f7a",
+        "enemy:enemy_1107_uoffcr_2": "bf286063f23d2bc826eb673f4d6e4d23f7c53b2a06dbec35324ac69779098e81",
+        "enemy:enemy_1108_uterer_2": "835c6bffa7fdee0353244eb2f410827ddb2a3704b8815f4222d9fcd82c96cf9e",
+        "enemy:enemy_1110_uamord_2": "04e743e0424b5796c2e062548f461ee7d864bf30703e36f6b8ff3b9fc5ff0b3b",
+        "enemy:enemy_1515_bsnake": "b97ef54827b29bf611ed767fecb4c8d72d10195ae315fe53870850184e6d9f08",
+        "operator:char_4247_oxi": "49c76946ca90f37f257da1949a633b212918d924560b397aaa0ace5d3c61c227",
+        "operator:char_4133_logos": "673654d8044851feaddd34eb7adc5dec793105171d4e3fd366e0ee04431e0551",
+        "operator:char_1016_agoat2": "0952a942df127a2e0611bc8d4965150344ef35cedbe8a8207b3e40c148c56c4f",
+        "operator:char_1044_hsgma2": "b5799f1cbc0b965e7b47fa98e26fae06f05e732f5db108eb255284702fb9a6d3",
+        "operator:char_4145_ulpia": "0fbb3bb0618744a0b98011469b0102143ab2ae8fa1838ec3e5b9849ca0f35c74",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "31a50bde7de37c7ac8c0bb67380c6b92358aa647c8727240f3c6c6691508af8f",
+    "id": "example-h84-move",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "五人 · 逻各斯换台",
+    "notes": "先用 G6 朝左清中路，再撤退去 I5 朝左拦火雨。部分压力测试失败，尤其注意下路术师。",
+    "tags": [
+      "绝境作战",
+      "平民无伤",
+      "手动开技",
+      "撤退",
+      "再部署",
+      "换位",
+      "需复核"
+    ],
+    "source": "路线和技能窗口搜索 · H8-4/1.2",
+    "context": {},
+    "request": {
+      "stage": "H8-4",
+      "challenge": "rescue",
+      "maxOperators": 5,
+      "maxLeaks": 0,
+      "noDeaths": true,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 10,
+      "trust": true,
+      "minRedeploys": 1,
+      "requireMove": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "塔露拉",
+        "operatorId": "char_4247_oxi",
+        "action": "deploy",
+        "at": 13,
+        "cell": "J4",
+        "facing": "W",
+        "row": 4,
+        "col": 9,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": null,
+        "gear": "none",
+        "gearName": "",
+        "skillId": "skchr_oxi_3",
+        "skillName": "日冕重烈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 23,
+        "dp": 23
+      },
+      {
+        "n": 2,
+        "name": "逻各斯",
+        "operatorId": "char_4133_logos",
+        "action": "deploy",
+        "at": 34,
+        "cell": "G6",
+        "facing": "W",
+        "row": 2,
+        "col": 6,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_logos",
+        "gear": "D3",
+        "gearName": "来自河谷的笔盒",
+        "skillId": "skchr_logos_3",
+        "skillName": "延异视阈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 21,
+        "dp": 21
+      },
+      {
+        "n": 3,
+        "name": "纯烬艾雅法拉",
+        "operatorId": "char_1016_agoat2",
+        "action": "deploy",
+        "at": 50,
+        "cell": "K3",
+        "facing": "W",
+        "row": 5,
+        "col": 10,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_003_agoat2",
+        "gear": "Y3",
+        "gearName": "想要留下的生命",
+        "skillId": "skchr_agoat2_1",
+        "skillName": "无声润物",
+        "skillType": "AUTO",
+        "skillLevel": 10,
+        "skill": 1,
+        "pass": 1,
+        "cost": 16,
+        "dp": 16
+      },
+      {
+        "n": 4,
+        "name": "乌尔比安",
+        "operatorId": "char_4145_ulpia",
+        "action": "deploy",
+        "at": 74,
+        "cell": "H4",
+        "facing": "W",
+        "row": 4,
+        "col": 7,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_003_ulpia",
+        "gear": "Y3",
+        "gearName": "“前路”",
+        "skillId": "skchr_ulpia_2",
+        "skillName": "必须维系的界限",
+        "skillType": "AUTO",
+        "skillLevel": 10,
+        "skill": 2,
+        "pass": 1,
+        "cost": 24,
+        "dp": 24
+      },
+      {
+        "n": 5,
+        "name": "斩业星熊",
+        "operatorId": "char_1044_hsgma2",
+        "action": "deploy",
+        "at": 100,
+        "cell": "J2",
+        "facing": "S",
+        "row": 6,
+        "col": 9,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_hsgma2",
+        "gear": "X3",
+        "gearName": "无迹",
+        "skillId": "skchr_hsgma2_3",
+        "skillName": "地狱变相",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 26,
+        "dp": 36
+      },
+      {
+        "n": 6,
+        "name": "逻各斯",
+        "operatorId": "char_4133_logos",
+        "action": "redeploy",
+        "at": 170,
+        "cell": "I5",
+        "facing": "W",
+        "row": 3,
+        "col": 8,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_logos",
+        "gear": "D3",
+        "gearName": "来自河谷的笔盒",
+        "skillId": "skchr_logos_3",
+        "skillName": "延异视阈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 2,
+        "cost": 31,
+        "dp": 80,
+        "from": "G6",
+        "waited": 73,
+        "cooldown": 70
+      }
+    ],
+    "plan": [
+      {
+        "name": "塔露拉",
+        "cell": "J4",
+        "facing": "W",
+        "earliest": 13,
+        "casts": [
+          {
+            "after": "start",
+            "at": 22
+          },
+          {
+            "after": "start",
+            "at": 104,
+            "stop": 13
+          },
+          {
+            "after": "start",
+            "at": 163
+          },
+          {
+            "after": "open",
+            "at": 12
+          }
+        ]
+      },
+      {
+        "name": "逻各斯",
+        "cell": "G6",
+        "facing": "W",
+        "earliest": 34,
+        "casts": [
+          {
+            "after": "start",
+            "at": 68
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 97
+        }
+      },
+      {
+        "name": "纯烬艾雅法拉",
+        "cell": "K3",
+        "facing": "W",
+        "earliest": 50,
+        "casts": []
+      },
+      {
+        "name": "乌尔比安",
+        "cell": "H4",
+        "facing": "W",
+        "earliest": 74,
+        "casts": []
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "J2",
+        "facing": "S",
+        "earliest": 100,
+        "casts": [
+          {
+            "after": "first",
+            "at": 6
+          },
+          {
+            "after": "second",
+            "at": 6
+          }
+        ]
+      },
+      {
+        "name": "逻各斯",
+        "cell": "I5",
+        "facing": "W",
+        "earliest": 170,
+        "casts": [
+          {
+            "after": "first",
+            "at": 2
+          },
+          {
+            "after": "second",
+            "at": 2
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 39,
+      "total": 39,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 403.37,
+      "finish": 170,
+      "checks": [
+        30,
+        32
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [
+        "我方输出 -10%",
+        "无人机由逻各斯独立处理"
+      ],
+      "minHp": -0.39,
+      "manualActions": 11,
+      "actions": [
+        {
+          "action": "deploy",
+          "at": 13,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 0,
+          "dp": 23,
+          "cost": 23
+        },
+        {
+          "action": "skill",
+          "at": 22,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 0,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "start",
+          "delta": 22,
+          "until": 58,
+          "late": 0
+        },
+        {
+          "action": "deploy",
+          "at": 34,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "G6",
+          "facing": "W",
+          "kills": 7,
+          "dp": 21,
+          "cost": 21
+        },
+        {
+          "action": "deploy",
+          "at": 50,
+          "name": "纯烬艾雅法拉",
+          "code": "E",
+          "index": 2,
+          "pass": 1,
+          "cell": "K3",
+          "facing": "W",
+          "kills": 11,
+          "dp": 16,
+          "cost": 16
+        },
+        {
+          "action": "skill",
+          "at": 68,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "G6",
+          "facing": "W",
+          "kills": 12,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "start",
+          "delta": 68,
+          "until": 98,
+          "late": 0
+        },
+        {
+          "action": "deploy",
+          "at": 74,
+          "name": "乌尔比安",
+          "code": "U",
+          "index": 3,
+          "pass": 1,
+          "cell": "H4",
+          "facing": "W",
+          "kills": 12,
+          "dp": 24,
+          "cost": 24
+        },
+        {
+          "action": "retreat",
+          "at": 97,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "G6",
+          "facing": "W",
+          "kills": 19,
+          "dp": 33,
+          "refund": 10,
+          "readyAt": 167,
+          "after": "start",
+          "delta": 97
+        },
+        {
+          "action": "deploy",
+          "at": 100,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 4,
+          "pass": 1,
+          "cell": "J2",
+          "facing": "S",
+          "kills": 19,
+          "dp": 36,
+          "cost": 26
+        },
+        {
+          "action": "skill",
+          "at": 104,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 20,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "start",
+          "delta": 104,
+          "until": 117,
+          "late": 0
+        },
+        {
+          "action": "stop",
+          "at": 117,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 25,
+          "skill": "日冕重烈"
+        },
+        {
+          "action": "skill",
+          "at": 163,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 27,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "start",
+          "delta": 163,
+          "until": 199,
+          "late": 0
+        },
+        {
+          "action": "redeploy",
+          "at": 170,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 5,
+          "pass": 2,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 30,
+          "dp": 80,
+          "cost": 31,
+          "from": "G6",
+          "cooldown": 70,
+          "waited": 73
+        },
+        {
+          "action": "skill",
+          "at": 192.07,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 5,
+          "pass": 2,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 38,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "first",
+          "delta": 2,
+          "until": 222.07,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 196.07,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 4,
+          "pass": 1,
+          "cell": "J2",
+          "facing": "S",
+          "kills": 38,
+          "skill": "地狱变相",
+          "number": 3,
+          "after": "first",
+          "delta": 6,
+          "until": 228.07,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 250.07,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 38,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "open",
+          "delta": 12,
+          "until": 286.07,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 281.83,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 5,
+          "pass": 2,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 38,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "second",
+          "delta": 2,
+          "until": 311.83,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 285.83,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 4,
+          "pass": 1,
+          "cell": "J2",
+          "facing": "S",
+          "kills": 38,
+          "skill": "地狱变相",
+          "number": 3,
+          "after": "second",
+          "delta": 6,
+          "until": 317.83,
+          "late": 0
+        }
+      ],
+      "peakSlots": 5,
+      "split": [
+        {
+          "name": "塔露拉",
+          "kills": 28
+        },
+        {
+          "name": "逻各斯",
+          "kills": 7
+        },
+        {
+          "name": "纯烬艾雅法拉",
+          "kills": 0
+        },
+        {
+          "name": "乌尔比安",
+          "kills": 3
+        },
+        {
+          "name": "斩业星熊",
+          "kills": 0
+        },
+        {
+          "name": "逻各斯",
+          "kills": 0
+        }
+      ],
+      "lastAction": 285.83,
+      "sceneDigest": "466395f67fc1ae68bd3f5943a62bb45b04a1d11d0dd80d2fc60cf321a22302e9",
+      "baseline": "a7b93dca8a951e9b3cef3e5e3a113a047cfee81c6acedcecaf806c1418eda91e",
+      "team": 5,
+      "deployments": 6,
+      "redeployed": 1,
+      "movements": 1,
+      "evacuated": 12,
+      "civHit": 0,
+      "deadCiv": 0,
+      "phases": {
+        "start": 0,
+        "boss": 142.47,
+        "first": 190.07,
+        "wave2": 190.1,
+        "rain1": 195.07,
+        "return": 223.07,
+        "open": 238.07,
+        "block2": 250.93,
+        "second": 279.83,
+        "wave3": 279.87,
+        "rain2": 284.83,
+        "end": 312.83
+      },
+      "baselineLow": 0.18,
+      "lowest": {
+        "at": 250.07,
+        "name": "逻各斯",
+        "hp": 344,
+        "max": 1942,
+        "cause": "灼息"
+      },
+      "missing": [],
+      "invalid": null,
+      "unsupportedSummons": 0,
+      "rain": [
+        {
+          "at": 195.07,
+          "created": 60,
+          "clean": 50,
+          "blocked": 10,
+          "civil": 0,
+          "pass": 0
+        },
+        {
+          "at": 284.83,
+          "created": 60,
+          "clean": 50,
+          "blocked": 10,
+          "civil": 0,
+          "pass": 0
+        }
+      ],
+      "sensitivity": {
+        "seed": 818441,
+        "total": 192,
+        "held": 154,
+        "failed": [
+          {
+            "name": "扰动 3",
+            "settings": {
+              "seed": 818443,
+              "raw": false,
+              "wind": 0.458,
+              "enemyWind": 0.512,
+              "speed": 1.019,
+              "bossSpeed": 0.977,
+              "enemyHp": 1.005,
+              "enemyAtk": 0.98,
+              "firstFire": 2.651,
+              "bulletSpeed": 1.908,
+              "ballStart": -0.268,
+              "firstGap": 1.276,
+              "projectileRadius": 0.296,
+              "heal": 1.021,
+              "ignDelay": 0.731,
+              "clock": 0.988,
+              "blockRadius": 0.605,
+              "rad": 0.62,
+              "output": 0.962,
+              "slow": 1.01,
+              "includeBonus": true,
+              "collision": 0.249,
+              "delays": {
+                "T": 0.385,
+                "L": 1.242,
+                "H": 1.062,
+                "E": 1.951,
+                "U": 0.695,
+                "G": 1.355
+              },
+              "offsets": {
+                "T": [
+                  0.445,
+                  -0.199,
+                  0.977,
+                  1.186
+                ],
+                "L": [
+                  -0.227,
+                  0.507,
+                  0.091
+                ],
+                "H": [
+                  0.111,
+                  0.055
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 37,
+            "evacuated": 12,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 2,
+            "down": [],
+            "low": 0.32,
+            "lowInfo": {
+              "at": 263.13,
+              "name": "逻各斯",
+              "hp": 620,
+              "max": 1942,
+              "cause": "引爆"
+            },
+            "first": 194.4,
+            "second": 281.1,
+            "cleared": 99,
+            "blocked": 21,
+            "branch": 0,
+            "time": 407.7,
+            "unplayed": [],
+            "earliestLeak": {
+              "at": 125.9,
+              "name": "乌萨斯高级着铠术师",
+              "id": 26,
+              "cell": "K5",
+              "hp": 128
+            }
+          },
+          {
+            "name": "扰动 12",
+            "settings": {
+              "seed": 818452,
+              "raw": true,
+              "wind": 0.566,
+              "enemyWind": 0.567,
+              "speed": 1,
+              "bossSpeed": 1.035,
+              "enemyHp": 1.038,
+              "enemyAtk": 0.999,
+              "firstFire": 2.525,
+              "bulletSpeed": 1.609,
+              "ballStart": -0.118,
+              "firstGap": 1.551,
+              "projectileRadius": 0.392,
+              "heal": 1.027,
+              "ignDelay": 0.931,
+              "clock": 0.998,
+              "blockRadius": 0.683,
+              "rad": 0.503,
+              "output": 0.989,
+              "slow": 1.016,
+              "includeBonus": true,
+              "collision": 0.136,
+              "delays": {
+                "T": 0.953,
+                "L": 1.046,
+                "H": 1.868,
+                "E": 1.751,
+                "U": 1.394,
+                "G": 0.22
+              },
+              "offsets": {
+                "T": [
+                  -0.603,
+                  -0.908,
+                  0.222,
+                  0.037
+                ],
+                "L": [
+                  0.18,
+                  -0.546,
+                  -0.48
+                ],
+                "H": [
+                  0.893,
+                  -0.395
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 37,
+            "evacuated": 12,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 2,
+            "down": [],
+            "low": 0.17,
+            "lowInfo": {
+              "at": 248.4,
+              "name": "逻各斯",
+              "hp": 326,
+              "max": 1942,
+              "cause": "灼息"
+            },
+            "first": 193.47,
+            "second": 282.87,
+            "cleared": 100,
+            "blocked": 20,
+            "branch": 0,
+            "time": 406.63,
+            "unplayed": [],
+            "earliestLeak": {
+              "at": 126.1,
+              "name": "乌萨斯高级着铠术师",
+              "id": 26,
+              "cell": "K5",
+              "hp": 162
+            }
+          },
+          {
+            "name": "扰动 18",
+            "settings": {
+              "seed": 818458,
+              "raw": true,
+              "wind": 0.456,
+              "enemyWind": 0.695,
+              "speed": 1.053,
+              "bossSpeed": 0.981,
+              "enemyHp": 1.011,
+              "enemyAtk": 1.014,
+              "firstFire": 0.21,
+              "bulletSpeed": 2.05,
+              "ballStart": -0.354,
+              "firstGap": 0.549,
+              "projectileRadius": 0.464,
+              "heal": 1.01,
+              "ignDelay": -0.216,
+              "clock": 0.988,
+              "blockRadius": 0.521,
+              "rad": 0.529,
+              "output": 0.982,
+              "slow": 1.013,
+              "includeBonus": true,
+              "collision": 0.197,
+              "delays": {
+                "T": 1.324,
+                "L": 0.314,
+                "H": 1.294,
+                "E": 0.03,
+                "U": 1.451,
+                "G": 0.628
+              },
+              "offsets": {
+                "T": [
+                  -0.672,
+                  -0.863,
+                  -0.763,
+                  -0.033
+                ],
+                "L": [
+                  -0.677,
+                  0.849,
+                  -0.422
+                ],
+                "H": [
+                  0.728,
+                  0.826
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 12,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [],
+            "low": 0.28,
+            "lowInfo": {
+              "at": 258.87,
+              "name": "逻各斯",
+              "hp": 542,
+              "max": 1942,
+              "cause": "引爆"
+            },
+            "first": 191.07,
+            "second": 274.83,
+            "cleared": 94,
+            "blocked": 26,
+            "branch": 0,
+            "time": 404.23,
+            "unplayed": [],
+            "earliestLeak": {
+              "at": 125.2,
+              "name": "乌萨斯高级着铠术师",
+              "id": 26,
+              "cell": "K5",
+              "hp": 33
+            }
+          },
+          {
+            "name": "扰动 22",
+            "settings": {
+              "seed": 818462,
+              "raw": true,
+              "wind": 0.393,
+              "enemyWind": 0.79,
+              "speed": 1.053,
+              "bossSpeed": 0.976,
+              "enemyHp": 1.039,
+              "enemyAtk": 1.004,
+              "firstFire": 0.273,
+              "bulletSpeed": 1.582,
+              "ballStart": -0.04,
+              "firstGap": 1.645,
+              "projectileRadius": 0.31,
+              "heal": 1.002,
+              "ignDelay": 0.458,
+              "clock": 0.998,
+              "blockRadius": 0.667,
+              "rad": 0.61,
+              "output": 0.96,
+              "slow": 1.02,
+              "includeBonus": true,
+              "collision": 0.218,
+              "delays": {
+                "T": 1.438,
+                "L": 1.147,
+                "H": 0.423,
+                "E": 0.835,
+                "U": 1.402,
+                "G": 0.906
+              },
+              "offsets": {
+                "T": [
+                  0.011,
+                  0.291,
+                  -0.763,
+                  -0.177
+                ],
+                "L": [
+                  -0.945,
+                  0.301,
+                  0.12
+                ],
+                "H": [
+                  0.012,
+                  0.642
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 12,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [],
+            "low": 0.26,
+            "lowInfo": {
+              "at": 261.53,
+              "name": "逻各斯",
+              "hp": 510,
+              "max": 1942,
+              "cause": "引爆"
+            },
+            "first": 193.07,
+            "second": 283.8,
+            "cleared": 100,
+            "blocked": 20,
+            "branch": 0,
+            "time": 406.23,
+            "unplayed": [],
+            "earliestLeak": {
+              "at": 139.1,
+              "name": "乌萨斯高级着铠术师",
+              "id": 29,
+              "cell": "K5",
+              "hp": 362
+            }
+          },
+          {
+            "name": "扰动 36",
+            "settings": {
+              "seed": 818476,
+              "raw": true,
+              "wind": 0.399,
+              "enemyWind": 0.785,
+              "speed": 0.989,
+              "bossSpeed": 1.029,
+              "enemyHp": 1.035,
+              "enemyAtk": 0.988,
+              "firstFire": 0.479,
+              "bulletSpeed": 2.107,
+              "ballStart": -0.365,
+              "firstGap": 1.668,
+              "projectileRadius": 0.245,
+              "heal": 0.977,
+              "ignDelay": 1.24,
+              "clock": 0.986,
+              "blockRadius": 0.514,
+              "rad": 0.557,
+              "output": 0.979,
+              "slow": 0.998,
+              "includeBonus": true,
+              "collision": 0.255,
+              "delays": {
+                "T": 0.237,
+                "L": 0.045,
+                "H": 0.092,
+                "E": 1.966,
+                "U": 0.392,
+                "G": 0.561
+              },
+              "offsets": {
+                "T": [
+                  -0.112,
+                  0.127,
+                  0.956,
+                  -0.796
+                ],
+                "L": [
+                  0.498,
+                  -0.21,
+                  0.91
+                ],
+                "H": [
+                  0.434,
+                  0.262
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 12,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [],
+            "low": 0.27,
+            "lowInfo": {
+              "at": 262.03,
+              "name": "逻各斯",
+              "hp": 525,
+              "max": 1942,
+              "cause": "引爆"
+            },
+            "first": 192.77,
+            "second": 274.07,
+            "cleared": 97,
+            "blocked": 23,
+            "branch": 0,
+            "time": 405.93,
+            "unplayed": [],
+            "earliestLeak": {
+              "at": 127.43,
+              "name": "乌萨斯高级着铠术师",
+              "id": 26,
+              "cell": "K5",
+              "hp": 209
+            }
+          },
+          {
+            "name": "扰动 37",
+            "settings": {
+              "seed": 818477,
+              "raw": false,
+              "wind": 0.353,
+              "enemyWind": 0.411,
+              "speed": 1.004,
+              "bossSpeed": 1.006,
+              "enemyHp": 0.999,
+              "enemyAtk": 0.987,
+              "firstFire": 0.84,
+              "bulletSpeed": 1.574,
+              "ballStart": -0.056,
+              "firstGap": 0.501,
+              "projectileRadius": 0.452,
+              "heal": 0.971,
+              "ignDelay": 1.343,
+              "clock": 0.992,
+              "blockRadius": 0.596,
+              "rad": 0.532,
+              "output": 0.962,
+              "slow": 1.007,
+              "includeBonus": true,
+              "collision": 0.255,
+              "delays": {
+                "T": 1.23,
+                "L": 1.366,
+                "H": 1.786,
+                "E": 1.326,
+                "U": 1.305,
+                "G": 1.859
+              },
+              "offsets": {
+                "T": [
+                  0.955,
+                  -0.75,
+                  0.018,
+                  0.25
+                ],
+                "L": [
+                  0.906,
+                  0.72,
+                  0.366
+                ],
+                "H": [
+                  0.551,
+                  0.833
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 12,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [],
+            "low": 0.1,
+            "lowInfo": {
+              "at": 249.77,
+              "name": "逻各斯",
+              "hp": 202,
+              "max": 1942,
+              "cause": "灼息"
+            },
+            "first": 192.4,
+            "second": 281.03,
+            "cleared": 100,
+            "blocked": 20,
+            "branch": 0,
+            "time": 405.7,
+            "unplayed": [],
+            "earliestLeak": {
+              "at": 125.93,
+              "name": "乌萨斯高级着铠术师",
+              "id": 26,
+              "cell": "K5",
+              "hp": 89
+            }
+          },
+          {
+            "name": "扰动 42",
+            "settings": {
+              "seed": 818482,
+              "raw": false,
+              "wind": 0.482,
+              "enemyWind": 0.594,
+              "speed": 1.014,
+              "bossSpeed": 0.996,
+              "enemyHp": 1.032,
+              "enemyAtk": 1.021,
+              "firstFire": 1.021,
+              "bulletSpeed": 1.922,
+              "ballStart": -0.365,
+              "firstGap": 0.775,
+              "projectileRadius": 0.448,
+              "heal": 1.022,
+              "ignDelay": -0.055,
+              "clock": 0.98,
+              "blockRadius": 0.662,
+              "rad": 0.608,
+              "output": 0.97,
+              "slow": 1.036,
+              "includeBonus": true,
+              "collision": 0.13,
+              "delays": {
+                "T": 1.048,
+                "L": 0.735,
+                "H": 1.441,
+                "E": 1.636,
+                "U": 1.397,
+                "G": 1.84
+              },
+              "offsets": {
+                "T": [
+                  0.765,
+                  0.935,
+                  -0.399,
+                  -0.929
+                ],
+                "L": [
+                  -0.512,
+                  -0.708,
+                  -0.557
+                ],
+                "H": [
+                  -0.413,
+                  0.305
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 12,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [],
+            "low": 0.17,
+            "lowInfo": {
+              "at": 251.27,
+              "name": "逻各斯",
+              "hp": 337,
+              "max": 1942,
+              "cause": "“不死的黑蛇”"
+            },
+            "first": 195.23,
+            "second": 286.3,
+            "cleared": 98,
+            "blocked": 22,
+            "branch": 0,
+            "time": 408.53,
+            "unplayed": [],
+            "earliestLeak": {
+              "at": 126.33,
+              "name": "乌萨斯高级着铠术师",
+              "id": 26,
+              "cell": "K5",
+              "hp": 250
+            }
+          },
+          {
+            "name": "扰动 45",
+            "settings": {
+              "seed": 818485,
+              "raw": false,
+              "wind": 0.554,
+              "enemyWind": 0.657,
+              "speed": 0.946,
+              "bossSpeed": 0.967,
+              "enemyHp": 1.014,
+              "enemyAtk": 0.987,
+              "firstFire": 2.1,
+              "bulletSpeed": 1.911,
+              "ballStart": -0.215,
+              "firstGap": 1.101,
+              "projectileRadius": 0.311,
+              "heal": 0.995,
+              "ignDelay": 0.328,
+              "clock": 0.987,
+              "blockRadius": 0.52,
+              "rad": 0.553,
+              "output": 0.964,
+              "slow": 0.97,
+              "includeBonus": true,
+              "collision": 0.241,
+              "delays": {
+                "T": 1.183,
+                "L": 0.142,
+                "H": 1.572,
+                "E": 1.449,
+                "U": 1.426,
+                "G": 1.294
+              },
+              "offsets": {
+                "T": [
+                  -0.055,
+                  0.404,
+                  0.648,
+                  0.366
+                ],
+                "L": [
+                  0.658,
+                  0.84,
+                  0.522
+                ],
+                "H": [
+                  -0.498,
+                  0.236
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 12,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [],
+            "low": 0.27,
+            "lowInfo": {
+              "at": 261.93,
+              "name": "逻各斯",
+              "hp": 530,
+              "max": 1942,
+              "cause": "引爆"
+            },
+            "first": 193.6,
+            "second": 276.93,
+            "cleared": 98,
+            "blocked": 22,
+            "branch": 0,
+            "time": 406.9,
+            "unplayed": [],
+            "earliestLeak": {
+              "at": 129.23,
+              "name": "乌萨斯高级着铠术师",
+              "id": 26,
+              "cell": "K5",
+              "hp": 173
+            }
+          },
+          {
+            "name": "扰动 60",
+            "settings": {
+              "seed": 818500,
+              "raw": false,
+              "wind": 0.556,
+              "enemyWind": 0.619,
+              "speed": 1.031,
+              "bossSpeed": 1.031,
+              "enemyHp": 1.029,
+              "enemyAtk": 1.007,
+              "firstFire": 1.029,
+              "bulletSpeed": 2.125,
+              "ballStart": -0.043,
+              "firstGap": 0.454,
+              "projectileRadius": 0.458,
+              "heal": 1.017,
+              "ignDelay": 0.369,
+              "clock": 0.986,
+              "blockRadius": 0.669,
+              "rad": 0.566,
+              "output": 0.989,
+              "slow": 1.027,
+              "includeBonus": true,
+              "collision": 0.234,
+              "delays": {
+                "T": 0.233,
+                "L": 0.192,
+                "H": 1.557,
+                "E": 0.238,
+                "U": 0.707,
+                "G": 1.403
+              },
+              "offsets": {
+                "T": [
+                  -0.451,
+                  -0.378,
+                  0.668,
+                  0.458
+                ],
+                "L": [
+                  -0.604,
+                  -0.675,
+                  -0.04
+                ],
+                "H": [
+                  -0.148,
+                  0.131
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 12,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [],
+            "low": 0.09,
+            "lowInfo": {
+              "at": 251.5,
+              "name": "逻各斯",
+              "hp": 172,
+              "max": 1942,
+              "cause": "灼息"
+            },
+            "first": 195.1,
+            "second": 284.07,
+            "cleared": 94,
+            "blocked": 26,
+            "branch": 0,
+            "time": 408.4,
+            "unplayed": [],
+            "earliestLeak": {
+              "at": 126.63,
+              "name": "乌萨斯高级着铠术师",
+              "id": 26,
+              "cell": "K5",
+              "hp": 104
+            }
+          },
+          {
+            "name": "扰动 62",
+            "settings": {
+              "seed": 818502,
+              "raw": true,
+              "wind": 0.47,
+              "enemyWind": 0.804,
+              "speed": 1.013,
+              "bossSpeed": 1.034,
+              "enemyHp": 1.04,
+              "enemyAtk": 0.983,
+              "firstFire": 0.689,
+              "bulletSpeed": 2.12,
+              "ballStart": -0.219,
+              "firstGap": 0.199,
+              "projectileRadius": 0.384,
+              "heal": 1.018,
+              "ignDelay": -0.236,
+              "clock": 0.999,
+              "blockRadius": 0.599,
+              "rad": 0.527,
+              "output": 1,
+              "slow": 1.034,
+              "includeBonus": true,
+              "collision": 0.184,
+              "delays": {
+                "T": 0.761,
+                "L": 1.719,
+                "H": 1.553,
+                "E": 0.9,
+                "U": 1.992,
+                "G": 1.282
+              },
+              "offsets": {
+                "T": [
+                  0.32,
+                  -0.915,
+                  -0.925,
+                  -0.375
+                ],
+                "L": [
+                  0.515,
+                  0.99,
+                  -0.095
+                ],
+                "H": [
+                  -0.184,
+                  0.08
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 12,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [],
+            "low": 0.32,
+            "lowInfo": {
+              "at": 260.9,
+              "name": "逻各斯",
+              "hp": 617,
+              "max": 1942,
+              "cause": "引爆"
+            },
+            "first": 193.13,
+            "second": 280.97,
+            "cleared": 94,
+            "blocked": 26,
+            "branch": 0,
+            "time": 406.3,
+            "unplayed": [],
+            "earliestLeak": {
+              "at": 126.9,
+              "name": "乌萨斯高级着铠术师",
+              "id": 26,
+              "cell": "K5",
+              "hp": 102
+            }
+          }
+        ],
+        "first": [
+          189.13,
+          195.57
+        ],
+        "second": [
+          271.27,
+          286.73
+        ],
+        "worst": 0.07
+      }
+    },
+    "stageId": "hard_08-04",
+    "stage": "H8-4",
+    "name": "狂夜行动-4",
+    "mode": "hard",
+    "group": "main_8",
+    "topic": "第八章 · 怒号光明",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "H8-4/1.2",
+    "dependency": {
+      "hash": "186f521494b0eca3341065e7dd2ab6ddf69952dcfc56b327a7b79df46879bbe3",
+      "stamps": {
+        "stage:hard_08-04": "8adb59036010a8f90ea90ecc59bf910f3381e17634722b7f26e202d1aab6eaaa",
+        "skill:sktok_flame": "87095c5b15d2b8826823b8edfb7600324afb126c93a0a7374159fa1416d9d9cc",
+        "devices:H8-4": "79330b46f60a4b5b2f35b1cff247a910fbb2b57c951af7d3665ae41a316b8314",
+        "tile:tile_empty": "custom",
+        "enemy:enemy_3001_upeopl": "e73b50ba99d4884861193e8ce2061bc4f95dd99f21e6e85b34485f81e22d8606",
+        "enemy:enemy_1112_emppnt_2": "bbce98c6ab4d9008d89816eb6830c068dac8d984abd4283dabcc8e2f8f8d8f7a",
+        "enemy:enemy_1107_uoffcr_2": "bf286063f23d2bc826eb673f4d6e4d23f7c53b2a06dbec35324ac69779098e81",
+        "enemy:enemy_1108_uterer_2": "835c6bffa7fdee0353244eb2f410827ddb2a3704b8815f4222d9fcd82c96cf9e",
+        "enemy:enemy_1110_uamord_2": "04e743e0424b5796c2e062548f461ee7d864bf30703e36f6b8ff3b9fc5ff0b3b",
+        "enemy:enemy_1515_bsnake": "b97ef54827b29bf611ed767fecb4c8d72d10195ae315fe53870850184e6d9f08",
+        "operator:char_4247_oxi": "49c76946ca90f37f257da1949a633b212918d924560b397aaa0ace5d3c61c227",
+        "operator:char_4133_logos": "673654d8044851feaddd34eb7adc5dec793105171d4e3fd366e0ee04431e0551",
+        "operator:char_1016_agoat2": "0952a942df127a2e0611bc8d4965150344ef35cedbe8a8207b3e40c148c56c4f",
+        "operator:char_4145_ulpia": "0fbb3bb0618744a0b98011469b0102143ab2ae8fa1838ec3e5b9849ca0f35c74",
+        "operator:char_1044_hsgma2": "b5799f1cbc0b965e7b47fa98e26fae06f05e732f5db108eb255284702fb9a6d3",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "16d985d909f187030c561054bb2c951b28706ffdbc7f31b9ab620508fba92103",
+    "id": "example-h84-logos",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "六人 · 原地分工",
+    "notes": "原地对照。保留六人，不撤退。用歌蕾蒂娅负责下路。",
+    "tags": [
+      "绝境作战",
+      "平民无伤",
+      "手动开技",
+      "原地对照",
+      "模拟通过"
+    ],
+    "source": "路线和技能窗口搜索 · H8-4/1.2",
+    "context": {},
+    "request": {
+      "stage": "H8-4",
+      "challenge": "rescue",
+      "maxOperators": 6,
+      "maxLeaks": 0,
+      "noDeaths": true,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 10,
+      "trust": true,
+      "noRetreat": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "塔露拉",
+        "operatorId": "char_4247_oxi",
+        "action": "deploy",
+        "at": 13,
+        "cell": "J4",
+        "facing": "W",
+        "row": 4,
+        "col": 9,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": null,
+        "gear": "none",
+        "gearName": "",
+        "skillId": "skchr_oxi_3",
+        "skillName": "日冕重烈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 23,
+        "dp": 23
+      },
+      {
+        "n": 2,
+        "name": "逻各斯",
+        "operatorId": "char_4133_logos",
+        "action": "deploy",
+        "at": 34,
+        "cell": "I5",
+        "facing": "W",
+        "row": 3,
+        "col": 8,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_logos",
+        "gear": "D3",
+        "gearName": "来自河谷的笔盒",
+        "skillId": "skchr_logos_3",
+        "skillName": "延异视阈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 21,
+        "dp": 21
+      },
+      {
+        "n": 3,
+        "name": "纯烬艾雅法拉",
+        "operatorId": "char_1016_agoat2",
+        "action": "deploy",
+        "at": 50,
+        "cell": "K3",
+        "facing": "W",
+        "row": 5,
+        "col": 10,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_003_agoat2",
+        "gear": "Y3",
+        "gearName": "想要留下的生命",
+        "skillId": "skchr_agoat2_1",
+        "skillName": "无声润物",
+        "skillType": "AUTO",
+        "skillLevel": 10,
+        "skill": 1,
+        "pass": 1,
+        "cost": 16,
+        "dp": 16
+      },
+      {
+        "n": 4,
+        "name": "斩业星熊",
+        "operatorId": "char_1044_hsgma2",
+        "action": "deploy",
+        "at": 76,
+        "cell": "J2",
+        "facing": "W",
+        "row": 6,
+        "col": 9,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_hsgma2",
+        "gear": "X3",
+        "gearName": "无迹",
+        "skillId": "skchr_hsgma2_3",
+        "skillName": "地狱变相",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 26,
+        "dp": 26
+      },
+      {
+        "n": 5,
+        "name": "乌尔比安",
+        "operatorId": "char_4145_ulpia",
+        "action": "deploy",
+        "at": 100,
+        "cell": "H4",
+        "facing": "W",
+        "row": 4,
+        "col": 7,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_003_ulpia",
+        "gear": "Y3",
+        "gearName": "“前路”",
+        "skillId": "skchr_ulpia_2",
+        "skillName": "必须维系的界限",
+        "skillType": "AUTO",
+        "skillLevel": 10,
+        "skill": 2,
+        "pass": 1,
+        "cost": 24,
+        "dp": 24
+      },
+      {
+        "n": 6,
+        "name": "歌蕾蒂娅",
+        "operatorId": "char_474_glady",
+        "action": "deploy",
+        "at": 116,
+        "cell": "J6",
+        "facing": "W",
+        "row": 2,
+        "col": 9,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_glady",
+        "gear": "X3",
+        "gearName": "执政官手镜",
+        "skillId": "skchr_glady_1",
+        "skillName": "缺水的大洋裂断",
+        "skillType": "AUTO",
+        "skillLevel": 10,
+        "skill": 1,
+        "pass": 1,
+        "cost": 16,
+        "dp": 16
+      }
+    ],
+    "plan": [
+      {
+        "name": "塔露拉",
+        "cell": "J4",
+        "facing": "W",
+        "earliest": 13,
+        "casts": [
+          {
+            "after": "start",
+            "at": 22
+          },
+          {
+            "after": "start",
+            "at": 105
+          },
+          {
+            "after": "start",
+            "at": 186
+          },
+          {
+            "after": "open",
+            "at": 10
+          }
+        ]
+      },
+      {
+        "name": "逻各斯",
+        "cell": "I5",
+        "facing": "W",
+        "earliest": 34,
+        "casts": [
+          {
+            "after": "start",
+            "at": 68
+          },
+          {
+            "after": "first",
+            "at": 2
+          },
+          {
+            "after": "second",
+            "at": 2
+          }
+        ]
+      },
+      {
+        "name": "纯烬艾雅法拉",
+        "cell": "K3",
+        "facing": "W",
+        "earliest": 50,
+        "casts": []
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "J2",
+        "facing": "W",
+        "earliest": 76,
+        "casts": [
+          {
+            "after": "first",
+            "at": 5
+          },
+          {
+            "after": "second",
+            "at": 5
+          }
+        ]
+      },
+      {
+        "name": "乌尔比安",
+        "cell": "H4",
+        "facing": "W",
+        "earliest": 100,
+        "casts": []
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "J6",
+        "facing": "W",
+        "earliest": 116,
+        "casts": []
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 39,
+      "total": 39,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 423.63,
+      "finish": 116,
+      "checks": [
+        32,
+        32
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.26,
+      "manualActions": 9,
+      "actions": [
+        {
+          "action": "deploy",
+          "at": 13,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 0,
+          "dp": 23,
+          "cost": 23
+        },
+        {
+          "action": "skill",
+          "at": 22,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 0,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "start",
+          "delta": 22,
+          "until": 58,
+          "late": 0
+        },
+        {
+          "action": "deploy",
+          "at": 34,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 7,
+          "dp": 21,
+          "cost": 21
+        },
+        {
+          "action": "deploy",
+          "at": 50,
+          "name": "纯烬艾雅法拉",
+          "code": "E",
+          "index": 2,
+          "pass": 1,
+          "cell": "K3",
+          "facing": "W",
+          "kills": 11,
+          "dp": 16,
+          "cost": 16
+        },
+        {
+          "action": "skill",
+          "at": 68,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 12,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "start",
+          "delta": 68,
+          "until": 98,
+          "late": 0
+        },
+        {
+          "action": "deploy",
+          "at": 76,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "J2",
+          "facing": "W",
+          "kills": 12,
+          "dp": 26,
+          "cost": 26
+        },
+        {
+          "action": "deploy",
+          "at": 100,
+          "name": "乌尔比安",
+          "code": "U",
+          "index": 4,
+          "pass": 1,
+          "cell": "H4",
+          "facing": "W",
+          "kills": 18,
+          "dp": 24,
+          "cost": 24
+        },
+        {
+          "action": "skill",
+          "at": 105,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 19,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "start",
+          "delta": 105,
+          "until": 141,
+          "late": 0
+        },
+        {
+          "action": "deploy",
+          "at": 116,
+          "name": "歌蕾蒂娅",
+          "code": "G",
+          "index": 5,
+          "pass": 1,
+          "cell": "J6",
+          "facing": "W",
+          "kills": 24,
+          "dp": 16,
+          "cost": 16
+        },
+        {
+          "action": "skill",
+          "at": 186,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 34,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "start",
+          "delta": 186,
+          "until": 222,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 212.33,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 38,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "first",
+          "delta": 2,
+          "until": 242.33,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 215.33,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "J2",
+          "facing": "W",
+          "kills": 38,
+          "skill": "地狱变相",
+          "number": 3,
+          "after": "first",
+          "delta": 5,
+          "until": 247.33,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 268.33,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 38,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "open",
+          "delta": 10,
+          "until": 304.33,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 294.1,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 38,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "second",
+          "delta": 2,
+          "until": 324.1,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 297.1,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "J2",
+          "facing": "W",
+          "kills": 38,
+          "skill": "地狱变相",
+          "number": 3,
+          "after": "second",
+          "delta": 5,
+          "until": 329.1,
+          "late": 0
+        }
+      ],
+      "peakSlots": 6,
+      "split": [
+        {
+          "name": "塔露拉",
+          "kills": 21
+        },
+        {
+          "name": "逻各斯",
+          "kills": 8
+        },
+        {
+          "name": "纯烬艾雅法拉",
+          "kills": 0
+        },
+        {
+          "name": "斩业星熊",
+          "kills": 0
+        },
+        {
+          "name": "乌尔比安",
+          "kills": 6
+        },
+        {
+          "name": "歌蕾蒂娅",
+          "kills": 3
+        }
+      ],
+      "lastAction": 297.1,
+      "sceneDigest": "466395f67fc1ae68bd3f5943a62bb45b04a1d11d0dd80d2fc60cf321a22302e9",
+      "baseline": "95f361fc111a608c7c9667aee96fd3ac22bc4a45a9a4e14225fe8254b7e1aacf",
+      "team": 6,
+      "deployments": 6,
+      "redeployed": 0,
+      "movements": 0,
+      "evacuated": 12,
+      "civHit": 0,
+      "deadCiv": 0,
+      "phases": {
+        "start": 0,
+        "boss": 142.47,
+        "first": 210.33,
+        "wave2": 210.37,
+        "rain1": 215.33,
+        "return": 243.33,
+        "open": 258.33,
+        "block2": 250.93,
+        "second": 292.1,
+        "wave3": 292.13,
+        "rain2": 297.1,
+        "end": 325.1
+      },
+      "baselineLow": 0.49,
+      "lowest": {
+        "at": 311.33,
+        "name": "歌蕾蒂娅",
+        "hp": 1631,
+        "max": 3329,
+        "cause": "灼息"
+      },
+      "missing": [],
+      "invalid": null,
+      "unsupportedSummons": 0,
+      "rain": [
+        {
+          "at": 215.33,
+          "created": 60,
+          "clean": 50,
+          "blocked": 10,
+          "civil": 0,
+          "pass": 0
+        },
+        {
+          "at": 297.1,
+          "created": 60,
+          "clean": 50,
+          "blocked": 10,
+          "civil": 0,
+          "pass": 0
+        }
+      ],
+      "sensitivity": {
+        "seed": 818441,
+        "total": 164,
+        "held": 164,
+        "failed": [],
+        "first": [
+          202.63,
+          213.17
+        ],
+        "second": [
+          282.6,
+          297.13
+        ],
+        "worst": 0.19
+      }
+    },
+    "stageId": "hard_08-04",
+    "stage": "H8-4",
+    "name": "狂夜行动-4",
+    "mode": "hard",
+    "group": "main_8",
+    "topic": "第八章 · 怒号光明",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "H8-4/1.2",
+    "dependency": {
+      "hash": "3f7332060a14390d4dced56eda60789a02919d6abe368b7d0b7858f163617b71",
+      "stamps": {
+        "stage:hard_08-04": "8adb59036010a8f90ea90ecc59bf910f3381e17634722b7f26e202d1aab6eaaa",
+        "skill:sktok_flame": "87095c5b15d2b8826823b8edfb7600324afb126c93a0a7374159fa1416d9d9cc",
+        "devices:H8-4": "79330b46f60a4b5b2f35b1cff247a910fbb2b57c951af7d3665ae41a316b8314",
+        "tile:tile_empty": "custom",
+        "enemy:enemy_3001_upeopl": "e73b50ba99d4884861193e8ce2061bc4f95dd99f21e6e85b34485f81e22d8606",
+        "enemy:enemy_1112_emppnt_2": "bbce98c6ab4d9008d89816eb6830c068dac8d984abd4283dabcc8e2f8f8d8f7a",
+        "enemy:enemy_1107_uoffcr_2": "bf286063f23d2bc826eb673f4d6e4d23f7c53b2a06dbec35324ac69779098e81",
+        "enemy:enemy_1108_uterer_2": "835c6bffa7fdee0353244eb2f410827ddb2a3704b8815f4222d9fcd82c96cf9e",
+        "enemy:enemy_1110_uamord_2": "04e743e0424b5796c2e062548f461ee7d864bf30703e36f6b8ff3b9fc5ff0b3b",
+        "enemy:enemy_1515_bsnake": "b97ef54827b29bf611ed767fecb4c8d72d10195ae315fe53870850184e6d9f08",
+        "operator:char_4247_oxi": "49c76946ca90f37f257da1949a633b212918d924560b397aaa0ace5d3c61c227",
+        "operator:char_4133_logos": "673654d8044851feaddd34eb7adc5dec793105171d4e3fd366e0ee04431e0551",
+        "operator:char_1016_agoat2": "0952a942df127a2e0611bc8d4965150344ef35cedbe8a8207b3e40c148c56c4f",
+        "operator:char_1044_hsgma2": "b5799f1cbc0b965e7b47fa98e26fae06f05e732f5db108eb255284702fb9a6d3",
+        "operator:char_4145_ulpia": "0fbb3bb0618744a0b98011469b0102143ab2ae8fa1838ec3e5b9849ca0f35c74",
+        "operator:char_474_glady": "ce300d47d3e420cfddc097ae7ccd78033bfcf6fd107fcf0422e9f2cda3dc91f6",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "a4ed663c9358d5ce6a436a7033511eaa2c10f36ae1a76d16ccd30598fd7be120",
+    "id": "example-h84-six",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "五人 · 提前收招",
+    "notes": "原地对照。塔露拉第二次开技 22 秒后主动停止，173 秒再开。无人换位。",
+    "tags": [
+      "绝境作战",
+      "平民无伤",
+      "手动开技",
+      "原地对照",
+      "需复核"
+    ],
+    "source": "路线和技能窗口搜索 · H8-4/1.2",
+    "context": {},
+    "request": {
+      "stage": "H8-4",
+      "challenge": "rescue",
+      "maxOperators": 5,
+      "maxLeaks": 0,
+      "noDeaths": true,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 10,
+      "trust": true,
+      "noRetreat": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "塔露拉",
+        "operatorId": "char_4247_oxi",
+        "action": "deploy",
+        "at": 13,
+        "cell": "J4",
+        "facing": "W",
+        "row": 4,
+        "col": 9,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": null,
+        "gear": "none",
+        "gearName": "",
+        "skillId": "skchr_oxi_3",
+        "skillName": "日冕重烈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 23,
+        "dp": 23
+      },
+      {
+        "n": 2,
+        "name": "逻各斯",
+        "operatorId": "char_4133_logos",
+        "action": "deploy",
+        "at": 34,
+        "cell": "I5",
+        "facing": "W",
+        "row": 3,
+        "col": 8,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_logos",
+        "gear": "D3",
+        "gearName": "来自河谷的笔盒",
+        "skillId": "skchr_logos_3",
+        "skillName": "延异视阈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 21,
+        "dp": 21
+      },
+      {
+        "n": 3,
+        "name": "纯烬艾雅法拉",
+        "operatorId": "char_1016_agoat2",
+        "action": "deploy",
+        "at": 50,
+        "cell": "K3",
+        "facing": "W",
+        "row": 5,
+        "col": 10,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_003_agoat2",
+        "gear": "Y3",
+        "gearName": "想要留下的生命",
+        "skillId": "skchr_agoat2_1",
+        "skillName": "无声润物",
+        "skillType": "AUTO",
+        "skillLevel": 10,
+        "skill": 1,
+        "pass": 1,
+        "cost": 16,
+        "dp": 16
+      },
+      {
+        "n": 4,
+        "name": "斩业星熊",
+        "operatorId": "char_1044_hsgma2",
+        "action": "deploy",
+        "at": 76,
+        "cell": "J2",
+        "facing": "S",
+        "row": 6,
+        "col": 9,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_hsgma2",
+        "gear": "X3",
+        "gearName": "无迹",
+        "skillId": "skchr_hsgma2_3",
+        "skillName": "地狱变相",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 26,
+        "dp": 26
+      },
+      {
+        "n": 5,
+        "name": "乌尔比安",
+        "operatorId": "char_4145_ulpia",
+        "action": "deploy",
+        "at": 100,
+        "cell": "J6",
+        "facing": "W",
+        "row": 2,
+        "col": 9,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_003_ulpia",
+        "gear": "Y3",
+        "gearName": "“前路”",
+        "skillId": "skchr_ulpia_2",
+        "skillName": "必须维系的界限",
+        "skillType": "AUTO",
+        "skillLevel": 10,
+        "skill": 2,
+        "pass": 1,
+        "cost": 24,
+        "dp": 24
+      }
+    ],
+    "plan": [
+      {
+        "name": "塔露拉",
+        "cell": "J4",
+        "facing": "W",
+        "earliest": 13,
+        "casts": [
+          {
+            "after": "start",
+            "at": 22
+          },
+          {
+            "after": "start",
+            "at": 105,
+            "stop": 22
+          },
+          {
+            "after": "start",
+            "at": 173
+          },
+          {
+            "after": "open",
+            "at": 10
+          }
+        ]
+      },
+      {
+        "name": "逻各斯",
+        "cell": "I5",
+        "facing": "W",
+        "earliest": 34,
+        "casts": [
+          {
+            "after": "start",
+            "at": 68
+          },
+          {
+            "after": "first",
+            "at": 2
+          },
+          {
+            "after": "second",
+            "at": 2
+          }
+        ]
+      },
+      {
+        "name": "纯烬艾雅法拉",
+        "cell": "K3",
+        "facing": "W",
+        "earliest": 50,
+        "casts": []
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "J2",
+        "facing": "S",
+        "earliest": 76,
+        "casts": [
+          {
+            "after": "first",
+            "at": 5
+          },
+          {
+            "after": "second",
+            "at": 5
+          }
+        ]
+      },
+      {
+        "name": "乌尔比安",
+        "cell": "J6",
+        "facing": "W",
+        "earliest": 100,
+        "casts": []
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 39,
+      "total": 39,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 414.93,
+      "finish": 100,
+      "checks": [
+        31,
+        32
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [
+        "灼息不触发乌尔比安自疗"
+      ],
+      "minHp": -0.57,
+      "manualActions": 10,
+      "actions": [
+        {
+          "action": "deploy",
+          "at": 13,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 0,
+          "dp": 23,
+          "cost": 23
+        },
+        {
+          "action": "skill",
+          "at": 22,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 0,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "start",
+          "delta": 22,
+          "until": 58,
+          "late": 0
+        },
+        {
+          "action": "deploy",
+          "at": 34,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 7,
+          "dp": 21,
+          "cost": 21
+        },
+        {
+          "action": "deploy",
+          "at": 50,
+          "name": "纯烬艾雅法拉",
+          "code": "E",
+          "index": 2,
+          "pass": 1,
+          "cell": "K3",
+          "facing": "W",
+          "kills": 11,
+          "dp": 16,
+          "cost": 16
+        },
+        {
+          "action": "skill",
+          "at": 68,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 12,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "start",
+          "delta": 68,
+          "until": 98,
+          "late": 0
+        },
+        {
+          "action": "deploy",
+          "at": 76,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "J2",
+          "facing": "S",
+          "kills": 12,
+          "dp": 26,
+          "cost": 26
+        },
+        {
+          "action": "deploy",
+          "at": 100,
+          "name": "乌尔比安",
+          "code": "U",
+          "index": 4,
+          "pass": 1,
+          "cell": "J6",
+          "facing": "W",
+          "kills": 18,
+          "dp": 24,
+          "cost": 24
+        },
+        {
+          "action": "skill",
+          "at": 105,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 19,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "start",
+          "delta": 105,
+          "until": 127,
+          "late": 0
+        },
+        {
+          "action": "stop",
+          "at": 127,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 25,
+          "skill": "日冕重烈"
+        },
+        {
+          "action": "skill",
+          "at": 173,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 29,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "start",
+          "delta": 173,
+          "until": 209,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 203.63,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 38,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "first",
+          "delta": 2,
+          "until": 233.63,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 206.63,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "J2",
+          "facing": "S",
+          "kills": 38,
+          "skill": "地狱变相",
+          "number": 3,
+          "after": "first",
+          "delta": 5,
+          "until": 238.63,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 259.63,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 38,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "open",
+          "delta": 10,
+          "until": 295.63,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 285.83,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 38,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "second",
+          "delta": 2,
+          "until": 315.83,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 288.83,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "J2",
+          "facing": "S",
+          "kills": 38,
+          "skill": "地狱变相",
+          "number": 3,
+          "after": "second",
+          "delta": 5,
+          "until": 320.83,
+          "late": 0
+        }
+      ],
+      "peakSlots": 5,
+      "split": [
+        {
+          "name": "塔露拉",
+          "kills": 26
+        },
+        {
+          "name": "逻各斯",
+          "kills": 10
+        },
+        {
+          "name": "纯烬艾雅法拉",
+          "kills": 0
+        },
+        {
+          "name": "斩业星熊",
+          "kills": 0
+        },
+        {
+          "name": "乌尔比安",
+          "kills": 2
+        }
+      ],
+      "lastAction": 288.83,
+      "sceneDigest": "466395f67fc1ae68bd3f5943a62bb45b04a1d11d0dd80d2fc60cf321a22302e9",
+      "baseline": "7ed43be25ff8eac5e779e7fe46e2dca4c7c8e166685d5fc5db828825ceb9e2fa",
+      "team": 5,
+      "deployments": 5,
+      "redeployed": 0,
+      "movements": 0,
+      "evacuated": 12,
+      "civHit": 0,
+      "deadCiv": 0,
+      "phases": {
+        "start": 0,
+        "boss": 142.47,
+        "first": 201.63,
+        "wave2": 201.67,
+        "rain1": 206.63,
+        "return": 234.63,
+        "open": 249.63,
+        "block2": 266.93,
+        "second": 283.83,
+        "wave3": 283.87,
+        "rain2": 288.83,
+        "end": 316.83
+      },
+      "baselineLow": 0.23,
+      "lowest": {
+        "at": 247.77,
+        "name": "逻各斯",
+        "hp": 442,
+        "max": 1942,
+        "cause": "“不死的黑蛇”"
+      },
+      "missing": [],
+      "invalid": null,
+      "unsupportedSummons": 0,
+      "rain": [
+        {
+          "at": 206.63,
+          "created": 60,
+          "clean": 50,
+          "blocked": 10,
+          "civil": 0,
+          "pass": 0
+        },
+        {
+          "at": 288.83,
+          "created": 60,
+          "clean": 50,
+          "blocked": 10,
+          "civil": 0,
+          "pass": 0
+        }
+      ],
+      "sensitivity": {
+        "seed": 818441,
+        "total": 192,
+        "held": 192,
+        "failed": [],
+        "first": [
+          199.6,
+          207.37
+        ],
+        "second": [
+          280.57,
+          290.4
+        ],
+        "worst": 0.04
+      }
+    },
+    "stageId": "hard_08-04",
+    "stage": "H8-4",
+    "name": "狂夜行动-4",
+    "mode": "hard",
+    "group": "main_8",
+    "topic": "第八章 · 怒号光明",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "H8-4/1.2",
+    "dependency": {
+      "hash": "9dbaa40ef1468ec02209c1f227b7b0f674b6813475739d99f5999417792f49eb",
+      "stamps": {
+        "stage:hard_08-04": "8adb59036010a8f90ea90ecc59bf910f3381e17634722b7f26e202d1aab6eaaa",
+        "skill:sktok_flame": "87095c5b15d2b8826823b8edfb7600324afb126c93a0a7374159fa1416d9d9cc",
+        "devices:H8-4": "79330b46f60a4b5b2f35b1cff247a910fbb2b57c951af7d3665ae41a316b8314",
+        "tile:tile_empty": "custom",
+        "enemy:enemy_3001_upeopl": "e73b50ba99d4884861193e8ce2061bc4f95dd99f21e6e85b34485f81e22d8606",
+        "enemy:enemy_1112_emppnt_2": "bbce98c6ab4d9008d89816eb6830c068dac8d984abd4283dabcc8e2f8f8d8f7a",
+        "enemy:enemy_1107_uoffcr_2": "bf286063f23d2bc826eb673f4d6e4d23f7c53b2a06dbec35324ac69779098e81",
+        "enemy:enemy_1108_uterer_2": "835c6bffa7fdee0353244eb2f410827ddb2a3704b8815f4222d9fcd82c96cf9e",
+        "enemy:enemy_1110_uamord_2": "04e743e0424b5796c2e062548f461ee7d864bf30703e36f6b8ff3b9fc5ff0b3b",
+        "enemy:enemy_1515_bsnake": "b97ef54827b29bf611ed767fecb4c8d72d10195ae315fe53870850184e6d9f08",
+        "operator:char_4247_oxi": "49c76946ca90f37f257da1949a633b212918d924560b397aaa0ace5d3c61c227",
+        "operator:char_4133_logos": "673654d8044851feaddd34eb7adc5dec793105171d4e3fd366e0ee04431e0551",
+        "operator:char_1016_agoat2": "0952a942df127a2e0611bc8d4965150344ef35cedbe8a8207b3e40c148c56c4f",
+        "operator:char_1044_hsgma2": "b5799f1cbc0b965e7b47fa98e26fae06f05e732f5db108eb255284702fb9a6d3",
+        "operator:char_4145_ulpia": "0fbb3bb0618744a0b98011469b0102143ab2ae8fa1838ec3e5b9849ca0f35c74",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "d01e37371cd1d98d5e81e265e295b121b2698a6a976f14746bb86cceccc99581",
+    "id": "example-h84-five",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "五人 · 三换位",
+    "notes": "额外让逻各斯先在 G6 清场，撤退后去 I5 帮忙消除火球。早期无人机存活或中路输出不够时可能失败。",
+    "tags": [
+      "绝境作战",
+      "平民无伤",
+      "手动开技",
+      "撤退",
+      "再部署",
+      "换位",
+      "需复核"
+    ],
+    "source": "路线和技能窗口搜索 · H8-4/1.2",
+    "context": {},
+    "request": {
+      "stage": "H8-4",
+      "challenge": "rescue",
+      "maxOperators": 5,
+      "maxLeaks": 0,
+      "noDeaths": true,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 10,
+      "trust": true,
+      "minRedeploys": 3,
+      "requireMove": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "塔露拉",
+        "operatorId": "char_4247_oxi",
+        "action": "deploy",
+        "at": 13,
+        "cell": "J4",
+        "facing": "W",
+        "row": 4,
+        "col": 9,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": null,
+        "gear": "none",
+        "gearName": "",
+        "skillId": "skchr_oxi_3",
+        "skillName": "日冕重烈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 23,
+        "dp": 23
+      },
+      {
+        "n": 2,
+        "name": "逻各斯",
+        "operatorId": "char_4133_logos",
+        "action": "deploy",
+        "at": 34,
+        "cell": "G6",
+        "facing": "W",
+        "row": 2,
+        "col": 6,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_logos",
+        "gear": "D3",
+        "gearName": "来自河谷的笔盒",
+        "skillId": "skchr_logos_3",
+        "skillName": "延异视阈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 21,
+        "dp": 21
+      },
+      {
+        "n": 3,
+        "name": "纯烬艾雅法拉",
+        "operatorId": "char_1016_agoat2",
+        "action": "deploy",
+        "at": 50,
+        "cell": "K3",
+        "facing": "W",
+        "row": 5,
+        "col": 10,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_003_agoat2",
+        "gear": "Y3",
+        "gearName": "想要留下的生命",
+        "skillId": "skchr_agoat2_1",
+        "skillName": "无声润物",
+        "skillType": "AUTO",
+        "skillLevel": 10,
+        "skill": 1,
+        "pass": 1,
+        "cost": 16,
+        "dp": 16
+      },
+      {
+        "n": 4,
+        "name": "斩业星熊",
+        "operatorId": "char_1044_hsgma2",
+        "action": "deploy",
+        "at": 76,
+        "cell": "H6",
+        "facing": "W",
+        "row": 2,
+        "col": 7,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_hsgma2",
+        "gear": "X3",
+        "gearName": "无迹",
+        "skillId": "skchr_hsgma2_3",
+        "skillName": "地狱变相",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 26,
+        "dp": 37
+      },
+      {
+        "n": 5,
+        "name": "乌尔比安",
+        "operatorId": "char_4145_ulpia",
+        "action": "deploy",
+        "at": 100,
+        "cell": "H4",
+        "facing": "W",
+        "row": 4,
+        "col": 7,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_003_ulpia",
+        "gear": "Y3",
+        "gearName": "“前路”",
+        "skillId": "skchr_ulpia_2",
+        "skillName": "必须维系的界限",
+        "skillType": "AUTO",
+        "skillLevel": 10,
+        "skill": 2,
+        "pass": 1,
+        "cost": 24,
+        "dp": 45
+      },
+      {
+        "n": 6,
+        "name": "塔露拉",
+        "operatorId": "char_4247_oxi",
+        "action": "redeploy",
+        "at": 134,
+        "cell": "J5",
+        "facing": "W",
+        "row": 3,
+        "col": 9,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": null,
+        "gear": "none",
+        "gearName": "",
+        "skillId": "skchr_oxi_3",
+        "skillName": "日冕重烈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 2,
+        "cost": 34,
+        "dp": 68,
+        "from": "J4",
+        "waited": 75,
+        "cooldown": 70
+      },
+      {
+        "n": 7,
+        "name": "逻各斯",
+        "operatorId": "char_4133_logos",
+        "action": "redeploy",
+        "at": 170,
+        "cell": "I5",
+        "facing": "W",
+        "row": 3,
+        "col": 8,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_logos",
+        "gear": "D3",
+        "gearName": "来自河谷的笔盒",
+        "skillId": "skchr_logos_3",
+        "skillName": "延异视阈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 2,
+        "cost": 31,
+        "dp": 70,
+        "from": "G6",
+        "waited": 73,
+        "cooldown": 70
+      },
+      {
+        "n": 8,
+        "name": "斩业星熊",
+        "operatorId": "char_1044_hsgma2",
+        "action": "redeploy",
+        "at": 198,
+        "cell": "J2",
+        "facing": "S",
+        "row": 6,
+        "col": 9,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_hsgma2",
+        "gear": "X3",
+        "gearName": "无迹",
+        "skillId": "skchr_hsgma2_3",
+        "skillName": "地狱变相",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 2,
+        "cost": 39,
+        "dp": 67,
+        "from": "H6",
+        "waited": 73,
+        "cooldown": 70
+      }
+    ],
+    "plan": [
+      {
+        "name": "塔露拉",
+        "cell": "J4",
+        "facing": "W",
+        "earliest": 13,
+        "casts": [
+          {
+            "after": "start",
+            "at": 22
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 59
+        }
+      },
+      {
+        "name": "逻各斯",
+        "cell": "G6",
+        "facing": "W",
+        "earliest": 34,
+        "casts": [
+          {
+            "after": "start",
+            "at": 68
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 97
+        }
+      },
+      {
+        "name": "纯烬艾雅法拉",
+        "cell": "K3",
+        "facing": "W",
+        "earliest": 50,
+        "casts": []
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "H6",
+        "facing": "W",
+        "earliest": 76,
+        "casts": [
+          {
+            "after": "start",
+            "at": 89
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 125
+        }
+      },
+      {
+        "name": "乌尔比安",
+        "cell": "H4",
+        "facing": "W",
+        "earliest": 100,
+        "casts": []
+      },
+      {
+        "name": "塔露拉",
+        "cell": "J5",
+        "facing": "W",
+        "earliest": 134,
+        "casts": [
+          {
+            "after": "start",
+            "at": 175
+          },
+          {
+            "after": "open",
+            "at": 6
+          }
+        ]
+      },
+      {
+        "name": "逻各斯",
+        "cell": "I5",
+        "facing": "W",
+        "earliest": 170,
+        "casts": [
+          {
+            "after": "first",
+            "at": 2
+          },
+          {
+            "after": "second",
+            "at": 2
+          }
+        ]
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "J2",
+        "facing": "S",
+        "earliest": 198,
+        "casts": [
+          {
+            "after": "first",
+            "at": 6
+          },
+          {
+            "after": "second",
+            "at": 6
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 39,
+      "total": 39,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 436.7,
+      "finish": 198,
+      "checks": [
+        31,
+        32
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [
+        "无人机由逻各斯独立处理"
+      ],
+      "minHp": -0.18,
+      "manualActions": 12,
+      "actions": [
+        {
+          "action": "deploy",
+          "at": 13,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 0,
+          "dp": 23,
+          "cost": 23
+        },
+        {
+          "action": "skill",
+          "at": 22,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 0,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "start",
+          "delta": 22,
+          "until": 58,
+          "late": 0
+        },
+        {
+          "action": "deploy",
+          "at": 34,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "G6",
+          "facing": "W",
+          "kills": 7,
+          "dp": 21,
+          "cost": 21
+        },
+        {
+          "action": "deploy",
+          "at": 50,
+          "name": "纯烬艾雅法拉",
+          "code": "E",
+          "index": 2,
+          "pass": 1,
+          "cell": "K3",
+          "facing": "W",
+          "kills": 11,
+          "dp": 16,
+          "cost": 16
+        },
+        {
+          "action": "retreat",
+          "at": 59,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 11,
+          "dp": 20,
+          "refund": 11,
+          "readyAt": 129,
+          "after": "start",
+          "delta": 59
+        },
+        {
+          "action": "skill",
+          "at": 68,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "G6",
+          "facing": "W",
+          "kills": 12,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "start",
+          "delta": 68,
+          "until": 98,
+          "late": 0
+        },
+        {
+          "action": "deploy",
+          "at": 76,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "H6",
+          "facing": "W",
+          "kills": 13,
+          "dp": 37,
+          "cost": 26
+        },
+        {
+          "action": "skill",
+          "at": 89,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "H6",
+          "facing": "W",
+          "kills": 16,
+          "skill": "地狱变相",
+          "number": 3,
+          "after": "start",
+          "delta": 89,
+          "until": 121,
+          "late": 0
+        },
+        {
+          "action": "retreat",
+          "at": 97,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "G6",
+          "facing": "W",
+          "kills": 19,
+          "dp": 42,
+          "refund": 10,
+          "readyAt": 167,
+          "after": "start",
+          "delta": 97
+        },
+        {
+          "action": "deploy",
+          "at": 100,
+          "name": "乌尔比安",
+          "code": "U",
+          "index": 4,
+          "pass": 1,
+          "cell": "H4",
+          "facing": "W",
+          "kills": 20,
+          "dp": 45,
+          "cost": 24
+        },
+        {
+          "action": "retreat",
+          "at": 125,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "H6",
+          "facing": "W",
+          "kills": 24,
+          "dp": 59,
+          "refund": 13,
+          "readyAt": 195,
+          "after": "start",
+          "delta": 125
+        },
+        {
+          "action": "redeploy",
+          "at": 134,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 5,
+          "pass": 2,
+          "cell": "J5",
+          "facing": "W",
+          "kills": 24,
+          "dp": 68,
+          "cost": 34,
+          "from": "J4",
+          "cooldown": 70,
+          "waited": 75
+        },
+        {
+          "action": "redeploy",
+          "at": 170,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 6,
+          "pass": 2,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 27,
+          "dp": 70,
+          "cost": 31,
+          "from": "G6",
+          "cooldown": 70,
+          "waited": 73
+        },
+        {
+          "action": "skill",
+          "at": 175,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 5,
+          "pass": 2,
+          "cell": "J5",
+          "facing": "W",
+          "kills": 30,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "start",
+          "delta": 175,
+          "until": 211,
+          "late": 0
+        },
+        {
+          "action": "redeploy",
+          "at": 198,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 7,
+          "pass": 2,
+          "cell": "J2",
+          "facing": "S",
+          "kills": 38,
+          "dp": 67,
+          "cost": 39,
+          "from": "H6",
+          "cooldown": 70,
+          "waited": 73
+        },
+        {
+          "action": "skill",
+          "at": 225.4,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 6,
+          "pass": 2,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 38,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "first",
+          "delta": 2,
+          "until": 255.4,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 229.4,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 7,
+          "pass": 2,
+          "cell": "J2",
+          "facing": "S",
+          "kills": 38,
+          "skill": "地狱变相",
+          "number": 3,
+          "after": "first",
+          "delta": 6,
+          "until": 261.4,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 277.4,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 5,
+          "pass": 2,
+          "cell": "J5",
+          "facing": "W",
+          "kills": 38,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "open",
+          "delta": 6,
+          "until": 313.4,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 313.83,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 6,
+          "pass": 2,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 38,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "second",
+          "delta": 2,
+          "until": 343.83,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 317.83,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 7,
+          "pass": 2,
+          "cell": "J2",
+          "facing": "S",
+          "kills": 38,
+          "skill": "地狱变相",
+          "number": 3,
+          "after": "second",
+          "delta": 6,
+          "until": 349.83,
+          "late": 0
+        }
+      ],
+      "peakSlots": 5,
+      "split": [
+        {
+          "name": "塔露拉",
+          "kills": 12
+        },
+        {
+          "name": "逻各斯",
+          "kills": 7
+        },
+        {
+          "name": "纯烬艾雅法拉",
+          "kills": 0
+        },
+        {
+          "name": "斩业星熊",
+          "kills": 4
+        },
+        {
+          "name": "乌尔比安",
+          "kills": 5
+        },
+        {
+          "name": "塔露拉",
+          "kills": 10
+        },
+        {
+          "name": "逻各斯",
+          "kills": 0
+        },
+        {
+          "name": "斩业星熊",
+          "kills": 0
+        }
+      ],
+      "lastAction": 317.83,
+      "sceneDigest": "466395f67fc1ae68bd3f5943a62bb45b04a1d11d0dd80d2fc60cf321a22302e9",
+      "baseline": "55fac054fd2087cc389377a5d471380e044601c0cd1421108b995bc4cf9f5723",
+      "team": 5,
+      "deployments": 8,
+      "redeployed": 3,
+      "movements": 3,
+      "evacuated": 12,
+      "civHit": 0,
+      "deadCiv": 0,
+      "phases": {
+        "start": 0,
+        "boss": 142.47,
+        "block1": 217.97,
+        "first": 223.4,
+        "wave2": 223.43,
+        "rain1": 228.4,
+        "return": 256.4,
+        "open": 271.4,
+        "block2": 256.4,
+        "second": 311.83,
+        "wave3": 311.87,
+        "rain2": 316.83,
+        "end": 344.83
+      },
+      "baselineLow": 0.31,
+      "lowest": {
+        "at": 291.4,
+        "name": "逻各斯",
+        "hp": 596,
+        "max": 1942,
+        "cause": "引爆"
+      },
+      "missing": [],
+      "invalid": null,
+      "unsupportedSummons": 0,
+      "rain": [
+        {
+          "at": 228.4,
+          "created": 60,
+          "clean": 50,
+          "blocked": 10,
+          "civil": 0,
+          "pass": 0
+        },
+        {
+          "at": 316.83,
+          "created": 60,
+          "clean": 50,
+          "blocked": 10,
+          "civil": 0,
+          "pass": 0
+        }
+      ],
+      "sensitivity": {
+        "seed": 818441,
+        "total": 164,
+        "held": 163,
+        "failed": [
+          {
+            "name": "扰动 138",
+            "settings": {
+              "seed": 818578,
+              "raw": true,
+              "wind": 0.418,
+              "enemyWind": 0.404,
+              "speed": 1.032,
+              "bossSpeed": 0.961,
+              "enemyHp": 0.983,
+              "enemyAtk": 0.993,
+              "firstFire": 0.933,
+              "bulletSpeed": 2.145,
+              "ballStart": -0.174,
+              "firstGap": 0.291,
+              "projectileRadius": 0.322,
+              "heal": 0.976,
+              "ignDelay": -0.274,
+              "clock": 0.988,
+              "blockRadius": 0.608,
+              "rad": 0.58,
+              "output": 1.02,
+              "slow": 0.985,
+              "includeBonus": true,
+              "collision": 0.223,
+              "delays": {
+                "T": 0.104,
+                "L": 0.669,
+                "H": 1.97,
+                "E": 1.834,
+                "U": 1.481,
+                "G": 1.725
+              },
+              "offsets": {
+                "T": [
+                  0.554,
+                  -0.68,
+                  -0.062,
+                  -0.301
+                ],
+                "L": [
+                  -0.911,
+                  -0.617,
+                  -0.267
+                ],
+                "H": [
+                  -0.328,
+                  0.678
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 39,
+            "evacuated": 6,
+            "wounded": 6,
+            "dead": 6,
+            "leaks": 0,
+            "down": [
+              "逻各斯",
+              "纯烬艾雅法拉",
+              "塔露拉"
+            ],
+            "low": -0.34,
+            "lowInfo": {
+              "at": 282.13,
+              "name": "逻各斯",
+              "hp": -656,
+              "max": 1942,
+              "cause": "引爆"
+            },
+            "first": 214.4,
+            "second": 304.77,
+            "cleared": 48,
+            "blocked": 38,
+            "branch": 0,
+            "time": 427.57,
+            "unplayed": [
+              "逻各斯"
+            ],
+            "firstCivil": {
+              "at": 319.57,
+              "id": 46,
+              "cause": "火雨"
+            }
+          }
+        ],
+        "first": [
+          217.87,
+          243.23
+        ],
+        "second": [
+          297.33,
+          338.23
+        ],
+        "worst": -0.34
+      }
+    },
+    "stageId": "hard_08-04",
+    "stage": "H8-4",
+    "name": "狂夜行动-4",
+    "mode": "hard",
+    "group": "main_8",
+    "topic": "第八章 · 怒号光明",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "H8-4/1.2",
+    "dependency": {
+      "hash": "9dbaa40ef1468ec02209c1f227b7b0f674b6813475739d99f5999417792f49eb",
+      "stamps": {
+        "stage:hard_08-04": "8adb59036010a8f90ea90ecc59bf910f3381e17634722b7f26e202d1aab6eaaa",
+        "skill:sktok_flame": "87095c5b15d2b8826823b8edfb7600324afb126c93a0a7374159fa1416d9d9cc",
+        "devices:H8-4": "79330b46f60a4b5b2f35b1cff247a910fbb2b57c951af7d3665ae41a316b8314",
+        "tile:tile_empty": "custom",
+        "enemy:enemy_3001_upeopl": "e73b50ba99d4884861193e8ce2061bc4f95dd99f21e6e85b34485f81e22d8606",
+        "enemy:enemy_1112_emppnt_2": "bbce98c6ab4d9008d89816eb6830c068dac8d984abd4283dabcc8e2f8f8d8f7a",
+        "enemy:enemy_1107_uoffcr_2": "bf286063f23d2bc826eb673f4d6e4d23f7c53b2a06dbec35324ac69779098e81",
+        "enemy:enemy_1108_uterer_2": "835c6bffa7fdee0353244eb2f410827ddb2a3704b8815f4222d9fcd82c96cf9e",
+        "enemy:enemy_1110_uamord_2": "04e743e0424b5796c2e062548f461ee7d864bf30703e36f6b8ff3b9fc5ff0b3b",
+        "enemy:enemy_1515_bsnake": "b97ef54827b29bf611ed767fecb4c8d72d10195ae315fe53870850184e6d9f08",
+        "operator:char_4247_oxi": "49c76946ca90f37f257da1949a633b212918d924560b397aaa0ace5d3c61c227",
+        "operator:char_4133_logos": "673654d8044851feaddd34eb7adc5dec793105171d4e3fd366e0ee04431e0551",
+        "operator:char_1016_agoat2": "0952a942df127a2e0611bc8d4965150344ef35cedbe8a8207b3e40c148c56c4f",
+        "operator:char_1044_hsgma2": "b5799f1cbc0b965e7b47fa98e26fae06f05e732f5db108eb255284702fb9a6d3",
+        "operator:char_4145_ulpia": "0fbb3bb0618744a0b98011469b0102143ab2ae8fa1838ec3e5b9849ca0f35c74",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "546a572ce1db7a153f293c5ef5561e34811d9055f3648ab296f9642c85bdc0ae",
+    "id": "example-h84-triple",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "四人 · 高风险",
+    "notes": "省下乌尔比安。塔露拉撤退再到 H5 扛黑蛇，星熊从 H6 去 I2。两次血条清空约 2 秒后开逻各斯。第一次火雨结束、无敌消失后约 3 秒开星熊，约 9 秒开塔露拉。此解容易在第二阶段倒下，只作实验。",
+    "tags": [
+      "绝境作战",
+      "平民无伤",
+      "手动开技",
+      "撤退",
+      "再部署",
+      "换位",
+      "需复核"
+    ],
+    "source": "路线和技能窗口搜索 · H8-4/1.2",
+    "context": {},
+    "request": {
+      "stage": "H8-4",
+      "challenge": "rescue",
+      "maxOperators": 4,
+      "maxLeaks": 0,
+      "noDeaths": true,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 10,
+      "trust": true,
+      "minRedeploys": 2,
+      "requireMove": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "塔露拉",
+        "operatorId": "char_4247_oxi",
+        "action": "deploy",
+        "at": 13,
+        "cell": "J4",
+        "facing": "W",
+        "row": 4,
+        "col": 9,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": null,
+        "gear": "none",
+        "gearName": "",
+        "skillId": "skchr_oxi_3",
+        "skillName": "日冕重烈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 23,
+        "dp": 23
+      },
+      {
+        "n": 2,
+        "name": "逻各斯",
+        "operatorId": "char_4133_logos",
+        "action": "deploy",
+        "at": 34,
+        "cell": "I5",
+        "facing": "W",
+        "row": 3,
+        "col": 8,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_logos",
+        "gear": "D3",
+        "gearName": "来自河谷的笔盒",
+        "skillId": "skchr_logos_3",
+        "skillName": "延异视阈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 21,
+        "dp": 21
+      },
+      {
+        "n": 3,
+        "name": "纯烬艾雅法拉",
+        "operatorId": "char_1016_agoat2",
+        "action": "deploy",
+        "at": 50,
+        "cell": "K3",
+        "facing": "W",
+        "row": 5,
+        "col": 10,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_003_agoat2",
+        "gear": "Y3",
+        "gearName": "想要留下的生命",
+        "skillId": "skchr_agoat2_1",
+        "skillName": "无声润物",
+        "skillType": "AUTO",
+        "skillLevel": 10,
+        "skill": 1,
+        "pass": 1,
+        "cost": 16,
+        "dp": 16
+      },
+      {
+        "n": 4,
+        "name": "斩业星熊",
+        "operatorId": "char_1044_hsgma2",
+        "action": "deploy",
+        "at": 76,
+        "cell": "H6",
+        "facing": "W",
+        "row": 2,
+        "col": 7,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_hsgma2",
+        "gear": "X3",
+        "gearName": "无迹",
+        "skillId": "skchr_hsgma2_3",
+        "skillName": "地狱变相",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 1,
+        "cost": 26,
+        "dp": 37
+      },
+      {
+        "n": 5,
+        "name": "塔露拉",
+        "operatorId": "char_4247_oxi",
+        "action": "redeploy",
+        "at": 134,
+        "cell": "H5",
+        "facing": "W",
+        "row": 3,
+        "col": 7,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": null,
+        "gear": "none",
+        "gearName": "",
+        "skillId": "skchr_oxi_3",
+        "skillName": "日冕重烈",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 2,
+        "cost": 34,
+        "dp": 82,
+        "from": "J4",
+        "waited": 75,
+        "cooldown": 70
+      },
+      {
+        "n": 6,
+        "name": "斩业星熊",
+        "operatorId": "char_1044_hsgma2",
+        "action": "redeploy",
+        "at": 198,
+        "cell": "I2",
+        "facing": "S",
+        "row": 6,
+        "col": 8,
+        "elite": 2,
+        "level": 90,
+        "potential": 1,
+        "trust": true,
+        "module": "uniequip_002_hsgma2",
+        "gear": "X3",
+        "gearName": "无迹",
+        "skillId": "skchr_hsgma2_3",
+        "skillName": "地狱变相",
+        "skillType": "MANUAL",
+        "skillLevel": 10,
+        "skill": 3,
+        "pass": 2,
+        "cost": 39,
+        "dp": 99,
+        "from": "H6",
+        "waited": 73,
+        "cooldown": 70
+      }
+    ],
+    "plan": [
+      {
+        "name": "塔露拉",
+        "cell": "J4",
+        "facing": "W",
+        "earliest": 13,
+        "casts": [
+          {
+            "after": "start",
+            "at": 22
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 59
+        }
+      },
+      {
+        "name": "逻各斯",
+        "cell": "I5",
+        "facing": "W",
+        "earliest": 34,
+        "casts": [
+          {
+            "after": "start",
+            "at": 68
+          },
+          {
+            "after": "first",
+            "at": 2
+          },
+          {
+            "after": "second",
+            "at": 2
+          }
+        ]
+      },
+      {
+        "name": "纯烬艾雅法拉",
+        "cell": "K3",
+        "facing": "W",
+        "earliest": 50,
+        "casts": []
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "H6",
+        "facing": "W",
+        "earliest": 76,
+        "casts": [
+          {
+            "after": "start",
+            "at": 89
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 125
+        }
+      },
+      {
+        "name": "塔露拉",
+        "cell": "H5",
+        "facing": "W",
+        "earliest": 134,
+        "casts": [
+          {
+            "after": "start",
+            "at": 154
+          },
+          {
+            "after": "open",
+            "at": 9
+          }
+        ]
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "I2",
+        "facing": "S",
+        "earliest": 198,
+        "casts": [
+          {
+            "after": "open",
+            "at": 3
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 39,
+      "total": 39,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 486.57,
+      "finish": 198,
+      "checks": [
+        19,
+        32
+      ],
+      "grid": [
+        33,
+        96
+      ],
+      "failed": [
+        "敌方生命 +8%",
+        "敌方攻击 +8%",
+        "黑蛇行速 +6%",
+        "攻击前摇变长",
+        "出手间隔 +7%",
+        "医疗量 -10%",
+        "不计塔露拉足迹",
+        "不计元素爆发",
+        "灼息覆盖刷新伤害计时",
+        "黑蛇招式偏晚",
+        "快速火球",
+        "慢速火球",
+        "黑蛇伤害与引爆压力"
+      ],
+      "minHp": -0.42,
+      "manualActions": 10,
+      "actions": [
+        {
+          "action": "deploy",
+          "at": 13,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 0,
+          "dp": 23,
+          "cost": 23
+        },
+        {
+          "action": "skill",
+          "at": 22,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 0,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "start",
+          "delta": 22,
+          "until": 58,
+          "late": 0
+        },
+        {
+          "action": "deploy",
+          "at": 34,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 7,
+          "dp": 21,
+          "cost": 21
+        },
+        {
+          "action": "deploy",
+          "at": 50,
+          "name": "纯烬艾雅法拉",
+          "code": "E",
+          "index": 2,
+          "pass": 1,
+          "cell": "K3",
+          "facing": "W",
+          "kills": 11,
+          "dp": 16,
+          "cost": 16
+        },
+        {
+          "action": "retreat",
+          "at": 59,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 0,
+          "pass": 1,
+          "cell": "J4",
+          "facing": "W",
+          "kills": 11,
+          "dp": 20,
+          "refund": 11,
+          "readyAt": 129,
+          "after": "start",
+          "delta": 59
+        },
+        {
+          "action": "skill",
+          "at": 68,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 12,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "start",
+          "delta": 68,
+          "until": 98,
+          "late": 0
+        },
+        {
+          "action": "deploy",
+          "at": 76,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "H6",
+          "facing": "W",
+          "kills": 12,
+          "dp": 37,
+          "cost": 26
+        },
+        {
+          "action": "skill",
+          "at": 89,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "H6",
+          "facing": "W",
+          "kills": 16,
+          "skill": "地狱变相",
+          "number": 3,
+          "after": "start",
+          "delta": 89,
+          "until": 121,
+          "late": 0
+        },
+        {
+          "action": "retreat",
+          "at": 125,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 3,
+          "pass": 1,
+          "cell": "H6",
+          "facing": "W",
+          "kills": 25,
+          "dp": 73,
+          "refund": 13,
+          "readyAt": 195,
+          "after": "start",
+          "delta": 125
+        },
+        {
+          "action": "redeploy",
+          "at": 134,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 4,
+          "pass": 2,
+          "cell": "H5",
+          "facing": "W",
+          "kills": 25,
+          "dp": 82,
+          "cost": 34,
+          "from": "J4",
+          "cooldown": 70,
+          "waited": 75
+        },
+        {
+          "action": "skill",
+          "at": 154,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 4,
+          "pass": 2,
+          "cell": "H5",
+          "facing": "W",
+          "kills": 25,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "start",
+          "delta": 154,
+          "until": 190,
+          "late": 0
+        },
+        {
+          "action": "redeploy",
+          "at": 198,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 5,
+          "pass": 2,
+          "cell": "I2",
+          "facing": "S",
+          "kills": 38,
+          "dp": 99,
+          "cost": 39,
+          "from": "H6",
+          "cooldown": 70,
+          "waited": 73
+        },
+        {
+          "action": "skill",
+          "at": 275.27,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 38,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "first",
+          "delta": 2,
+          "until": 305.27,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 324.27,
+          "name": "斩业星熊",
+          "code": "H",
+          "index": 5,
+          "pass": 2,
+          "cell": "I2",
+          "facing": "S",
+          "kills": 38,
+          "skill": "地狱变相",
+          "number": 3,
+          "after": "open",
+          "delta": 3,
+          "until": 356.27,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 330.27,
+          "name": "塔露拉",
+          "code": "T",
+          "index": 4,
+          "pass": 2,
+          "cell": "H5",
+          "facing": "W",
+          "kills": 38,
+          "skill": "日冕重烈",
+          "number": 3,
+          "after": "open",
+          "delta": 9,
+          "until": 366.27,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 356.03,
+          "name": "逻各斯",
+          "code": "L",
+          "index": 1,
+          "pass": 1,
+          "cell": "I5",
+          "facing": "W",
+          "kills": 38,
+          "skill": "延异视阈",
+          "number": 3,
+          "after": "second",
+          "delta": 2,
+          "until": 386.03,
+          "late": 0
+        }
+      ],
+      "peakSlots": 4,
+      "split": [
+        {
+          "name": "塔露拉",
+          "kills": 12
+        },
+        {
+          "name": "逻各斯",
+          "kills": 6
+        },
+        {
+          "name": "纯烬艾雅法拉",
+          "kills": 0
+        },
+        {
+          "name": "斩业星熊",
+          "kills": 7
+        },
+        {
+          "name": "塔露拉",
+          "kills": 13
+        },
+        {
+          "name": "斩业星熊",
+          "kills": 0
+        }
+      ],
+      "lastAction": 356.03,
+      "sceneDigest": "466395f67fc1ae68bd3f5943a62bb45b04a1d11d0dd80d2fc60cf321a22302e9",
+      "baseline": "2a85d161c29debf533b3f0a01728efad74a38b89cb42f7416c5e2454186d120a",
+      "team": 4,
+      "deployments": 6,
+      "redeployed": 2,
+      "movements": 2,
+      "evacuated": 12,
+      "civHit": 0,
+      "deadCiv": 0,
+      "phases": {
+        "start": 0,
+        "boss": 142.47,
+        "block1": 222.43,
+        "first": 273.27,
+        "wave2": 273.3,
+        "rain1": 278.27,
+        "return": 306.27,
+        "open": 321.27,
+        "block2": 306.27,
+        "second": 354.03,
+        "wave3": 354.07,
+        "rain2": 359.03,
+        "end": 387.03
+      },
+      "baselineLow": 0.01,
+      "lowest": {
+        "at": 343.2,
+        "name": "塔露拉",
+        "hp": 42,
+        "max": 3084,
+        "cause": "“不死的黑蛇”"
+      },
+      "missing": [],
+      "invalid": null,
+      "unsupportedSummons": 0,
+      "rain": [
+        {
+          "at": 278.27,
+          "created": 60,
+          "clean": 50,
+          "blocked": 10,
+          "civil": 0,
+          "pass": 0
+        },
+        {
+          "at": 359.03,
+          "created": 60,
+          "clean": 50,
+          "blocked": 10,
+          "civil": 0,
+          "pass": 0
+        }
+      ],
+      "sensitivity": {
+        "seed": 818441,
+        "total": 164,
+        "held": 47,
+        "failed": [
+          {
+            "name": "扰动 1",
+            "settings": {
+              "seed": 818441,
+              "raw": true,
+              "wind": 0.588,
+              "enemyWind": 0.393,
+              "speed": 0.986,
+              "bossSpeed": 1.016,
+              "enemyHp": 1.03,
+              "enemyAtk": 1.013,
+              "firstFire": 2.108,
+              "bulletSpeed": 2.023,
+              "ballStart": -0.086,
+              "firstGap": 0.852,
+              "projectileRadius": 0.263,
+              "heal": 1.024,
+              "ignDelay": 0.649,
+              "clock": 0.998,
+              "blockRadius": 0.701,
+              "rad": 0.541,
+              "output": 1.03,
+              "slow": 1.036,
+              "includeBonus": true,
+              "collision": 0.173,
+              "delays": {
+                "T": 0.671,
+                "L": 1.328,
+                "H": 0.63,
+                "E": 0.348,
+                "U": 0.241,
+                "G": 1.146
+              },
+              "offsets": {
+                "T": [
+                  0.769,
+                  -0.109,
+                  -0.13,
+                  0.718
+                ],
+                "L": [
+                  -0.29,
+                  0.065,
+                  0.553
+                ],
+                "H": [
+                  0.733,
+                  -0.278
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 4,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [
+              "塔露拉",
+              "逻各斯",
+              "纯烬艾雅法拉"
+            ],
+            "low": -0.26,
+            "lowInfo": {
+              "at": 356.4,
+              "name": "逻各斯",
+              "hp": -508,
+              "max": 1942,
+              "cause": "“不死的黑蛇”"
+            },
+            "first": 264.03,
+            "cleared": 48,
+            "blocked": 12,
+            "branch": 0,
+            "time": 365.6,
+            "unplayed": [
+              "逻各斯"
+            ],
+            "earliestLeak": {
+              "at": 365.6,
+              "name": "“不死的黑蛇”",
+              "id": 30,
+              "cell": "K4",
+              "hp": 29164
+            }
+          },
+          {
+            "name": "扰动 2",
+            "settings": {
+              "seed": 818442,
+              "raw": true,
+              "wind": 0.565,
+              "enemyWind": 0.743,
+              "speed": 1.02,
+              "bossSpeed": 0.987,
+              "enemyHp": 0.998,
+              "enemyAtk": 0.997,
+              "firstFire": 1.564,
+              "bulletSpeed": 1.777,
+              "ballStart": -0.066,
+              "firstGap": 1.191,
+              "projectileRadius": 0.355,
+              "heal": 0.986,
+              "ignDelay": 0.768,
+              "clock": 0.982,
+              "blockRadius": 0.692,
+              "rad": 0.503,
+              "output": 1.011,
+              "slow": 1.001,
+              "includeBonus": true,
+              "collision": 0.248,
+              "delays": {
+                "T": 1.425,
+                "L": 0.157,
+                "H": 0.818,
+                "E": 0.602,
+                "U": 0.715,
+                "G": 0.832
+              },
+              "offsets": {
+                "T": [
+                  0.98,
+                  0.788,
+                  -0.84,
+                  -0.292
+                ],
+                "L": [
+                  0.32,
+                  0.743,
+                  -0.618
+                ],
+                "H": [
+                  0.172,
+                  0.234
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 4,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [
+              "塔露拉",
+              "逻各斯"
+            ],
+            "low": -0.14,
+            "lowInfo": {
+              "at": 345,
+              "name": "逻各斯",
+              "hp": -265,
+              "max": 1942,
+              "cause": "“不死的黑蛇”"
+            },
+            "first": 270.27,
+            "cleared": 49,
+            "blocked": 11,
+            "branch": 0,
+            "time": 368.43,
+            "unplayed": [
+              "逻各斯"
+            ],
+            "earliestLeak": {
+              "at": 368.43,
+              "name": "“不死的黑蛇”",
+              "id": 30,
+              "cell": "K4",
+              "hp": 30746
+            }
+          },
+          {
+            "name": "扰动 4",
+            "settings": {
+              "seed": 818444,
+              "raw": false,
+              "wind": 0.553,
+              "enemyWind": 0.535,
+              "speed": 0.976,
+              "bossSpeed": 1.034,
+              "enemyHp": 1.006,
+              "enemyAtk": 1.003,
+              "firstFire": 1.102,
+              "bulletSpeed": 1.711,
+              "ballStart": -0.116,
+              "firstGap": 0.421,
+              "projectileRadius": 0.286,
+              "heal": 0.981,
+              "ignDelay": 0.827,
+              "clock": 0.983,
+              "blockRadius": 0.546,
+              "rad": 0.539,
+              "output": 1.015,
+              "slow": 1.007,
+              "includeBonus": true,
+              "collision": 0.162,
+              "delays": {
+                "T": 0.37,
+                "L": 0.514,
+                "H": 1.213,
+                "E": 0.649,
+                "U": 1.562,
+                "G": 1.896
+              },
+              "offsets": {
+                "T": [
+                  0.304,
+                  -0.948,
+                  0.611,
+                  0.074
+                ],
+                "L": [
+                  0.9,
+                  0.238,
+                  0.373
+                ],
+                "H": [
+                  0.423,
+                  0.582
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 4,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [
+              "塔露拉",
+              "逻各斯"
+            ],
+            "low": -0.1,
+            "lowInfo": {
+              "at": 337.53,
+              "name": "逻各斯",
+              "hp": -191,
+              "max": 1942,
+              "cause": "“不死的黑蛇”"
+            },
+            "first": 263,
+            "cleared": 50,
+            "blocked": 10,
+            "branch": 0,
+            "time": 360.1,
+            "unplayed": [
+              "逻各斯"
+            ],
+            "earliestLeak": {
+              "at": 360.1,
+              "name": "“不死的黑蛇”",
+              "id": 30,
+              "cell": "K4",
+              "hp": 34705
+            }
+          },
+          {
+            "name": "扰动 5",
+            "settings": {
+              "seed": 818445,
+              "raw": true,
+              "wind": 0.522,
+              "enemyWind": 0.8,
+              "speed": 1.01,
+              "bossSpeed": 1.031,
+              "enemyHp": 1.026,
+              "enemyAtk": 1.008,
+              "firstFire": 1.469,
+              "bulletSpeed": 1.925,
+              "ballStart": -0.39,
+              "firstGap": 1.249,
+              "projectileRadius": 0.251,
+              "heal": 0.986,
+              "ignDelay": 1.643,
+              "clock": 0.987,
+              "blockRadius": 0.533,
+              "rad": 0.496,
+              "output": 1.008,
+              "slow": 1.024,
+              "includeBonus": true,
+              "collision": 0.202,
+              "delays": {
+                "T": 0.13,
+                "L": 1.558,
+                "H": 0.235,
+                "E": 0.665,
+                "U": 0.019,
+                "G": 1.677
+              },
+              "offsets": {
+                "T": [
+                  0.441,
+                  -0.986,
+                  0.766,
+                  0.813
+                ],
+                "L": [
+                  -0.22,
+                  -0.789,
+                  0.953
+                ],
+                "H": [
+                  0.265,
+                  0.777
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 4,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [
+              "塔露拉",
+              "逻各斯",
+              "纯烬艾雅法拉"
+            ],
+            "low": -0.15,
+            "lowInfo": {
+              "at": 347.6,
+              "name": "逻各斯",
+              "hp": -295,
+              "max": 1942,
+              "cause": "“不死的黑蛇”"
+            },
+            "first": 272.83,
+            "cleared": 50,
+            "blocked": 10,
+            "branch": 0,
+            "time": 369.57,
+            "unplayed": [
+              "逻各斯"
+            ],
+            "earliestLeak": {
+              "at": 369.57,
+              "name": "“不死的黑蛇”",
+              "id": 30,
+              "cell": "K4",
+              "hp": 36537
+            }
+          },
+          {
+            "name": "扰动 6",
+            "settings": {
+              "seed": 818446,
+              "raw": false,
+              "wind": 0.512,
+              "enemyWind": 0.593,
+              "speed": 1.053,
+              "bossSpeed": 0.997,
+              "enemyHp": 0.97,
+              "enemyAtk": 1.018,
+              "firstFire": 0.709,
+              "bulletSpeed": 1.542,
+              "ballStart": -0.188,
+              "firstGap": 1.685,
+              "projectileRadius": 0.414,
+              "heal": 0.97,
+              "ignDelay": -0.223,
+              "clock": 0.994,
+              "blockRadius": 0.692,
+              "rad": 0.567,
+              "output": 1.015,
+              "slow": 1.007,
+              "includeBonus": true,
+              "collision": 0.205,
+              "delays": {
+                "T": 0.405,
+                "L": 0.592,
+                "H": 1.662,
+                "E": 0.301,
+                "U": 0.638,
+                "G": 0.589
+              },
+              "offsets": {
+                "T": [
+                  0.151,
+                  0.679,
+                  -0.952,
+                  -0.361
+                ],
+                "L": [
+                  -0.892,
+                  -0.618,
+                  -0.357
+                ],
+                "H": [
+                  0.086,
+                  0.729
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 4,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [
+              "塔露拉",
+              "逻各斯",
+              "纯烬艾雅法拉"
+            ],
+            "low": -0.11,
+            "lowInfo": {
+              "at": 329.9,
+              "name": "塔露拉",
+              "hp": -343,
+              "max": 3084,
+              "cause": "“不死的黑蛇”"
+            },
+            "first": 259.83,
+            "cleared": 50,
+            "blocked": 10,
+            "branch": 0,
+            "time": 362.5,
+            "unplayed": [
+              "逻各斯"
+            ],
+            "earliestLeak": {
+              "at": 362.5,
+              "name": "“不死的黑蛇”",
+              "id": 30,
+              "cell": "K4",
+              "hp": 24884
+            }
+          },
+          {
+            "name": "扰动 7",
+            "settings": {
+              "seed": 818447,
+              "raw": true,
+              "wind": 0.464,
+              "enemyWind": 0.58,
+              "speed": 1.026,
+              "bossSpeed": 0.981,
+              "enemyHp": 0.973,
+              "enemyAtk": 0.998,
+              "firstFire": 1.549,
+              "bulletSpeed": 2.111,
+              "ballStart": -0.149,
+              "firstGap": 0.574,
+              "projectileRadius": 0.252,
+              "heal": 1.019,
+              "ignDelay": 0.117,
+              "clock": 0.999,
+              "blockRadius": 0.648,
+              "rad": 0.581,
+              "output": 0.963,
+              "slow": 0.99,
+              "includeBonus": true,
+              "collision": 0.215,
+              "delays": {
+                "T": 1.004,
+                "L": 0.941,
+                "H": 0.169,
+                "E": 1.587,
+                "U": 1.799,
+                "G": 1.305
+              },
+              "offsets": {
+                "T": [
+                  0.276,
+                  1.199,
+                  0.14,
+                  -0.308
+                ],
+                "L": [
+                  0.167,
+                  0.722,
+                  -0.434
+                ],
+                "H": [
+                  -0.431,
+                  0.896
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 4,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [
+              "塔露拉"
+            ],
+            "low": -0.06,
+            "lowInfo": {
+              "at": 342,
+              "name": "塔露拉",
+              "hp": -185,
+              "max": 3084,
+              "cause": "“不死的黑蛇”"
+            },
+            "first": 271.93,
+            "cleared": 47,
+            "blocked": 13,
+            "branch": 0,
+            "time": 372.43,
+            "unplayed": [
+              "逻各斯"
+            ],
+            "earliestLeak": {
+              "at": 372.43,
+              "name": "“不死的黑蛇”",
+              "id": 30,
+              "cell": "K4",
+              "hp": 32225
+            }
+          },
+          {
+            "name": "扰动 8",
+            "settings": {
+              "seed": 818448,
+              "raw": false,
+              "wind": 0.419,
+              "enemyWind": 0.803,
+              "speed": 1.04,
+              "bossSpeed": 0.974,
+              "enemyHp": 1.033,
+              "enemyAtk": 1.013,
+              "firstFire": 1.865,
+              "bulletSpeed": 2.019,
+              "ballStart": -0.205,
+              "firstGap": 0.49,
+              "projectileRadius": 0.442,
+              "heal": 0.991,
+              "ignDelay": -0.048,
+              "clock": 0.999,
+              "blockRadius": 0.611,
+              "rad": 0.552,
+              "output": 0.981,
+              "slow": 0.98,
+              "includeBonus": true,
+              "collision": 0.217,
+              "delays": {
+                "T": 0.284,
+                "L": 1.563,
+                "H": 1.854,
+                "E": 1.672,
+                "U": 1.137,
+                "G": 1.59
+              },
+              "offsets": {
+                "T": [
+                  -0.727,
+                  1.294,
+                  0.899,
+                  0.965
+                ],
+                "L": [
+                  0.651,
+                  -0.22,
+                  -0.372
+                ],
+                "H": [
+                  0.535,
+                  -0.338
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 4,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [
+              "塔露拉",
+              "纯烬艾雅法拉",
+              "逻各斯"
+            ],
+            "low": -0.58,
+            "lowInfo": {
+              "at": 381.87,
+              "name": "纯烬艾雅法拉",
+              "hp": -1015,
+              "max": 1737,
+              "cause": "引爆"
+            },
+            "first": 278.9,
+            "cleared": 48,
+            "blocked": 12,
+            "branch": 0,
+            "time": 385.73,
+            "unplayed": [
+              "逻各斯"
+            ],
+            "earliestLeak": {
+              "at": 385.73,
+              "name": "“不死的黑蛇”",
+              "id": 30,
+              "cell": "K4",
+              "hp": 31306
+            }
+          },
+          {
+            "name": "扰动 9",
+            "settings": {
+              "seed": 818449,
+              "raw": true,
+              "wind": 0.552,
+              "enemyWind": 0.395,
+              "speed": 0.963,
+              "bossSpeed": 1.033,
+              "enemyHp": 0.972,
+              "enemyAtk": 1.022,
+              "firstFire": 2.605,
+              "bulletSpeed": 1.646,
+              "ballStart": -0.224,
+              "firstGap": 1.117,
+              "projectileRadius": 0.468,
+              "heal": 0.971,
+              "ignDelay": 1.46,
+              "clock": 0.99,
+              "blockRadius": 0.624,
+              "rad": 0.498,
+              "output": 1.018,
+              "slow": 0.991,
+              "includeBonus": true,
+              "collision": 0.122,
+              "delays": {
+                "T": 1.474,
+                "L": 0.015,
+                "H": 1.423,
+                "E": 0.802,
+                "U": 0.848,
+                "G": 1.978
+              },
+              "offsets": {
+                "T": [
+                  -0.238,
+                  -0.08,
+                  -0.854,
+                  -0.166
+                ],
+                "L": [
+                  0.325,
+                  0.353,
+                  -0.495
+                ],
+                "H": [
+                  -0.344,
+                  0.946
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 4,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [
+              "塔露拉",
+              "逻各斯"
+            ],
+            "low": -0.09,
+            "lowInfo": {
+              "at": 336.03,
+              "name": "逻各斯",
+              "hp": -172,
+              "max": 1942,
+              "cause": "“不死的黑蛇”"
+            },
+            "first": 261.67,
+            "cleared": 50,
+            "blocked": 10,
+            "branch": 0,
+            "time": 358.5,
+            "unplayed": [
+              "逻各斯"
+            ],
+            "earliestLeak": {
+              "at": 358.5,
+              "name": "“不死的黑蛇”",
+              "id": 30,
+              "cell": "K4",
+              "hp": 31576
+            }
+          },
+          {
+            "name": "扰动 10",
+            "settings": {
+              "seed": 818450,
+              "raw": false,
+              "wind": 0.45,
+              "enemyWind": 0.521,
+              "speed": 0.95,
+              "bossSpeed": 0.964,
+              "enemyHp": 1.005,
+              "enemyAtk": 1.023,
+              "firstFire": 0.746,
+              "bulletSpeed": 1.858,
+              "ballStart": -0.387,
+              "firstGap": 0.864,
+              "projectileRadius": 0.311,
+              "heal": 0.981,
+              "ignDelay": 1.78,
+              "clock": 0.999,
+              "blockRadius": 0.624,
+              "rad": 0.518,
+              "output": 1.015,
+              "slow": 0.981,
+              "includeBonus": true,
+              "collision": 0.257,
+              "delays": {
+                "T": 0.356,
+                "L": 1.321,
+                "H": 1.16,
+                "E": 1.994,
+                "U": 1.852,
+                "G": 1.725
+              },
+              "offsets": {
+                "T": [
+                  0.13,
+                  -0.356,
+                  0.256,
+                  1.067
+                ],
+                "L": [
+                  -0.936,
+                  -0.212,
+                  -0.487
+                ],
+                "H": [
+                  0.684,
+                  0.18
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 4,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [
+              "塔露拉",
+              "纯烬艾雅法拉",
+              "逻各斯"
+            ],
+            "low": -0.17,
+            "lowInfo": {
+              "at": 370.87,
+              "name": "逻各斯",
+              "hp": -303,
+              "max": 1833,
+              "cause": "引爆"
+            },
+            "first": 266.07,
+            "cleared": 50,
+            "blocked": 10,
+            "branch": 0,
+            "time": 370.9,
+            "unplayed": [
+              "逻各斯"
+            ],
+            "earliestLeak": {
+              "at": 370.9,
+              "name": "“不死的黑蛇”",
+              "id": 30,
+              "cell": "K4",
+              "hp": 27656
+            }
+          },
+          {
+            "name": "扰动 11",
+            "settings": {
+              "seed": 818451,
+              "raw": false,
+              "wind": 0.447,
+              "enemyWind": 0.589,
+              "speed": 1.049,
+              "bossSpeed": 0.976,
+              "enemyHp": 0.982,
+              "enemyAtk": 0.99,
+              "firstFire": 1.149,
+              "bulletSpeed": 1.522,
+              "ballStart": -0.363,
+              "firstGap": 1.189,
+              "projectileRadius": 0.466,
+              "heal": 1.018,
+              "ignDelay": 1.764,
+              "clock": 0.989,
+              "blockRadius": 0.64,
+              "rad": 0.492,
+              "output": 0.969,
+              "slow": 1.031,
+              "includeBonus": true,
+              "collision": 0.249,
+              "delays": {
+                "T": 0.626,
+                "L": 0.359,
+                "H": 1.509,
+                "E": 0.052,
+                "U": 1.924,
+                "G": 1.433
+              },
+              "offsets": {
+                "T": [
+                  0.95,
+                  -0.542,
+                  1.104,
+                  -0.748
+                ],
+                "L": [
+                  0.933,
+                  0.071,
+                  -0.767
+                ],
+                "H": [
+                  0.599,
+                  0.453
+                ]
+              }
+            },
+            "ok": false,
+            "kills": 38,
+            "evacuated": 4,
+            "wounded": 0,
+            "dead": 0,
+            "leaks": 1,
+            "down": [
+              "塔露拉",
+              "逻各斯"
+            ],
+            "low": -0.19,
+            "lowInfo": {
+              "at": 345.17,
+              "name": "塔露拉",
+              "hp": -573,
+              "max": 3084,
+              "cause": "“不死的黑蛇”"
+            },
+            "first": 275.1,
+            "cleared": 50,
+            "blocked": 10,
+            "branch": 0,
+            "time": 373.27,
+            "unplayed": [
+              "逻各斯"
+            ],
+            "earliestLeak": {
+              "at": 373.27,
+              "name": "“不死的黑蛇”",
+              "id": 30,
+              "cell": "K4",
+              "hp": 35287
+            }
+          }
+        ],
+        "first": [
+          254.93,
+          283.93
+        ],
+        "second": [
+          335.3,
+          365.2
+        ],
+        "worst": -0.77
+      }
+    },
+    "stageId": "hard_08-04",
+    "stage": "H8-4",
+    "name": "狂夜行动-4",
+    "mode": "hard",
+    "group": "main_8",
+    "topic": "第八章 · 怒号光明",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "H8-4/1.2",
+    "dependency": {
+      "hash": "12a17e5645b75e88a7968e9441898c65161dd408a58d37b0e3d1dc62c67f7991",
+      "stamps": {
+        "stage:hard_08-04": "8adb59036010a8f90ea90ecc59bf910f3381e17634722b7f26e202d1aab6eaaa",
+        "skill:sktok_flame": "87095c5b15d2b8826823b8edfb7600324afb126c93a0a7374159fa1416d9d9cc",
+        "devices:H8-4": "79330b46f60a4b5b2f35b1cff247a910fbb2b57c951af7d3665ae41a316b8314",
+        "tile:tile_empty": "custom",
+        "enemy:enemy_3001_upeopl": "e73b50ba99d4884861193e8ce2061bc4f95dd99f21e6e85b34485f81e22d8606",
+        "enemy:enemy_1112_emppnt_2": "bbce98c6ab4d9008d89816eb6830c068dac8d984abd4283dabcc8e2f8f8d8f7a",
+        "enemy:enemy_1107_uoffcr_2": "bf286063f23d2bc826eb673f4d6e4d23f7c53b2a06dbec35324ac69779098e81",
+        "enemy:enemy_1108_uterer_2": "835c6bffa7fdee0353244eb2f410827ddb2a3704b8815f4222d9fcd82c96cf9e",
+        "enemy:enemy_1110_uamord_2": "04e743e0424b5796c2e062548f461ee7d864bf30703e36f6b8ff3b9fc5ff0b3b",
+        "enemy:enemy_1515_bsnake": "b97ef54827b29bf611ed767fecb4c8d72d10195ae315fe53870850184e6d9f08",
+        "operator:char_4247_oxi": "49c76946ca90f37f257da1949a633b212918d924560b397aaa0ace5d3c61c227",
+        "operator:char_4133_logos": "673654d8044851feaddd34eb7adc5dec793105171d4e3fd366e0ee04431e0551",
+        "operator:char_1016_agoat2": "0952a942df127a2e0611bc8d4965150344ef35cedbe8a8207b3e40c148c56c4f",
+        "operator:char_1044_hsgma2": "b5799f1cbc0b965e7b47fa98e26fae06f05e732f5db108eb255284702fb9a6d3",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "58b4f065ffdb3d844dac1373e5e384686ed8aab311d531d8744d19528ad9fecd",
+    "id": "example-h84-four",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "profile": "no_rolls",
+  "budget": 20000,
+  "samples": 256,
+  "seed": 1803413,
+  "workers": 6,
+  "ref": "9aeb1e8b025ba6719a299dd915161b92a989af3e"
+}

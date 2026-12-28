@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="ark-local" content="%%TOKEN%%"><meta name="color-scheme" content="light">
+<title>明日方舟 · 攻略库</title>
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/theme.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="#guides"><img src="/logo.svg" width="33" height="33" alt=""><b>攻略库</b><span>明日方舟</span></a>
+<nav id="nav" aria-label="导航"><a href="/">精选</a><a href="#guides">攻略库</a><a href="#stages">关卡</a><a href="#entities">干员与资料</a><a href="#versions">数据版本</a></nav>
+<a class="version" id="version" href="#versions"><i></i>读取本地库</a>
+</div></header>
+<main class="wrap" id="main">
+<section id="spot" hidden></section>
+<section class="head"><div><p id="kicker"></p><h1 id="title">攻略库</h1></div><div id="head-actions"></div></section>
+<div id="filters"></div>
+<div id="bar"></div>
+<section id="list" aria-live="polite"><p class="empty">正在读取攻略…</p></section>
+<div id="pager"></div>
+<footer><span>仅供手动演习参考，模拟结果与实战分开记录。</span><span id="foot"></span></footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-head"><h2 id="sheet-title"></h2><button class="close" data-action="close" title="关闭" aria-label="关闭">×</button></div><div id="body"></div></dialog>
+<dialog id="player" aria-labelledby="player-title"><div class="sheet-head"><b id="player-title">模拟回放</b><a id="open-player" target="_blank" rel="noopener">单独打开 ↗</a><button class="small main" data-action="save-frame" id="save-frame" disabled>存入攻略库</button><button class="close" data-action="stop" title="关闭回放" aria-label="关闭回放">×</button></div><iframe title="动态模拟时间轴" id="movie" allow="clipboard-write"></iframe></dialog>
+<div role="status" aria-live="polite" id="toast" hidden></div>
+</body></html>

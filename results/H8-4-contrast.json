@@ -1,0 +1,1774 @@
+{
+  "model": "H8-4/1.2",
+  "ref": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+  "stage": "H8-4",
+  "status": "numerical_only",
+  "rendered": false,
+  "objective": "39 敌全清、12 名平民无伤，无干员倒下",
+  "question": "过早击破第二条血会挤掉消火球的回转窗口吗？",
+  "archived": {
+    "ok": true,
+    "kills": 39,
+    "civil": 12,
+    "wounded": 0,
+    "lost": 0,
+    "down": [],
+    "leaks": 0,
+    "unmodeled": 0,
+    "actions": 18,
+    "second": 312.53,
+    "fight": 26.13,
+    "skill": [
+      239.4,
+      314.53
+    ],
+    "firstBall": [
+      244.4,
+      318.53
+    ],
+    "rows": [
+      {
+        "clear": 50,
+        "defended": 10,
+        "civil": 0,
+        "passed": 0
+      },
+      {
+        "clear": 50,
+        "defended": 10,
+        "civil": 0,
+        "passed": 0
+      }
+    ],
+    "basic": 0,
+    "random": 0,
+    "peak": 49472,
+    "finisher": "塔露拉"
+  },
+  "retainedWithCast": {
+    "ok": true,
+    "kills": 39,
+    "civil": 12,
+    "wounded": 0,
+    "lost": 0,
+    "down": [],
+    "leaks": 0,
+    "unmodeled": 0,
+    "actions": 16,
+    "second": 297.67,
+    "fight": 23.77,
+    "skill": [
+      226.9,
+      301.9
+    ],
+    "firstBall": [
+      231.9,
+      303.67
+    ],
+    "rows": [
+      {
+        "clear": 50,
+        "defended": 10,
+        "civil": 0,
+        "passed": 0
+      },
+      {
+        "clear": 50,
+        "defended": 10,
+        "civil": 0,
+        "passed": 0
+      }
+    ],
+    "basic": 0,
+    "random": 0,
+    "peak": 40349,
+    "finisher": "塔露拉"
+  },
+  "request": {
+    "stage": "H8-4",
+    "challenge": "rescue",
+    "maxOperators": 5,
+    "minOperators": 1,
+    "maxLeaks": 0,
+    "noDeaths": true,
+    "elite": 2,
+    "level": 90,
+    "skillLevel": 10,
+    "trust": true,
+    "prefer": "show",
+    "minRedeploys": 2,
+    "requireMove": true
+  },
+  "plan": [
+    {
+      "name": "塔露拉",
+      "cell": "J4",
+      "facing": "W",
+      "earliest": 13,
+      "casts": [
+        {
+          "after": "start",
+          "at": 22
+        }
+      ],
+      "retire": {
+        "after": "start",
+        "at": 59
+      }
+    },
+    {
+      "name": "乌尔比安",
+      "cell": "H4",
+      "facing": "W",
+      "earliest": 37,
+      "casts": []
+    },
+    {
+      "name": "纯烬艾雅法拉",
+      "cell": "K3",
+      "facing": "W",
+      "earliest": 53,
+      "casts": []
+    },
+    {
+      "name": "斩业星熊",
+      "cell": "J6",
+      "facing": "W",
+      "earliest": 79,
+      "casts": [
+        {
+          "after": "start",
+          "at": 91
+        }
+      ],
+      "retire": {
+        "after": "start",
+        "at": 125
+      }
+    },
+    {
+      "name": "塔露拉",
+      "cell": "J5",
+      "facing": "W",
+      "earliest": 134,
+      "casts": [
+        {
+          "after": "start",
+          "at": 172
+        },
+        {
+          "after": "return",
+          "at": 1
+        }
+      ]
+    },
+    {
+      "name": "斩业星熊",
+      "cell": "I2",
+      "facing": "S",
+      "earliest": 198,
+      "casts": []
+    },
+    {
+      "name": "逻各斯",
+      "cell": "I5",
+      "facing": "W",
+      "earliest": 210,
+      "casts": [
+        {
+          "after": "first",
+          "at": 1
+        },
+        {
+          "after": "second",
+          "at": 2
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "delay": null,
+      "ok": true,
+      "kills": 39,
+      "civil": 12,
+      "wounded": 0,
+      "lost": 0,
+      "down": [],
+      "leaks": 0,
+      "unmodeled": 0,
+      "actions": 15,
+      "second": 297.67,
+      "fight": 23.77,
+      "skill": [
+        226.9,
+        301.9
+      ],
+      "firstBall": [
+        231.9,
+        303.67
+      ],
+      "rows": [
+        {
+          "clear": 50,
+          "defended": 10,
+          "civil": 0,
+          "passed": 0
+        },
+        {
+          "clear": 50,
+          "defended": 10,
+          "civil": 0,
+          "passed": 0
+        }
+      ],
+      "basic": 0,
+      "random": 0,
+      "peak": 39438,
+      "finisher": "塔露拉"
+    },
+    {
+      "delay": 0,
+      "ok": false,
+      "kills": 39,
+      "civil": 12,
+      "wounded": 2,
+      "lost": 0,
+      "down": [],
+      "leaks": 0,
+      "unmodeled": 0,
+      "actions": 16,
+      "second": 291.67,
+      "fight": 17.77,
+      "skill": [
+        226.9,
+        301.9
+      ],
+      "firstBall": [
+        231.9,
+        297.67
+      ],
+      "rows": [
+        {
+          "clear": 50,
+          "defended": 10,
+          "civil": 0,
+          "passed": 0
+        },
+        {
+          "clear": 44,
+          "defended": 14,
+          "civil": 2,
+          "passed": 0
+        }
+      ],
+      "basic": 0,
+      "random": 0,
+      "earliest": {
+        "at": 325.5,
+        "key": "平民受伤",
+        "detail": "火雨 #46",
+        "row": "M7",
+        "hp": 2000
+      },
+      "peak": 44366,
+      "finisher": "塔露拉"
+    },
+    {
+      "delay": 1,
+      "ok": false,
+      "kills": 39,
+      "civil": 12,
+      "wounded": 2,
+      "lost": 0,
+      "down": [],
+      "leaks": 0,
+      "unmodeled": 0,
+      "actions": 16,
+      "second": 291.67,
+      "fight": 17.77,
+      "skill": [
+        226.9,
+        301.9
+      ],
+      "firstBall": [
+        231.9,
+        297.67
+      ],
+      "rows": [
+        {
+          "clear": 50,
+          "defended": 10,
+          "civil": 0,
+          "passed": 0
+        },
+        {
+          "clear": 44,
+          "defended": 14,
+          "civil": 2,
+          "passed": 0
+        }
+      ],
+      "basic": 0,
+      "random": 0,
+      "earliest": {
+        "at": 325.5,
+        "key": "平民受伤",
+        "detail": "火雨 #46",
+        "row": "M7",
+        "hp": 2000
+      },
+      "peak": 47138,
+      "finisher": "塔露拉"
+    },
+    {
+      "delay": 2,
+      "ok": false,
+      "kills": 39,
+      "civil": 12,
+      "wounded": 2,
+      "lost": 0,
+      "down": [],
+      "leaks": 0,
+      "unmodeled": 0,
+      "actions": 16,
+      "second": 291.83,
+      "fight": 17.93,
+      "skill": [
+        226.9,
+        301.9
+      ],
+      "firstBall": [
+        231.9,
+        297.83
+      ],
+      "rows": [
+        {
+          "clear": 50,
+          "defended": 10,
+          "civil": 0,
+          "passed": 0
+        },
+        {
+          "clear": 44,
+          "defended": 14,
+          "civil": 2,
+          "passed": 0
+        }
+      ],
+      "basic": 0,
+      "random": 0,
+      "earliest": {
+        "at": 328.83,
+        "key": "平民受伤",
+        "detail": "火雨 #46",
+        "row": "M7",
+        "hp": 2000
+      },
+      "peak": 47603,
+      "finisher": "乌尔比安"
+    },
+    {
+      "delay": 3,
+      "ok": false,
+      "kills": 39,
+      "civil": 12,
+      "wounded": 2,
+      "lost": 0,
+      "down": [],
+      "leaks": 0,
+      "unmodeled": 0,
+      "actions": 16,
+      "second": 291.83,
+      "fight": 17.93,
+      "skill": [
+        226.9,
+        301.9
+      ],
+      "firstBall": [
+        231.9,
+        297.83
+      ],
+      "rows": [
+        {
+          "clear": 50,
+          "defended": 10,
+          "civil": 0,
+          "passed": 0
+        },
+        {
+          "clear": 44,
+          "defended": 14,
+          "civil": 2,
+          "passed": 0
+        }
+      ],
+      "basic": 0,
+      "random": 0,
+      "earliest": {
+        "at": 328.83,
+        "key": "平民受伤",
+        "detail": "火雨 #46",
+        "row": "M7",
+        "hp": 2000
+      },
+      "peak": 45559,
+      "finisher": "乌尔比安"
+    },
+    {
+      "delay": 4,
+      "ok": true,
+      "kills": 39,
+      "civil": 12,
+      "wounded": 0,
+      "lost": 0,
+      "down": [],
+      "leaks": 0,
+      "unmodeled": 0,
+      "actions": 16,
+      "second": 292.87,
+      "fight": 18.97,
+      "skill": [
+        226.9,
+        301.9
+      ],
+      "firstBall": [
+        231.9,
+        298.87
+      ],
+      "rows": [
+        {
+          "clear": 50,
+          "defended": 10,
+          "civil": 0,
+          "passed": 0
+        },
+        {
+          "clear": 48,
+          "defended": 12,
+          "civil": 0,
+          "passed": 0
+        }
+      ],
+      "basic": 0,
+      "random": 0,
+      "peak": 47600,
+      "finisher": "塔露拉"
+    },
+    {
+      "delay": 5,
+      "ok": true,
+      "kills": 39,
+      "civil": 12,
+      "wounded": 0,
+      "lost": 0,
+      "down": [],
+      "leaks": 0,
+      "unmodeled": 0,
+      "actions": 16,
+      "second": 293.67,
+      "fight": 19.77,
+      "skill": [
+        226.9,
+        301.9
+      ],
+      "firstBall": [
+        231.9,
+        299.67
+      ],
+      "rows": [
+        {
+          "clear": 50,
+          "defended": 10,
+          "civil": 0,
+          "passed": 0
+        },
+        {
+          "clear": 49,
+          "defended": 11,
+          "civil": 0,
+          "passed": 0
+        }
+      ],
+      "basic": 0,
+      "random": 0,
+      "peak": 47598,
+      "finisher": "塔露拉"
+    },
+    {
+      "delay": 10,
+      "ok": true,
+      "kills": 39,
+      "civil": 12,
+      "wounded": 0,
+      "lost": 0,
+      "down": [],
+      "leaks": 0,
+      "unmodeled": 0,
+      "actions": 16,
+      "second": 293.67,
+      "fight": 19.77,
+      "skill": [
+        226.9,
+        301.9
+      ],
+      "firstBall": [
+        231.9,
+        299.67
+      ],
+      "rows": [
+        {
+          "clear": 50,
+          "defended": 10,
+          "civil": 0,
+          "passed": 0
+        },
+        {
+          "clear": 49,
+          "defended": 11,
+          "civil": 0,
+          "passed": 0
+        }
+      ],
+      "basic": 0,
+      "random": 0,
+      "peak": 47601,
+      "finisher": "塔露拉"
+    },
+    {
+      "delay": 20,
+      "ok": true,
+      "kills": 39,
+      "civil": 12,
+      "wounded": 0,
+      "lost": 0,
+      "down": [],
+      "leaks": 0,
+      "unmodeled": 0,
+      "actions": 16,
+      "second": 295.67,
+      "fight": 21.77,
+      "skill": [
+        226.9,
+        301.9
+      ],
+      "firstBall": [
+        231.9,
+        301.67
+      ],
+      "rows": [
+        {
+          "clear": 50,
+          "defended": 10,
+          "civil": 0,
+          "passed": 0
+        },
+        {
+          "clear": 50,
+          "defended": 10,
+          "civil": 0,
+          "passed": 0
+        }
+      ],
+      "basic": 0,
+      "random": 0,
+      "peak": 39438,
+      "finisher": "塔露拉"
+    },
+    {
+      "delay": 22,
+      "ok": true,
+      "kills": 39,
+      "civil": 12,
+      "wounded": 0,
+      "lost": 0,
+      "down": [],
+      "leaks": 0,
+      "unmodeled": 0,
+      "actions": 16,
+      "second": 296.83,
+      "fight": 22.93,
+      "skill": [
+        226.9,
+        301.9
+      ],
+      "firstBall": [
+        231.9,
+        302.83
+      ],
+      "rows": [
+        {
+          "clear": 50,
+          "defended": 10,
+          "civil": 0,
+          "passed": 0
+        },
+        {
+          "clear": 50,
+          "defended": 10,
+          "civil": 0,
+          "passed": 0
+        }
+      ],
+      "basic": 0,
+      "random": 0,
+      "peak": 39438,
+      "finisher": "乌尔比安"
+    }
+  ],
+  "handoffs": {
+    "stayT": {
+      "ok": false,
+      "kills": 36,
+      "civil": 1,
+      "wounded": 6,
+      "lost": 6,
+      "down": [
+        "纯烬艾雅法拉",
+        "逻各斯",
+        "乌尔比安",
+        "塔露拉",
+        "斩业星熊"
+      ],
+      "leaks": 3,
+      "unmodeled": 0,
+      "actions": 11,
+      "fight": null,
+      "skill": [],
+      "firstBall": [
+        212.6
+      ],
+      "rows": [
+        {
+          "clear": 0,
+          "defended": 25,
+          "civil": 18,
+          "passed": 17
+        }
+      ],
+      "basic": 0,
+      "random": 0,
+      "earliest": {
+        "at": 138.7,
+        "key": "漏怪",
+        "detail": "乌萨斯高级着铠术师"
+      },
+      "peak": 12858,
+      "finisher": "塔露拉"
+    },
+    "stayCellT": {
+      "ok": false,
+      "kills": 37,
+      "civil": 12,
+      "wounded": 0,
+      "lost": 0,
+      "down": [],
+      "leaks": 2,
+      "unmodeled": 0,
+      "actions": 15,
+      "second": 296.83,
+      "fight": 22.93,
+      "skill": [
+        226.9,
+        301.9
+      ],
+      "firstBall": [
+        231.9,
+        302.83
+      ],
+      "rows": [
+        {
+          "clear": 50,
+          "defended": 10,
+          "civil": 0,
+          "passed": 0
+        },
+        {
+          "clear": 50,
+          "defended": 10,
+          "civil": 0,
+          "passed": 0
+        }
+      ],
+      "basic": 0,
+      "random": 0,
+      "earliest": {
+        "at": 138.7,
+        "key": "漏怪",
+        "detail": "乌萨斯高级着铠术师"
+      },
+      "peak": 39438,
+      "finisher": "乌尔比安"
+    },
+    "top": {
+      "ok": false,
+      "kills": 33,
+      "civil": 6,
+      "wounded": 6,
+      "lost": 6,
+      "down": [
+        "逻各斯",
+        "纯烬艾雅法拉",
+        "塔露拉"
+      ],
+      "leaks": 6,
+      "unmodeled": 0,
+      "actions": 12,
+      "second": 324.33,
+      "fight": 50.43,
+      "skill": [
+        226.9
+      ],
+      "firstBall": [
+        231.9,
+        330.33
+      ],
+      "rows": [
+        {
+          "clear": 50,
+          "defended": 10,
+          "civil": 0,
+          "passed": 0
+        },
+        {
+          "clear": 0,
+          "defended": 25,
+          "civil": 18,
+          "passed": 17
+        }
+      ],
+      "basic": 0,
+      "random": 0,
+      "earliest": {
+        "at": 86.7,
+        "key": "漏怪",
+        "detail": "乌萨斯裂兽族母"
+      },
+      "peak": 30309,
+      "finisher": "乌尔比安"
+    },
+    "stayCellH": {
+      "ok": false,
+      "kills": 39,
+      "civil": 9,
+      "wounded": 3,
+      "lost": 3,
+      "down": [],
+      "leaks": 0,
+      "unmodeled": 0,
+      "actions": 15,
+      "second": 297.67,
+      "fight": 23.77,
+      "skill": [
+        226.9,
+        301.9
+      ],
+      "firstBall": [
+        231.9,
+        303.67
+      ],
+      "rows": [
+        {
+          "clear": 50,
+          "defended": 0,
+          "civil": 6,
+          "passed": 4
+        },
+        {
+          "clear": 50,
+          "defended": 0,
+          "civil": 3,
+          "passed": 7
+        }
+      ],
+      "basic": 0,
+      "random": 0,
+      "earliest": {
+        "at": 239.2,
+        "key": "平民受伤",
+        "detail": "火雨 #2",
+        "row": "M2",
+        "hp": 2000
+      },
+      "peak": 39438,
+      "finisher": "塔露拉"
+    },
+    "hold": {
+      "ok": false,
+      "kills": 39,
+      "civil": 5,
+      "wounded": 8,
+      "lost": 7,
+      "down": [
+        "逻各斯",
+        "纯烬艾雅法拉",
+        "塔露拉",
+        "斩业星熊"
+      ],
+      "leaks": 0,
+      "unmodeled": 0,
+      "actions": 12,
+      "second": 321.83,
+      "fight": 47.93,
+      "skill": [
+        226.9
+      ],
+      "firstBall": [
+        231.9,
+        327.83
+      ],
+      "rows": [
+        {
+          "clear": 50,
+          "defended": 0,
+          "civil": 6,
+          "passed": 4
+        },
+        {
+          "clear": 0,
+          "defended": 23,
+          "civil": 17,
+          "passed": 20
+        }
+      ],
+      "basic": 0,
+      "random": 0,
+      "earliest": {
+        "at": 239.2,
+        "key": "平民受伤",
+        "detail": "火雨 #2",
+        "row": "M2",
+        "hp": 2000
+      },
+      "peak": 30743,
+      "finisher": "乌尔比安"
+    }
+  },
+  "paired": [
+    {
+      "name": "基准",
+      "options": {},
+      "wounded": [
+        2,
+        0,
+        0
+      ],
+      "ok": [
+        false,
+        true,
+        true
+      ],
+      "leaks": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "60 Hz",
+      "options": {
+        "hz": 60
+      },
+      "wounded": [
+        2,
+        0,
+        0
+      ],
+      "ok": [
+        false,
+        true,
+        true
+      ],
+      "leaks": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "90 Hz",
+      "options": {
+        "hz": 90
+      },
+      "wounded": [
+        2,
+        0,
+        0
+      ],
+      "ok": [
+        false,
+        true,
+        true
+      ],
+      "leaks": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "改用表内出怪时间",
+      "options": {
+        "raw": true
+      },
+      "wounded": [
+        2,
+        2,
+        0
+      ],
+      "ok": [
+        false,
+        false,
+        true
+      ],
+      "leaks": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "强制追加且优先选最前",
+      "options": {
+        "includeBonus": true,
+        "proc": "all",
+        "target": "front"
+      },
+      "wounded": [
+        2,
+        0,
+        0
+      ],
+      "ok": [
+        false,
+        true,
+        true
+      ],
+      "leaks": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "首发较晚",
+      "options": {
+        "firstFire": 2.6666666666666665
+      },
+      "wounded": [
+        0,
+        0,
+        0
+      ],
+      "ok": [
+        true,
+        true,
+        true
+      ],
+      "leaks": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "火球 1.8 格每秒",
+      "options": {
+        "bulletSpeed": 1.8
+      },
+      "wounded": [
+        2,
+        0,
+        0
+      ],
+      "ok": [
+        false,
+        true,
+        true
+      ],
+      "leaks": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "首列提前",
+      "options": {
+        "firstGap": 0.2
+      },
+      "wounded": [
+        2,
+        2,
+        0
+      ],
+      "ok": [
+        false,
+        false,
+        true
+      ],
+      "leaks": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "指令晚 0.3 秒",
+      "options": {
+        "triggerLag": 0.3
+      },
+      "wounded": [
+        2,
+        0,
+        0
+      ],
+      "ok": [
+        false,
+        true,
+        true
+      ],
+      "leaks": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "cross": [
+    {
+      "afterFirst": 0,
+      "rush": {
+        "ok": true,
+        "cleared": [
+          50,
+          48
+        ],
+        "wounded": 0,
+        "lost": 0,
+        "down": [],
+        "skill": [
+          225.93,
+          300.93
+        ],
+        "kill": 291.67,
+        "firstBall": 297.67,
+        "basics": 0,
+        "rolls": 0,
+        "leaks": 0
+      },
+      "hold": {
+        "ok": true,
+        "cleared": [
+          50,
+          50
+        ],
+        "wounded": 0,
+        "lost": 0,
+        "down": [],
+        "skill": [
+          225.93,
+          300.93
+        ],
+        "kill": 297.67,
+        "firstBall": 303.67,
+        "basics": 0,
+        "rolls": 0,
+        "leaks": 0
+      },
+      "paired": [
+        {
+          "name": "基准",
+          "rush": true,
+          "hold": true
+        },
+        {
+          "name": "60 Hz",
+          "rush": true,
+          "hold": true
+        },
+        {
+          "name": "90 Hz",
+          "rush": true,
+          "hold": true
+        },
+        {
+          "name": "改用表内出怪时间",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "强制追加且优先选最前",
+          "rush": true,
+          "hold": true
+        },
+        {
+          "name": "首发较晚",
+          "rush": true,
+          "hold": true
+        },
+        {
+          "name": "火球 1.8 格每秒",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "首列提前",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "指令晚 0.3 秒",
+          "rush": true,
+          "hold": true
+        }
+      ]
+    },
+    {
+      "afterFirst": 1,
+      "rush": {
+        "ok": false,
+        "cleared": [
+          50,
+          44
+        ],
+        "wounded": 2,
+        "lost": 0,
+        "down": [],
+        "skill": [
+          226.9,
+          301.9
+        ],
+        "kill": 291.67,
+        "firstBall": 297.67,
+        "basics": 0,
+        "rolls": 0,
+        "leaks": 0
+      },
+      "hold": {
+        "ok": true,
+        "cleared": [
+          50,
+          50
+        ],
+        "wounded": 0,
+        "lost": 0,
+        "down": [],
+        "skill": [
+          226.9,
+          301.9
+        ],
+        "kill": 297.67,
+        "firstBall": 303.67,
+        "basics": 0,
+        "rolls": 0,
+        "leaks": 0
+      },
+      "paired": [
+        {
+          "name": "基准",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "60 Hz",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "90 Hz",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "改用表内出怪时间",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "强制追加且优先选最前",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "首发较晚",
+          "rush": true,
+          "hold": true
+        },
+        {
+          "name": "火球 1.8 格每秒",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "首列提前",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "指令晚 0.3 秒",
+          "rush": false,
+          "hold": true
+        }
+      ]
+    },
+    {
+      "afterFirst": 2,
+      "rush": {
+        "ok": false,
+        "cleared": [
+          50,
+          43
+        ],
+        "wounded": 2,
+        "lost": 0,
+        "down": [],
+        "skill": [
+          227.9,
+          302.9
+        ],
+        "kill": 291.67,
+        "firstBall": 297.67,
+        "basics": 0,
+        "rolls": 0,
+        "leaks": 0
+      },
+      "hold": {
+        "ok": true,
+        "cleared": [
+          50,
+          50
+        ],
+        "wounded": 0,
+        "lost": 0,
+        "down": [],
+        "skill": [
+          227.9,
+          302.9
+        ],
+        "kill": 297.67,
+        "firstBall": 303.67,
+        "basics": 0,
+        "rolls": 0,
+        "leaks": 0
+      },
+      "paired": [
+        {
+          "name": "基准",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "60 Hz",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "90 Hz",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "改用表内出怪时间",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "强制追加且优先选最前",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "首发较晚",
+          "rush": true,
+          "hold": true
+        },
+        {
+          "name": "火球 1.8 格每秒",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "首列提前",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "指令晚 0.3 秒",
+          "rush": false,
+          "hold": true
+        }
+      ]
+    },
+    {
+      "afterFirst": 3,
+      "rush": {
+        "ok": false,
+        "cleared": [
+          50,
+          39
+        ],
+        "wounded": 2,
+        "lost": 0,
+        "down": [],
+        "skill": [
+          228.9,
+          303.9
+        ],
+        "kill": 291.67,
+        "firstBall": 297.67,
+        "basics": 0,
+        "rolls": 0,
+        "leaks": 0
+      },
+      "hold": {
+        "ok": true,
+        "cleared": [
+          50,
+          50
+        ],
+        "wounded": 0,
+        "lost": 0,
+        "down": [],
+        "skill": [
+          228.9,
+          303.9
+        ],
+        "kill": 297.67,
+        "firstBall": 303.67,
+        "basics": 0,
+        "rolls": 0,
+        "leaks": 0
+      },
+      "paired": [
+        {
+          "name": "基准",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "60 Hz",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "90 Hz",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "改用表内出怪时间",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "强制追加且优先选最前",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "首发较晚",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "火球 1.8 格每秒",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "首列提前",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "指令晚 0.3 秒",
+          "rush": false,
+          "hold": true
+        }
+      ]
+    },
+    {
+      "afterFirst": 4,
+      "rush": {
+        "ok": false,
+        "cleared": [
+          50,
+          0
+        ],
+        "wounded": 6,
+        "lost": 6,
+        "down": [
+          "逻各斯",
+          "纯烬艾雅法拉",
+          "塔露拉"
+        ],
+        "skill": [
+          229.9
+        ],
+        "kill": 291.67,
+        "firstBall": 297.67,
+        "basics": 0,
+        "rolls": 0,
+        "leaks": 0
+      },
+      "hold": {
+        "ok": true,
+        "cleared": [
+          50,
+          49
+        ],
+        "wounded": 0,
+        "lost": 0,
+        "down": [],
+        "skill": [
+          229.9,
+          304.9
+        ],
+        "kill": 297.67,
+        "firstBall": 303.67,
+        "basics": 0,
+        "rolls": 0,
+        "leaks": 0
+      },
+      "paired": [
+        {
+          "name": "基准",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "60 Hz",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "90 Hz",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "改用表内出怪时间",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "强制追加且优先选最前",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "首发较晚",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "火球 1.8 格每秒",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "首列提前",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "指令晚 0.3 秒",
+          "rush": false,
+          "hold": true
+        }
+      ]
+    },
+    {
+      "afterFirst": 5,
+      "rush": {
+        "ok": false,
+        "cleared": [
+          50,
+          0
+        ],
+        "wounded": 6,
+        "lost": 6,
+        "down": [
+          "逻各斯",
+          "纯烬艾雅法拉",
+          "塔露拉"
+        ],
+        "skill": [
+          230.9
+        ],
+        "kill": 291.67,
+        "firstBall": 297.67,
+        "basics": 0,
+        "rolls": 0,
+        "leaks": 0
+      },
+      "hold": {
+        "ok": true,
+        "cleared": [
+          50,
+          49
+        ],
+        "wounded": 0,
+        "lost": 0,
+        "down": [],
+        "skill": [
+          230.9,
+          305.9
+        ],
+        "kill": 297.67,
+        "firstBall": 303.67,
+        "basics": 0,
+        "rolls": 0,
+        "leaks": 0
+      },
+      "paired": [
+        {
+          "name": "基准",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "60 Hz",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "90 Hz",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "改用表内出怪时间",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "强制追加且优先选最前",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "首发较晚",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "火球 1.8 格每秒",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "首列提前",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "指令晚 0.3 秒",
+          "rush": false,
+          "hold": true
+        }
+      ]
+    },
+    {
+      "afterFirst": 6,
+      "rush": {
+        "ok": false,
+        "cleared": [
+          50,
+          0
+        ],
+        "wounded": 6,
+        "lost": 6,
+        "down": [
+          "逻各斯",
+          "纯烬艾雅法拉",
+          "塔露拉"
+        ],
+        "skill": [
+          231.9
+        ],
+        "kill": 291.67,
+        "firstBall": 297.67,
+        "basics": 0,
+        "rolls": 0,
+        "leaks": 0
+      },
+      "hold": {
+        "ok": true,
+        "cleared": [
+          50,
+          48
+        ],
+        "wounded": 0,
+        "lost": 0,
+        "down": [],
+        "skill": [
+          231.9,
+          306.9
+        ],
+        "kill": 297.67,
+        "firstBall": 303.67,
+        "basics": 0,
+        "rolls": 0,
+        "leaks": 0
+      },
+      "paired": [
+        {
+          "name": "基准",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "60 Hz",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "90 Hz",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "改用表内出怪时间",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "强制追加且优先选最前",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "首发较晚",
+          "rush": false,
+          "hold": true
+        },
+        {
+          "name": "火球 1.8 格每秒",
+          "rush": false,
+          "hold": false
+        },
+        {
+          "name": "首列提前",
+          "rush": false,
+          "hold": false
+        },
+        {
+          "name": "指令晚 0.3 秒",
+          "rush": false,
+          "hold": true
+        }
+      ]
+    }
+  ],
+  "impact": {
+    "version": "impact/3",
+    "axes": {
+      "mechanism": 96,
+      "rescue": 0,
+      "restriction": 32,
+      "chain": 0
+    },
+    "leading": "mechanism",
+    "score": 94.88,
+    "examples": [
+      {
+        "kind": "move",
+        "code": "T",
+        "at": 134,
+        "from": "J4",
+        "to": "J5",
+        "earlier": "漏怪",
+        "back": "漏怪",
+        "first": 138.7,
+        "deadline": null
+      },
+      {
+        "kind": "move",
+        "code": "H",
+        "at": 198,
+        "from": "J6",
+        "to": "I2",
+        "earlier": "平民受伤",
+        "back": "平民受伤",
+        "first": 239.2,
+        "deadline": null
+      },
+      {
+        "kind": "clock",
+        "fasterBy": 6,
+        "earlyKill": 291.67,
+        "patientKill": 297.67,
+        "firstHurt": 325.5,
+        "sameDefense": 301.9,
+        "rushBall": 297.67,
+        "patientBall": 303.67
+      }
+    ],
+    "oversold": [],
+    "ready": true,
+    "oldScore": 53.53
+  },
+  "simultaneous": [
+    {
+      "id": 33,
+      "at": 174.23,
+      "by": "塔露拉",
+      "name": "乌萨斯裂兽族母",
+      "cell": "J6",
+      "contributors": [
+        "T"
+      ]
+    },
+    {
+      "id": 34,
+      "at": 174.23,
+      "by": "塔露拉",
+      "name": "乌萨斯裂兽族母",
+      "cell": "J6",
+      "contributors": [
+        "T"
+      ]
+    },
+    {
+      "id": 36,
+      "at": 174.8,
+      "by": "乌尔比安",
+      "name": "乌萨斯裂兽族母",
+      "cell": "H5",
+      "contributors": [
+        "U"
+      ]
+    },
+    {
+      "id": 37,
+      "at": 175.63,
+      "by": "塔露拉",
+      "name": "乌萨斯裂兽族母",
+      "cell": "G5",
+      "contributors": [
+        "T"
+      ]
+    },
+    {
+      "id": 38,
+      "at": 175.63,
+      "by": "塔露拉",
+      "name": "乌萨斯裂兽族母",
+      "cell": "F4",
+      "contributors": [
+        "T"
+      ]
+    }
+  ],
+  "pressure": {
+    "passed": 29,
+    "total": 32,
+    "failed": [
+      "我方输出 +10%",
+      "地面阻挡边界 0.45",
+      "无人机由逻各斯独立处理"
+    ]
+  }
+}

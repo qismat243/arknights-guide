@@ -1,0 +1,6659 @@
+{
+  "id": "example-h74-hunters",
+  "key": "282d43b6688b479b05",
+  "stage": "hard_07-04",
+  "code": "H7-4",
+  "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+  "scene": "837cd5591cb201c1753fd6b67a6c091af8d6fca1e89589e87c459930c1f54254",
+  "model": "H7-4/hunters-1",
+  "playtest": "unverified",
+  "request": {
+    "stage": "H7-4",
+    "challenge": "starfire",
+    "strict": false,
+    "maxOperators": 3,
+    "maxLeaks": 0,
+    "noDeaths": true,
+    "trust": true,
+    "elite": 2,
+    "level": 90,
+    "skillLevel": 10,
+    "minOperators": 3,
+    "prefer": "show",
+    "faction": "abyssal",
+    "groundOnly": true,
+    "styles": [
+      "no_rng",
+      "no_devices"
+    ],
+    "fireSignal": {
+      "hits": 3,
+      "atGate": true,
+      "react": 0.5,
+      "ready": 0.7
+    },
+    "training": {
+      "歌蕾蒂娅": {
+        "elite": 2,
+        "level": 90,
+        "trust": true,
+        "skillLevel": 10,
+        "potential": 4,
+        "module": "X3",
+        "skill": 1
+      },
+      "乌尔比安": {
+        "elite": 2,
+        "level": 90,
+        "trust": true,
+        "skillLevel": 10,
+        "potential": 5,
+        "module": "Y3",
+        "skill": 2
+      },
+      "归溟幽灵鲨": {
+        "elite": 2,
+        "level": 90,
+        "trust": true,
+        "skillLevel": 10,
+        "potential": 4,
+        "module": "Y3",
+        "skill": 3
+      }
+    },
+    "required": [
+      "歌蕾蒂娅",
+      "乌尔比安",
+      "归溟幽灵鲨"
+    ]
+  },
+  "plan": [
+    {
+      "name": "歌蕾蒂娅",
+      "cell": "B5",
+      "facing": "E"
+    },
+    {
+      "name": "乌尔比安",
+      "cell": "D3",
+      "facing": "S"
+    },
+    {
+      "name": "归溟幽灵鲨",
+      "cell": "D5",
+      "facing": "N",
+      "casts": [
+        {
+          "at": 239.06666666666666
+        },
+        {
+          "at": 291.43333333333334
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "name": "歌蕾蒂娅",
+      "n": 1,
+      "cell": "B5",
+      "facing": "E",
+      "cost": 14,
+      "operatorId": "char_474_glady",
+      "level": 90,
+      "elite": 2,
+      "skillLevel": 10,
+      "potential": 4,
+      "skillId": "skchr_glady_1",
+      "skillType": "AUTO",
+      "skillName": "缺水的大洋裂断",
+      "skill": 1,
+      "gear": "X3",
+      "module": "uniequip_002_glady",
+      "moduleName": "执政官手镜",
+      "trust": true,
+      "row": 4,
+      "col": 1,
+      "at": 4,
+      "dp": 14,
+      "index": 0,
+      "action": "deploy",
+      "kills": 0
+    },
+    {
+      "name": "乌尔比安",
+      "n": 2,
+      "cell": "D3",
+      "facing": "S",
+      "cost": 23,
+      "operatorId": "char_4145_ulpia",
+      "level": 90,
+      "elite": 2,
+      "skillLevel": 10,
+      "potential": 5,
+      "skillId": "skchr_ulpia_2",
+      "skillType": "AUTO",
+      "skillName": "必须维系的界限",
+      "skill": 2,
+      "gear": "Y3",
+      "module": "uniequip_003_ulpia",
+      "moduleName": "“前路”",
+      "trust": true,
+      "row": 6,
+      "col": 3,
+      "at": 27,
+      "dp": 23,
+      "index": 1,
+      "action": "deploy",
+      "kills": 1
+    },
+    {
+      "name": "归溟幽灵鲨",
+      "n": 3,
+      "cell": "D5",
+      "facing": "N",
+      "cost": 15,
+      "operatorId": "char_1023_ghost2",
+      "level": 90,
+      "elite": 2,
+      "skillLevel": 10,
+      "potential": 4,
+      "skillId": "skchr_ghost2_3",
+      "skillType": "MANUAL",
+      "skillName": "生存的重压",
+      "skill": 3,
+      "gear": "Y3",
+      "module": "uniequip_003_ghost2",
+      "moduleName": "未竟之美",
+      "trust": true,
+      "row": 4,
+      "col": 3,
+      "at": 42,
+      "dp": 15,
+      "index": 2,
+      "action": "deploy",
+      "kills": 6
+    },
+    {
+      "action": "skill",
+      "at": 239.07,
+      "name": "归溟幽灵鲨",
+      "index": 2,
+      "cell": "D5",
+      "skill": "生存的重压",
+      "kills": 60,
+      "dp": 99,
+      "signal": "boss",
+      "cueAt": 238.57,
+      "hp": 48954,
+      "until": 264.07,
+      "late": 0
+    },
+    {
+      "action": "skill",
+      "at": 291.43,
+      "name": "归溟幽灵鲨",
+      "index": 2,
+      "cell": "D5",
+      "skill": "生存的重压",
+      "kills": 78,
+      "dp": 99,
+      "signal": "ready",
+      "cueAt": 290.73,
+      "hp": 50667,
+      "until": 316.43,
+      "late": 0
+    }
+  ],
+  "phases": {
+    "skill": 73.67,
+    "focus": 233.57,
+    "firstContactCell": "D4",
+    "block": 262.47,
+    "blockHp": 8120,
+    "blockBy": "乌尔比安",
+    "hits": 4,
+    "first": 266.07,
+    "firstCell": "D4",
+    "rise": 296.07,
+    "block2": 296.07,
+    "vulnerable": 311.07,
+    "wave2": 312.6,
+    "end": 329.97,
+    "finalCell": "D4"
+  },
+  "thematics": {
+    "members": 3,
+    "groundOnly": true,
+    "bench": 0,
+    "manual": 2,
+    "targets": 96,
+    "defenders": 8
+  },
+  "classification": {
+    "facts": {
+      "people": 3,
+      "stars": 18,
+      "tiles": [
+        "B5",
+        "D3",
+        "D5"
+      ],
+      "classes": [
+        "SPECIAL",
+        "WARRIOR"
+      ],
+      "peak": 3,
+      "actions": 5,
+      "seconds": 369.33,
+      "deployments": 3,
+      "redeploys": 0,
+      "hitsTaken": 472,
+      "mitigations": 0,
+      "heals": 9366,
+      "blocks": 91,
+      "normalStarts": 374,
+      "skillStarts": 86,
+      "nonSkillDamage": 114919,
+      "skillDamage": 606381,
+      "maxAttacks": 152,
+      "longest": 365.33,
+      "randomOpportunities": 0
+    },
+    "observed": [
+      "禁医疗",
+      "不靠随机",
+      "禁装置"
+    ]
+  },
+  "timings": [
+    {
+      "hits": 2,
+      "total": 144,
+      "passed": 90,
+      "above20": 90,
+      "byReaction": [
+        {
+          "react": 0.1,
+          "count": 18,
+          "passed": 0,
+          "minHp": 0
+        },
+        {
+          "react": 0.4,
+          "count": 18,
+          "passed": 0,
+          "minHp": 0
+        },
+        {
+          "react": 0.7,
+          "count": 18,
+          "passed": 0,
+          "minHp": 0
+        },
+        {
+          "react": 1,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.4
+        },
+        {
+          "react": 1.3,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.39
+        },
+        {
+          "react": 1.6,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.38
+        },
+        {
+          "react": 2,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.36
+        },
+        {
+          "react": 2.4,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.39
+        }
+      ]
+    },
+    {
+      "hits": 3,
+      "total": 144,
+      "passed": 144,
+      "above20": 126,
+      "byReaction": [
+        {
+          "react": 0.1,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.38
+        },
+        {
+          "react": 0.4,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.36
+        },
+        {
+          "react": 0.7,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.36
+        },
+        {
+          "react": 1,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.37
+        },
+        {
+          "react": 1.3,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.35
+        },
+        {
+          "react": 1.6,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.36
+        },
+        {
+          "react": 2,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.33
+        },
+        {
+          "react": 2.4,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.06
+        }
+      ]
+    },
+    {
+      "hits": 4,
+      "total": 144,
+      "passed": 144,
+      "above20": 54,
+      "byReaction": [
+        {
+          "react": 0.1,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.36
+        },
+        {
+          "react": 0.4,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.34
+        },
+        {
+          "react": 0.7,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.29
+        },
+        {
+          "react": 1,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.06
+        },
+        {
+          "react": 1.3,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.06
+        },
+        {
+          "react": 1.6,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.06
+        },
+        {
+          "react": 2,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.06
+        },
+        {
+          "react": 2.4,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.06
+        }
+      ]
+    },
+    {
+      "hits": 5,
+      "total": 144,
+      "passed": 144,
+      "above20": 0,
+      "byReaction": [
+        {
+          "react": 0.1,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.06
+        },
+        {
+          "react": 0.4,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.06
+        },
+        {
+          "react": 0.7,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.06
+        },
+        {
+          "react": 1,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.06
+        },
+        {
+          "react": 1.3,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.06
+        },
+        {
+          "react": 1.6,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.06
+        },
+        {
+          "react": 2,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.06
+        },
+        {
+          "react": 2.4,
+          "count": 18,
+          "passed": 18,
+          "minHp": 0.06
+        }
+      ]
+    }
+  ],
+  "delays": {
+    "total": 100,
+    "passed": 80,
+    "minimum": 0.41,
+    "inputs": [
+      {
+        "lag": [
+          0,
+          0,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          0,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          0,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          0,
+          6
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          0.5,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          0.5,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          0.5,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          0.5,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          0.5,
+          6
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          1,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          1,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          1,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          1,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          1,
+          6
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          1.5,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          1.5,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          1.5,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          1.5,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          1.5,
+          6
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0,
+          2,
+          0
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          0,
+          2,
+          1
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          0,
+          2,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          0,
+          2,
+          4
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          0,
+          2,
+          6
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          0.5,
+          0,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          0,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          0,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          0,
+          6
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          0.5,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          0.5,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          0.5,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          0.5,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          0.5,
+          6
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          1,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          1,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          1,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          1,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          1,
+          6
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          1.5,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          1.5,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          1.5,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          1.5,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          1.5,
+          6
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          0.5,
+          2,
+          0
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          0.5,
+          2,
+          1
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          0.5,
+          2,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          0.5,
+          2,
+          4
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          0.5,
+          2,
+          6
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          1,
+          0,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          0,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          0,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          0,
+          6
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          0.5,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          0.5,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          0.5,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          0.5,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          0.5,
+          6
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          1,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          1,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          1,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          1,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          1,
+          6
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          1.5,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          1.5,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          1.5,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          1.5,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          1.5,
+          6
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1,
+          2,
+          0
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          1,
+          2,
+          1
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          1,
+          2,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          1,
+          2,
+          4
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          1,
+          2,
+          6
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          1.5,
+          0,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          0,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          0,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          0,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          0,
+          6
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          0.5,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          0.5,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          0.5,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          0.5,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          0.5,
+          6
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          1,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          1,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          1,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          1,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          1,
+          6
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          1.5,
+          0
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          1.5,
+          1
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          1.5,
+          2
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          1.5,
+          4
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          1.5,
+          6
+        ],
+        "ok": true
+      },
+      {
+        "lag": [
+          1.5,
+          2,
+          0
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          1.5,
+          2,
+          1
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          1.5,
+          2,
+          2
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          1.5,
+          2,
+          4
+        ],
+        "ok": false
+      },
+      {
+        "lag": [
+          1.5,
+          2,
+          6
+        ],
+        "ok": false
+      }
+    ]
+  },
+  "controls": {
+    "fixed": {
+      "ok": true,
+      "kills": 96,
+      "total": 96,
+      "leaks": 0,
+      "down": [],
+      "time": 369.33,
+      "minHp": 0.41,
+      "first": null,
+      "phase1": 266.07,
+      "phase2": 329.97
+    },
+    "omission": [
+      {
+        "at": 239.06666666666666,
+        "ok": false,
+        "kills": 94,
+        "total": 96,
+        "leaks": 2,
+        "down": [],
+        "time": 413.8,
+        "minHp": 0.03,
+        "first": 259.73,
+        "phase1": 271.07,
+        "phase2": 341.63
+      },
+      {
+        "at": 291.43333333333334,
+        "ok": false,
+        "kills": 96,
+        "total": 96,
+        "leaks": 0,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "time": 531.5,
+        "minHp": 0,
+        "first": null,
+        "phase1": 266.07,
+        "phase2": 336.97
+      }
+    ],
+    "alternate": {
+      "ok": true,
+      "kills": 96,
+      "total": 96,
+      "leaks": 0,
+      "down": [],
+      "time": 367.63,
+      "minHp": 0.04,
+      "first": null,
+      "phase1": 271.07,
+      "phase2": 341.63
+    },
+    "order": [
+      {
+        "hits": 2,
+        "ok": false,
+        "kills": 96,
+        "total": 96,
+        "leaks": 0,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "time": 542.3,
+        "minHp": 0,
+        "first": null,
+        "phase1": 266.07,
+        "phase2": 336.97
+      },
+      {
+        "hits": 3,
+        "ok": true,
+        "kills": 96,
+        "total": 96,
+        "leaks": 0,
+        "down": [],
+        "time": 369.33,
+        "minHp": 0.41,
+        "first": null,
+        "phase1": 266.07,
+        "phase2": 329.97
+      },
+      {
+        "hits": 4,
+        "ok": true,
+        "kills": 96,
+        "total": 96,
+        "leaks": 0,
+        "down": [],
+        "time": 369.53,
+        "minHp": 0.38,
+        "first": null,
+        "phase1": 266.57,
+        "phase2": 329.63
+      },
+      {
+        "hits": 5,
+        "ok": true,
+        "kills": 96,
+        "total": 96,
+        "leaks": 0,
+        "down": [],
+        "time": 369.73,
+        "minHp": 0.06,
+        "first": null,
+        "phase1": 268.57,
+        "phase2": 331.63
+      }
+    ]
+  },
+  "training": {
+    "order": [
+      "歌蕾蒂娅",
+      "乌尔比安",
+      "归溟幽灵鲨"
+    ],
+    "passed": 132,
+    "total": 216,
+    "profiles": [
+      {
+        "levels": [
+          1,
+          1,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          24,
+          16
+        ],
+        "firstLeak": 14,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 75,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          1,
+          1,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          24,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 75,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          1,
+          1,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          24,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 75,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          1,
+          1,
+          4
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          24,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.01,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          1,
+          5
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          24,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.03,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          1,
+          6
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          24,
+          14
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.03,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          2,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          16
+        ],
+        "firstLeak": 14,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 75,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          1,
+          2,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 75,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          1,
+          2,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 75,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          1,
+          2,
+          4
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.01,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          2,
+          5
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.03,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          2,
+          6
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          14
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.03,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          3,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          16
+        ],
+        "firstLeak": 14,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 95,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          1,
+          3,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 95,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          1,
+          3,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 95,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          1,
+          3,
+          4
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.05,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          3,
+          5
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.06,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          3,
+          6
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          14
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.06,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          4,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          16
+        ],
+        "firstLeak": 14,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 95,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          1,
+          4,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 95,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          1,
+          4,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 95,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          1,
+          4,
+          4
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.05,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          4,
+          5
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.06,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          4,
+          6
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          14
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.06,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          5,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          16
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.06,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          5,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.06,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          5,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.06,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          5,
+          4
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.41,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          5,
+          5
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.44,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          5,
+          6
+        ],
+        "ok": false,
+        "fees": [
+          16,
+          23,
+          14
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.44,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          1,
+          6,
+          1
+        ],
+        "ok": true,
+        "fees": [
+          16,
+          22,
+          16
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          1,
+          6,
+          2
+        ],
+        "ok": true,
+        "fees": [
+          16,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          1,
+          6,
+          3
+        ],
+        "ok": true,
+        "fees": [
+          16,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          1,
+          6,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          16,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.41,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          1,
+          6,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          16,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          1,
+          6,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          16,
+          22,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          1,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          24,
+          16
+        ],
+        "firstLeak": 14,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 75,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          2,
+          1,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          24,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 75,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          2,
+          1,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          24,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 75,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          2,
+          1,
+          4
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          24,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.01,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          2,
+          1,
+          5
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          24,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.03,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          2,
+          1,
+          6
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          24,
+          14
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.03,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          2,
+          2,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          16
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          2,
+          2,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          2,
+          2,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          2,
+          2,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          2,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.03,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          2,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.03,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          3,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          16
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          2,
+          3,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          2,
+          3,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          2,
+          3,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.05,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          3,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          3,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          4,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          16
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          2,
+          4,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          2,
+          4,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          2,
+          4,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.05,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          4,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          4,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          5,
+          1
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          16
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          5,
+          2
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          5,
+          3
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          5,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.41,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          5,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          5,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          6,
+          1
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          22,
+          16
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          6,
+          2
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          6,
+          3
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          6,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.41,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          6,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          2,
+          6,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          22,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          1,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          24,
+          16
+        ],
+        "firstLeak": 14,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 75,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          3,
+          1,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          24,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 75,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          3,
+          1,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          24,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 75,
+        "casts": [
+          59
+        ]
+      },
+      {
+        "levels": [
+          3,
+          1,
+          4
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          24,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.01,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          3,
+          1,
+          5
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          24,
+          15
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.03,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          3,
+          1,
+          6
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          24,
+          14
+        ],
+        "firstLeak": 14,
+        "down": [],
+        "low": 0.03,
+        "kills": 95,
+        "casts": [
+          59,
+          77
+        ]
+      },
+      {
+        "levels": [
+          3,
+          2,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          16
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          3,
+          2,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          3,
+          2,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          3,
+          2,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          2,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.03,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          2,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.03,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          3,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          16
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          3,
+          3,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          3,
+          3,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          3,
+          3,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.05,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          3,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          3,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          4,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          16
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          3,
+          4,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          3,
+          4,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          3,
+          4,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.05,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          4,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          4,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          5,
+          1
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          16
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          5,
+          2
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          5,
+          3
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          5,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.41,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          5,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          5,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          6,
+          1
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          22,
+          16
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          6,
+          2
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          6,
+          3
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          6,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.41,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          6,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          3,
+          6,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          15,
+          22,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          1,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          24,
+          16
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          4,
+          1,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          24,
+          15
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          4,
+          1,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          24,
+          15
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          4,
+          1,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          24,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          1,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          24,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.03,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          1,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          24,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.03,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          2,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          23,
+          16
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          4,
+          2,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          4,
+          2,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "归溟幽灵鲨",
+          "歌蕾蒂娅"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          4,
+          2,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          2,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.03,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          2,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.03,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          3,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          23,
+          16
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          4,
+          3,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          4,
+          3,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          4,
+          3,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.05,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          3,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          3,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          4,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          23,
+          16
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          4,
+          4,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          4,
+          4,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 96,
+        "casts": [
+          60
+        ]
+      },
+      {
+        "levels": [
+          4,
+          4,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.05,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          4,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          4,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          5,
+          1
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          16
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          5,
+          2
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          5,
+          3
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          5,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.41,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          5,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          5,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          6,
+          1
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          22,
+          16
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          6,
+          2
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          6,
+          3
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          6,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.41,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          6,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          4,
+          6,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          22,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          1,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          24,
+          16
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅",
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60,
+          76
+        ]
+      },
+      {
+        "levels": [
+          5,
+          1,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          24,
+          15
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅",
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60,
+          76
+        ]
+      },
+      {
+        "levels": [
+          5,
+          1,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          24,
+          15
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅",
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60,
+          76
+        ]
+      },
+      {
+        "levels": [
+          5,
+          1,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          24,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          1,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          24,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.03,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          1,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          24,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.03,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          2,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          23,
+          16
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅",
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60,
+          76
+        ]
+      },
+      {
+        "levels": [
+          5,
+          2,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅",
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60,
+          76
+        ]
+      },
+      {
+        "levels": [
+          5,
+          2,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅",
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60,
+          76
+        ]
+      },
+      {
+        "levels": [
+          5,
+          2,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          2,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.03,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          2,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.03,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          3,
+          1
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          16
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          3,
+          2
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          3,
+          3
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          3,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.05,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          3,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          3,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          4,
+          1
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          16
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          4,
+          2
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          4,
+          3
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          4,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.05,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          4,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          4,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          5,
+          1
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          16
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          5,
+          2
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          5,
+          3
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          5,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.41,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          5,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          5,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          6,
+          1
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          22,
+          16
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          6,
+          2
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          6,
+          3
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          6,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.41,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          6,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          5,
+          6,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          14,
+          22,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          1,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          13,
+          24,
+          16
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅",
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60,
+          76
+        ]
+      },
+      {
+        "levels": [
+          6,
+          1,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          13,
+          24,
+          15
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅",
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60,
+          76
+        ]
+      },
+      {
+        "levels": [
+          6,
+          1,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          13,
+          24,
+          15
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅",
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60,
+          76
+        ]
+      },
+      {
+        "levels": [
+          6,
+          1,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          24,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          1,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          24,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.03,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          1,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          24,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.03,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          2,
+          1
+        ],
+        "ok": false,
+        "fees": [
+          13,
+          23,
+          16
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅",
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60,
+          76
+        ]
+      },
+      {
+        "levels": [
+          6,
+          2,
+          2
+        ],
+        "ok": false,
+        "fees": [
+          13,
+          23,
+          15
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅",
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60,
+          76
+        ]
+      },
+      {
+        "levels": [
+          6,
+          2,
+          3
+        ],
+        "ok": false,
+        "fees": [
+          13,
+          23,
+          15
+        ],
+        "firstLeak": 4,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅",
+          "归溟幽灵鲨"
+        ],
+        "low": 0,
+        "kills": 76,
+        "casts": [
+          60,
+          76
+        ]
+      },
+      {
+        "levels": [
+          6,
+          2,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          2,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.03,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          2,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.03,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          3,
+          1
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          16
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          3,
+          2
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          3,
+          3
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          3,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.05,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          3,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          3,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          4,
+          1
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          16
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          4,
+          2
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          4,
+          3
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.01,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          4,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.05,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          4,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          4,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          5,
+          1
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          16
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          5,
+          2
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          5,
+          3
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          5,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.41,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          5,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          5,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          23,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          6,
+          1
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          22,
+          16
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          6,
+          2
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          6,
+          3
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.06,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          6,
+          4
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.41,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          6,
+          5
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          22,
+          15
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      },
+      {
+        "levels": [
+          6,
+          6,
+          6
+        ],
+        "ok": true,
+        "fees": [
+          13,
+          22,
+          14
+        ],
+        "firstLeak": null,
+        "down": [],
+        "low": 0.44,
+        "kills": 96,
+        "casts": [
+          60,
+          78
+        ]
+      }
+    ]
+  },
+  "audit": {
+    "checks": [
+      24,
+      28
+    ],
+    "issues": [
+      "输出减少 5%",
+      "首领移速增加 3%",
+      "技能额外攻击不生效",
+      "额外面板放在倍率后"
+    ],
+    "grid": [
+      90,
+      96
+    ],
+    "firstStrikes": [
+      {
+        "t": 233.57,
+        "key": "命中首领",
+        "detail": "乌尔比安",
+        "from": 60000,
+        "to": 56318,
+        "attack": 5782,
+        "amount": 3682,
+        "phase": 1
+      },
+      {
+        "t": 236.07,
+        "key": "命中首领",
+        "detail": "乌尔比安",
+        "from": 56318,
+        "to": 52636,
+        "attack": 5782,
+        "amount": 3682,
+        "phase": 1
+      },
+      {
+        "t": 238.57,
+        "key": "命中首领",
+        "detail": "乌尔比安",
+        "from": 52636,
+        "to": 48954,
+        "attack": 5782,
+        "amount": 3682,
+        "phase": 1
+      },
+      {
+        "t": 241.07,
+        "key": "命中首领",
+        "detail": "乌尔比安",
+        "from": 48954,
+        "to": 45272,
+        "attack": 5782,
+        "amount": 3682,
+        "phase": 1
+      },
+      {
+        "t": 243.57,
+        "key": "命中首领",
+        "detail": "乌尔比安",
+        "from": 45272,
+        "to": 41590,
+        "attack": 5782,
+        "amount": 3682,
+        "phase": 1
+      }
+    ],
+    "damage": [
+      [
+        "歌蕾蒂娅",
+        0,
+        0
+      ],
+      [
+        "乌尔比安",
+        52248,
+        44722
+      ],
+      [
+        "归溟幽灵鲨",
+        7752,
+        15278
+      ]
+    ],
+    "shields": [
+      {
+        "at": 243.57,
+        "id": 2,
+        "tag": "shield",
+        "life": 1,
+        "spawn": 0.03,
+        "route": 1,
+        "cell": "E3",
+        "by": "乌尔比安",
+        "count": 64
+      },
+      {
+        "at": 257.57,
+        "id": 3,
+        "tag": "shield",
+        "life": 1,
+        "spawn": 0.07,
+        "route": 2,
+        "cell": "E5",
+        "by": "归溟幽灵鲨",
+        "count": 72
+      },
+      {
+        "at": 276.07,
+        "id": 5,
+        "tag": "shield",
+        "life": 1,
+        "spawn": 5.33,
+        "route": 4,
+        "cell": "E3",
+        "by": "乌尔比安",
+        "count": 77
+      },
+      {
+        "at": 281.07,
+        "id": 6,
+        "tag": "shield",
+        "life": 1,
+        "spawn": 5.37,
+        "route": 5,
+        "cell": "D4",
+        "by": "乌尔比安",
+        "count": 78
+      },
+      {
+        "at": 303.77,
+        "id": 4,
+        "tag": "shield",
+        "life": 1,
+        "spawn": 5.3,
+        "route": 3,
+        "cell": "E5",
+        "by": "归溟幽灵鲨",
+        "count": 79
+      },
+      {
+        "at": 306.97,
+        "id": 8,
+        "tag": "shield",
+        "life": 1,
+        "spawn": 10.43,
+        "route": 7,
+        "cell": "E3",
+        "by": "乌尔比安",
+        "count": 80
+      },
+      {
+        "at": 308.17,
+        "id": 7,
+        "tag": "shield",
+        "life": 1,
+        "spawn": 10.4,
+        "route": 6,
+        "cell": "D4",
+        "by": "归溟幽灵鲨",
+        "count": 81
+      },
+      {
+        "at": 312.57,
+        "id": 9,
+        "tag": "shield",
+        "life": 1,
+        "spawn": 10.47,
+        "route": 8,
+        "cell": "E5",
+        "by": "归溟幽灵鲨",
+        "count": 82
+      }
+    ],
+    "stress": {
+      "total": 1024,
+      "passed": 972,
+      "misses": [
+        {
+          "i": 52,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 76,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 96,
+          "leaks": 1,
+          "down": [],
+          "first": 234.2
+        },
+        {
+          "i": 102,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 160,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 164,
+          "leaks": 1,
+          "down": [],
+          "first": 234.33
+        },
+        {
+          "i": 168,
+          "leaks": 1,
+          "down": [],
+          "first": 234.3
+        },
+        {
+          "i": 174,
+          "leaks": 1,
+          "down": [],
+          "first": 234.17
+        },
+        {
+          "i": 206,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 214,
+          "leaks": 1,
+          "down": [],
+          "first": 234.3
+        },
+        {
+          "i": 248,
+          "leaks": 1,
+          "down": [],
+          "first": 234.23
+        },
+        {
+          "i": 272,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 274,
+          "leaks": 1,
+          "down": [],
+          "first": 234.4
+        },
+        {
+          "i": 282,
+          "leaks": 1,
+          "down": [],
+          "first": 234.23
+        },
+        {
+          "i": 284,
+          "leaks": 1,
+          "down": [],
+          "first": 234.33
+        },
+        {
+          "i": 294,
+          "leaks": 1,
+          "down": [],
+          "first": 234.3
+        },
+        {
+          "i": 318,
+          "leaks": 1,
+          "down": [],
+          "first": 234.27
+        },
+        {
+          "i": 336,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 344,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 366,
+          "leaks": 1,
+          "down": [],
+          "first": 234.27
+        },
+        {
+          "i": 396,
+          "leaks": 1,
+          "down": [],
+          "first": 234.33
+        },
+        {
+          "i": 412,
+          "leaks": 1,
+          "down": [],
+          "first": 234.23
+        },
+        {
+          "i": 420,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 432,
+          "leaks": 1,
+          "down": [],
+          "first": 234.33
+        },
+        {
+          "i": 436,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 453,
+          "leaks": 1,
+          "down": [],
+          "first": 241.37
+        },
+        {
+          "i": 454,
+          "leaks": 1,
+          "down": [],
+          "first": 234.3
+        },
+        {
+          "i": 458,
+          "leaks": 1,
+          "down": [],
+          "first": 234.4
+        },
+        {
+          "i": 474,
+          "leaks": 1,
+          "down": [],
+          "first": 234.23
+        },
+        {
+          "i": 476,
+          "leaks": 1,
+          "down": [],
+          "first": 234.23
+        },
+        {
+          "i": 544,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 554,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 570,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 634,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 658,
+          "leaks": 1,
+          "down": [],
+          "first": 234.23
+        },
+        {
+          "i": 660,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 666,
+          "leaks": 1,
+          "down": [],
+          "first": 234.27
+        },
+        {
+          "i": 718,
+          "leaks": 1,
+          "down": [],
+          "first": 234.27
+        },
+        {
+          "i": 736,
+          "leaks": 1,
+          "down": [],
+          "first": 234.27
+        },
+        {
+          "i": 756,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 764,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 800,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 812,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 844,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 854,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 884,
+          "leaks": 1,
+          "down": [],
+          "first": 234.3
+        },
+        {
+          "i": 912,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 956,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 958,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 984,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 998,
+          "leaks": 0,
+          "down": [
+            "归溟幽灵鲨"
+          ],
+          "first": null
+        },
+        {
+          "i": 1002,
+          "leaks": 1,
+          "down": [],
+          "first": 234.3
+        }
+      ],
+      "seed": 720436
+    },
+    "paired": {
+      "total": 128,
+      "same": 124,
+      "visualOnly": 0,
+      "secondsOnly": 3,
+      "neither": 1
+    }
+  },
+  "caveat": "编队限定三名深海猎人，模型复算。位移、地形、选敌、同帧结算与技能数值敏感，替身触发或干员倒下均按失败计。检查通过数不能当成客户端胜率。"
+}

@@ -1,0 +1,5 @@
+{
+  "stage": "1-7", "maxOperators": 4, "maxLeaks": 0,
+  "elite": 1, "level": 40, "skillLevel": 7, "prefer": "safe",
+  "allowManualEquipped": false, "allow": ["克洛丝", "能天使", "黑角", "史都华德"]
+}

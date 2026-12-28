@@ -1,0 +1,4 @@
+{
+  "stage": "1-1", "maxOperators": 4, "maxLeaks": 0, "prefer": "safe",
+  "elite": 1, "level": 40, "skillLevel": 7, "maxRarity": 4
+}

@@ -1,0 +1,12 @@
+{
+  "stage": "H8-4",
+  "request": {
+    "challenge": "rescue",
+    "maxOperators": 5,
+    "minRedeploys": 2,
+    "requireMove": true,
+    "prefer": "show"
+  },
+  "save": true,
+  "exportReplay": false
+}

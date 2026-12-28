@@ -1,0 +1,20 @@
+{
+  "stages": [
+    "main_01-07",
+    "act56side_01",
+    "act47side_01",
+    "act56side_ex08"
+  ],
+  "request": {
+    "maxOperators": 4,
+    "elite": 2,
+    "level": 70,
+    "skillLevel": 7,
+    "maxLeaks": 0,
+    "noDeaths": true
+  },
+  "budget": 600,
+  "finalists": 12,
+  "save": false,
+  "exportReplay": false
+}

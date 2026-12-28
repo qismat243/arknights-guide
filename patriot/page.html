@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><link rel="icon" href="data:,">
+<title>7-18 爱国者之死 · 摆完挂机</title>
+<style>/*css*/</style>
+</head>
+<body>
+<main>
+<header>
+<div class="identity"><div class="mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M7 26h14V9m-7 7 7-7 7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="none" stroke="currentColor"/><rect x="4" y="23" width="7" height="7" fill="white"/></svg></div><strong>摆完挂机</strong><span class="split"></span><span>主线　/　第七章　苦难摇篮</span></div>
+<div class="top-actions"><button id="study">计算依据</button><button id="copy">复制攻略</button></div>
+</header>
+<div class="headline"><h1><span>7-18</span> 爱国者之死 <small>普通</small></h1><p id="verdict"></p></div>
+<nav id="choices" aria-label="攻略选择"></nav>
+<div class="layout">
+<section class="watch">
+<div class="hud"><button id="kill" title="按击杀数定位">击杀 <b id="kills">0</b><span>/45</span>⌄</button><span>费用 <b id="dp"></b></span><span>漏怪 <b id="leak">0</b></span><div class="tools"><button id="route" aria-pressed="false">路线</button><button id="area" aria-pressed="false">范围</button><button id="full" title="地图全屏" aria-label="地图全屏">⛶</button></div></div>
+<div class="field">
+<svg id="map" viewBox="0 0 916 616" role="img" aria-label="7-18 关卡坐标与部署示意"></svg>
+<div id="hint" role="status" hidden></div>
+</div>
+<div class="boss">
+<div class="boss-label"><strong>爱国者</strong><span id="phase"></span><b id="boss-life"></b></div>
+<div class="meter"><div id="boss-bar"></div></div>
+<div class="legend"><span><i class="boss-color"></i>首领</span><span><i class="enemy-color"></i>小怪</span><span><i class="agent-color"></i>干员</span><span><i class="ore-color"></i>祭坛</span><span id="wave">第 1 波</span></div>
+</div>
+<div class="controls">
+<div class="transport">
+<button id="restart" aria-label="从头演示">从头演示</button>
+<button class="basic" id="rewind" aria-label="后退五秒">−5</button>
+<button id="play" aria-label="播放">▶</button>
+<button class="basic" id="forward" aria-label="前进五秒">+5</button>
+<form id="seek"><input id="clock" aria-label="回放时间" value="00:00"><button type="submit" aria-label="跳到输入的时间">↵</button></form><span id="duration"></span>
+<select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select>
+<label class="pause-check"><input id="step" type="checkbox">部署暂停</label>
+</div>
+<div class="rail"><div id="bands"></div><div id="ticks"></div><input id="scrub" type="range" min="0" max="270" step="any" value="0" aria-label="拖动选择时间"><div id="markers"></div></div>
+<div id="jumps"></div>
+</div>
+</section>
+<aside>
+<div class="aside-head"><h2>部署顺序</h2><button id="adjust">调整时间</button></div>
+<div class="tagline" id="lineup"></div>
+<div id="steps"></div>
+<div id="devices" hidden></div>
+<section id="bench"></section>
+<div class="cue" id="cue"></div>
+<div class="report">
+<div class="row"><h2>模拟结算</h2><span class="badge" id="pending">未实战</span></div>
+<b id="score"></b><div class="sub" id="health"></div>
+<div class="scores" id="scores"></div>
+<button id="compare">查看压力测试与反例 ↗</button>
+</div>
+</aside>
+</div>
+<section class="how"><div><h2>这套怎么守</h2><p id="strategy"></p></div><div><h2>演习核对点</h2><div id="checkpoints"></div></div></section>
+<footer><span>近似推演，未实战　·　1 倍速计时　·　左上角 A1，外圈也算</span><span id="source"></span></footer>
+</main>
+<dialog id="panel"><div class="row"><h2 id="panel-title"></h2><button id="close" aria-label="关闭">×</button></div><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="payload">/*payload*/</script>
+<script>/*js*/</script>
+</body></html>

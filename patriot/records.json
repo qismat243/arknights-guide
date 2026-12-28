@@ -1,0 +1,1917 @@
+[
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "7-18 · 稳妥三人",
+    "notes": "乌尔比安守 G7，歌蕾蒂娅守 B7，斯卡蒂守 D7。三位都在倒数第二行。斯卡蒂负责接住第二波从背后出现的敌人，一技能不按。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "爱国者",
+      "深海猎人",
+      "3 人"
+    ],
+    "source": "国服社区快照 · 7-18 深海猎人专项模拟，未经实战",
+    "context": {},
+    "request": {
+      "stage": "7-18",
+      "elite": 2,
+      "maxOperators": 3,
+      "maxLeaks": 0,
+      "strict": true,
+      "noDeaths": true,
+      "level": 90,
+      "skillLevel": 10,
+      "bench": [],
+      "training": {
+        "乌尔比安": {
+          "level": 90,
+          "module": "Y3",
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "歌蕾蒂娅": {
+          "level": 60,
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 7,
+          "potential": 1
+        },
+        "斯卡蒂": {
+          "level": 60,
+          "module": "Y3",
+          "skill": 1,
+          "skillLevel": 7
+        }
+      },
+      "trust": true,
+      "prefer": "few"
+    },
+    "steps": [
+      {
+        "name": "乌尔比安",
+        "n": 1,
+        "cell": "G7",
+        "facing": "E",
+        "cost": 24,
+        "operatorId": "char_4145_ulpia",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 10,
+        "potential": 1,
+        "skillId": "skchr_ulpia_2",
+        "skillType": "AUTO",
+        "skillName": "必须维系的界限",
+        "skill": 2,
+        "gear": "Y3",
+        "module": "uniequip_003_ulpia",
+        "moduleName": "“前路”",
+        "trust": true,
+        "row": 1,
+        "col": 6,
+        "at": 14,
+        "dp": 24
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "n": 2,
+        "cell": "B7",
+        "facing": "N",
+        "cost": 16,
+        "operatorId": "char_474_glady",
+        "level": 60,
+        "elite": 2,
+        "skillLevel": 7,
+        "potential": 1,
+        "skillId": "skchr_glady_1",
+        "skillType": "AUTO",
+        "skillName": "缺水的大洋裂断",
+        "skill": 1,
+        "gear": "X3",
+        "module": "uniequip_002_glady",
+        "moduleName": "执政官手镜",
+        "trust": true,
+        "row": 1,
+        "col": 1,
+        "at": 30,
+        "dp": 16
+      },
+      {
+        "name": "斯卡蒂",
+        "n": 3,
+        "cell": "D7",
+        "facing": "N",
+        "cost": 19,
+        "operatorId": "char_263_skadi",
+        "level": 60,
+        "elite": 2,
+        "skillLevel": 7,
+        "potential": 1,
+        "skillId": "skcom_quickattack[3]",
+        "skillType": "MANUAL",
+        "skillName": "迅捷打击·γ型",
+        "skill": 1,
+        "gear": "Y3",
+        "module": "uniequip_002_skadi",
+        "moduleName": "潮湿的剑袋",
+        "trust": true,
+        "row": 1,
+        "col": 3,
+        "at": 49,
+        "dp": 19
+      }
+    ],
+    "plan": [
+      {
+        "name": "乌尔比安",
+        "cell": "G7",
+        "facing": "E"
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "B7",
+        "facing": "N"
+      },
+      {
+        "name": "斯卡蒂",
+        "cell": "D7",
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 45,
+      "total": 45,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 269,
+      "finish": 49,
+      "checks": [
+        32,
+        32
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.05,
+      "manualActions": 0,
+      "reserve": [],
+      "team": 3,
+      "phases": {
+        "skill": 84,
+        "focus": 97.6,
+        "firstContactCell": "H7",
+        "block": 118.5,
+        "blockHp": 9567,
+        "blockBy": "乌尔比安",
+        "hits": 8,
+        "first": 125.1,
+        "firstCell": "H7",
+        "wave2": 129.6,
+        "rise": 185.1,
+        "block2": 185.1,
+        "vulnerable": 200.1,
+        "end": 218.17,
+        "finalCell": "H7"
+      },
+      "baselineLow": {
+        "at": 123.73,
+        "name": "乌尔比安",
+        "source": "四连击",
+        "hp": 3503,
+        "max": 14997
+      }
+    },
+    "stageId": "main_07-16",
+    "stage": "7-18",
+    "name": "爱国者之死",
+    "mode": "main",
+    "group": "main_7",
+    "topic": "第七章 · 苦难摇篮",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "7-18/1.1",
+    "dependency": {
+      "hash": "d39f67cff2b2036ccf11dd3f06ac342829122a35ee5e1d5f161d97e644c26ea4",
+      "stamps": {
+        "stage:main_07-16": "16070f0f0d3108ad43290cf65099b89f05d0462e96969052249a15534f704244",
+        "skill:sktok_ore": "5d59ff84354ca8cb1159b839b47d1205f81f9f545732207a0dfb039954f16336",
+        "skill:sktok_mine": "8ba60f45f6110e63782540ad866ab5a82e1a3983aa5c0b24572a1217fc11351c",
+        "devices:7-18": "f45552e2eeec345e1192c7cd9ca6e334784231d87deb3c9a7085c2b6792c8552",
+        "enemy:enemy_1506_patrt": "a2989a3a60abdc003fe1c03504cbcf897f38be9399a91f4ce4367517eb05a926",
+        "enemy:enemy_1078_sotisc": "1dcbd751ad384cbb962cd298e4e05111d9a8a5d98925b9dd59ab3b8f984112c8",
+        "enemy:enemy_1077_sotihd": "9a783391cbe11a36de0797544c7580c1b3e77a05bc14b518101324a929b4dd98",
+        "enemy:enemy_1079_sotisp": "b45c41ba87c922d3242586abe93e9fc6d0d22a921049c88f90f703125310937d",
+        "enemy:enemy_1084_sotidm": "b21dc857d0652df0c8b30a5d3917487883779e01b8a108697a24891ab1e93db1",
+        "enemy:enemy_1083_sotiab_2": "d052e1a041cd02fc98291c797a721d0de71e85a519127fca0cf1d06f7b1699e7",
+        "enemy:enemy_1083_sotiab": "38ed414a1dff05fa534cccd177afa6f304f5a462d473dd2fe336aec7f1cc7c7a",
+        "enemy:enemy_1082_soticn": "f8b4f8cdebf825dc8cc4f973d7457dd320e2760937ccfbbd1c5a56de641ce4e2",
+        "operator:char_4145_ulpia": "0fbb3bb0618744a0b98011469b0102143ab2ae8fa1838ec3e5b9849ca0f35c74",
+        "operator:char_474_glady": "ce300d47d3e420cfddc097ae7ccd78033bfcf6fd107fcf0422e9f2cda3dc91f6",
+        "operator:char_263_skadi": "a3993a67284c3ebe2acf847b665079a1197d5562e2b6609c6b10f6726cf912fb",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "b6624c4dd100626f1158be240674d8e12611dd0915ad99df42e920aeae9317e1",
+    "id": "example-718-three",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "7-18 · 一潜双人接力布置",
+    "notes": "仅编入两人。先下乌尔比安和歌蕾蒂娅，再在 42、54、66、78 秒依次放置四枚关卡装置。左上三格 E2、C2、B3 处理第二波两名突袭战士组长，H7 专门等首领。两名干员都是一潜。",
+    "tags": [
+      "主线",
+      "关卡装置",
+      "爱国者",
+      "深海猎人",
+      "2 人"
+    ],
+    "source": "国服社区快照 · 7-18 深海猎人专项模拟，未经实战",
+    "context": {},
+    "request": {
+      "stage": "7-18",
+      "elite": 2,
+      "maxOperators": 2,
+      "maxLeaks": 0,
+      "strict": true,
+      "noDeaths": true,
+      "level": 90,
+      "skillLevel": 10,
+      "bench": [],
+      "training": {
+        "乌尔比安": {
+          "level": 90,
+          "module": "Y3",
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "歌蕾蒂娅": {
+          "level": 90,
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 10,
+          "potential": 1
+        }
+      },
+      "trust": true,
+      "prefer": "few",
+      "challenge": "device",
+      "devices": [
+        {
+          "cell": "E2",
+          "at": 42
+        },
+        {
+          "cell": "C2",
+          "at": 54
+        },
+        {
+          "cell": "B3",
+          "at": 66
+        },
+        {
+          "cell": "H7",
+          "at": 78
+        }
+      ],
+      "maxDevices": 4
+    },
+    "steps": [
+      {
+        "name": "乌尔比安",
+        "n": 1,
+        "cell": "G7",
+        "facing": "E",
+        "cost": 24,
+        "operatorId": "char_4145_ulpia",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 10,
+        "potential": 1,
+        "skillId": "skchr_ulpia_2",
+        "skillType": "AUTO",
+        "skillName": "必须维系的界限",
+        "skill": 2,
+        "gear": "Y3",
+        "module": "uniequip_003_ulpia",
+        "moduleName": "“前路”",
+        "trust": true,
+        "row": 1,
+        "col": 6,
+        "at": 14,
+        "dp": 24
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "n": 2,
+        "cell": "B7",
+        "facing": "N",
+        "cost": 16,
+        "operatorId": "char_474_glady",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 10,
+        "potential": 1,
+        "skillId": "skchr_glady_1",
+        "skillType": "AUTO",
+        "skillName": "缺水的大洋裂断",
+        "skill": 1,
+        "gear": "X3",
+        "module": "uniequip_002_glady",
+        "moduleName": "执政官手镜",
+        "trust": true,
+        "row": 1,
+        "col": 1,
+        "at": 30,
+        "dp": 16
+      }
+    ],
+    "plan": [
+      {
+        "name": "乌尔比安",
+        "cell": "G7",
+        "facing": "E"
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "B7",
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 45,
+      "total": 45,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 267.2,
+      "finish": 78,
+      "checks": [
+        43,
+        43
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.44,
+      "manualActions": 4,
+      "reserve": [],
+      "team": 2,
+      "phases": {
+        "skill": 84,
+        "focus": 97.6,
+        "firstContactCell": "H7",
+        "block": 118.5,
+        "blockHp": 408,
+        "blockBy": "乌尔比安",
+        "hits": 4,
+        "first": 120.1,
+        "firstCell": "H7",
+        "wave2": 129.6,
+        "rise": 180.1,
+        "block2": 180.1,
+        "vulnerable": 195.1,
+        "end": 215.67,
+        "finalCell": "H7"
+      },
+      "baselineLow": {
+        "at": 119.8,
+        "name": "乌尔比安",
+        "source": "源石祭坛",
+        "hp": 6478,
+        "max": 13331
+      },
+      "devices": [
+        {
+          "cell": "E2",
+          "x": 4,
+          "y": 6,
+          "at": 42,
+          "cost": 5,
+          "dp": 12,
+          "targetAt": 42,
+          "trigger": 159.87,
+          "hits": [
+            {
+              "id": 26,
+              "name": "游击队突袭战士组长",
+              "loss": 3000,
+              "left": 2000
+            }
+          ],
+          "ready": 67
+        },
+        {
+          "cell": "C2",
+          "x": 2,
+          "y": 6,
+          "at": 54,
+          "cost": 5,
+          "dp": 19,
+          "targetAt": 54,
+          "trigger": 166.77,
+          "hits": [
+            {
+              "id": 26,
+              "name": "游击队突袭战士组长",
+              "loss": 2000,
+              "left": 0
+            }
+          ],
+          "ready": 79
+        },
+        {
+          "cell": "B3",
+          "x": 1,
+          "y": 5,
+          "at": 66,
+          "cost": 5,
+          "dp": 26,
+          "targetAt": 66,
+          "trigger": 176.87,
+          "hits": [
+            {
+              "id": 28,
+              "name": "游击队突袭战士组长",
+              "loss": 3000,
+              "left": 2000
+            }
+          ],
+          "ready": 91
+        },
+        {
+          "cell": "H7",
+          "x": 7,
+          "y": 1,
+          "at": 78,
+          "cost": 5,
+          "dp": 33,
+          "targetAt": 78,
+          "trigger": 103,
+          "hits": [
+            {
+              "id": 1,
+              "name": "爱国者",
+              "loss": 3000,
+              "left": 31602
+            }
+          ],
+          "ready": 103
+        }
+      ]
+    },
+    "stageId": "main_07-16",
+    "stage": "7-18",
+    "name": "爱国者之死",
+    "mode": "main",
+    "group": "main_7",
+    "topic": "第七章 · 苦难摇篮",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "7-18/1.1",
+    "dependency": {
+      "hash": "193711b2aa2d3986b9b112b45844eeb67a6f9d88b2e647a3fb878c9282f5dbcd",
+      "stamps": {
+        "stage:main_07-16": "16070f0f0d3108ad43290cf65099b89f05d0462e96969052249a15534f704244",
+        "skill:sktok_ore": "5d59ff84354ca8cb1159b839b47d1205f81f9f545732207a0dfb039954f16336",
+        "skill:sktok_mine": "8ba60f45f6110e63782540ad866ab5a82e1a3983aa5c0b24572a1217fc11351c",
+        "devices:7-18": "f45552e2eeec345e1192c7cd9ca6e334784231d87deb3c9a7085c2b6792c8552",
+        "enemy:enemy_1506_patrt": "a2989a3a60abdc003fe1c03504cbcf897f38be9399a91f4ce4367517eb05a926",
+        "enemy:enemy_1078_sotisc": "1dcbd751ad384cbb962cd298e4e05111d9a8a5d98925b9dd59ab3b8f984112c8",
+        "enemy:enemy_1077_sotihd": "9a783391cbe11a36de0797544c7580c1b3e77a05bc14b518101324a929b4dd98",
+        "enemy:enemy_1079_sotisp": "b45c41ba87c922d3242586abe93e9fc6d0d22a921049c88f90f703125310937d",
+        "enemy:enemy_1084_sotidm": "b21dc857d0652df0c8b30a5d3917487883779e01b8a108697a24891ab1e93db1",
+        "enemy:enemy_1083_sotiab_2": "d052e1a041cd02fc98291c797a721d0de71e85a519127fca0cf1d06f7b1699e7",
+        "enemy:enemy_1083_sotiab": "38ed414a1dff05fa534cccd177afa6f304f5a462d473dd2fe336aec7f1cc7c7a",
+        "enemy:enemy_1082_soticn": "f8b4f8cdebf825dc8cc4f973d7457dd320e2760937ccfbbd1c5a56de641ce4e2",
+        "operator:char_4145_ulpia": "0fbb3bb0618744a0b98011469b0102143ab2ae8fa1838ec3e5b9849ca0f35c74",
+        "operator:char_474_glady": "ce300d47d3e420cfddc097ae7ccd78033bfcf6fd107fcf0422e9f2cda3dc91f6",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "99f57b7d8248eabf75ab5b187ed4392a5861c84693316ee152293557dc20b52e",
+    "id": "example-718-device",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "7-18 · 双人四枚 · 歌蕾蒂娅技能 7 级",
+    "notes": "两人一潜、精二 90、满信赖。保持四枚装置的时间和位置，把歌蕾蒂娅一技能改为 7 级，乌尔比安二技能仍为专三。第二波清场稍慢。",
+    "tags": [
+      "主线",
+      "关卡装置",
+      "爱国者",
+      "深海猎人",
+      "2 人"
+    ],
+    "source": "国服社区快照 · 7-18 深海猎人专项模拟，未经实战",
+    "context": {},
+    "request": {
+      "stage": "7-18",
+      "elite": 2,
+      "maxOperators": 2,
+      "maxLeaks": 0,
+      "strict": true,
+      "noDeaths": true,
+      "level": 90,
+      "skillLevel": 10,
+      "bench": [],
+      "training": {
+        "乌尔比安": {
+          "level": 90,
+          "module": "Y3",
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "歌蕾蒂娅": {
+          "level": 90,
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 7,
+          "potential": 1
+        }
+      },
+      "trust": true,
+      "prefer": "few",
+      "challenge": "device",
+      "devices": [
+        {
+          "cell": "E2",
+          "at": 42
+        },
+        {
+          "cell": "C2",
+          "at": 54
+        },
+        {
+          "cell": "B3",
+          "at": 66
+        },
+        {
+          "cell": "H7",
+          "at": 78
+        }
+      ],
+      "maxDevices": 4
+    },
+    "steps": [
+      {
+        "name": "乌尔比安",
+        "n": 1,
+        "cell": "G7",
+        "facing": "E",
+        "cost": 24,
+        "operatorId": "char_4145_ulpia",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 10,
+        "potential": 1,
+        "skillId": "skchr_ulpia_2",
+        "skillType": "AUTO",
+        "skillName": "必须维系的界限",
+        "skill": 2,
+        "gear": "Y3",
+        "module": "uniequip_003_ulpia",
+        "moduleName": "“前路”",
+        "trust": true,
+        "row": 1,
+        "col": 6,
+        "at": 14,
+        "dp": 24
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "n": 2,
+        "cell": "B7",
+        "facing": "N",
+        "cost": 16,
+        "operatorId": "char_474_glady",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 7,
+        "potential": 1,
+        "skillId": "skchr_glady_1",
+        "skillType": "AUTO",
+        "skillName": "缺水的大洋裂断",
+        "skill": 1,
+        "gear": "X3",
+        "module": "uniequip_002_glady",
+        "moduleName": "执政官手镜",
+        "trust": true,
+        "row": 1,
+        "col": 1,
+        "at": 30,
+        "dp": 16
+      }
+    ],
+    "plan": [
+      {
+        "name": "乌尔比安",
+        "cell": "G7",
+        "facing": "E"
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "B7",
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 45,
+      "total": 45,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 276.2,
+      "finish": 78,
+      "checks": [
+        43,
+        43
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.44,
+      "manualActions": 4,
+      "reserve": [],
+      "team": 2,
+      "phases": {
+        "skill": 84,
+        "focus": 97.6,
+        "firstContactCell": "H7",
+        "block": 118.5,
+        "blockHp": 408,
+        "blockBy": "乌尔比安",
+        "hits": 4,
+        "first": 120.1,
+        "firstCell": "H7",
+        "wave2": 133.2,
+        "rise": 180.1,
+        "block2": 180.1,
+        "vulnerable": 195.1,
+        "end": 215.67,
+        "finalCell": "H7"
+      },
+      "baselineLow": {
+        "at": 119.8,
+        "name": "乌尔比安",
+        "source": "源石祭坛",
+        "hp": 6478,
+        "max": 13331
+      },
+      "devices": [
+        {
+          "cell": "E2",
+          "x": 4,
+          "y": 6,
+          "at": 42,
+          "cost": 5,
+          "dp": 12,
+          "targetAt": 42,
+          "trigger": 163.47,
+          "hits": [
+            {
+              "id": 26,
+              "name": "游击队突袭战士组长",
+              "loss": 3000,
+              "left": 2000
+            }
+          ],
+          "ready": 67
+        },
+        {
+          "cell": "C2",
+          "x": 2,
+          "y": 6,
+          "at": 54,
+          "cost": 5,
+          "dp": 19,
+          "targetAt": 54,
+          "trigger": 170.37,
+          "hits": [
+            {
+              "id": 26,
+              "name": "游击队突袭战士组长",
+              "loss": 2000,
+              "left": 0
+            }
+          ],
+          "ready": 79
+        },
+        {
+          "cell": "B3",
+          "x": 1,
+          "y": 5,
+          "at": 66,
+          "cost": 5,
+          "dp": 26,
+          "targetAt": 66,
+          "trigger": 180.47,
+          "hits": [
+            {
+              "id": 28,
+              "name": "游击队突袭战士组长",
+              "loss": 3000,
+              "left": 2000
+            }
+          ],
+          "ready": 91
+        },
+        {
+          "cell": "H7",
+          "x": 7,
+          "y": 1,
+          "at": 78,
+          "cost": 5,
+          "dp": 33,
+          "targetAt": 78,
+          "trigger": 103,
+          "hits": [
+            {
+              "id": 1,
+              "name": "爱国者",
+              "loss": 3000,
+              "left": 31602
+            }
+          ],
+          "ready": 103
+        }
+      ]
+    },
+    "stageId": "main_07-16",
+    "stage": "7-18",
+    "name": "爱国者之死",
+    "mode": "main",
+    "group": "main_7",
+    "topic": "第七章 · 苦难摇篮",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "7-18/1.1",
+    "dependency": {
+      "hash": "193711b2aa2d3986b9b112b45844eeb67a6f9d88b2e647a3fb878c9282f5dbcd",
+      "stamps": {
+        "stage:main_07-16": "16070f0f0d3108ad43290cf65099b89f05d0462e96969052249a15534f704244",
+        "skill:sktok_ore": "5d59ff84354ca8cb1159b839b47d1205f81f9f545732207a0dfb039954f16336",
+        "skill:sktok_mine": "8ba60f45f6110e63782540ad866ab5a82e1a3983aa5c0b24572a1217fc11351c",
+        "devices:7-18": "f45552e2eeec345e1192c7cd9ca6e334784231d87deb3c9a7085c2b6792c8552",
+        "enemy:enemy_1506_patrt": "a2989a3a60abdc003fe1c03504cbcf897f38be9399a91f4ce4367517eb05a926",
+        "enemy:enemy_1078_sotisc": "1dcbd751ad384cbb962cd298e4e05111d9a8a5d98925b9dd59ab3b8f984112c8",
+        "enemy:enemy_1077_sotihd": "9a783391cbe11a36de0797544c7580c1b3e77a05bc14b518101324a929b4dd98",
+        "enemy:enemy_1079_sotisp": "b45c41ba87c922d3242586abe93e9fc6d0d22a921049c88f90f703125310937d",
+        "enemy:enemy_1084_sotidm": "b21dc857d0652df0c8b30a5d3917487883779e01b8a108697a24891ab1e93db1",
+        "enemy:enemy_1083_sotiab_2": "d052e1a041cd02fc98291c797a721d0de71e85a519127fca0cf1d06f7b1699e7",
+        "enemy:enemy_1083_sotiab": "38ed414a1dff05fa534cccd177afa6f304f5a462d473dd2fe336aec7f1cc7c7a",
+        "enemy:enemy_1082_soticn": "f8b4f8cdebf825dc8cc4f973d7457dd320e2760937ccfbbd1c5a56de641ce4e2",
+        "operator:char_4145_ulpia": "0fbb3bb0618744a0b98011469b0102143ab2ae8fa1838ec3e5b9849ca0f35c74",
+        "operator:char_474_glady": "ce300d47d3e420cfddc097ae7ccd78033bfcf6fd107fcf0422e9f2cda3dc91f6",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "153e9d95e3b81840de63c15c619fb50ab77659c981be60025dd69eb2dcbe49e3",
+    "id": "example-718-device-sl7",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "7-18 · 三人两步",
+    "notes": "原版斯卡蒂必须编入队伍，但全程不部署。歌蕾蒂娅要用一技能专三，独守左下出口。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "爱国者",
+      "深海猎人",
+      "3 人"
+    ],
+    "source": "国服社区快照 · 7-18 深海猎人专项模拟，未经实战",
+    "context": {},
+    "request": {
+      "stage": "7-18",
+      "elite": 2,
+      "maxOperators": 3,
+      "maxLeaks": 0,
+      "strict": true,
+      "noDeaths": true,
+      "level": 90,
+      "skillLevel": 10,
+      "bench": [
+        "斯卡蒂"
+      ],
+      "training": {
+        "乌尔比安": {
+          "level": 90,
+          "module": "Y3",
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "歌蕾蒂娅": {
+          "level": 90,
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "斯卡蒂": {
+          "level": 60,
+          "module": "Y3",
+          "skill": 1,
+          "skillLevel": 7
+        }
+      },
+      "trust": true,
+      "prefer": "few"
+    },
+    "steps": [
+      {
+        "name": "乌尔比安",
+        "n": 1,
+        "cell": "G7",
+        "facing": "E",
+        "cost": 24,
+        "operatorId": "char_4145_ulpia",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 10,
+        "potential": 1,
+        "skillId": "skchr_ulpia_2",
+        "skillType": "AUTO",
+        "skillName": "必须维系的界限",
+        "skill": 2,
+        "gear": "Y3",
+        "module": "uniequip_003_ulpia",
+        "moduleName": "“前路”",
+        "trust": true,
+        "row": 1,
+        "col": 6,
+        "at": 14,
+        "dp": 24
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "n": 2,
+        "cell": "B7",
+        "facing": "N",
+        "cost": 16,
+        "operatorId": "char_474_glady",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 10,
+        "potential": 1,
+        "skillId": "skchr_glady_1",
+        "skillType": "AUTO",
+        "skillName": "缺水的大洋裂断",
+        "skill": 1,
+        "gear": "X3",
+        "module": "uniequip_002_glady",
+        "moduleName": "执政官手镜",
+        "trust": true,
+        "row": 1,
+        "col": 1,
+        "at": 30,
+        "dp": 16
+      }
+    ],
+    "plan": [
+      {
+        "name": "乌尔比安",
+        "cell": "G7",
+        "facing": "E"
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "B7",
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 45,
+      "total": 45,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 263.6,
+      "finish": 30,
+      "checks": [
+        31,
+        31
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.05,
+      "manualActions": 0,
+      "reserve": [
+        {
+          "name": "斯卡蒂",
+          "id": "char_263_skadi",
+          "level": 60,
+          "elite": 2,
+          "potential": 1,
+          "gear": "Y3",
+          "module": "uniequip_002_skadi",
+          "moduleName": "潮湿的剑袋",
+          "trust": true
+        }
+      ],
+      "team": 3,
+      "phases": {
+        "skill": 84,
+        "focus": 97.6,
+        "firstContactCell": "H7",
+        "block": 118.5,
+        "blockHp": 9567,
+        "blockBy": "乌尔比安",
+        "hits": 8,
+        "first": 125.1,
+        "firstCell": "H7",
+        "wave2": 126,
+        "rise": 185.1,
+        "block2": 185.1,
+        "vulnerable": 200.1,
+        "end": 218.17,
+        "finalCell": "H7"
+      },
+      "baselineLow": {
+        "at": 123.73,
+        "name": "乌尔比安",
+        "source": "四连击",
+        "hp": 3503,
+        "max": 14997
+      }
+    },
+    "stageId": "main_07-16",
+    "stage": "7-18",
+    "name": "爱国者之死",
+    "mode": "main",
+    "group": "main_7",
+    "topic": "第七章 · 苦难摇篮",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "7-18/1.1",
+    "dependency": {
+      "hash": "d39f67cff2b2036ccf11dd3f06ac342829122a35ee5e1d5f161d97e644c26ea4",
+      "stamps": {
+        "stage:main_07-16": "16070f0f0d3108ad43290cf65099b89f05d0462e96969052249a15534f704244",
+        "skill:sktok_ore": "5d59ff84354ca8cb1159b839b47d1205f81f9f545732207a0dfb039954f16336",
+        "skill:sktok_mine": "8ba60f45f6110e63782540ad866ab5a82e1a3983aa5c0b24572a1217fc11351c",
+        "devices:7-18": "f45552e2eeec345e1192c7cd9ca6e334784231d87deb3c9a7085c2b6792c8552",
+        "enemy:enemy_1506_patrt": "a2989a3a60abdc003fe1c03504cbcf897f38be9399a91f4ce4367517eb05a926",
+        "enemy:enemy_1078_sotisc": "1dcbd751ad384cbb962cd298e4e05111d9a8a5d98925b9dd59ab3b8f984112c8",
+        "enemy:enemy_1077_sotihd": "9a783391cbe11a36de0797544c7580c1b3e77a05bc14b518101324a929b4dd98",
+        "enemy:enemy_1079_sotisp": "b45c41ba87c922d3242586abe93e9fc6d0d22a921049c88f90f703125310937d",
+        "enemy:enemy_1084_sotidm": "b21dc857d0652df0c8b30a5d3917487883779e01b8a108697a24891ab1e93db1",
+        "enemy:enemy_1083_sotiab_2": "d052e1a041cd02fc98291c797a721d0de71e85a519127fca0cf1d06f7b1699e7",
+        "enemy:enemy_1083_sotiab": "38ed414a1dff05fa534cccd177afa6f304f5a462d473dd2fe336aec7f1cc7c7a",
+        "enemy:enemy_1082_soticn": "f8b4f8cdebf825dc8cc4f973d7457dd320e2760937ccfbbd1c5a56de641ce4e2",
+        "operator:char_4145_ulpia": "0fbb3bb0618744a0b98011469b0102143ab2ae8fa1838ec3e5b9849ca0f35c74",
+        "operator:char_474_glady": "ce300d47d3e420cfddc097ae7ccd78033bfcf6fd107fcf0422e9f2cda3dc91f6",
+        "operator:char_263_skadi": "a3993a67284c3ebe2acf847b665079a1197d5562e2b6609c6b10f6726cf912fb",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "b3df5d216b42ae1f172b7f82684a5370c51eabcfc82a2723c5bcd16300d4bfdd",
+    "id": "example-718-two-drops",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "7-18 · 四人两步",
+    "notes": "原版斯卡蒂与安哲拉只编队，为另外两人提供生命、攻击和攻速。两人站位与三人两步版相同。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "爱国者",
+      "深海猎人",
+      "4 人"
+    ],
+    "source": "国服社区快照 · 7-18 深海猎人专项模拟，未经实战",
+    "context": {},
+    "request": {
+      "stage": "7-18",
+      "elite": 2,
+      "maxOperators": 4,
+      "maxLeaks": 0,
+      "strict": true,
+      "noDeaths": true,
+      "level": 90,
+      "skillLevel": 10,
+      "bench": [
+        "斯卡蒂",
+        "安哲拉"
+      ],
+      "training": {
+        "乌尔比安": {
+          "level": 90,
+          "module": "Y3",
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "歌蕾蒂娅": {
+          "level": 90,
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "斯卡蒂": {
+          "level": 60,
+          "module": "Y3",
+          "skill": 1,
+          "skillLevel": 7
+        },
+        "安哲拉": {
+          "level": 50,
+          "module": "X3"
+        }
+      },
+      "trust": true,
+      "prefer": "few"
+    },
+    "steps": [
+      {
+        "name": "乌尔比安",
+        "n": 1,
+        "cell": "G7",
+        "facing": "E",
+        "cost": 24,
+        "operatorId": "char_4145_ulpia",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 10,
+        "potential": 1,
+        "skillId": "skchr_ulpia_2",
+        "skillType": "AUTO",
+        "skillName": "必须维系的界限",
+        "skill": 2,
+        "gear": "Y3",
+        "module": "uniequip_003_ulpia",
+        "moduleName": "“前路”",
+        "trust": true,
+        "row": 1,
+        "col": 6,
+        "at": 14,
+        "dp": 24
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "n": 2,
+        "cell": "B7",
+        "facing": "N",
+        "cost": 16,
+        "operatorId": "char_474_glady",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 10,
+        "potential": 1,
+        "skillId": "skchr_glady_1",
+        "skillType": "AUTO",
+        "skillName": "缺水的大洋裂断",
+        "skill": 1,
+        "gear": "X3",
+        "module": "uniequip_002_glady",
+        "moduleName": "执政官手镜",
+        "trust": true,
+        "row": 1,
+        "col": 1,
+        "at": 30,
+        "dp": 16
+      }
+    ],
+    "plan": [
+      {
+        "name": "乌尔比安",
+        "cell": "G7",
+        "facing": "E"
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "B7",
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 45,
+      "total": 45,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 262.4,
+      "finish": 30,
+      "checks": [
+        31,
+        31
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.5,
+      "manualActions": 0,
+      "reserve": [
+        {
+          "name": "斯卡蒂",
+          "id": "char_263_skadi",
+          "level": 60,
+          "elite": 2,
+          "potential": 1,
+          "gear": "Y3",
+          "module": "uniequip_002_skadi",
+          "moduleName": "潮湿的剑袋",
+          "trust": true
+        },
+        {
+          "name": "安哲拉",
+          "id": "char_218_cuttle",
+          "level": 50,
+          "elite": 2,
+          "potential": 1,
+          "gear": "X3",
+          "module": "uniequip_002_cuttle",
+          "moduleName": "枪支调试工具组",
+          "trust": true
+        }
+      ],
+      "team": 4,
+      "phases": {
+        "skill": 84,
+        "focus": 97.6,
+        "firstContactCell": "H7",
+        "block": 118.5,
+        "blockHp": 5630,
+        "blockBy": "乌尔比安",
+        "hits": 4,
+        "first": 120.7,
+        "firstCell": "H7",
+        "wave2": 125.4,
+        "rise": 180.7,
+        "block2": 180.7,
+        "vulnerable": 195.7,
+        "end": 210.97,
+        "finalCell": "H7"
+      },
+      "baselineLow": {
+        "at": 119.8,
+        "name": "乌尔比安",
+        "source": "源石祭坛",
+        "hp": 8066,
+        "max": 14997
+      }
+    },
+    "stageId": "main_07-16",
+    "stage": "7-18",
+    "name": "爱国者之死",
+    "mode": "main",
+    "group": "main_7",
+    "topic": "第七章 · 苦难摇篮",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "7-18/1.1",
+    "dependency": {
+      "hash": "c13280f55a8e64bf39785054d47021b128d7385aa6436f5c0db971a25e5b4524",
+      "stamps": {
+        "stage:main_07-16": "16070f0f0d3108ad43290cf65099b89f05d0462e96969052249a15534f704244",
+        "skill:sktok_ore": "5d59ff84354ca8cb1159b839b47d1205f81f9f545732207a0dfb039954f16336",
+        "skill:sktok_mine": "8ba60f45f6110e63782540ad866ab5a82e1a3983aa5c0b24572a1217fc11351c",
+        "devices:7-18": "f45552e2eeec345e1192c7cd9ca6e334784231d87deb3c9a7085c2b6792c8552",
+        "enemy:enemy_1506_patrt": "a2989a3a60abdc003fe1c03504cbcf897f38be9399a91f4ce4367517eb05a926",
+        "enemy:enemy_1078_sotisc": "1dcbd751ad384cbb962cd298e4e05111d9a8a5d98925b9dd59ab3b8f984112c8",
+        "enemy:enemy_1077_sotihd": "9a783391cbe11a36de0797544c7580c1b3e77a05bc14b518101324a929b4dd98",
+        "enemy:enemy_1079_sotisp": "b45c41ba87c922d3242586abe93e9fc6d0d22a921049c88f90f703125310937d",
+        "enemy:enemy_1084_sotidm": "b21dc857d0652df0c8b30a5d3917487883779e01b8a108697a24891ab1e93db1",
+        "enemy:enemy_1083_sotiab_2": "d052e1a041cd02fc98291c797a721d0de71e85a519127fca0cf1d06f7b1699e7",
+        "enemy:enemy_1083_sotiab": "38ed414a1dff05fa534cccd177afa6f304f5a462d473dd2fe336aec7f1cc7c7a",
+        "enemy:enemy_1082_soticn": "f8b4f8cdebf825dc8cc4f973d7457dd320e2760937ccfbbd1c5a56de641ce4e2",
+        "operator:char_4145_ulpia": "0fbb3bb0618744a0b98011469b0102143ab2ae8fa1838ec3e5b9849ca0f35c74",
+        "operator:char_474_glady": "ce300d47d3e420cfddc097ae7ccd78033bfcf6fd107fcf0422e9f2cda3dc91f6",
+        "operator:char_263_skadi": "a3993a67284c3ebe2acf847b665079a1197d5562e2b6609c6b10f6726cf912fb",
+        "operator:char_218_cuttle": "d385810f03b29bc48e3df316c01ba43ba783e25c676fc6029e1fde4114214e02",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "aaacf35b47426eddfff29e7a94af525b5b44e3f779ee411062c00e605f09bb1e",
+    "id": "example-718-safe",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "7-18 · 不带斯卡蒂",
+    "notes": "安哲拉必须上场，满信赖、X 模组三级，C3 朝下。她会被投枪锁定，注意血量。三号位更容易受伤，优先试全地面版。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "爱国者",
+      "深海猎人",
+      "3 人"
+    ],
+    "source": "国服社区快照 · 7-18 深海猎人专项模拟，未经实战",
+    "context": {},
+    "request": {
+      "stage": "7-18",
+      "elite": 2,
+      "maxOperators": 3,
+      "maxLeaks": 0,
+      "strict": true,
+      "noDeaths": true,
+      "level": 90,
+      "skillLevel": 10,
+      "bench": [],
+      "training": {
+        "乌尔比安": {
+          "level": 90,
+          "module": "Y3",
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "歌蕾蒂娅": {
+          "level": 90,
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "安哲拉": {
+          "level": 80,
+          "module": "X3",
+          "skillLevel": 7,
+          "skill": 1,
+          "potential": 1
+        }
+      },
+      "trust": true,
+      "prefer": "few"
+    },
+    "steps": [
+      {
+        "name": "乌尔比安",
+        "n": 1,
+        "cell": "G7",
+        "facing": "E",
+        "cost": 24,
+        "operatorId": "char_4145_ulpia",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 10,
+        "potential": 1,
+        "skillId": "skchr_ulpia_2",
+        "skillType": "AUTO",
+        "skillName": "必须维系的界限",
+        "skill": 2,
+        "gear": "Y3",
+        "module": "uniequip_003_ulpia",
+        "moduleName": "“前路”",
+        "trust": true,
+        "row": 1,
+        "col": 6,
+        "at": 14,
+        "dp": 24
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "n": 2,
+        "cell": "B7",
+        "facing": "N",
+        "cost": 16,
+        "operatorId": "char_474_glady",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 10,
+        "potential": 1,
+        "skillId": "skchr_glady_1",
+        "skillType": "AUTO",
+        "skillName": "缺水的大洋裂断",
+        "skill": 1,
+        "gear": "X3",
+        "module": "uniequip_002_glady",
+        "moduleName": "执政官手镜",
+        "trust": true,
+        "row": 1,
+        "col": 1,
+        "at": 30,
+        "dp": 16
+      },
+      {
+        "name": "安哲拉",
+        "n": 3,
+        "cell": "C3",
+        "facing": "S",
+        "cost": 21,
+        "operatorId": "char_218_cuttle",
+        "level": 80,
+        "elite": 2,
+        "skillLevel": 7,
+        "potential": 1,
+        "skillId": "skcom_atk_up[3]",
+        "skillType": "MANUAL",
+        "skillName": "攻击力强化·γ型",
+        "skill": 1,
+        "gear": "X3",
+        "module": "uniequip_002_cuttle",
+        "moduleName": "枪支调试工具组",
+        "trust": true,
+        "row": 5,
+        "col": 2,
+        "at": 51,
+        "dp": 21
+      }
+    ],
+    "plan": [
+      {
+        "name": "乌尔比安",
+        "cell": "G7",
+        "facing": "E"
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "B7",
+        "facing": "N"
+      },
+      {
+        "name": "安哲拉",
+        "cell": "C3",
+        "facing": "S"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 45,
+      "total": 45,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 259.4,
+      "finish": 51,
+      "checks": [
+        32,
+        32
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.12,
+      "manualActions": 0,
+      "reserve": [],
+      "team": 3,
+      "phases": {
+        "skill": 84,
+        "focus": 97.6,
+        "firstContactCell": "H7",
+        "block": 118.5,
+        "blockHp": 10340,
+        "blockBy": "乌尔比安",
+        "hits": 4,
+        "first": 122.8,
+        "firstCell": "H7",
+        "wave2": 123.9,
+        "rise": 182.8,
+        "block2": 182.8,
+        "vulnerable": 197.8,
+        "end": 215.17,
+        "finalCell": "H7"
+      },
+      "baselineLow": {
+        "at": 202.5,
+        "name": "安哲拉",
+        "source": "游击队迫击炮兵",
+        "hp": 734,
+        "max": 2729
+      }
+    },
+    "stageId": "main_07-16",
+    "stage": "7-18",
+    "name": "爱国者之死",
+    "mode": "main",
+    "group": "main_7",
+    "topic": "第七章 · 苦难摇篮",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "7-18/1.1",
+    "dependency": {
+      "hash": "5a582ebb3e26eb014274e014efc2d471b3a4ec17e010b0f9d3ac8f2f32a64592",
+      "stamps": {
+        "stage:main_07-16": "16070f0f0d3108ad43290cf65099b89f05d0462e96969052249a15534f704244",
+        "skill:sktok_ore": "5d59ff84354ca8cb1159b839b47d1205f81f9f545732207a0dfb039954f16336",
+        "skill:sktok_mine": "8ba60f45f6110e63782540ad866ab5a82e1a3983aa5c0b24572a1217fc11351c",
+        "devices:7-18": "f45552e2eeec345e1192c7cd9ca6e334784231d87deb3c9a7085c2b6792c8552",
+        "enemy:enemy_1506_patrt": "a2989a3a60abdc003fe1c03504cbcf897f38be9399a91f4ce4367517eb05a926",
+        "enemy:enemy_1078_sotisc": "1dcbd751ad384cbb962cd298e4e05111d9a8a5d98925b9dd59ab3b8f984112c8",
+        "enemy:enemy_1077_sotihd": "9a783391cbe11a36de0797544c7580c1b3e77a05bc14b518101324a929b4dd98",
+        "enemy:enemy_1079_sotisp": "b45c41ba87c922d3242586abe93e9fc6d0d22a921049c88f90f703125310937d",
+        "enemy:enemy_1084_sotidm": "b21dc857d0652df0c8b30a5d3917487883779e01b8a108697a24891ab1e93db1",
+        "enemy:enemy_1083_sotiab_2": "d052e1a041cd02fc98291c797a721d0de71e85a519127fca0cf1d06f7b1699e7",
+        "enemy:enemy_1083_sotiab": "38ed414a1dff05fa534cccd177afa6f304f5a462d473dd2fe336aec7f1cc7c7a",
+        "enemy:enemy_1082_soticn": "f8b4f8cdebf825dc8cc4f973d7457dd320e2760937ccfbbd1c5a56de641ce4e2",
+        "operator:char_4145_ulpia": "0fbb3bb0618744a0b98011469b0102143ab2ae8fa1838ec3e5b9849ca0f35c74",
+        "operator:char_474_glady": "ce300d47d3e420cfddc097ae7ccd78033bfcf6fd107fcf0422e9f2cda3dc91f6",
+        "operator:char_218_cuttle": "d385810f03b29bc48e3df316c01ba43ba783e25c676fc6029e1fde4114214e02",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "2de3f2f689a9b26e76aeaa374d0d22911e6fecab9839ef344ad0f85b7d75d573",
+    "id": "example-718-cuttle",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "7-18 · 高潜双人",
+    "notes": "只带两人。乌尔比安按潜能 5、歌蕾蒂娅按潜能 6 计算。首领战余量小，多个压力场景失败，不能照搬到低潜。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "爱国者",
+      "深海猎人",
+      "2 人",
+      "需复核"
+    ],
+    "source": "国服社区快照 · 7-18 深海猎人专项模拟，未经实战",
+    "context": {},
+    "request": {
+      "stage": "7-18",
+      "elite": 2,
+      "maxOperators": 2,
+      "maxLeaks": 0,
+      "strict": true,
+      "noDeaths": true,
+      "level": 90,
+      "skillLevel": 10,
+      "bench": [],
+      "training": {
+        "乌尔比安": {
+          "level": 90,
+          "module": "Y3",
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 5
+        },
+        "歌蕾蒂娅": {
+          "level": 90,
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 10,
+          "potential": 6
+        }
+      },
+      "trust": true,
+      "prefer": "few"
+    },
+    "steps": [
+      {
+        "name": "乌尔比安",
+        "n": 1,
+        "cell": "G7",
+        "facing": "E",
+        "cost": 23,
+        "operatorId": "char_4145_ulpia",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 10,
+        "potential": 5,
+        "skillId": "skchr_ulpia_2",
+        "skillType": "AUTO",
+        "skillName": "必须维系的界限",
+        "skill": 2,
+        "gear": "Y3",
+        "module": "uniequip_003_ulpia",
+        "moduleName": "“前路”",
+        "trust": true,
+        "row": 1,
+        "col": 6,
+        "at": 13,
+        "dp": 23
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "n": 2,
+        "cell": "B7",
+        "facing": "N",
+        "cost": 13,
+        "operatorId": "char_474_glady",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 10,
+        "potential": 6,
+        "skillId": "skchr_glady_1",
+        "skillType": "AUTO",
+        "skillName": "缺水的大洋裂断",
+        "skill": 1,
+        "gear": "X3",
+        "module": "uniequip_002_glady",
+        "moduleName": "执政官手镜",
+        "trust": true,
+        "row": 1,
+        "col": 1,
+        "at": 26,
+        "dp": 13
+      }
+    ],
+    "plan": [
+      {
+        "name": "乌尔比安",
+        "cell": "G7",
+        "facing": "E"
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "B7",
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 45,
+      "total": 45,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 267.2,
+      "finish": 26,
+      "checks": [
+        29,
+        31
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [
+        "敌人生命提高 5%",
+        "输出降低 5%"
+      ],
+      "minHp": 0,
+      "manualActions": 0,
+      "reserve": [],
+      "team": 2,
+      "phases": {
+        "skill": 83,
+        "focus": 97.6,
+        "firstContactCell": "H7",
+        "block": 118.5,
+        "blockHp": 11862,
+        "blockBy": "乌尔比安",
+        "hits": 8,
+        "first": 125.1,
+        "firstCell": "H7",
+        "wave2": 129.6,
+        "rise": 185.1,
+        "block2": 185.1,
+        "vulnerable": 200.1,
+        "end": 220.67,
+        "finalCell": "H7"
+      },
+      "baselineLow": {
+        "at": 123.73,
+        "name": "乌尔比安",
+        "source": "四连击",
+        "hp": 2429,
+        "max": 13971
+      }
+    },
+    "stageId": "main_07-16",
+    "stage": "7-18",
+    "name": "爱国者之死",
+    "mode": "main",
+    "group": "main_7",
+    "topic": "第七章 · 苦难摇篮",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "7-18/1.1",
+    "dependency": {
+      "hash": "193711b2aa2d3986b9b112b45844eeb67a6f9d88b2e647a3fb878c9282f5dbcd",
+      "stamps": {
+        "stage:main_07-16": "16070f0f0d3108ad43290cf65099b89f05d0462e96969052249a15534f704244",
+        "skill:sktok_ore": "5d59ff84354ca8cb1159b839b47d1205f81f9f545732207a0dfb039954f16336",
+        "skill:sktok_mine": "8ba60f45f6110e63782540ad866ab5a82e1a3983aa5c0b24572a1217fc11351c",
+        "devices:7-18": "f45552e2eeec345e1192c7cd9ca6e334784231d87deb3c9a7085c2b6792c8552",
+        "enemy:enemy_1506_patrt": "a2989a3a60abdc003fe1c03504cbcf897f38be9399a91f4ce4367517eb05a926",
+        "enemy:enemy_1078_sotisc": "1dcbd751ad384cbb962cd298e4e05111d9a8a5d98925b9dd59ab3b8f984112c8",
+        "enemy:enemy_1077_sotihd": "9a783391cbe11a36de0797544c7580c1b3e77a05bc14b518101324a929b4dd98",
+        "enemy:enemy_1079_sotisp": "b45c41ba87c922d3242586abe93e9fc6d0d22a921049c88f90f703125310937d",
+        "enemy:enemy_1084_sotidm": "b21dc857d0652df0c8b30a5d3917487883779e01b8a108697a24891ab1e93db1",
+        "enemy:enemy_1083_sotiab_2": "d052e1a041cd02fc98291c797a721d0de71e85a519127fca0cf1d06f7b1699e7",
+        "enemy:enemy_1083_sotiab": "38ed414a1dff05fa534cccd177afa6f304f5a462d473dd2fe336aec7f1cc7c7a",
+        "enemy:enemy_1082_soticn": "f8b4f8cdebf825dc8cc4f973d7457dd320e2760937ccfbbd1c5a56de641ce4e2",
+        "operator:char_4145_ulpia": "0fbb3bb0618744a0b98011469b0102143ab2ae8fa1838ec3e5b9849ca0f35c74",
+        "operator:char_474_glady": "ce300d47d3e420cfddc097ae7ccd78033bfcf6fd107fcf0422e9f2cda3dc91f6",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "39ccb79759d37c24f8913474d05966325396d9256e6db0ffa8d283e665658ab7",
+    "id": "example-718-duo",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "7-18 · 双人三装置",
+    "notes": "减掉 B3 的一次操作，留意第二波从左上角来的两名突袭战士组长。扩大时序扰动后发现失败场景，优先四枚版。",
+    "tags": [
+      "主线",
+      "关卡装置",
+      "爱国者",
+      "深海猎人",
+      "2 人",
+      "需复核"
+    ],
+    "source": "国服社区快照 · 7-18 深海猎人专项模拟，未经实战",
+    "context": {},
+    "request": {
+      "stage": "7-18",
+      "elite": 2,
+      "maxOperators": 2,
+      "maxLeaks": 0,
+      "strict": true,
+      "noDeaths": true,
+      "level": 90,
+      "skillLevel": 10,
+      "bench": [],
+      "training": {
+        "乌尔比安": {
+          "level": 90,
+          "module": "Y3",
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "歌蕾蒂娅": {
+          "level": 90,
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 10,
+          "potential": 1
+        }
+      },
+      "trust": true,
+      "prefer": "few",
+      "challenge": "device",
+      "devices": [
+        {
+          "cell": "E2",
+          "at": 42
+        },
+        {
+          "cell": "C2",
+          "at": 54
+        },
+        {
+          "cell": "H7",
+          "at": 78
+        }
+      ],
+      "maxDevices": 3
+    },
+    "steps": [
+      {
+        "name": "乌尔比安",
+        "n": 1,
+        "cell": "G7",
+        "facing": "E",
+        "cost": 24,
+        "operatorId": "char_4145_ulpia",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 10,
+        "potential": 1,
+        "skillId": "skchr_ulpia_2",
+        "skillType": "AUTO",
+        "skillName": "必须维系的界限",
+        "skill": 2,
+        "gear": "Y3",
+        "module": "uniequip_003_ulpia",
+        "moduleName": "“前路”",
+        "trust": true,
+        "row": 1,
+        "col": 6,
+        "at": 14,
+        "dp": 24
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "n": 2,
+        "cell": "B7",
+        "facing": "N",
+        "cost": 16,
+        "operatorId": "char_474_glady",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 10,
+        "potential": 1,
+        "skillId": "skchr_glady_1",
+        "skillType": "AUTO",
+        "skillName": "缺水的大洋裂断",
+        "skill": 1,
+        "gear": "X3",
+        "module": "uniequip_002_glady",
+        "moduleName": "执政官手镜",
+        "trust": true,
+        "row": 1,
+        "col": 1,
+        "at": 30,
+        "dp": 16
+      }
+    ],
+    "plan": [
+      {
+        "name": "乌尔比安",
+        "cell": "G7",
+        "facing": "E"
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "B7",
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 45,
+      "total": 45,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 267.2,
+      "finish": 78,
+      "checks": [
+        40,
+        42
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [
+        "第二波交接偏移 311",
+        "第二波交接偏移 819"
+      ],
+      "minHp": 0,
+      "manualActions": 3,
+      "reserve": [],
+      "team": 2,
+      "phases": {
+        "skill": 84,
+        "focus": 97.6,
+        "firstContactCell": "H7",
+        "block": 118.5,
+        "blockHp": 408,
+        "blockBy": "乌尔比安",
+        "hits": 4,
+        "first": 120.1,
+        "firstCell": "H7",
+        "wave2": 129.6,
+        "rise": 180.1,
+        "block2": 180.1,
+        "vulnerable": 195.1,
+        "end": 215.67,
+        "finalCell": "H7"
+      },
+      "baselineLow": {
+        "at": 119.8,
+        "name": "乌尔比安",
+        "source": "源石祭坛",
+        "hp": 6478,
+        "max": 13331
+      },
+      "devices": [
+        {
+          "cell": "E2",
+          "x": 4,
+          "y": 6,
+          "at": 42,
+          "cost": 5,
+          "dp": 12,
+          "targetAt": 42,
+          "trigger": 159.87,
+          "hits": [
+            {
+              "id": 26,
+              "name": "游击队突袭战士组长",
+              "loss": 3000,
+              "left": 2000
+            }
+          ],
+          "ready": 67
+        },
+        {
+          "cell": "C2",
+          "x": 2,
+          "y": 6,
+          "at": 54,
+          "cost": 5,
+          "dp": 19,
+          "targetAt": 54,
+          "trigger": 166.77,
+          "hits": [
+            {
+              "id": 26,
+              "name": "游击队突袭战士组长",
+              "loss": 2000,
+              "left": 0
+            }
+          ],
+          "ready": 79
+        },
+        {
+          "cell": "H7",
+          "x": 7,
+          "y": 1,
+          "at": 78,
+          "cost": 5,
+          "dp": 38,
+          "targetAt": 78,
+          "trigger": 103,
+          "hits": [
+            {
+              "id": 1,
+              "name": "爱国者",
+              "loss": 3000,
+              "left": 31602
+            }
+          ],
+          "ready": 103
+        }
+      ]
+    },
+    "stageId": "main_07-16",
+    "stage": "7-18",
+    "name": "爱国者之死",
+    "mode": "main",
+    "group": "main_7",
+    "topic": "第七章 · 苦难摇篮",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "7-18/1.1",
+    "dependency": {
+      "hash": "193711b2aa2d3986b9b112b45844eeb67a6f9d88b2e647a3fb878c9282f5dbcd",
+      "stamps": {
+        "stage:main_07-16": "16070f0f0d3108ad43290cf65099b89f05d0462e96969052249a15534f704244",
+        "skill:sktok_ore": "5d59ff84354ca8cb1159b839b47d1205f81f9f545732207a0dfb039954f16336",
+        "skill:sktok_mine": "8ba60f45f6110e63782540ad866ab5a82e1a3983aa5c0b24572a1217fc11351c",
+        "devices:7-18": "f45552e2eeec345e1192c7cd9ca6e334784231d87deb3c9a7085c2b6792c8552",
+        "enemy:enemy_1506_patrt": "a2989a3a60abdc003fe1c03504cbcf897f38be9399a91f4ce4367517eb05a926",
+        "enemy:enemy_1078_sotisc": "1dcbd751ad384cbb962cd298e4e05111d9a8a5d98925b9dd59ab3b8f984112c8",
+        "enemy:enemy_1077_sotihd": "9a783391cbe11a36de0797544c7580c1b3e77a05bc14b518101324a929b4dd98",
+        "enemy:enemy_1079_sotisp": "b45c41ba87c922d3242586abe93e9fc6d0d22a921049c88f90f703125310937d",
+        "enemy:enemy_1084_sotidm": "b21dc857d0652df0c8b30a5d3917487883779e01b8a108697a24891ab1e93db1",
+        "enemy:enemy_1083_sotiab_2": "d052e1a041cd02fc98291c797a721d0de71e85a519127fca0cf1d06f7b1699e7",
+        "enemy:enemy_1083_sotiab": "38ed414a1dff05fa534cccd177afa6f304f5a462d473dd2fe336aec7f1cc7c7a",
+        "enemy:enemy_1082_soticn": "f8b4f8cdebf825dc8cc4f973d7457dd320e2760937ccfbbd1c5a56de641ce4e2",
+        "operator:char_4145_ulpia": "0fbb3bb0618744a0b98011469b0102143ab2ae8fa1838ec3e5b9849ca0f35c74",
+        "operator:char_474_glady": "ce300d47d3e420cfddc097ae7ccd78033bfcf6fd107fcf0422e9f2cda3dc91f6",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "214475579d996438541b319388ba8f525f773143c8459edb329c61ed8999af54",
+    "id": "example-718-trio-device",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "low": [
+    {"name":"克洛丝","row":4,"col":1,"facing":"E"},
+    {"name":"安德切尔","row":2,"col":1,"facing":"E"},
+    {"name":"米格鲁","row":3,"col":2,"facing":"E"},
+    {"name":"史都华德","row":1,"col":3,"facing":"N"}
+  ],
+  "three": [
+    {"name":"能天使","row":4,"col":1,"facing":"E"},
+    {"name":"杰西卡","row":2,"col":1,"facing":"E"},
+    {"name":"蛇屠箱","row":3,"col":2,"facing":"E"}
+  ],
+  "auto": [
+    {"name":"克洛丝","row":4,"col":1,"facing":"E"},
+    {"name":"能天使","row":2,"col":1,"facing":"E"},
+    {"name":"黑角","row":3,"col":2,"facing":"E"},
+    {"name":"史都华德","row":1,"col":3,"facing":"N"}
+  ]
+}

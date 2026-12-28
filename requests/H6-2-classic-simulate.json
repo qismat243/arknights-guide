@@ -1,0 +1,65 @@
+{
+  "stage": "H6-2",
+  "request": {
+    "stage": "H6-2",
+    "challenge": "frost",
+    "strict": false,
+    "maxLeaks": 0,
+    "noDeaths": true,
+    "elite": 2,
+    "level": 90,
+    "skillLevel": 10,
+    "trust": true,
+    "onlyClasses": [
+      "SNIPER"
+    ],
+    "styles": [
+      "ninja",
+      "no_rng",
+      "no_block"
+    ],
+    "maxOperators": 3,
+    "required": [
+      "白金",
+      "能天使",
+      "蓝毒"
+    ],
+    "noModules": true
+  },
+  "ref": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+  "plan": [
+    {
+      "name": "蓝毒",
+      "cell": "F4",
+      "facing": "E",
+      "skillId": "skchr_bluep_2",
+      "earliest": 12,
+      "casts": [
+        {
+          "after": "start",
+          "at": 133
+        },
+        {
+          "after": "start",
+          "at": 204
+        }
+      ]
+    },
+    {
+      "name": "能天使",
+      "cell": "H4",
+      "facing": "S",
+      "skillId": "skchr_angel_3",
+      "earliest": 37
+    },
+    {
+      "name": "白金",
+      "cell": "C4",
+      "facing": "S",
+      "skillId": "skchr_platnm_2",
+      "earliest": 39
+    }
+  ],
+  "save": false,
+  "exportReplay": false
+}

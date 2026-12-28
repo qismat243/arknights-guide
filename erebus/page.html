@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>H8-4 · 双向火雨</title>
+<link rel="icon" href="data:,">
+<style>/*css*/</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="titlebox"><div class="seal"><svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 14h28l-8-8M36 26H8l8 8M8 9v10m24 2v10"/></svg></div>
+  <div><div class="over">绝境作战　/　第八章　怒号光明</div><h1><em>H8-4</em> 狂夜行动-4</h1></div></div>
+  <div class="buttons"><button id="info">计算依据</button><button id="copy" class="primary">复制步骤</button></div>
+</header>
+<nav><div id="variants"></div><span id="tag">模型推演 · 未实战</span></nav>
+<main>
+  <section id="view">
+    <div class="dash"><span>歼敌 <b id="kills"></b><small>/39</small></span><span>平民受伤 <b id="none"></b><small>/12</small></span><span class="desktop">费用 <b id="dp"></b></span><span class="desktop">漏怪 <b id="leaks"></b></span><div class="tools"><button id="routes" aria-pressed="false">路线</button><button id="range" aria-pressed="true">范围</button><button id="full" aria-label="全屏">⛶</button></div></div>
+    <div class="field"><svg id="map" role="img" aria-label="关卡示意图与动态数值" viewBox="0 0 1024 552"></svg></div>
+    <div class="fieldfoot"><span><i class="red"></i>敌人</span><span><i class="gold"></i>黑蛇火球</span><span><i class="blue"></i>我方簇火</span><span><i class="mint"></i>平民</span><span id="fieldHint"></span></div>
+    <div class="bossbar"><div><span id="phase"></span><b id="hp"></b></div><div class="track"><div id="bar"></div></div></div>
+    <div class="player">
+      <div class="controls">
+        <button id="restart">从头演示</button><button id="prev" aria-label="倒退五秒">−5</button><button id="play" aria-label="播放">▶</button><button id="next" aria-label="快进五秒">+5</button>
+        <form id="seek"><input id="time" aria-label="输入时间或秒数" value="00:00" autocomplete="off"><button title="跳转" aria-label="跳转">↵</button></form><span id="duration"></span>
+        <select id="speed" aria-label="回放倍速"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select>
+        <label class="check"><input type="checkbox" id="pause-step">操作暂停</label>
+      </div>
+      <div class="timeline"><div id="phases"></div><div id="ticks"></div><input type="range" step=".0333333" min="0" max="420" id="scrub" aria-label="拖动定位"><div id="pins"></div></div>
+      <div id="jumps"></div>
+      <div class="compare"><span>对照试算</span><div id="variants2"></div></div>
+      <div id="delays" hidden>
+        <label for="actor">晚撤测试</label><select id="actor" aria-label="选择晚撤干员"></select>
+        <input id="lag" type="range" aria-label="撤退推迟秒数" min="0" max="60" step="1" value="0">
+        <output id="lagValue" for="lag">0 秒</output>
+        <button id="edge" title="把当前干员的撤退推迟 43 秒">+43 秒</button><button id="clearLag">还原</button>
+        <div id="shift" role="status"></div>
+      </div>
+    </div>
+  </section>
+  <aside>
+    <div class="heading"><h2>操作顺序</h2><button id="training">练度与模组 ↗</button></div>
+    <div id="lineup" class="minor"></div><div id="cooldown" hidden></div>
+    <div class="clue" id="cue"></div>
+    <div id="commands"></div>
+    <div class="tally"><div class="heading"><h2>推演结果</h2><b id="state"></b></div>
+    <p id="result"></p><div id="scores"></div><div class="minor" id="description"></div></div>
+  </aside>
+</main>
+<section class="lower">
+  <div class="explain"><div class="over">目标　/　两轮各 60 枚</div><h2 id="concept">让火雨停在平民前面</h2><p id="strategy"></p><div id="evidence"></div></div>
+  <div><div class="over">按行查看　/　含未命中</div><h2>每一枚去了哪里</h2><div id="split"></div></div>
+</section>
+<footer><span>左上角 A1，外圈算一格　·　时间按一倍速　·　空格暂停，方向键跳转</span><span id="source"></span></footer>
+</div>
+<dialog id="panel"><div class="heading"><h2 id="modal-title"></h2><button id="close" aria-label="关闭">×</button></div><div id="modal-body"></div></dialog>
+<div id="toast" hidden role="status"></div>
+<script id="payload" type="application/json">/*payload*/</script>
+<script>/*js*/</script>
+</body></html>

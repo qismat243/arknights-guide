@@ -1,0 +1,69 @@
+{
+  "compared": {
+    "from": "a4a8be6de10f69f96490c0d3e7282759b8b0941c",
+    "to": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "added": 8,
+    "changed": 24,
+    "removed": 0,
+    "unchanged": 4163,
+    "newObjects": 32,
+    "rawBytes": 60128424
+  },
+  "verified": true,
+  "fresh": {
+    "transfer": "delta",
+    "fetchAndInstallMs": 49867,
+    "indexMs": 1859,
+    "downloadedObjects": 32,
+    "archiveRequests": 0,
+    "digest": "fa82b2ec19d0e01dd7b776f5ddb080ced7c50f86f2b2586aed12cbb620394ed9"
+  },
+  "resumeAfterTwoObjects": {
+    "transfer": "delta",
+    "fetchAndInstallMs": 67293,
+    "indexMs": 1520,
+    "downloadedObjects": 30,
+    "archiveRequests": 0,
+    "digest": "fa82b2ec19d0e01dd7b776f5ddb080ced7c50f86f2b2586aed12cbb620394ed9"
+  },
+  "fallbackBeforeFix": {
+    "transfer": "delta+zip",
+    "fetchAndInstallMs": 226339,
+    "indexMs": 1547,
+    "downloadedObjects": 0,
+    "archiveRequests": 1,
+    "digest": "fa82b2ec19d0e01dd7b776f5ddb080ced7c50f86f2b2586aed12cbb620394ed9"
+  },
+  "stageChanges": {
+    "added": 16,
+    "modified": 28
+  },
+  "coverage": {
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "total": 5489,
+    "countBad": 0,
+    "bad": [],
+    "max": {
+      "n": 97251,
+      "id": "map:activities/act2multi/raftlevels/hard/level_act2multi_raft_hard_end-l-3"
+    },
+    "big": 53,
+    "maps": 4154,
+    "tally": {
+      "activity": 2343,
+      "autochess": 220,
+      "multi": 157,
+      "campaign": 37,
+      "training": 39,
+      "hard": 53,
+      "crisis": 61,
+      "legion": 239,
+      "main": 567,
+      "sandbox": 336,
+      "memory": 316,
+      "promote": 8,
+      "rogue": 1086,
+      "daily": 27
+    }
+  }
+}

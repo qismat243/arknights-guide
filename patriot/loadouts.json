@@ -1,0 +1,536 @@
+[
+  {
+    "id": "example-718-three",
+    "title": "7-18 · 稳妥三人",
+    "variant": "三人同排",
+    "notes": "乌尔比安守 G7，歌蕾蒂娅守 B7，斯卡蒂守 D7。三位都在倒数第二行。斯卡蒂负责接住第二波从背后出现的敌人，一技能不按。",
+    "request": {
+      "stage": "7-18",
+      "elite": 2,
+      "maxOperators": 3,
+      "maxLeaks": 0,
+      "strict": true,
+      "noDeaths": true,
+      "level": 90,
+      "skillLevel": 10,
+      "bench": [],
+      "training": {
+        "乌尔比安": {
+          "level": 90,
+          "module": "Y3",
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "歌蕾蒂娅": {
+          "level": 60,
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 7,
+          "potential": 1
+        },
+        "斯卡蒂": {
+          "level": 60,
+          "module": "Y3",
+          "skill": 1,
+          "skillLevel": 7
+        }
+      },
+      "trust": true,
+      "prefer": "few"
+    },
+    "plan": [
+      {
+        "name": "乌尔比安",
+        "cell": "G7",
+        "facing": "E"
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "B7",
+        "facing": "N"
+      },
+      {
+        "name": "斯卡蒂",
+        "cell": "D7",
+        "facing": "N"
+      }
+    ],
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "爱国者",
+      "深海猎人",
+      "3 人"
+    ]
+  },
+  {
+    "id": "example-718-device",
+    "title": "7-18 · 一潜双人接力布置",
+    "variant": "双人四枚",
+    "notes": "仅编入两人。先下乌尔比安和歌蕾蒂娅，再在 42、54、66、78 秒依次放置四枚关卡装置。左上三格 E2、C2、B3 处理第二波两名突袭战士组长，H7 专门等首领。两名干员都是一潜。",
+    "request": {
+      "stage": "7-18",
+      "elite": 2,
+      "maxOperators": 2,
+      "maxLeaks": 0,
+      "strict": true,
+      "noDeaths": true,
+      "level": 90,
+      "skillLevel": 10,
+      "bench": [],
+      "training": {
+        "乌尔比安": {
+          "level": 90,
+          "module": "Y3",
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "歌蕾蒂娅": {
+          "level": 90,
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 10,
+          "potential": 1
+        }
+      },
+      "trust": true,
+      "prefer": "few",
+      "challenge": "device",
+      "devices": [
+        {
+          "cell": "E2",
+          "at": 42
+        },
+        {
+          "cell": "C2",
+          "at": 54
+        },
+        {
+          "cell": "B3",
+          "at": 66
+        },
+        {
+          "cell": "H7",
+          "at": 78
+        }
+      ],
+      "maxDevices": 4
+    },
+    "plan": [
+      {
+        "name": "乌尔比安",
+        "cell": "G7",
+        "facing": "E"
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "B7",
+        "facing": "N"
+      }
+    ],
+    "tags": [
+      "主线",
+      "关卡装置",
+      "爱国者",
+      "深海猎人",
+      "2 人"
+    ]
+  },
+  {
+    "id": "example-718-device-sl7",
+    "title": "7-18 · 双人四枚 · 歌蕾蒂娅技能 7 级",
+    "variant": "双人少专精",
+    "notes": "两人一潜、精二 90、满信赖。保持四枚装置的时间和位置，把歌蕾蒂娅一技能改为 7 级，乌尔比安二技能仍为专三。第二波清场稍慢。",
+    "request": {
+      "stage": "7-18",
+      "elite": 2,
+      "maxOperators": 2,
+      "maxLeaks": 0,
+      "strict": true,
+      "noDeaths": true,
+      "level": 90,
+      "skillLevel": 10,
+      "bench": [],
+      "training": {
+        "乌尔比安": {
+          "level": 90,
+          "module": "Y3",
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "歌蕾蒂娅": {
+          "level": 90,
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 7,
+          "potential": 1
+        }
+      },
+      "trust": true,
+      "prefer": "few",
+      "challenge": "device",
+      "devices": [
+        {
+          "cell": "E2",
+          "at": 42
+        },
+        {
+          "cell": "C2",
+          "at": 54
+        },
+        {
+          "cell": "B3",
+          "at": 66
+        },
+        {
+          "cell": "H7",
+          "at": 78
+        }
+      ],
+      "maxDevices": 4
+    },
+    "plan": [
+      {
+        "name": "乌尔比安",
+        "cell": "G7",
+        "facing": "E"
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "B7",
+        "facing": "N"
+      }
+    ],
+    "tags": [
+      "主线",
+      "关卡装置",
+      "爱国者",
+      "深海猎人",
+      "2 人"
+    ]
+  },
+  {
+    "id": "example-718-two-drops",
+    "title": "7-18 · 三人两步",
+    "variant": "少一步",
+    "notes": "原版斯卡蒂必须编入队伍，但全程不部署。歌蕾蒂娅要用一技能专三，独守左下出口。",
+    "request": {
+      "stage": "7-18",
+      "elite": 2,
+      "maxOperators": 3,
+      "maxLeaks": 0,
+      "strict": true,
+      "noDeaths": true,
+      "level": 90,
+      "skillLevel": 10,
+      "bench": [
+        "斯卡蒂"
+      ],
+      "training": {
+        "乌尔比安": {
+          "level": 90,
+          "module": "Y3",
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "歌蕾蒂娅": {
+          "level": 90,
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "斯卡蒂": {
+          "level": 60,
+          "module": "Y3",
+          "skill": 1,
+          "skillLevel": 7
+        }
+      },
+      "trust": true,
+      "prefer": "few"
+    },
+    "plan": [
+      {
+        "name": "乌尔比安",
+        "cell": "G7",
+        "facing": "E"
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "B7",
+        "facing": "N"
+      }
+    ],
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "爱国者",
+      "深海猎人",
+      "3 人"
+    ]
+  },
+  {
+    "id": "example-718-safe",
+    "title": "7-18 · 四人两步",
+    "variant": "加速保险",
+    "notes": "原版斯卡蒂与安哲拉只编队，为另外两人提供生命、攻击和攻速。两人站位与三人两步版相同。",
+    "request": {
+      "stage": "7-18",
+      "elite": 2,
+      "maxOperators": 4,
+      "maxLeaks": 0,
+      "strict": true,
+      "noDeaths": true,
+      "level": 90,
+      "skillLevel": 10,
+      "bench": [
+        "斯卡蒂",
+        "安哲拉"
+      ],
+      "training": {
+        "乌尔比安": {
+          "level": 90,
+          "module": "Y3",
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "歌蕾蒂娅": {
+          "level": 90,
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "斯卡蒂": {
+          "level": 60,
+          "module": "Y3",
+          "skill": 1,
+          "skillLevel": 7
+        },
+        "安哲拉": {
+          "level": 50,
+          "module": "X3"
+        }
+      },
+      "trust": true,
+      "prefer": "few"
+    },
+    "plan": [
+      {
+        "name": "乌尔比安",
+        "cell": "G7",
+        "facing": "E"
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "B7",
+        "facing": "N"
+      }
+    ],
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "爱国者",
+      "深海猎人",
+      "4 人"
+    ]
+  },
+  {
+    "id": "example-718-cuttle",
+    "title": "7-18 · 不带斯卡蒂",
+    "variant": "安哲拉替换",
+    "notes": "安哲拉必须上场，满信赖、X 模组三级，C3 朝下。她会被投枪锁定，注意血量。三号位更容易受伤，优先试全地面版。",
+    "request": {
+      "stage": "7-18",
+      "elite": 2,
+      "maxOperators": 3,
+      "maxLeaks": 0,
+      "strict": true,
+      "noDeaths": true,
+      "level": 90,
+      "skillLevel": 10,
+      "bench": [],
+      "training": {
+        "乌尔比安": {
+          "level": 90,
+          "module": "Y3",
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "歌蕾蒂娅": {
+          "level": 90,
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "安哲拉": {
+          "level": 80,
+          "module": "X3",
+          "skillLevel": 7,
+          "skill": 1,
+          "potential": 1
+        }
+      },
+      "trust": true,
+      "prefer": "few"
+    },
+    "plan": [
+      {
+        "name": "乌尔比安",
+        "cell": "G7",
+        "facing": "E"
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "B7",
+        "facing": "N"
+      },
+      {
+        "name": "安哲拉",
+        "cell": "C3",
+        "facing": "S"
+      }
+    ],
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "爱国者",
+      "深海猎人",
+      "3 人"
+    ]
+  },
+  {
+    "id": "example-718-duo",
+    "title": "7-18 · 高潜双人",
+    "variant": "挑战样例",
+    "notes": "只带两人。乌尔比安按潜能 5、歌蕾蒂娅按潜能 6 计算。首领战余量小，多个压力场景失败，不能照搬到低潜。",
+    "request": {
+      "stage": "7-18",
+      "elite": 2,
+      "maxOperators": 2,
+      "maxLeaks": 0,
+      "strict": true,
+      "noDeaths": true,
+      "level": 90,
+      "skillLevel": 10,
+      "bench": [],
+      "training": {
+        "乌尔比安": {
+          "level": 90,
+          "module": "Y3",
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 5
+        },
+        "歌蕾蒂娅": {
+          "level": 90,
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 10,
+          "potential": 6
+        }
+      },
+      "trust": true,
+      "prefer": "few"
+    },
+    "plan": [
+      {
+        "name": "乌尔比安",
+        "cell": "G7",
+        "facing": "E"
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "B7",
+        "facing": "N"
+      }
+    ],
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "爱国者",
+      "深海猎人",
+      "2 人",
+      "需复核"
+    ]
+  },
+  {
+    "id": "example-718-trio-device",
+    "title": "7-18 · 双人三装置",
+    "variant": "双人三枚",
+    "notes": "减掉 B3 的一次操作，留意第二波从左上角来的两名突袭战士组长。扩大时序扰动后发现失败场景，优先四枚版。",
+    "request": {
+      "stage": "7-18",
+      "elite": 2,
+      "maxOperators": 2,
+      "maxLeaks": 0,
+      "strict": true,
+      "noDeaths": true,
+      "level": 90,
+      "skillLevel": 10,
+      "bench": [],
+      "training": {
+        "乌尔比安": {
+          "level": 90,
+          "module": "Y3",
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "歌蕾蒂娅": {
+          "level": 90,
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 10,
+          "potential": 1
+        }
+      },
+      "trust": true,
+      "prefer": "few",
+      "challenge": "device",
+      "devices": [
+        {
+          "cell": "E2",
+          "at": 42
+        },
+        {
+          "cell": "C2",
+          "at": 54
+        },
+        {
+          "cell": "H7",
+          "at": 78
+        }
+      ],
+      "maxDevices": 3
+    },
+    "plan": [
+      {
+        "name": "乌尔比安",
+        "cell": "G7",
+        "facing": "E"
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "B7",
+        "facing": "N"
+      }
+    ],
+    "tags": [
+      "主线",
+      "关卡装置",
+      "爱国者",
+      "深海猎人",
+      "2 人",
+      "需复核"
+    ]
+  }
+]

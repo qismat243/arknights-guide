@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="7-18 三人挂机站位与时间" width="1660" height="1030" viewBox="0 0 1660 1030">
+<defs><pattern id="lines" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V9" stroke="#c6bda0" stroke-width="3"/></pattern></defs>
+<rect x="0" y="0" width="1660" height="1030" rx="0" fill="#f4f7f6" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1660" height="140" rx="0" fill="#112f3b" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="12" height="140" rx="0" fill="#60d9b1" stroke="none" stroke-width="1"/>
+<text x="46" y="82" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="68" fill="#fff" font-weight="700" text-anchor="start">7-18</text>
+<text x="253" y="76" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="43" fill="#fff" font-weight="700" text-anchor="start">爱国者之死</text>
+<text x="47" y="118" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" fill="#c4dbe1" font-weight="500" text-anchor="start">普通难度    /    三人同排    /    摆完挂机    /    不放地雷</text>
+<text x="1600" y="57" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" fill="#c4dbe1" font-weight="500" text-anchor="end">近似模拟 · 未实战</text>
+<text x="1600" y="108" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" fill="#a9efce" font-weight="700" text-anchor="end">45 / 45 击杀    ·    0 漏怪    ·    0 倒下</text>
+<rect x="37" y="172" width="1004" height="701" rx="17" fill="#fff" stroke="#d9e4e1" stroke-width="1"/>
+<rect x="1063" y="172" width="560" height="701" rx="17" fill="#fff" stroke="#d9e4e1" stroke-width="1"/>
+<text x="63" y="217" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#112f3b" font-weight="700" text-anchor="start">三人都在倒数第二行</text>
+<text x="1009" y="217" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#516975" font-weight="500" text-anchor="end">从左上角 A1 数，最外圈也算</text>
+<text x="138.5" y="262" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">A</text>
+<text x="213.5" y="262" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">B</text>
+<text x="288.5" y="262" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">C</text>
+<text x="363.5" y="262" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">D</text>
+<text x="438.5" y="262" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">E</text>
+<text x="513.5" y="262" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">F</text>
+<text x="588.5" y="262" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">G</text>
+<text x="663.5" y="262" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">H</text>
+<text x="738.5" y="262" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">I</text>
+<text x="813.5" y="262" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">J</text>
+<text x="888.5" y="262" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">K</text>
+<text x="963.5" y="262" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">L</text>
+<text x="73" y="315.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">1</text>
+<rect x="103" y="277" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="178" y="277" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="253" y="277" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="328" y="277" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="403" y="277" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="478" y="277" width="71" height="63" rx="6" fill="#dceefd" stroke="#2567a7" stroke-width="2"/>
+<text x="513.5" y="314.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#2567a7" font-weight="700" text-anchor="middle">蓝门</text>
+<rect x="553" y="277" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="628" y="277" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="703" y="277" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="778" y="277" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="853" y="277" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="928" y="277" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<text x="73" y="382.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">2</text>
+<rect x="103" y="344" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="178" y="344" width="71" height="63" rx="6" fill="#f1eedf" stroke="none" stroke-width="2"/>
+<rect x="178" y="344" width="71" height="63" rx="6" fill="url(#lines)" stroke="none" stroke-width="1"/>
+<rect x="253" y="344" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="328" y="344" width="71" height="63" rx="6" fill="#f1eedf" stroke="none" stroke-width="2"/>
+<rect x="328" y="344" width="71" height="63" rx="6" fill="url(#lines)" stroke="none" stroke-width="1"/>
+<rect x="403" y="344" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="478" y="344" width="71" height="63" rx="6" fill="#f1eedf" stroke="none" stroke-width="2"/>
+<rect x="478" y="344" width="71" height="63" rx="6" fill="url(#lines)" stroke="none" stroke-width="1"/>
+<rect x="553" y="344" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="628" y="344" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="703" y="344" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="778" y="344" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="853" y="344" width="71" height="63" rx="6" fill="#f1eedf" stroke="none" stroke-width="2"/>
+<rect x="853" y="344" width="71" height="63" rx="6" fill="url(#lines)" stroke="none" stroke-width="1"/>
+<rect x="928" y="344" width="71" height="63" rx="6" fill="#fce5de" stroke="#bf533c" stroke-width="2"/>
+<text x="963.5" y="381.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#bf533c" font-weight="700" text-anchor="middle">红门</text>
+<text x="73" y="449.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">3</text>
+<rect x="103" y="411" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="178" y="411" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="253" y="411" width="71" height="63" rx="6" fill="#d1e1e8" stroke="none" stroke-width="2"/>
+<path d="M279.5 442.5l9 -9 9 9m-18 9 9 -9 9 9" fill="none" stroke="#80a1b1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="328" y="411" width="71" height="63" rx="6" fill="#d1e1e8" stroke="none" stroke-width="2"/>
+<path d="M354.5 442.5l9 -9 9 9m-18 9 9 -9 9 9" fill="none" stroke="#80a1b1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="403" y="411" width="71" height="63" rx="6" fill="#d1e1e8" stroke="none" stroke-width="2"/>
+<path d="M429.5 442.5l9 -9 9 9m-18 9 9 -9 9 9" fill="none" stroke="#80a1b1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="478" y="411" width="71" height="63" rx="6" fill="#d1e1e8" stroke="none" stroke-width="2"/>
+<path d="M504.5 442.5l9 -9 9 9m-18 9 9 -9 9 9" fill="none" stroke="#80a1b1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="553" y="411" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="628" y="411" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="703" y="411" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="778" y="411" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="853" y="411" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="928" y="411" width="71" height="63" rx="6" fill="#fce5de" stroke="#bf533c" stroke-width="2"/>
+<text x="963.5" y="448.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#bf533c" font-weight="700" text-anchor="middle">红门</text>
+<text x="73" y="516.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">4</text>
+<rect x="103" y="478" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="178" y="478" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="253" y="478" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="328" y="478" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="403" y="478" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="478" y="478" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="553" y="478" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="628" y="478" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="703" y="478" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="778" y="478" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="853" y="478" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="928" y="478" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<text x="73" y="583.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">5</text>
+<rect x="103" y="545" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="178" y="545" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="253" y="545" width="71" height="63" rx="6" fill="#d1e1e8" stroke="none" stroke-width="2"/>
+<path d="M279.5 576.5l9 -9 9 9m-18 9 9 -9 9 9" fill="none" stroke="#80a1b1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="328" y="545" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="403" y="545" width="71" height="63" rx="6" fill="#d1e1e8" stroke="none" stroke-width="2"/>
+<path d="M429.5 576.5l9 -9 9 9m-18 9 9 -9 9 9" fill="none" stroke="#80a1b1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="478" y="545" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="553" y="545" width="71" height="63" rx="6" fill="#e4dcf7" stroke="none" stroke-width="2"/>
+<text x="588.5" y="582.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#574681" font-weight="700" text-anchor="middle">祭坛</text>
+<rect x="628" y="545" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="703" y="545" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="778" y="545" width="71" height="63" rx="6" fill="#f1eedf" stroke="none" stroke-width="2"/>
+<rect x="778" y="545" width="71" height="63" rx="6" fill="url(#lines)" stroke="none" stroke-width="1"/>
+<rect x="853" y="545" width="71" height="63" rx="6" fill="#f1eedf" stroke="none" stroke-width="2"/>
+<rect x="853" y="545" width="71" height="63" rx="6" fill="url(#lines)" stroke="none" stroke-width="1"/>
+<rect x="928" y="545" width="71" height="63" rx="6" fill="#fce5de" stroke="#bf533c" stroke-width="2"/>
+<text x="963.5" y="582.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#bf533c" font-weight="700" text-anchor="middle">红门</text>
+<text x="73" y="650.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">6</text>
+<rect x="103" y="612" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="178" y="612" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="253" y="612" width="71" height="63" rx="6" fill="#d1e1e8" stroke="none" stroke-width="2"/>
+<path d="M279.5 643.5l9 -9 9 9m-18 9 9 -9 9 9" fill="none" stroke="#80a1b1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="328" y="612" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="403" y="612" width="71" height="63" rx="6" fill="#d1e1e8" stroke="none" stroke-width="2"/>
+<path d="M429.5 643.5l9 -9 9 9m-18 9 9 -9 9 9" fill="none" stroke="#80a1b1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="478" y="612" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="553" y="612" width="71" height="63" rx="6" fill="#d1e1e8" stroke="none" stroke-width="2"/>
+<path d="M579.5 643.5l9 -9 9 9m-18 9 9 -9 9 9" fill="none" stroke="#80a1b1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="628" y="612" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="703" y="612" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="778" y="612" width="71" height="63" rx="6" fill="#f1eedf" stroke="none" stroke-width="2"/>
+<rect x="778" y="612" width="71" height="63" rx="6" fill="url(#lines)" stroke="none" stroke-width="1"/>
+<rect x="853" y="612" width="71" height="63" rx="6" fill="#f1eedf" stroke="none" stroke-width="2"/>
+<rect x="853" y="612" width="71" height="63" rx="6" fill="url(#lines)" stroke="none" stroke-width="1"/>
+<rect x="928" y="612" width="71" height="63" rx="6" fill="#fce5de" stroke="#bf533c" stroke-width="2"/>
+<text x="963.5" y="649.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#bf533c" font-weight="700" text-anchor="middle">红门</text>
+<text x="73" y="717.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">7</text>
+<rect x="103" y="679" width="71" height="63" rx="6" fill="#dceefd" stroke="#2567a7" stroke-width="2"/>
+<text x="138.5" y="716.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#2567a7" font-weight="700" text-anchor="middle">蓝门</text>
+<rect x="177" y="678" width="73" height="65" rx="7" fill="#087763" stroke="none" stroke-width="1"/>
+<text x="202.5" y="707.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<g transform="translate(226.5 697.5) rotate(-90)"><path d="M-10 -3H0V-9L10 0L0 9V3H-10Z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="213.5" y="731.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">歌蕾蒂娅</text>
+<rect x="253" y="679" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="327" y="678" width="73" height="65" rx="7" fill="#ac4b12" stroke="none" stroke-width="1"/>
+<text x="352.5" y="707.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<g transform="translate(376.5 697.5) rotate(-90)"><path d="M-10 -3H0V-9L10 0L0 9V3H-10Z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="363.5" y="731.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">斯卡蒂</text>
+<rect x="403" y="679" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="478" y="679" width="71" height="63" rx="6" fill="#f5edda" stroke="none" stroke-width="2"/>
+<rect x="552" y="678" width="73" height="65" rx="7" fill="#176ac0" stroke="none" stroke-width="1"/>
+<text x="577.5" y="707.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<g transform="translate(601.5 697.5) rotate(0)"><path d="M-10 -3H0V-9L10 0L0 9V3H-10Z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="588.5" y="731.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">乌尔比安</text>
+<rect x="628" y="679" width="71" height="63" rx="6" fill="#fff2cc" stroke="#b77911" stroke-width="3"/>
+<text x="663.5" y="706.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#815517" font-weight="600" text-anchor="middle">停留</text>
+<text x="663.5" y="729.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#815517" font-weight="700" text-anchor="middle">17 秒</text>
+<rect x="703" y="679" width="71" height="63" rx="6" fill="#d1e1e8" stroke="none" stroke-width="2"/>
+<path d="M729.5 710.5l9 -9 9 9m-18 9 9 -9 9 9" fill="none" stroke="#80a1b1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="778" y="679" width="71" height="63" rx="6" fill="#d1e1e8" stroke="none" stroke-width="2"/>
+<path d="M804.5 710.5l9 -9 9 9m-18 9 9 -9 9 9" fill="none" stroke="#80a1b1" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="853" y="679" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="928" y="679" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<text x="73" y="784.5" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="700" text-anchor="middle">8</text>
+<rect x="103" y="746" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="178" y="746" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="253" y="746" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="328" y="746" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="403" y="746" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="478" y="746" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="553" y="746" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="628" y="746" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="703" y="746" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="778" y="746" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="853" y="746" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<rect x="928" y="746" width="71" height="63" rx="6" fill="#e9efee" stroke="none" stroke-width="2"/>
+<text x="65" y="849" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#516975" font-weight="500" text-anchor="start">B7 紧贴左下蓝门，D7 与 B7 中间空一格，G7 在紫色祭坛正下方两格。</text>
+<text x="1091" y="217" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="27" fill="#112f3b" font-weight="700" text-anchor="start">按费用依次部署</text>
+<text x="1594" y="215" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#516975" font-weight="500" text-anchor="end">1 倍速</text>
+<path d="M1091 241H1594" fill="none" stroke="#dbe5e3" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1093" y="263" width="42" height="42" rx="8" fill="#176ac0" stroke="none" stroke-width="1"/>
+<text x="1114" y="293" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="1150" y="295" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" fill="#112f3b" font-weight="700" text-anchor="start">乌尔比安</text>
+<text x="1595" y="294" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#176ac0" font-weight="700" text-anchor="end">G7  朝右</text>
+<text x="1150" y="334" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#112f3b" font-weight="600" text-anchor="start">00:14   ·   24 费   ·   精二 90   ·   二技能专三</text>
+<text x="1150" y="369" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#516975" font-weight="500" text-anchor="start">Y3  “前路”</text>
+<path d="M1091 391H1594" fill="none" stroke="#dbe5e3" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1093" y="413" width="42" height="42" rx="8" fill="#087763" stroke="none" stroke-width="1"/>
+<text x="1114" y="443" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="1150" y="445" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" fill="#112f3b" font-weight="700" text-anchor="start">歌蕾蒂娅</text>
+<text x="1595" y="444" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#087763" font-weight="700" text-anchor="end">B7  朝上</text>
+<text x="1150" y="484" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#112f3b" font-weight="600" text-anchor="start">00:30   ·   16 费   ·   精二 60   ·   一技能 7 级</text>
+<text x="1150" y="519" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#516975" font-weight="500" text-anchor="start">X3  执政官手镜</text>
+<path d="M1091 541H1594" fill="none" stroke="#dbe5e3" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1093" y="563" width="42" height="42" rx="8" fill="#ac4b12" stroke="none" stroke-width="1"/>
+<text x="1114" y="593" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="1150" y="595" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" fill="#112f3b" font-weight="700" text-anchor="start">斯卡蒂</text>
+<text x="1595" y="594" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#ac4b12" font-weight="700" text-anchor="end">D7  朝上</text>
+<text x="1150" y="634" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#112f3b" font-weight="600" text-anchor="start">00:49   ·   19 费   ·   精二 60   ·   一技能不按</text>
+<text x="1150" y="669" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#516975" font-weight="500" text-anchor="start">Y3  潮湿的剑袋</text>
+<rect x="1089" y="704" width="508" height="140" rx="11" fill="#e2f5ec" stroke="none" stroke-width="1"/>
+<text x="1111" y="747" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" fill="#065b45" font-weight="700" text-anchor="start">约 49 秒摆完，全程不按技能</text>
+<text x="1111" y="786" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#245848" font-weight="500" text-anchor="start">满信赖、一潜估算。潜能减费可等到图示秒数。</text>
+<text x="1111" y="818" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#245848" font-weight="500" text-anchor="start">斯卡蒂用原版近卫，三人都不撤退。</text>
+<rect x="37" y="894" width="1586" height="100" rx="14" fill="#112f3b" stroke="none" stroke-width="1"/>
+<text x="65" y="930" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#cfe3e7" font-weight="500" text-anchor="start">满层</text>
+<text x="65" y="970" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" fill="#a9efce" font-weight="700" text-anchor="start">01:11</text>
+<path d="M226 918v52" fill="none" stroke="#3e5d67" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="260" y="930" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#cfe3e7" font-weight="500" text-anchor="start">技能自动开启</text>
+<text x="260" y="970" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" fill="#a9efce" font-weight="700" text-anchor="start">01:24</text>
+<path d="M421 918v52" fill="none" stroke="#3e5d67" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="455" y="930" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#cfe3e7" font-weight="500" text-anchor="start">接敌</text>
+<text x="455" y="970" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" fill="#a9efce" font-weight="700" text-anchor="start">01:58</text>
+<path d="M616 918v52" fill="none" stroke="#3e5d67" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="650" y="930" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#cfe3e7" font-weight="500" text-anchor="start">第一条血清空</text>
+<text x="650" y="970" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" fill="#a9efce" font-weight="700" text-anchor="start">02:05</text>
+<path d="M811 918v52" fill="none" stroke="#3e5d67" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="845" y="930" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#cfe3e7" font-weight="500" text-anchor="start">复活</text>
+<text x="845" y="970" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" fill="#a9efce" font-weight="700" text-anchor="start">03:05</text>
+<path d="M1006 918v52" fill="none" stroke="#3e5d67" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1040" y="930" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#cfe3e7" font-weight="500" text-anchor="start">无敌结束</text>
+<text x="1040" y="970" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" fill="#a9efce" font-weight="700" text-anchor="start">03:20</text>
+<path d="M1201 918v52" fill="none" stroke="#3e5d67" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1235" y="930" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#cfe3e7" font-weight="500" text-anchor="start">首领退场</text>
+<text x="1235" y="970" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" fill="#a9efce" font-weight="700" text-anchor="start">03:38</text>
+<path d="M1396 918v52" fill="none" stroke="#3e5d67" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1430" y="930" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#cfe3e7" font-weight="500" text-anchor="start">全清</text>
+<text x="1430" y="970" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" fill="#a9efce" font-weight="700" text-anchor="start">04:29</text>
+<text x="1619" y="1019" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#516975" font-weight="400" text-anchor="end">模型 7-18/1.1   ·   CN 9aeb1e8b   ·   实战以费用和阶段为准</text>
+</svg>

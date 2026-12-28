@@ -1,0 +1,1708 @@
+{
+  "stage": "H6-2",
+  "name": "冰狱行动-2",
+  "scene": "67219d0f190bac1da692b09b3d9da3b83292138132bca82d611ade77936d4ac4",
+  "model": "H6-2/ranged-1",
+  "ref": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+  "run": "frost-6a597f24d93c7af1",
+  "item": "5b3add44f28b963bf0",
+  "request": {
+    "stage": "H6-2",
+    "challenge": "frost",
+    "strict": true,
+    "maxLeaks": 0,
+    "noDeaths": true,
+    "elite": 2,
+    "level": 90,
+    "skillLevel": 10,
+    "trust": true,
+    "onlyClasses": [
+      "SNIPER"
+    ],
+    "styles": [
+      "ninja",
+      "no_rng",
+      "no_block",
+      "idle"
+    ],
+    "maxOperators": 3,
+    "required": [
+      "白金",
+      "能天使",
+      "蓝毒"
+    ],
+    "maxActions": 3
+  },
+  "plan": [
+    {
+      "name": "白金",
+      "cell": "H4",
+      "facing": "W",
+      "skillId": "skchr_platnm_2",
+      "earliest": 10
+    },
+    {
+      "name": "能天使",
+      "cell": "C4",
+      "facing": "S",
+      "skillId": "skchr_angel_3",
+      "earliest": 32
+    },
+    {
+      "name": "蓝毒",
+      "cell": "D4",
+      "facing": "S",
+      "skillId": "skchr_bluep_1",
+      "earliest": 34
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "name": "白金",
+      "operatorId": "char_204_platnm",
+      "action": "deploy",
+      "cell": "H4",
+      "row": 4,
+      "col": 7,
+      "facing": "W",
+      "at": 10,
+      "cost": 13,
+      "dp": 20,
+      "level": 80,
+      "elite": 2,
+      "potential": 1,
+      "trust": true,
+      "skill": 2,
+      "skillType": "AUTO",
+      "skillName": "天马视域",
+      "skillId": "skchr_platnm_2",
+      "skillLevel": 10,
+      "gear": "X3",
+      "module": "uniequip_002_platnm"
+    },
+    {
+      "n": 2,
+      "name": "能天使",
+      "operatorId": "char_103_angel",
+      "action": "deploy",
+      "cell": "C4",
+      "row": 4,
+      "col": 2,
+      "facing": "S",
+      "at": 32,
+      "cost": 14,
+      "dp": 29,
+      "level": 90,
+      "elite": 2,
+      "potential": 1,
+      "trust": true,
+      "skill": 3,
+      "skillType": "AUTO",
+      "skillName": "过载模式",
+      "skillId": "skchr_angel_3",
+      "skillLevel": 10,
+      "gear": "Y3",
+      "module": "uniequip_003_angel"
+    },
+    {
+      "n": 3,
+      "name": "蓝毒",
+      "operatorId": "char_129_bluep",
+      "action": "deploy",
+      "cell": "D4",
+      "row": 4,
+      "col": 3,
+      "facing": "S",
+      "at": 34,
+      "cost": 13,
+      "dp": 17,
+      "level": 80,
+      "elite": 2,
+      "potential": 1,
+      "trust": true,
+      "skill": 1,
+      "skillType": "AUTO",
+      "skillName": "二重射击·自动",
+      "skillId": "skchr_bluep_1",
+      "skillLevel": 10,
+      "gear": "Y3",
+      "module": "uniequip_002_bluep"
+    }
+  ],
+  "rendered": false,
+  "playtest": "unverified",
+  "headline": {
+    "ok": true,
+    "stage": "H6-2",
+    "people": 3,
+    "classes": [
+      "SNIPER"
+    ],
+    "stars": 6,
+    "fewMax": 1,
+    "topics": [
+      {
+        "id": "ninja",
+        "label": "忍宗"
+      },
+      {
+        "id": "profession",
+        "label": "全狙击"
+      }
+    ],
+    "title": "H6-2 · 三人 · 全狙击 · 忍宗",
+    "reason": null
+  },
+  "log": {
+    "kills": 36,
+    "leaks": 0,
+    "time": 255.833,
+    "events": [
+      {
+        "id": 1,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 23.133,
+        "by": "白金",
+        "kind": "basic",
+        "cell": "G5",
+        "margin": 35.5
+      },
+      {
+        "id": 7,
+        "name": "宿主流浪者",
+        "spawn": "A5",
+        "at": 44,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "C5",
+        "margin": 33.367
+      },
+      {
+        "id": 9,
+        "name": "宿主流浪者",
+        "spawn": "A5",
+        "at": 55.267,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "B5",
+        "margin": 35.167
+      },
+      {
+        "id": 2,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 57.267,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "D7",
+        "margin": 6.467
+      },
+      {
+        "id": 3,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 63.633,
+        "by": "蓝毒",
+        "kind": "basic",
+        "cell": "D7",
+        "margin": 5.133
+      },
+      {
+        "id": 8,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 63.733,
+        "by": "白金",
+        "kind": "skill",
+        "cell": "G3",
+        "margin": 39.3
+      },
+      {
+        "id": 4,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 68.133,
+        "by": "能天使",
+        "kind": "basic",
+        "cell": "D7",
+        "margin": 5.667
+      },
+      {
+        "id": 10,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 68.8,
+        "by": "白金",
+        "kind": "skill",
+        "cell": "G3",
+        "margin": 39.3
+      },
+      {
+        "id": 11,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 73.867,
+        "by": "白金",
+        "kind": "skill",
+        "cell": "G3",
+        "margin": 39.267
+      },
+      {
+        "id": 5,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 77.733,
+        "by": "蓝毒",
+        "kind": "skill",
+        "cell": "D7",
+        "margin": 5.133
+      },
+      {
+        "id": 6,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 84.133,
+        "by": "能天使",
+        "kind": "basic",
+        "cell": "D7",
+        "margin": 4.833
+      },
+      {
+        "id": 14,
+        "name": "狂暴宿主士兵",
+        "spawn": "A5",
+        "at": 98.433,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "B5",
+        "margin": 21.567
+      },
+      {
+        "id": 12,
+        "name": "狂暴宿主组长",
+        "spawn": "A3",
+        "at": 100.733,
+        "by": "持续伤害",
+        "kind": "持续伤害",
+        "cell": "G7",
+        "margin": 9.433
+      },
+      {
+        "id": 13,
+        "name": "狂暴宿主组长",
+        "spawn": "A3",
+        "at": 123.767,
+        "by": "持续伤害",
+        "kind": "持续伤害",
+        "cell": "E7",
+        "margin": 6.433
+      },
+      {
+        "id": 17,
+        "name": "狂暴宿主组长",
+        "spawn": "A5",
+        "at": 134.5,
+        "by": "白金",
+        "kind": "skill",
+        "cell": "G3",
+        "margin": 7.7
+      },
+      {
+        "id": 16,
+        "name": "狂暴宿主投掷手",
+        "spawn": "L7",
+        "at": 136.633,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "D7",
+        "margin": 7.867
+      },
+      {
+        "id": 18,
+        "name": "宿主流浪者",
+        "spawn": "A5",
+        "at": 138.4,
+        "by": "白金",
+        "kind": "skill",
+        "cell": "G5",
+        "margin": 21.7
+      },
+      {
+        "id": 19,
+        "name": "宿主流浪者",
+        "spawn": "A5",
+        "at": 139.067,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "C5",
+        "margin": 34.067
+      },
+      {
+        "id": 15,
+        "name": "狂暴宿主组长",
+        "spawn": "A3",
+        "at": 145.767,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "D7",
+        "margin": 4.667
+      },
+      {
+        "id": 22,
+        "name": "狂暴宿主士兵",
+        "spawn": "A5",
+        "at": 161.6,
+        "by": "白金",
+        "kind": "skill",
+        "cell": "G5",
+        "margin": 10.8
+      },
+      {
+        "id": 21,
+        "name": "狂暴宿主投掷手",
+        "spawn": "L7",
+        "at": 162.3,
+        "by": "蓝毒",
+        "kind": "basic",
+        "cell": "C7",
+        "margin": 4.4
+      },
+      {
+        "id": 23,
+        "name": "宿主流浪者",
+        "spawn": "A5",
+        "at": 164.2,
+        "by": "白金",
+        "kind": "skill",
+        "cell": "F5",
+        "margin": 22.067
+      },
+      {
+        "id": 20,
+        "name": "狂暴宿主组长",
+        "spawn": "A3",
+        "at": 169.333,
+        "by": "蓝毒",
+        "kind": "skill",
+        "cell": "E7",
+        "margin": 6.333
+      },
+      {
+        "id": 27,
+        "name": "宿主流浪者",
+        "spawn": "A5",
+        "at": 178.233,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "E5",
+        "margin": 27.267
+      },
+      {
+        "id": 25,
+        "name": "狂暴宿主组长",
+        "spawn": "A5",
+        "at": 179.3,
+        "by": "白金",
+        "kind": "skill",
+        "cell": "G3",
+        "margin": 8.2
+      },
+      {
+        "id": 28,
+        "name": "宿主流浪者",
+        "spawn": "A5",
+        "at": 182.7,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "B5",
+        "margin": 35.833
+      },
+      {
+        "id": 30,
+        "name": "狂暴宿主组长",
+        "spawn": "A5",
+        "at": 187.367,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "D5",
+        "margin": 15.4
+      },
+      {
+        "id": 24,
+        "name": "狂暴宿主组长",
+        "spawn": "A3",
+        "at": 191.767,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "D7",
+        "margin": 4.033
+      },
+      {
+        "id": 26,
+        "name": "狂暴宿主投掷手",
+        "spawn": "L7",
+        "at": 195.533,
+        "by": "持续伤害",
+        "kind": "持续伤害",
+        "cell": "C7",
+        "margin": 4.433
+      },
+      {
+        "id": 32,
+        "name": "宿主流浪者",
+        "spawn": "A5",
+        "at": 202.067,
+        "by": "蓝毒",
+        "kind": "basic",
+        "cell": "D5",
+        "margin": 29.6
+      },
+      {
+        "id": 31,
+        "name": "狂暴宿主投掷手",
+        "spawn": "L7",
+        "at": 214.9,
+        "by": "能天使",
+        "kind": "basic",
+        "cell": "C7",
+        "margin": 5.233
+      },
+      {
+        "id": 29,
+        "name": "狂暴宿主组长",
+        "spawn": "A3",
+        "at": 215.667,
+        "by": "蓝毒",
+        "kind": "skill",
+        "cell": "E7",
+        "margin": 5.4
+      },
+      {
+        "id": 34,
+        "name": "狂暴宿主组长",
+        "spawn": "A5",
+        "at": 218.8,
+        "by": "持续伤害",
+        "kind": "持续伤害",
+        "cell": "I3",
+        "margin": 4.1
+      },
+      {
+        "id": 36,
+        "name": "狂暴宿主组长",
+        "spawn": "A5",
+        "at": 227.767,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "E5",
+        "margin": 15.2
+      },
+      {
+        "id": 33,
+        "name": "狂暴宿主组长",
+        "spawn": "A3",
+        "at": 238.4,
+        "by": "蓝毒",
+        "kind": "skill",
+        "cell": "C7",
+        "margin": 2.8
+      },
+      {
+        "id": 35,
+        "name": "狂暴宿主组长",
+        "spawn": "A3",
+        "at": 255.833,
+        "by": "持续伤害",
+        "kind": "持续伤害",
+        "cell": "E7",
+        "margin": 5.433
+      }
+    ]
+  },
+  "style": {
+    "version": "rules/1",
+    "complete": true,
+    "ok": true,
+    "matched": [
+      "忍宗",
+      "零阻挡",
+      "禁治疗",
+      "禁医疗",
+      "摆完挂机",
+      "不靠随机"
+    ],
+    "unknown": [],
+    "facts": {
+      "people": 3,
+      "stars": 16,
+      "tiles": [
+        "H4",
+        "C4",
+        "D4"
+      ],
+      "classes": [
+        "SNIPER"
+      ],
+      "peak": 3,
+      "actions": 3,
+      "seconds": 255.833,
+      "deployments": 3,
+      "redeploys": 0,
+      "hitsTaken": 0,
+      "mitigations": 0,
+      "heals": 0,
+      "blocks": 0,
+      "normalStarts": 416,
+      "skillStarts": 43,
+      "nonSkillDamage": 111164,
+      "skillDamage": 321791,
+      "maxAttacks": 159,
+      "longest": 245.833,
+      "randomOpportunities": 0
+    },
+    "checks": [
+      {
+        "rule": "ninja",
+        "label": "忍宗",
+        "pass": true
+      },
+      {
+        "rule": "no_rng",
+        "label": "不靠随机",
+        "pass": true
+      },
+      {
+        "rule": "no_block",
+        "label": "零阻挡",
+        "pass": true
+      },
+      {
+        "rule": "idle",
+        "label": "摆完挂机",
+        "pass": true
+      },
+      {
+        "rule": "limit",
+        "label": "操作上限",
+        "pass": true,
+        "actual": 3
+      },
+      {
+        "rule": "limit",
+        "label": "职业限定",
+        "pass": true,
+        "actual": [
+          "SNIPER"
+        ]
+      }
+    ],
+    "stints": [
+      {
+        "name": "白金",
+        "cell": "H4",
+        "stars": 5,
+        "job": "SNIPER",
+        "kills": 9,
+        "skillKills": 8,
+        "basics": 159,
+        "attacks": 159,
+        "casts": 1,
+        "duration": 245.833,
+        "otherDamage": 23731,
+        "skillDamage": 139792,
+        "damage": 163523,
+        "fast": false,
+        "noBasicTrait": false
+      },
+      {
+        "name": "能天使",
+        "cell": "C4",
+        "stars": 6,
+        "job": "SNIPER",
+        "kills": 15,
+        "skillKills": 12,
+        "basics": 144,
+        "attacks": 144,
+        "casts": 5,
+        "duration": 223.833,
+        "otherDamage": 57924,
+        "skillDamage": 137918,
+        "damage": 195842,
+        "fast": false,
+        "noBasicTrait": false
+      },
+      {
+        "name": "蓝毒",
+        "cell": "D4",
+        "stars": 5,
+        "job": "SNIPER",
+        "kills": 7,
+        "skillKills": 4,
+        "basics": 113,
+        "attacks": 113,
+        "casts": 37,
+        "duration": 221.833,
+        "otherDamage": 29509,
+        "skillDamage": 44081,
+        "damage": 73590,
+        "fast": false,
+        "noBasicTrait": false
+      }
+    ]
+  },
+  "controls": {
+    "throwers": [
+      {
+        "id": 16,
+        "name": "狂暴宿主投掷手",
+        "spawn": "L7",
+        "at": 136.633,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "D7",
+        "margin": 7.867
+      },
+      {
+        "id": 21,
+        "name": "狂暴宿主投掷手",
+        "spawn": "L7",
+        "at": 162.3,
+        "by": "蓝毒",
+        "kind": "basic",
+        "cell": "C7",
+        "margin": 4.4
+      },
+      {
+        "id": 26,
+        "name": "狂暴宿主投掷手",
+        "spawn": "L7",
+        "at": 195.533,
+        "by": "持续伤害",
+        "kind": "持续伤害",
+        "cell": "C7",
+        "margin": 4.433
+      },
+      {
+        "id": 31,
+        "name": "狂暴宿主投掷手",
+        "spawn": "L7",
+        "at": 214.9,
+        "by": "能天使",
+        "kind": "basic",
+        "cell": "C7",
+        "margin": 5.233
+      }
+    ],
+    "drop": [
+      {
+        "omit": "白金",
+        "kills": 25,
+        "leaks": 11,
+        "first": {
+          "i": 13,
+          "at": 130.2,
+          "name": "狂暴宿主组长",
+          "hp": 2010,
+          "origin": "A3"
+        }
+      },
+      {
+        "omit": "能天使",
+        "kills": 24,
+        "leaks": 12,
+        "first": {
+          "i": 21,
+          "at": 166.7,
+          "name": "狂暴宿主投掷手",
+          "hp": 515,
+          "origin": "L7"
+        }
+      },
+      {
+        "omit": "蓝毒",
+        "kills": 30,
+        "leaks": 6,
+        "first": {
+          "i": 21,
+          "at": 166.7,
+          "name": "狂暴宿主投掷手",
+          "hp": 370,
+          "origin": "L7"
+        }
+      }
+    ],
+    "next": {
+      "id": 33,
+      "name": "狂暴宿主组长",
+      "spawn": "A3",
+      "at": 238.4,
+      "by": "蓝毒",
+      "kind": "skill",
+      "cell": "C7",
+      "margin": 2.8
+    },
+    "first": [
+      {
+        "at": 206.667,
+        "id": 33,
+        "by": "白金",
+        "skill": true,
+        "damage": 2324,
+        "hp": 25676
+      },
+      {
+        "at": 234.867,
+        "id": 33,
+        "by": "蓝毒",
+        "skill": false,
+        "damage": 410,
+        "hp": 10766
+      },
+      {
+        "at": 235.733,
+        "id": 33,
+        "by": "蓝毒",
+        "skill": true,
+        "damage": 1050,
+        "hp": 9716
+      },
+      {
+        "at": 236.533,
+        "id": 33,
+        "by": "能天使",
+        "skill": true,
+        "damage": 2870,
+        "hp": 6280
+      },
+      {
+        "at": 236.6,
+        "id": 33,
+        "by": "蓝毒",
+        "skill": false,
+        "damage": 410,
+        "hp": 5870
+      },
+      {
+        "at": 237.167,
+        "id": 33,
+        "by": "能天使",
+        "skill": true,
+        "damage": 3120,
+        "hp": 2183
+      },
+      {
+        "at": 237.5,
+        "id": 33,
+        "by": "蓝毒",
+        "skill": false,
+        "damage": 410,
+        "hp": 1773
+      },
+      {
+        "at": 237.833,
+        "id": 33,
+        "by": "能天使",
+        "skill": false,
+        "damage": 583,
+        "hp": 690
+      },
+      {
+        "at": 238.4,
+        "id": 33,
+        "by": "蓝毒",
+        "skill": true,
+        "damage": 624,
+        "hp": 0
+      }
+    ],
+    "changes": [
+      {
+        "diff": -5,
+        "at": 27,
+        "kills": 35,
+        "frameKills": 35,
+        "lost": [
+          33
+        ],
+        "frameLost": [
+          33
+        ],
+        "end": 232,
+        "over": 0,
+        "frameOverHits": 0
+      },
+      {
+        "diff": -4,
+        "at": 28,
+        "kills": 35,
+        "frameKills": 35,
+        "lost": [
+          33
+        ],
+        "frameLost": [
+          33
+        ],
+        "end": 233,
+        "over": 0,
+        "frameOverHits": 0
+      },
+      {
+        "diff": -3,
+        "at": 29,
+        "kills": 35,
+        "frameKills": 35,
+        "lost": [
+          33
+        ],
+        "frameLost": [
+          33
+        ],
+        "end": 234,
+        "over": 0,
+        "frameOverHits": 0
+      },
+      {
+        "diff": -2,
+        "at": 30,
+        "kills": 35,
+        "frameKills": 35,
+        "lost": [
+          33
+        ],
+        "frameLost": [
+          33
+        ],
+        "end": 235,
+        "over": 0,
+        "frameOverHits": 0
+      },
+      {
+        "diff": -1,
+        "at": 31,
+        "kills": 36,
+        "frameKills": 36,
+        "lost": [],
+        "frameLost": [],
+        "end": 236,
+        "over": 1,
+        "frameOverHits": 5
+      },
+      {
+        "diff": 0,
+        "at": 32,
+        "kills": 36,
+        "frameKills": 36,
+        "lost": [],
+        "frameLost": [],
+        "end": 237,
+        "over": 2,
+        "frameOverHits": 10
+      },
+      {
+        "diff": 1,
+        "at": 33,
+        "kills": 36,
+        "frameKills": 36,
+        "lost": [],
+        "frameLost": [],
+        "end": 238,
+        "over": 3,
+        "frameOverHits": 11
+      }
+    ],
+    "earlier": {
+      "diff": -2,
+      "at": 30,
+      "kills": 35,
+      "frameKills": 35,
+      "lost": [
+        33
+      ],
+      "frameLost": [
+        33
+      ],
+      "end": 235,
+      "over": 0,
+      "frameOverHits": 0
+    },
+    "frame": {
+      "ok": true,
+      "kills": 36,
+      "caught": [],
+      "lost": [],
+      "end": 255.833,
+      "spans": [
+        {
+          "name": "白金",
+          "shots": 156,
+          "trigger": [
+            60
+          ]
+        },
+        {
+          "name": "能天使",
+          "shots": 145,
+          "trigger": [
+            42,
+            87,
+            132,
+            177,
+            222
+          ]
+        },
+        {
+          "name": "蓝毒",
+          "shots": 113,
+          "trigger": []
+        }
+      ],
+      "trace": [
+        {
+          "at": 206.567,
+          "id": 33,
+          "src": "白金",
+          "skill": true,
+          "damage": 2324,
+          "hp": 25676
+        },
+        {
+          "at": 226.633,
+          "id": 35,
+          "src": "白金",
+          "skill": true,
+          "damage": 2324,
+          "hp": 25676
+        },
+        {
+          "at": 229,
+          "id": 35,
+          "src": "白金",
+          "skill": true,
+          "damage": 1245,
+          "hp": 22931
+        },
+        {
+          "at": 230.2,
+          "id": 35,
+          "src": "白金",
+          "skill": true,
+          "damage": 1245,
+          "hp": 21186
+        },
+        {
+          "at": 231.4,
+          "id": 35,
+          "src": "白金",
+          "skill": true,
+          "damage": 1245,
+          "hp": 19441
+        },
+        {
+          "at": 232.6,
+          "id": 35,
+          "src": "白金",
+          "skill": true,
+          "damage": 1245,
+          "hp": 17696
+        },
+        {
+          "at": 233.867,
+          "id": 35,
+          "src": "白金",
+          "skill": true,
+          "damage": 1245,
+          "hp": 15451
+        },
+        {
+          "at": 234.767,
+          "id": 33,
+          "src": "蓝毒",
+          "skill": false,
+          "damage": 410,
+          "hp": 10766
+        },
+        {
+          "at": 235.133,
+          "id": 35,
+          "src": "白金",
+          "skill": true,
+          "damage": 1245,
+          "hp": 13706
+        },
+        {
+          "at": 235.633,
+          "id": 33,
+          "src": "蓝毒",
+          "skill": true,
+          "damage": 1050,
+          "hp": 9716
+        },
+        {
+          "at": 236.4,
+          "id": 35,
+          "src": "白金",
+          "skill": true,
+          "damage": 1245,
+          "hp": 11961
+        },
+        {
+          "at": 236.433,
+          "id": 33,
+          "src": "能天使",
+          "skill": true,
+          "damage": 554,
+          "hp": 8596
+        },
+        {
+          "at": 236.467,
+          "id": 33,
+          "src": "能天使",
+          "skill": true,
+          "damage": 564,
+          "hp": 8032
+        },
+        {
+          "at": 236.5,
+          "id": 33,
+          "src": "能天使",
+          "skill": true,
+          "damage": 574,
+          "hp": 7458
+        },
+        {
+          "at": 236.533,
+          "id": 33,
+          "src": "能天使",
+          "skill": true,
+          "damage": 584,
+          "hp": 6874
+        },
+        {
+          "at": 236.533,
+          "id": 33,
+          "src": "蓝毒",
+          "skill": false,
+          "damage": 410,
+          "hp": 6464
+        },
+        {
+          "at": 236.567,
+          "id": 33,
+          "src": "能天使",
+          "skill": true,
+          "damage": 594,
+          "hp": 5870
+        },
+        {
+          "at": 237.067,
+          "id": 33,
+          "src": "能天使",
+          "skill": true,
+          "damage": 604,
+          "hp": 4699
+        },
+        {
+          "at": 237.1,
+          "id": 33,
+          "src": "能天使",
+          "skill": true,
+          "damage": 614,
+          "hp": 4085
+        },
+        {
+          "at": 237.133,
+          "id": 33,
+          "src": "能天使",
+          "skill": true,
+          "damage": 624,
+          "hp": 3461
+        },
+        {
+          "at": 237.167,
+          "id": 33,
+          "src": "能天使",
+          "skill": true,
+          "damage": 634,
+          "hp": 2827
+        },
+        {
+          "at": 237.2,
+          "id": 33,
+          "src": "能天使",
+          "skill": true,
+          "damage": 644,
+          "hp": 2183
+        },
+        {
+          "at": 237.433,
+          "id": 33,
+          "src": "蓝毒",
+          "skill": false,
+          "damage": 410,
+          "hp": 1773
+        },
+        {
+          "at": 237.667,
+          "id": 35,
+          "src": "白金",
+          "skill": true,
+          "damage": 1245,
+          "hp": 10216
+        },
+        {
+          "at": 237.733,
+          "id": 33,
+          "src": "能天使",
+          "skill": false,
+          "damage": 583,
+          "hp": 1190
+        },
+        {
+          "at": 238.333,
+          "id": 33,
+          "src": "蓝毒",
+          "skill": true,
+          "damage": 1050,
+          "hp": 0
+        },
+        {
+          "at": 254.833,
+          "id": 35,
+          "src": "蓝毒",
+          "skill": false,
+          "damage": 410,
+          "hp": 806
+        },
+        {
+          "at": 255.7,
+          "id": 35,
+          "src": "蓝毒",
+          "skill": false,
+          "damage": 410,
+          "hp": 396
+        }
+      ],
+      "final": [
+        {
+          "id": 30,
+          "by": "能天使",
+          "at": 187.333,
+          "x": 3.4,
+          "y": 4
+        },
+        {
+          "id": 32,
+          "by": "白金",
+          "at": 202.167,
+          "x": 3.066,
+          "y": 4
+        },
+        {
+          "id": 31,
+          "by": "能天使",
+          "at": 214.833,
+          "x": 2.207,
+          "y": 6
+        },
+        {
+          "id": 29,
+          "by": "能天使",
+          "at": 216.3,
+          "x": 3.2,
+          "y": 6
+        },
+        {
+          "id": 34,
+          "by": "自身流失",
+          "at": 218.8,
+          "x": 8.2,
+          "y": 2
+        },
+        {
+          "id": 36,
+          "by": "能天使",
+          "at": 227.667,
+          "x": 3.48,
+          "y": 4
+        },
+        {
+          "id": 33,
+          "by": "蓝毒",
+          "at": 238.333,
+          "x": 2.06,
+          "y": 6
+        },
+        {
+          "id": 35,
+          "by": "自身流失",
+          "at": 255.833,
+          "x": 3.6,
+          "y": 6
+        }
+      ],
+      "throwers": [
+        {
+          "id": 16,
+          "by": "能天使",
+          "at": 136.6,
+          "x": 3.117,
+          "y": 6
+        },
+        {
+          "id": 21,
+          "by": "蓝毒",
+          "at": 162.2,
+          "x": 1.923,
+          "y": 6
+        },
+        {
+          "id": 26,
+          "by": "能天使",
+          "at": 195.5,
+          "x": 1.915,
+          "y": 6
+        },
+        {
+          "id": 31,
+          "by": "能天使",
+          "at": 214.833,
+          "x": 2.207,
+          "y": 6
+        }
+      ]
+    }
+  },
+  "potential": {
+    "order": [
+      "白金",
+      "能天使",
+      "蓝毒"
+    ],
+    "plan": [
+      10,
+      32,
+      34
+    ],
+    "total": 216,
+    "pass": 216,
+    "modelOnly": true,
+    "feeRanges": [
+      [
+        20,
+        20
+      ],
+      [
+        29,
+        31
+      ],
+      [
+        17,
+        21
+      ]
+    ],
+    "stats": {
+      "白金": [
+        {
+          "potential": 1,
+          "cost": 13,
+          "atk": 620,
+          "speed": 100,
+          "maxScale": 2
+        },
+        {
+          "potential": 2,
+          "cost": 12,
+          "atk": 620,
+          "speed": 100,
+          "maxScale": 2
+        },
+        {
+          "potential": 3,
+          "cost": 12,
+          "atk": 620,
+          "speed": 100,
+          "maxScale": 2
+        },
+        {
+          "potential": 4,
+          "cost": 12,
+          "atk": 643,
+          "speed": 100,
+          "maxScale": 2
+        },
+        {
+          "potential": 5,
+          "cost": 12,
+          "atk": 643,
+          "speed": 100,
+          "maxScale": 2.1
+        },
+        {
+          "potential": 6,
+          "cost": 11,
+          "atk": 643,
+          "speed": 100,
+          "maxScale": 2.1
+        }
+      ],
+      "能天使": [
+        {
+          "potential": 1,
+          "cost": 14,
+          "atk": 673,
+          "speed": 120,
+          "blessing": 0.06
+        },
+        {
+          "potential": 2,
+          "cost": 13,
+          "atk": 673,
+          "speed": 120,
+          "blessing": 0.06
+        },
+        {
+          "potential": 3,
+          "cost": 13,
+          "atk": 673,
+          "speed": 123,
+          "blessing": 0.06
+        },
+        {
+          "potential": 4,
+          "cost": 13,
+          "atk": 700,
+          "speed": 123,
+          "blessing": 0.06
+        },
+        {
+          "potential": 5,
+          "cost": 12,
+          "atk": 700,
+          "speed": 123,
+          "blessing": 0.06
+        },
+        {
+          "potential": 6,
+          "cost": 12,
+          "atk": 700,
+          "speed": 123,
+          "blessing": 0.08
+        }
+      ],
+      "蓝毒": [
+        {
+          "potential": 1,
+          "cost": 13,
+          "atk": 640,
+          "speed": 112,
+          "poison": 95
+        },
+        {
+          "potential": 2,
+          "cost": 12,
+          "atk": 640,
+          "speed": 112,
+          "poison": 95
+        },
+        {
+          "potential": 3,
+          "cost": 12,
+          "atk": 640,
+          "speed": 112,
+          "poison": 95
+        },
+        {
+          "potential": 4,
+          "cost": 12,
+          "atk": 664,
+          "speed": 112,
+          "poison": 95
+        },
+        {
+          "potential": 5,
+          "cost": 12,
+          "atk": 664,
+          "speed": 112,
+          "poison": 105
+        },
+        {
+          "potential": 6,
+          "cost": 11,
+          "atk": 664,
+          "speed": 112,
+          "poison": 105
+        }
+      ]
+    },
+    "risk": [],
+    "nominal": {
+      "tiers": [
+        1,
+        1,
+        1
+      ],
+      "fees": [
+        20,
+        29,
+        17
+      ],
+      "event": 36,
+      "frame": 36,
+      "exposed": 0,
+      "ok": true,
+      "margin": 2.8
+    },
+    "max": {
+      "tiers": [
+        6,
+        6,
+        6
+      ],
+      "fees": [
+        20,
+        31,
+        21
+      ],
+      "event": 36,
+      "frame": 36,
+      "exposed": 0,
+      "ok": true,
+      "margin": 3.433
+    },
+    "leastMargin": 2.8
+  },
+  "checks": {
+    "single": [
+      24,
+      24
+    ],
+    "cross": [
+      96,
+      96
+    ],
+    "frames": [
+      96,
+      96
+    ],
+    "frameMisses": [],
+    "paired": {
+      "total": 256,
+      "seed": 210783,
+      "earlyAt": 30,
+      "heldAt": 32,
+      "both": 215,
+      "onlyRecommended": 41,
+      "onlyEarly": 0,
+      "neither": 0,
+      "withExposure": 0,
+      "earlyLost33": 41
+    },
+    "screening": {
+      "seed": 7249892,
+      "total": 512,
+      "held": 511,
+      "failed": [
+        {
+          "index": 109,
+          "firstLeak": {
+            "i": 34,
+            "at": 222.833,
+            "name": "狂暴宿主组长",
+            "hp": 185,
+            "origin": "A5"
+          },
+          "kills": 35,
+          "settings": {
+            "raw": false,
+            "other": false,
+            "first": 0.69913,
+            "wind": 0.51653,
+            "flight": 8.81559,
+            "padding": 0.02758,
+            "reverse": false,
+            "cycleLag": 0.09254,
+            "autoLag": 0.02935,
+            "doublePoison": true,
+            "exit": 0.29178,
+            "slow": 1.04034,
+            "speed": 1.00723,
+            "reset": true,
+            "charge": 0.84039,
+            "angelSpeed": 0,
+            "pierce": 0.87279,
+            "deployOffsets": [
+              0.07511,
+              0.01581,
+              0.0344
+            ],
+            "output": 0.98785,
+            "target": "timer",
+            "poisonContinuous": true
+          }
+        }
+      ]
+    },
+    "holdout": {
+      "seed": 10012707,
+      "total": 2048,
+      "held": 2044,
+      "failed": [
+        {
+          "index": 545,
+          "firstLeak": {
+            "i": 34,
+            "at": 222.433,
+            "name": "狂暴宿主组长",
+            "hp": 1431,
+            "origin": "A5"
+          },
+          "kills": 35,
+          "settings": {
+            "raw": false,
+            "other": false,
+            "first": 0.54329,
+            "wind": 0.41389,
+            "flight": 7.64465,
+            "padding": 0.02078,
+            "reverse": true,
+            "cycleLag": 0.00786,
+            "autoLag": 0.21476,
+            "doublePoison": false,
+            "exit": 0.3399,
+            "slow": 1.03569,
+            "speed": 1.02361,
+            "reset": true,
+            "charge": 0.86963,
+            "angelSpeed": -8,
+            "pierce": 0.9944,
+            "deployOffsets": [
+              0.14828,
+              0.22102,
+              -0.21677
+            ],
+            "output": 0.98164,
+            "poisonContinuous": false
+          }
+        },
+        {
+          "index": 789,
+          "firstLeak": {
+            "i": 34,
+            "at": 222.4,
+            "name": "狂暴宿主组长",
+            "hp": 376,
+            "origin": "A5"
+          },
+          "kills": 35,
+          "settings": {
+            "raw": false,
+            "other": false,
+            "first": 0.16045,
+            "wind": 0.53465,
+            "flight": 7.45144,
+            "padding": 0.06039,
+            "reverse": false,
+            "cycleLag": 0.11344,
+            "autoLag": 0.20322,
+            "doublePoison": true,
+            "exit": 0.31982,
+            "slow": 1.02903,
+            "speed": 1.02679,
+            "reset": true,
+            "charge": 0.85474,
+            "angelSpeed": -8,
+            "pierce": 0.84367,
+            "deployOffsets": [
+              0.17908,
+              0.07462,
+              -0.21843
+            ],
+            "output": 0.98914,
+            "target": "timer",
+            "drain": "continuous",
+            "poisonContinuous": false
+          }
+        },
+        {
+          "index": 985,
+          "firstLeak": {
+            "i": 34,
+            "at": 222.4,
+            "name": "狂暴宿主组长",
+            "hp": 707,
+            "origin": "A5"
+          },
+          "kills": 35,
+          "settings": {
+            "raw": false,
+            "other": false,
+            "first": 0.59073,
+            "wind": 0.45613,
+            "flight": 11.16041,
+            "padding": 0.05755,
+            "reverse": true,
+            "cycleLag": 0.02202,
+            "autoLag": 0.0841,
+            "doublePoison": true,
+            "exit": 0.42386,
+            "slow": 1.02966,
+            "speed": 1.01859,
+            "reset": false,
+            "charge": 0.8083,
+            "angelSpeed": -8,
+            "pierce": 0.96991,
+            "deployOffsets": [
+              0.24891,
+              0.35485,
+              0.25989
+            ],
+            "output": 0.98628,
+            "poisonContinuous": true
+          }
+        },
+        {
+          "index": 1695,
+          "firstLeak": {
+            "i": 34,
+            "at": 222.633,
+            "name": "狂暴宿主组长",
+            "hp": 26,
+            "origin": "A5"
+          },
+          "kills": 35,
+          "settings": {
+            "raw": false,
+            "other": true,
+            "first": 0.79055,
+            "wind": 0.59381,
+            "flight": 8.7646,
+            "padding": 0.02246,
+            "reverse": true,
+            "cycleLag": 0.0097,
+            "autoLag": 0.07608,
+            "doublePoison": true,
+            "exit": 0.31064,
+            "slow": 1.03706,
+            "speed": 1.01542,
+            "reset": false,
+            "charge": 0.91051,
+            "angelSpeed": 0,
+            "pierce": 0.91607,
+            "deployOffsets": [
+              -0.20805,
+              -0.29124,
+              -0.21625
+            ],
+            "output": 0.99203,
+            "target": "timer",
+            "drain": "continuous",
+            "poisonContinuous": true
+          }
+        }
+      ]
+    }
+  },
+  "note": "同排开服速射手专项，按当前模组。不同步进共享国服表、路径和主要假设。检查失败单独列出，不能推算实战胜率或证明最少人数。"
+}

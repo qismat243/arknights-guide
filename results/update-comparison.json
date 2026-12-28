@@ -1,0 +1,1682 @@
+{
+  "schema": 1,
+  "from": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+  "to": "947d8064edd40d0b0174d6cb87525d5153944d84",
+  "before": "fa82b2ec19d0e01dd7b776f5ddb080ced7c50f86f2b2586aed12cbb620394ed9",
+  "after": "0f7ae7982d829227e9eb48c772d0be04d7447165829adeb88b56a90cd7290351",
+  "code": "baa0e88eec9cd2770bd085a659283a0b1d550852839c18dd4124bc62158e6c5d",
+  "changed": [
+    "battle/buff_template_data.json",
+    "excel/activity_table.json",
+    "excel/data_version.txt",
+    "excel/gamedata_const.json",
+    "excel/roguelike_topic_table.json",
+    "levels/obt/memory/level_memory_graceb_1.json"
+  ],
+  "battle": [
+    "ep_break_fire"
+  ],
+  "constants": [
+    "dataVersion",
+    "resPrefVersion"
+  ],
+  "checked": [
+    {
+      "id": "example-ur-1",
+      "stageId": "act47side_01",
+      "stage": "UR-1",
+      "model": "0.5.0",
+      "digest": "d8f0f02f2893b4fa4333441e59903204829de566ee15315d1d00a42fce53c7f2",
+      "dependency": "4b9a30818f113cde7628631c3136d276e13a70af062c5c26e9bd378b3b1e31a6",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 30,
+      "time": 188.77,
+      "checks": [
+        27,
+        27
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": true
+    },
+    {
+      "id": "example-ur-1-six",
+      "stageId": "act47side_01",
+      "stage": "UR-1",
+      "model": "0.5.0",
+      "digest": "8ff2cd5894b1e66f98cc53032c21905c1692fc4df330996b1c2350908ecfb914",
+      "dependency": "7446c8748d59f9ff11187925bcc86c56063ee45a86cab3ecc06d149bd1bc3be3",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 30,
+      "time": 187.53,
+      "checks": [
+        29,
+        29
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": true
+    },
+    {
+      "id": "example-ds-1",
+      "stageId": "act56side_01",
+      "stage": "DS-1",
+      "model": "0.5.0",
+      "digest": "68cf3eba55fa08d6f70288184bfd029b9c4127d37af38fa12186cfa356c9686e",
+      "dependency": "a389ee7e946f47f34eb9483b686e0ea6cfb5686f0ce5bc3de437a7ebd8f7b366",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 13,
+      "time": 117.5,
+      "checks": [
+        26,
+        26
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-ds-1-blue",
+      "stageId": "act56side_01",
+      "stage": "DS-1",
+      "model": "0.5.0",
+      "digest": "a5083b03a5b6c3c226a4f8dfa3df2306f709447120d130bfd609af2ae1efcc83",
+      "dependency": "1489346ad480496223654e71df83d4e11e5161a8767d042c3c911fdd19a6f680",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 13,
+      "time": 116.5,
+      "checks": [
+        26,
+        26
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-ds-1-amiya",
+      "stageId": "act56side_01",
+      "stage": "DS-1",
+      "model": "0.5.0",
+      "digest": "b560492d7e58b100415c81b77174e889becbcb921af290e74826a0af19ad397b",
+      "dependency": "550b78b28f23502fe37bfddaf6a5a26e2614753e61619c4d9e2e563e254af833",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 13,
+      "time": 118,
+      "checks": [
+        26,
+        26
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-ds-1-eyja",
+      "stageId": "act56side_01",
+      "stage": "DS-1",
+      "model": "0.5.0",
+      "digest": "876800d3469d2bb214b39189c392ee0bad414442db7d96db3a702314a1755313",
+      "dependency": "d5c5fd218e52e047e7966f0eb3930d38fdbfa90b915171a20cf617e77948f70a",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 13,
+      "time": 117,
+      "checks": [
+        26,
+        26
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-1-7-low",
+      "stageId": "main_01-07",
+      "stage": "1-7",
+      "model": "0.5.0",
+      "digest": "32118244c835784384d147ea58f1cc50e0b8f400dbfb9e3c59521907b4fec524",
+      "dependency": "4d8213975c382802ef79c594a733941f0b2e658cbb24914ef1735c45fbd3dac2",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 41,
+      "time": 136.67,
+      "checks": [
+        22,
+        22
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-1-7-three",
+      "stageId": "main_01-07",
+      "stage": "1-7",
+      "model": "0.5.0",
+      "digest": "7f2faa0b8bef5d393287dd18348fd8c48cc9c562b3c87bd08343e2158a3ca71c",
+      "dependency": "6ad58971b32b6aada7ed42d155ae268e15f444ddfbceb76b4e9041663a5cb8b5",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 41,
+      "time": 135.97,
+      "checks": [
+        21,
+        21
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-1-7-auto",
+      "stageId": "main_01-07",
+      "stage": "1-7",
+      "model": "0.5.0",
+      "digest": "129af89e284cfe23854933534bbaf9184497c47255448c7fbb57bf1769ae1581",
+      "dependency": "25d1640b975ae16817289664a7160495110b94534f65f65368dd18a01d9cd0c4",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 41,
+      "time": 136.67,
+      "checks": [
+        22,
+        22
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-0-8",
+      "stageId": "main_00-08",
+      "stage": "0-8",
+      "model": "0.5.0",
+      "digest": "3609922dd1bd09fa01e79168021455d9f5817898f35b99b296e1200809087d27",
+      "dependency": "b75497482b97e92afe8b62ac2b74fb224ca733cfa5c3f1f8a7804017953158df",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 40,
+      "time": 112.57,
+      "checks": [
+        22,
+        22
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-1-9",
+      "stageId": "main_01-09",
+      "stage": "1-9",
+      "model": "0.5.0",
+      "digest": "540c337ae95a905402ed9787e444dead585bb93106f61430251dc3abc7b63796",
+      "dependency": "6efaddb0912c788dde5196f2dbf0921fa5cd151ce8e42474cd023275b79b208b",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 35,
+      "time": 150.67,
+      "checks": [
+        22,
+        22
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-sk-1",
+      "stageId": "wk_armor_1",
+      "stage": "SK-1",
+      "model": "0.5.0",
+      "digest": "b69db22d5c44579f6c0a89bb94dea6c173ac3f6bad38d5bc1011ac1bc686022a",
+      "dependency": "0a9c26596b96027cd0f87040df4069ef2ced76e15594c677db23f85c64b11ece",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 22,
+      "time": 114,
+      "checks": [
+        20,
+        20
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-0-9",
+      "stageId": "main_00-09",
+      "stage": "0-9",
+      "model": "0.5.0",
+      "digest": "40941ea19d3955026eef5c707ba4e6a92d6a09a31e25c8ed26522329d2582bc9",
+      "dependency": "cc2e917d6fcc7d4262208797ce790ed378a9179128a7787e237f73237e6acdc7",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 64,
+      "time": 115.83,
+      "checks": [
+        22,
+        22
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-2-1",
+      "stageId": "main_02-01",
+      "stage": "2-1",
+      "model": "0.5.0",
+      "digest": "739df7263b532093ffcb697b1d07c43905187d753ca8ef8ff660edff365a09f5",
+      "dependency": "c0ea93e8f1c604e7a10ab5dca32f7626979a597385bcc4a8dc62ec66d0af7249",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 50,
+      "time": 211.37,
+      "checks": [
+        21,
+        21
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-2-2",
+      "stageId": "main_02-02",
+      "stage": "2-2",
+      "model": "0.5.0",
+      "digest": "b3a9acf69e4d96f3c5526e1cee1f43f28535a5e1dacde91084539beb4a98ad74",
+      "dependency": "eda0b2b2739942f633fa8d1407e8f848d6cf805d241526a74a911d05008ff102",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 51,
+      "time": 235.5,
+      "checks": [
+        24,
+        24
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-s2-1",
+      "stageId": "sub_02-01",
+      "stage": "S2-1",
+      "model": "0.5.0",
+      "digest": "4348d68b35a00042d9ba63f2506208473d93a22d2cc9c28fb8c82c263d1cb9f9",
+      "dependency": "f8337eb42087dd115251025bdd3b41c3a4ed0c8a91b967199c914e14fb15b82f",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 25,
+      "time": 169.17,
+      "checks": [
+        23,
+        23
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-tw-1",
+      "stageId": "act11d0_01",
+      "stage": "TW-1",
+      "model": "0.5.0",
+      "digest": "2d3783ec644396400b085dde18fd2a50f3dd2df56ae382fafb009ea8cc58018e",
+      "dependency": "c5484130133c04632b2f3bf024d7f4747e7ae771dfbb6a3f100ca77bd2987b8a",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 40,
+      "time": 180.5,
+      "checks": [
+        21,
+        21
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-wd-1",
+      "stageId": "act18d0_01",
+      "stage": "WD-1",
+      "model": "0.5.0",
+      "digest": "ac9adac82b21cc9611e9c337c2070ceb6d6b23d9f91a3cbae02d1b9305916b9e",
+      "dependency": "c9d2a5cc9decb0a5c03fb41728e7b1dab326c968e789e938ae0137994ff523e4",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 49,
+      "time": 204.8,
+      "checks": [
+        22,
+        22
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-1-10",
+      "stageId": "main_01-10",
+      "stage": "1-10",
+      "model": "0.5.0",
+      "digest": "fea41b0f6841f7ac150ad756f63ea86e62a65dab21e04bd1744f6b8ddfff7b84",
+      "dependency": "5f9f30aef2b4ed145982966bf714a88e89837893021062cf5f4c24c6a2ecfe07",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 49,
+      "time": 144.93,
+      "checks": [
+        23,
+        23
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-sk-2",
+      "stageId": "wk_armor_2",
+      "stage": "SK-2",
+      "model": "0.5.0",
+      "digest": "6e69f24291fb98796963c710379f2e5db0dff8431998b63185b6e124b4113a50",
+      "dependency": "a2d1c4addd3186032c817873ae812fe1ecf17a559dffbe579054a87f80793664",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 25,
+      "time": 154.7,
+      "checks": [
+        24,
+        24
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-sk-3",
+      "stageId": "wk_armor_3",
+      "stage": "SK-3",
+      "model": "0.5.0",
+      "digest": "2baafd7351a471fc45ec1520c2af9703e80734116ee1ac1da1953f5f8d0e3200",
+      "dependency": "5c343a5b59e07d5df93838ab3caf1275d04f32cc748195568c0fc0eb628c66e6",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 27,
+      "time": 188.2,
+      "checks": [
+        24,
+        24
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-1-1",
+      "stageId": "main_01-01",
+      "stage": "1-1",
+      "model": "0.5.0",
+      "digest": "0e226809fd95b31af66104621d9b8f404ad28667e77506a050a92fc43db76908",
+      "dependency": "419082b158731be07553565ff1e6670c78103db3504622ead603cbda70881708",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 33,
+      "time": 144.23,
+      "checks": [
+        22,
+        22
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-ri-1",
+      "stageId": "act12d0_01",
+      "stage": "RI-1",
+      "model": "0.5.0",
+      "digest": "cbc70422ac512b11a159092746ff028931d0cca2341b816e90df45550e6ae0f7",
+      "dependency": "6f17e0312e16893acb36fe1938fd29cdd34f4f2dba84cfcd2860d6111751d7b0",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 49,
+      "time": 149.2,
+      "checks": [
+        22,
+        22
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-2-4",
+      "stageId": "main_02-04",
+      "stage": "2-4",
+      "model": "0.5.0",
+      "digest": "7db00d5d73b3b4227ff23e1efe71744587f25909a322e7ea264504cac3a72168",
+      "dependency": "dfe2f0754a606197196e3b1056b5cc8e444396debcf96b01a0773c5279a0c5e5",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 26,
+      "time": 165.2,
+      "checks": [
+        23,
+        23
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-4-2",
+      "stageId": "main_04-02",
+      "stage": "4-2",
+      "model": "0.5.0",
+      "digest": "b34d0fc6854dc10189174be502cb7cd157968e3e023522dfcfb36f5bfe70809e",
+      "dependency": "97099d49eb4a7fbe53f577646358427a8ab9ad451a677192fcaf44f0a5a06e1f",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 35,
+      "time": 181.5,
+      "checks": [
+        23,
+        23
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-s2-5",
+      "stageId": "sub_02-05",
+      "stage": "S2-5",
+      "model": "0.5.0",
+      "digest": "a789f24e259a1b8fb78595fb18094f3607db36d58277cc87f51a5b8302714335",
+      "dependency": "0f185f6fee7b66c7018940806bf9370018d5117faf00506734da879ca5a723f2",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 31,
+      "time": 224.63,
+      "checks": [
+        21,
+        21
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-2-6",
+      "stageId": "main_02-06",
+      "stage": "2-6",
+      "model": "0.5.0",
+      "digest": "0fd59774806f109279949416fad0caa9e762cc0a61b1d8870a2b5c0df58686c2",
+      "dependency": "d15ef7e85fe838a323be5198170d13a53e20c273ceaf63bb5359cdd07000591e",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 54,
+      "time": 191.53,
+      "checks": [
+        24,
+        24
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-s2-7",
+      "stageId": "sub_02-07",
+      "stage": "S2-7",
+      "model": "0.5.0",
+      "digest": "acbc1ea604fbe856edd821e81a8846ea1933387291cdf326ce0ee9183da97821",
+      "dependency": "54d73b1894385f2c60348992c87cca2e74a006d5ac0a4a04f58ff16bdf348f3c",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 32,
+      "time": 197.9,
+      "checks": [
+        24,
+        24
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-cb-1",
+      "stageId": "act5d0_01",
+      "stage": "CB-1",
+      "model": "0.5.0",
+      "digest": "281265c014f70eb2162ce13b443e0ebdefb9c52702af05c09824d2701c6bc606",
+      "dependency": "1f7bc0a53bb2d6914fa51c9932c1588214e9f380dc6671af83786bf83b2741b5",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 23,
+      "time": 152.93,
+      "checks": [
+        25,
+        25
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-s2-6",
+      "stageId": "sub_02-06",
+      "stage": "S2-6",
+      "model": "0.5.0",
+      "digest": "1467de0c090adce1ca6bd64fe85429aa18cac2e89f45a0acd85c8fd7122a77be",
+      "dependency": "c5669eb1ddd0255bf54de34ebb2b5d37cc7cef1a236c1e5881fb3766f8dcede7",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 40,
+      "time": 151.7,
+      "checks": [
+        25,
+        25
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-s2-10",
+      "stageId": "sub_02-10",
+      "stage": "S2-10",
+      "model": "0.5.0",
+      "digest": "6fe8b70c15ae2b06a56d1691bf22282d04bd429692a2d6ad92b44c674350b5d5",
+      "dependency": "840d57249c30dd8763e8001a3f1bbee093412412a556268065ef1b5b0fd9ebcc",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 41,
+      "time": 195.13,
+      "checks": [
+        26,
+        26
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-s2-11",
+      "stageId": "sub_02-11",
+      "stage": "S2-11",
+      "model": "0.5.0",
+      "digest": "d6e12659cd61adf655f907c45d1e36b36a127617cbf77e662bb07ff2a0701aba",
+      "dependency": "dd8a9a6c2b9b6eb3fd925d82e031dfd4edbd44a02a3d09c1a81033f56b1fa939",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 48,
+      "time": 202.5,
+      "checks": [
+        26,
+        26
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-5-1",
+      "stageId": "main_05-01",
+      "stage": "5-1",
+      "model": "0.5.0",
+      "digest": "7724e641635ff13881f0789a9e24ff651c6a605495f8d5f337c1739b54669859",
+      "dependency": "48c3e1fad5adae1b78047496c61f02fe021cf6cfafafdd5410b091058386e6cd",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 43,
+      "time": 183.53,
+      "checks": [
+        24,
+        26
+      ],
+      "grid": [
+        76,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-5-2",
+      "stageId": "main_05-02",
+      "stage": "5-2",
+      "model": "0.5.0",
+      "digest": "bb1de429a70fe962920171518730e5c484f75e26928de0a1d25501bcebd4a934",
+      "dependency": "f349e9da5d752c98bb0d5a04bb3455a038ccb90b4ad1db26624e0b1a2dd2cc0b",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 51,
+      "time": 216.5,
+      "checks": [
+        25,
+        26
+      ],
+      "grid": [
+        84,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-7-4",
+      "stageId": "main_07-03",
+      "stage": "7-4",
+      "model": "0.5.0",
+      "digest": "289b920ac81ce85fc0e065574f14dac2cfd696f586e78e202a3b23f45997cb51",
+      "dependency": "6f39056b0fa5062559ebe34ff14b66f8d9104aa66c40c5b6641cd1b8454d2641",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 95,
+      "time": 201.27,
+      "checks": [
+        8,
+        26
+      ],
+      "grid": [
+        5,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-7-5",
+      "stageId": "main_07-04",
+      "stage": "7-5",
+      "model": "0.5.0",
+      "digest": "a08e2d9f4705e1da32a6f18ba3449a317e1fa3487ea5a7aa1a2cf64df2597c39",
+      "dependency": "6ca0754ad80cd95b6b6986a13357040a0ff2cc13c6da667f42fd395e69939228",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 70,
+      "time": 231.03,
+      "checks": [
+        15,
+        26
+      ],
+      "grid": [
+        13,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-718-three",
+      "stageId": "main_07-16",
+      "stage": "7-18",
+      "model": "7-18/1.1",
+      "digest": "b6624c4dd100626f1158be240674d8e12611dd0915ad99df42e920aeae9317e1",
+      "dependency": "5cff8944acf74da397b43f44df100aff5f4abfccdecb8b2b3638070fcf2e76e7",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 45,
+      "time": 269,
+      "checks": [
+        32,
+        32
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "parameters": "3b4ece1c430c956189726adc158a85b8be91ceecd7ef2ce7fa0fbc3613c093a5",
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-718-device",
+      "stageId": "main_07-16",
+      "stage": "7-18",
+      "model": "7-18/1.1",
+      "digest": "99f57b7d8248eabf75ab5b187ed4392a5861c84693316ee152293557dc20b52e",
+      "dependency": "ffff49b6a3ddbc67a3bc86650545c781621c73eda48ab0a47ac8b0abf4dfd82c",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 45,
+      "time": 267.2,
+      "checks": [
+        43,
+        43
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "parameters": "3b4ece1c430c956189726adc158a85b8be91ceecd7ef2ce7fa0fbc3613c093a5",
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-718-device-sl7",
+      "stageId": "main_07-16",
+      "stage": "7-18",
+      "model": "7-18/1.1",
+      "digest": "153e9d95e3b81840de63c15c619fb50ab77659c981be60025dd69eb2dcbe49e3",
+      "dependency": "ffff49b6a3ddbc67a3bc86650545c781621c73eda48ab0a47ac8b0abf4dfd82c",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 45,
+      "time": 276.2,
+      "checks": [
+        43,
+        43
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "parameters": "3b4ece1c430c956189726adc158a85b8be91ceecd7ef2ce7fa0fbc3613c093a5",
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-718-two-drops",
+      "stageId": "main_07-16",
+      "stage": "7-18",
+      "model": "7-18/1.1",
+      "digest": "b3df5d216b42ae1f172b7f82684a5370c51eabcfc82a2723c5bcd16300d4bfdd",
+      "dependency": "5cff8944acf74da397b43f44df100aff5f4abfccdecb8b2b3638070fcf2e76e7",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 45,
+      "time": 263.6,
+      "checks": [
+        31,
+        31
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "parameters": "3b4ece1c430c956189726adc158a85b8be91ceecd7ef2ce7fa0fbc3613c093a5",
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-718-safe",
+      "stageId": "main_07-16",
+      "stage": "7-18",
+      "model": "7-18/1.1",
+      "digest": "aaacf35b47426eddfff29e7a94af525b5b44e3f779ee411062c00e605f09bb1e",
+      "dependency": "08e09cc548457afedd123977ab513e7340a06276fc41c98e0a2522332ae8e60d",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 45,
+      "time": 262.4,
+      "checks": [
+        31,
+        31
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "parameters": "3b4ece1c430c956189726adc158a85b8be91ceecd7ef2ce7fa0fbc3613c093a5",
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-718-cuttle",
+      "stageId": "main_07-16",
+      "stage": "7-18",
+      "model": "7-18/1.1",
+      "digest": "2de3f2f689a9b26e76aeaa374d0d22911e6fecab9839ef344ad0f85b7d75d573",
+      "dependency": "8bb7551e05d9785ee3af1d27e594d67a44bb2efcb1bfecd8789e80c821128fc9",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 45,
+      "time": 259.4,
+      "checks": [
+        32,
+        32
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "parameters": "3b4ece1c430c956189726adc158a85b8be91ceecd7ef2ce7fa0fbc3613c093a5",
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-718-duo",
+      "stageId": "main_07-16",
+      "stage": "7-18",
+      "model": "7-18/1.1",
+      "digest": "39ccb79759d37c24f8913474d05966325396d9256e6db0ffa8d283e665658ab7",
+      "dependency": "ffff49b6a3ddbc67a3bc86650545c781621c73eda48ab0a47ac8b0abf4dfd82c",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 45,
+      "time": 267.2,
+      "checks": [
+        29,
+        31
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "parameters": "3b4ece1c430c956189726adc158a85b8be91ceecd7ef2ce7fa0fbc3613c093a5",
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-718-trio-device",
+      "stageId": "main_07-16",
+      "stage": "7-18",
+      "model": "7-18/1.1",
+      "digest": "214475579d996438541b319388ba8f525f773143c8459edb329c61ed8999af54",
+      "dependency": "ffff49b6a3ddbc67a3bc86650545c781621c73eda48ab0a47ac8b0abf4dfd82c",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 45,
+      "time": 267.2,
+      "checks": [
+        40,
+        42
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "parameters": "3b4ece1c430c956189726adc158a85b8be91ceecd7ef2ce7fa0fbc3613c093a5",
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-sk1-relay",
+      "stageId": "wk_armor_1",
+      "stage": "SK-1",
+      "model": "0.5.0",
+      "digest": "338ecaa76e1f974a0ab39eaed284ddb7672c91b519039c39facdb30a90a4cf55",
+      "dependency": "e00118d466f5e16958c5d440fa21389c92d0b9814b5667e84e57cf42e4f57125",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 22,
+      "time": 124.5,
+      "checks": [
+        21,
+        21
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-sk1-pair",
+      "stageId": "wk_armor_1",
+      "stage": "SK-1",
+      "model": "0.5.0",
+      "digest": "1646dd55063d73c3c099b64752a458d43fdf8fb3a8283a4feed3cef427c03f50",
+      "dependency": "99382178700ccf9d55696433a0b9416d08f7e6d2b315b8c427709f106f0ef71c",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 22,
+      "time": 112.4,
+      "checks": [
+        20,
+        20
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-17-solo",
+      "stageId": "main_01-07",
+      "stage": "1-7",
+      "model": "0.5.0",
+      "digest": "648ace64f2e59b3a9772fc3d1342469fa12aa31806fcd559c653e7e10684dac3",
+      "dependency": "461fe99ff769624380fa509f7d542dbba92db1047a09c373c06c68fb48d1adc3",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 41,
+      "time": 141.93,
+      "checks": [
+        19,
+        19
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-17-savage",
+      "stageId": "main_01-07",
+      "stage": "1-7",
+      "model": "0.5.0",
+      "digest": "be1971a4415c1c3b00e2fb0c167cbe93b16c807610e0129d1f9923cb57fd4d46",
+      "dependency": "38206ecbaafa426d36c2c965f73a53d83b64abbd57c9237c320ba69a4099eada",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 41,
+      "time": 141.93,
+      "checks": [
+        19,
+        19
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-17-core",
+      "stageId": "main_01-07",
+      "stage": "1-7",
+      "model": "0.5.0",
+      "digest": "e87979a0ce5a72d109a879ce64426e4b438fec93c338e639ed9dcafa1acc8f69",
+      "dependency": "0d28055e009b90541f5914d4c12e43ed097ab55c40f4ba40992d8ed4419bc461",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 41,
+      "time": 134.87,
+      "checks": [
+        20,
+        20
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-17-core-3",
+      "stageId": "main_01-07",
+      "stage": "1-7",
+      "model": "0.5.0",
+      "digest": "33c0776800723b70655a1676f20ae95344336a6e7edb9b0e57b08924bf936ee1",
+      "dependency": "ec704d088f01934fe8f90e2c519272ba88cd617228bc57d969710c529a75cab4",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 41,
+      "time": 135.4,
+      "checks": [
+        21,
+        21
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-sk1-solo",
+      "stageId": "wk_armor_1",
+      "stage": "SK-1",
+      "model": "0.5.0",
+      "digest": "95e155d5f352a902abcc597af616651e47cf040997305a56ac57771313e0c399",
+      "dependency": "c05cab48bb3f25c4877c72be4951e19a7098b2743c90b9825dab073394605198",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 22,
+      "time": 106.53,
+      "checks": [
+        19,
+        19
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-08-relay",
+      "stageId": "main_00-08",
+      "stage": "0-8",
+      "model": "0.5.0",
+      "digest": "74677cbd19f4634b55d6e93bb5ae894b789de63f8a12fbb85f41945e9df95967",
+      "dependency": "c7f4d6fc373b2a035ea5300eec2d7bc676d0cd98dc0cf1443bb0bb2bdd1817dd",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 40,
+      "time": 109,
+      "checks": [
+        16,
+        21
+      ],
+      "grid": [
+        32,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-sk1-return",
+      "stageId": "wk_armor_1",
+      "stage": "SK-1",
+      "model": "0.5.0",
+      "digest": "9e5dbead7c02c769ac410fc4d0d75aa267cc6c06e3ac388a1fe7f79524f2bfa3",
+      "dependency": "448e6d43413bf999d1df17bd15bf0eda2a22c5382d971dc7415a1b071c2e91fd",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 22,
+      "time": 124.5,
+      "checks": [
+        21,
+        21
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-26-motion",
+      "stageId": "main_02-06",
+      "stage": "2-6",
+      "model": "0.5.0",
+      "digest": "cf72631b84b39ee0d2d403a4ec6d8e62f358ad273210278e97335be7216508e7",
+      "dependency": "e62175ea70027267eafd9397fbf0964aafcbef229ebc39e35accc0ce97f3ac29",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 54,
+      "time": 196.4,
+      "checks": [
+        24,
+        24
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-26-pair",
+      "stageId": "main_02-06",
+      "stage": "2-6",
+      "model": "0.5.0",
+      "digest": "3a53c02a973af2f0d49aad53a313d36abc990bc3401e0faf356afcbc5c5cbb90",
+      "dependency": "5fa0d5a0ad03f925344c8946823fd01b96119c3dfdafc7ff1bfee1bfd3cec13b",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 54,
+      "time": 195.5,
+      "checks": [
+        24,
+        24
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-h84-duet",
+      "stageId": "hard_08-04",
+      "stage": "H8-4",
+      "model": "H8-4/1.2",
+      "digest": "3948278b61a7feaabfa3911f4090faf7160eb26da546afb55a7056646bb05895",
+      "dependency": "f56cc7218852ab0b95a9ee47baa00a756fb8cdf21b90946f1130643829467cb3",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 39,
+      "time": 439.2,
+      "checks": [
+        32,
+        32
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "parameters": "c5e0fa71093687d6b82955ece3d71f0c3274cdf50834aafda7b0bd1fe74d6c9b",
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-h84-move",
+      "stageId": "hard_08-04",
+      "stage": "H8-4",
+      "model": "H8-4/1.2",
+      "digest": "31a50bde7de37c7ac8c0bb67380c6b92358aa647c8727240f3c6c6691508af8f",
+      "dependency": "f56cc7218852ab0b95a9ee47baa00a756fb8cdf21b90946f1130643829467cb3",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 39,
+      "time": 402.47,
+      "checks": [
+        32,
+        32
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "parameters": "c5e0fa71093687d6b82955ece3d71f0c3274cdf50834aafda7b0bd1fe74d6c9b",
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-h84-logos",
+      "stageId": "hard_08-04",
+      "stage": "H8-4",
+      "model": "H8-4/1.2",
+      "digest": "16d985d909f187030c561054bb2c951b28706ffdbc7f31b9ab620508fba92103",
+      "dependency": "cf3812d176b6b53b0b7af18c5419eea85189dc5996412fd5436f2528f18f5085",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 39,
+      "time": 403.37,
+      "checks": [
+        30,
+        32
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "parameters": "c5e0fa71093687d6b82955ece3d71f0c3274cdf50834aafda7b0bd1fe74d6c9b",
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-h84-six",
+      "stageId": "hard_08-04",
+      "stage": "H8-4",
+      "model": "H8-4/1.2",
+      "digest": "a4ed663c9358d5ce6a436a7033511eaa2c10f36ae1a76d16ccd30598fd7be120",
+      "dependency": "a4916e38a792500fb467ccb64ffe24e5e19e9eafc410417e6fcce8316399a4e5",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 39,
+      "time": 423.63,
+      "checks": [
+        32,
+        32
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "parameters": "c5e0fa71093687d6b82955ece3d71f0c3274cdf50834aafda7b0bd1fe74d6c9b",
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-h84-five",
+      "stageId": "hard_08-04",
+      "stage": "H8-4",
+      "model": "H8-4/1.2",
+      "digest": "d01e37371cd1d98d5e81e265e295b121b2698a6a976f14746bb86cceccc99581",
+      "dependency": "f56cc7218852ab0b95a9ee47baa00a756fb8cdf21b90946f1130643829467cb3",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 39,
+      "time": 414.93,
+      "checks": [
+        31,
+        32
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "parameters": "c5e0fa71093687d6b82955ece3d71f0c3274cdf50834aafda7b0bd1fe74d6c9b",
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-h84-triple",
+      "stageId": "hard_08-04",
+      "stage": "H8-4",
+      "model": "H8-4/1.2",
+      "digest": "546a572ce1db7a153f293c5ef5561e34811d9055f3648ab296f9642c85bdc0ae",
+      "dependency": "f56cc7218852ab0b95a9ee47baa00a756fb8cdf21b90946f1130643829467cb3",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 39,
+      "time": 436.7,
+      "checks": [
+        31,
+        32
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "parameters": "c5e0fa71093687d6b82955ece3d71f0c3274cdf50834aafda7b0bd1fe74d6c9b",
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-h84-four",
+      "stageId": "hard_08-04",
+      "stage": "H8-4",
+      "model": "H8-4/1.2",
+      "digest": "58b4f065ffdb3d844dac1373e5e384686ed8aab311d531d8744d19528ad9fecd",
+      "dependency": "c38e3ad371bb263f2d69b43cead2b2ca27d199c71b8a2135bd1b7de844e69942",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 39,
+      "time": 486.57,
+      "checks": [
+        19,
+        32
+      ],
+      "grid": [
+        33,
+        96
+      ],
+      "ok": true,
+      "parameters": "c5e0fa71093687d6b82955ece3d71f0c3274cdf50834aafda7b0bd1fe74d6c9b",
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-h62-marksmen",
+      "stageId": "hard_06-02",
+      "stage": "H6-2",
+      "model": "H6-2/ranged-1",
+      "digest": "cb152d88229d481a504a44e207a1aa9bed04548da32d22f3c75410a92d97ba4e",
+      "dependency": "f423b6c240f091d67d9aa819d38c02ccab37026bc1e7cbaff35da02480290a67",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 36,
+      "time": 255.833,
+      "checks": [
+        24,
+        24
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "ok": true,
+      "parameters": "1ed5c14f4c16f782bd6d97ed041a42bbbb56a5a4033709787a72ea0b2f348231",
+      "holdout": [
+        2044,
+        2048
+      ],
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-h62-classic",
+      "stageId": "hard_06-02",
+      "stage": "H6-2",
+      "model": "H6-2/ranged-1",
+      "digest": "57ac3398d902a355e9ebf88744e2adfa5dc0a4cbfdfd78a24295d9ca5e273596",
+      "dependency": "60744f3fbf6c4d14b41f19717bc3d7b5fc54c90dea678ea3ecaf58cdda8f8ebf",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 36,
+      "time": 238.833,
+      "checks": [
+        20,
+        24
+      ],
+      "grid": [
+        80,
+        96
+      ],
+      "ok": true,
+      "parameters": "eaf7f54cb311e42eb6771df7bd00963c24493c234e381d5330636d12195c84d9",
+      "holdout": [
+        1936,
+        2048
+      ],
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    },
+    {
+      "id": "example-h74-hunters",
+      "stageId": "hard_07-04",
+      "stage": "H7-4",
+      "model": "H7-4/hunters-1",
+      "digest": "64f47deccce317585a013f37ebe96dc35416faf5277e41d2a6f5594be6f1ae47",
+      "dependency": "2070b5b62a98e00328a2a4ea0a6597d5defc7ff3628efefe0076b91e3d44a74a",
+      "stamps": [
+        "rules"
+      ],
+      "kills": 96,
+      "time": 369.33,
+      "checks": [
+        24,
+        28
+      ],
+      "grid": [
+        90,
+        96
+      ],
+      "ok": true,
+      "parameters": "fc531559002551011d03f54e542e90e28f42598e3cd014dbd59bf952db6c5cf6",
+      "holdout": [
+        972,
+        1024
+      ],
+      "differences": [],
+      "equivalent": true,
+      "manualReview": false
+    }
+  ],
+  "note": "逐条对比已发布的模拟记录和新版复算结果。按具体版本和操作轴使用。本报告不代表客户端验证，UR-1 涉及改动的机制，继续待核。",
+  "digest": "c4fb2ce4843354710de7194cf7d7b0e93dc8ede78962e2741f17b032f8756bee"
+}

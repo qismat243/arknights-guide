@@ -1,0 +1,92 @@
+[
+  {
+    "name": "塔露拉",
+    "cell": "J4",
+    "facing": "W",
+    "earliest": 13,
+    "casts": [
+      {
+        "after": "start",
+        "at": 22
+      }
+    ],
+    "retire": {
+      "after": "start",
+      "at": 59
+    }
+  },
+  {
+    "name": "乌尔比安",
+    "cell": "H4",
+    "facing": "W",
+    "earliest": 37,
+    "casts": []
+  },
+  {
+    "name": "纯烬艾雅法拉",
+    "cell": "K3",
+    "facing": "W",
+    "earliest": 53,
+    "casts": []
+  },
+  {
+    "name": "斩业星熊",
+    "cell": "J6",
+    "facing": "W",
+    "earliest": 79,
+    "casts": [
+      {
+        "after": "start",
+        "at": 91
+      }
+    ],
+    "retire": {
+      "after": "start",
+      "at": 165
+    }
+  },
+  {
+    "name": "塔露拉",
+    "cell": "J5",
+    "facing": "W",
+    "earliest": 134,
+    "casts": [
+      {
+        "after": "start",
+        "at": 180
+      },
+      {
+        "after": "return",
+        "at": 8
+      }
+    ]
+  },
+  {
+    "name": "逻各斯",
+    "cell": "I5",
+    "facing": "W",
+    "earliest": 218,
+    "casts": [
+      {
+        "after": "first",
+        "at": 1
+      },
+      {
+        "after": "second",
+        "at": 2
+      }
+    ]
+  },
+  {
+    "name": "斩业星熊",
+    "cell": "I2",
+    "facing": "S",
+    "earliest": 236,
+    "casts": [
+      {
+        "after": "open",
+        "at": 23
+      }
+    ]
+  }
+]

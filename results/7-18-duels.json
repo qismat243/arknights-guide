@@ -1,0 +1,336 @@
+[
+  {
+    "model": "7-18/1.1",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "digest": "f13875e6657ae0232a8737bb04d5682f776ac58a16f24c379154830be6d0146c",
+    "ground": 33,
+    "hz": 30,
+    "variants": [
+      "Y3",
+      "X3"
+    ],
+    "request": {
+      "stage": "7-18",
+      "maxOperators": 2,
+      "elite": 2,
+      "level": 90,
+      "trust": true,
+      "skillLevel": 10,
+      "strict": true,
+      "noDeaths": true,
+      "maxLeaks": 0,
+      "training": {
+        "乌尔比安": {
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 1
+        },
+        "歌蕾蒂娅": {
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 10,
+          "potential": 1
+        }
+      }
+    },
+    "total": 67584,
+    "failed": {
+      "leak": 59775,
+      "death": 7809,
+      "other": 0
+    },
+    "passed": 0,
+    "solutions": []
+  },
+  {
+    "model": "7-18/1.1",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "digest": "f13875e6657ae0232a8737bb04d5682f776ac58a16f24c379154830be6d0146c",
+    "ground": 33,
+    "hz": 30,
+    "variants": [
+      "Y3",
+      "X3"
+    ],
+    "request": {
+      "stage": "7-18",
+      "maxOperators": 2,
+      "elite": 2,
+      "level": 90,
+      "trust": true,
+      "skillLevel": 10,
+      "strict": true,
+      "noDeaths": true,
+      "maxLeaks": 0,
+      "training": {
+        "乌尔比安": {
+          "skill": 2,
+          "skillLevel": 10,
+          "potential": 5
+        },
+        "歌蕾蒂娅": {
+          "module": "X3",
+          "skill": 1,
+          "skillLevel": 10,
+          "potential": 6
+        }
+      }
+    },
+    "total": 67584,
+    "failed": {
+      "leak": 56999,
+      "death": 10572,
+      "other": 0
+    },
+    "passed": 13,
+    "solutions": [
+      {
+        "plan": [
+          {
+            "name": "乌尔比安",
+            "cell": "E4",
+            "facing": "E"
+          },
+          {
+            "name": "歌蕾蒂娅",
+            "cell": "B7",
+            "facing": "N"
+          }
+        ],
+        "mod": "Y3",
+        "hp": 0.19,
+        "first": 167.1,
+        "second": 262.67,
+        "time": 313.07
+      },
+      {
+        "plan": [
+          {
+            "name": "歌蕾蒂娅",
+            "cell": "B7",
+            "facing": "N"
+          },
+          {
+            "name": "乌尔比安",
+            "cell": "E4",
+            "facing": "E"
+          }
+        ],
+        "mod": "Y3",
+        "hp": 0.19,
+        "first": 167.1,
+        "second": 262.67,
+        "time": 313.07
+      },
+      {
+        "plan": [
+          {
+            "name": "乌尔比安",
+            "cell": "E4",
+            "facing": "E"
+          },
+          {
+            "name": "歌蕾蒂娅",
+            "cell": "B7",
+            "facing": "S"
+          }
+        ],
+        "mod": "Y3",
+        "hp": 0.19,
+        "first": 167.1,
+        "second": 262.67,
+        "time": 313.07
+      },
+      {
+        "plan": [
+          {
+            "name": "歌蕾蒂娅",
+            "cell": "B7",
+            "facing": "S"
+          },
+          {
+            "name": "乌尔比安",
+            "cell": "E4",
+            "facing": "E"
+          }
+        ],
+        "mod": "Y3",
+        "hp": 0.19,
+        "first": 167.1,
+        "second": 262.67,
+        "time": 313.07
+      },
+      {
+        "plan": [
+          {
+            "name": "乌尔比安",
+            "cell": "E4",
+            "facing": "E"
+          },
+          {
+            "name": "歌蕾蒂娅",
+            "cell": "B7",
+            "facing": "W"
+          }
+        ],
+        "mod": "Y3",
+        "hp": 0.19,
+        "first": 167.1,
+        "second": 262.67,
+        "time": 313.07
+      },
+      {
+        "plan": [
+          {
+            "name": "歌蕾蒂娅",
+            "cell": "B7",
+            "facing": "W"
+          },
+          {
+            "name": "乌尔比安",
+            "cell": "E4",
+            "facing": "E"
+          }
+        ],
+        "mod": "Y3",
+        "hp": 0.19,
+        "first": 167.1,
+        "second": 262.67,
+        "time": 313.07
+      },
+      {
+        "plan": [
+          {
+            "name": "乌尔比安",
+            "cell": "E4",
+            "facing": "E"
+          },
+          {
+            "name": "歌蕾蒂娅",
+            "cell": "B7",
+            "facing": "E"
+          }
+        ],
+        "mod": "Y3",
+        "hp": 0.19,
+        "first": 167.1,
+        "second": 262.67,
+        "time": 302.6
+      },
+      {
+        "plan": [
+          {
+            "name": "歌蕾蒂娅",
+            "cell": "B7",
+            "facing": "E"
+          },
+          {
+            "name": "乌尔比安",
+            "cell": "E4",
+            "facing": "E"
+          }
+        ],
+        "mod": "Y3",
+        "hp": 0.19,
+        "first": 167.1,
+        "second": 262.67,
+        "time": 302.6
+      },
+      {
+        "plan": [
+          {
+            "name": "乌尔比安",
+            "cell": "G7",
+            "facing": "E"
+          },
+          {
+            "name": "歌蕾蒂娅",
+            "cell": "B7",
+            "facing": "N"
+          }
+        ],
+        "mod": "Y3",
+        "hp": 0.17,
+        "first": 125.1,
+        "second": 220.67,
+        "time": 267.2
+      },
+      {
+        "plan": [
+          {
+            "name": "歌蕾蒂娅",
+            "cell": "B7",
+            "facing": "N"
+          },
+          {
+            "name": "乌尔比安",
+            "cell": "G7",
+            "facing": "E"
+          }
+        ],
+        "mod": "Y3",
+        "hp": 0.17,
+        "first": 126.9,
+        "second": 222.47,
+        "time": 267.2
+      },
+      {
+        "plan": [
+          {
+            "name": "歌蕾蒂娅",
+            "cell": "B7",
+            "facing": "S"
+          },
+          {
+            "name": "乌尔比安",
+            "cell": "G7",
+            "facing": "E"
+          }
+        ],
+        "mod": "Y3",
+        "hp": 0.17,
+        "first": 126.9,
+        "second": 222.47,
+        "time": 280.8
+      },
+      {
+        "plan": [
+          {
+            "name": "歌蕾蒂娅",
+            "cell": "B7",
+            "facing": "W"
+          },
+          {
+            "name": "乌尔比安",
+            "cell": "G7",
+            "facing": "E"
+          }
+        ],
+        "mod": "Y3",
+        "hp": 0.17,
+        "first": 126.9,
+        "second": 222.47,
+        "time": 280.8
+      },
+      {
+        "plan": [
+          {
+            "name": "歌蕾蒂娅",
+            "cell": "B7",
+            "facing": "E"
+          },
+          {
+            "name": "乌尔比安",
+            "cell": "G7",
+            "facing": "E"
+          }
+        ],
+        "mod": "Y3",
+        "hp": 0.17,
+        "first": 126.9,
+        "second": 222.47,
+        "time": 280.8
+      }
+    ]
+  }
+]

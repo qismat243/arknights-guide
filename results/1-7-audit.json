@@ -1,0 +1,7158 @@
+{
+  "format": "idle-curated/2",
+  "source": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+  "model": "0.5.0",
+  "stage": "1-7",
+  "counts": {
+    "源石虫·α": 23,
+    "暴徒": 4,
+    "士兵": 7,
+    "鸡尾酒投掷者": 4,
+    "持盾刀兵": 1,
+    "拾荒者": 2
+  },
+  "notes": "按固定候选复核。来自模型估算，尚未在客户端验证。",
+  "cards": [
+    {
+      "variant": "low",
+      "title": "四人 · 全三星",
+      "description": "推荐先试这一套。两名狙击分守上下两路，米格鲁卡住汇合点，史都华德补法术伤害。",
+      "request": {
+        "stage": "1-7",
+        "maxOperators": 4,
+        "maxRarity": 3,
+        "maxLeaks": 0,
+        "elite": 1,
+        "level": 40,
+        "skillLevel": 7,
+        "prefer": "safe",
+        "allow": [
+          "克洛丝",
+          "安德切尔",
+          "米格鲁",
+          "史都华德"
+        ]
+      },
+      "solution": {
+        "plan": [
+          {
+            "name": "克洛丝",
+            "row": 4,
+            "col": 1,
+            "facing": "E"
+          },
+          {
+            "name": "安德切尔",
+            "row": 2,
+            "col": 1,
+            "facing": "E"
+          },
+          {
+            "name": "米格鲁",
+            "row": 3,
+            "col": 2,
+            "facing": "E"
+          },
+          {
+            "name": "史都华德",
+            "row": 1,
+            "col": 3,
+            "facing": "N"
+          }
+        ],
+        "main": {
+          "perfect": true,
+          "resolved": true,
+          "kills": 41,
+          "total": 41,
+          "leaks": 0,
+          "lives": 10,
+          "firstLeak": null,
+          "time": 136.67,
+          "remaining": 0,
+          "casualties": [],
+          "minHpFraction": 0.62,
+          "closest": 2.45,
+          "peakQueue": 1,
+          "steps": [
+            {
+              "n": 1,
+              "name": "克洛丝",
+              "operatorId": "char_124_kroos",
+              "elite": 1,
+              "level": 40,
+              "skillId": "skchr_kroos_1",
+              "skillName": "二连射·自动",
+              "skillType": "AUTO",
+              "skillLevel": 7,
+              "cost": 11,
+              "dp": 11,
+              "cell": "B3",
+              "row": 4,
+              "col": 1,
+              "facing": "E",
+              "at": 1
+            },
+            {
+              "n": 2,
+              "name": "安德切尔",
+              "operatorId": "char_211_adnach",
+              "elite": 1,
+              "level": 40,
+              "skillId": "skcom_atk_up[1]",
+              "skillName": "攻击力强化·α型",
+              "skillType": "MANUAL",
+              "skillLevel": 7,
+              "cost": 11,
+              "dp": 11,
+              "cell": "B5",
+              "row": 2,
+              "col": 1,
+              "facing": "E",
+              "at": 12
+            },
+            {
+              "n": 3,
+              "name": "米格鲁",
+              "operatorId": "char_122_beagle",
+              "elite": 1,
+              "level": 40,
+              "skillId": "skcom_def_up[1]",
+              "skillName": "防御力强化·α型",
+              "skillType": "MANUAL",
+              "skillLevel": 7,
+              "cost": 18,
+              "dp": 18,
+              "cell": "C4",
+              "row": 3,
+              "col": 2,
+              "facing": "E",
+              "at": 30
+            },
+            {
+              "n": 4,
+              "name": "史都华德",
+              "operatorId": "char_210_stward",
+              "elite": 1,
+              "level": 40,
+              "skillId": "skchr_stward_1",
+              "skillName": "强力击·α型",
+              "skillType": "AUTO",
+              "skillLevel": 7,
+              "cost": 18,
+              "dp": 18,
+              "cell": "D6",
+              "row": 1,
+              "col": 3,
+              "facing": "N",
+              "at": 48
+            }
+          ],
+          "leaked": [],
+          "log": [
+            {
+              "at": 1,
+              "what": "部署",
+              "detail": "克洛丝 B3→"
+            },
+            {
+              "at": 12,
+              "what": "部署",
+              "detail": "安德切尔 B5→"
+            },
+            {
+              "at": 30,
+              "what": "部署",
+              "detail": "米格鲁 C4→"
+            },
+            {
+              "at": 48,
+              "what": "部署",
+              "detail": "史都华德 D6↑"
+            }
+          ],
+          "resultEnemies": [
+            {
+              "n": 1,
+              "name": "源石虫·α",
+              "spawn": 6.13,
+              "at": 20.67,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 4.73
+            },
+            {
+              "n": 2,
+              "name": "源石虫·α",
+              "spawn": 12.23,
+              "at": 26.67,
+              "outcome": "kill",
+              "by": "安德切尔",
+              "remaining": 4.78
+            },
+            {
+              "n": 3,
+              "name": "源石虫·α",
+              "spawn": 13.27,
+              "at": 30.53,
+              "outcome": "kill",
+              "by": "安德切尔",
+              "remaining": 3.37
+            },
+            {
+              "n": 4,
+              "name": "源石虫·α",
+              "spawn": 18.43,
+              "at": 30.97,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 5.73
+            },
+            {
+              "n": 5,
+              "name": "源石虫·α",
+              "spawn": 19.47,
+              "at": 32.97,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 5.25
+            },
+            {
+              "n": 6,
+              "name": "源石虫·α",
+              "spawn": 23.5,
+              "at": 36.03,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 5.73
+            },
+            {
+              "n": 7,
+              "name": "源石虫·α",
+              "spawn": 24.53,
+              "at": 38.03,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 5.25
+            },
+            {
+              "n": 8,
+              "name": "暴徒",
+              "spawn": 32.67,
+              "at": 46.23,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 4.54
+            },
+            {
+              "n": 9,
+              "name": "士兵",
+              "spawn": 35.77,
+              "at": 50.6,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 3.84
+            },
+            {
+              "n": 10,
+              "name": "暴徒",
+              "spawn": 39.8,
+              "at": 53.37,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 4.54
+            },
+            {
+              "n": 11,
+              "name": "士兵",
+              "spawn": 42.83,
+              "at": 56.3,
+              "outcome": "kill",
+              "by": "安德切尔",
+              "remaining": 4.59
+            },
+            {
+              "n": 13,
+              "name": "鸡尾酒投掷者",
+              "spawn": 51.07,
+              "at": 64.9,
+              "outcome": "kill",
+              "by": "安德切尔",
+              "remaining": 5.45
+            },
+            {
+              "n": 12,
+              "name": "鸡尾酒投掷者",
+              "spawn": 51.03,
+              "at": 66.57,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 4.42
+            },
+            {
+              "n": 14,
+              "name": "士兵",
+              "spawn": 54.1,
+              "at": 69.37,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 3.6
+            },
+            {
+              "n": 15,
+              "name": "士兵",
+              "spawn": 57.13,
+              "at": 70.97,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 4.39
+            },
+            {
+              "n": 17,
+              "name": "暴徒",
+              "spawn": 66.37,
+              "at": 78.87,
+              "outcome": "kill",
+              "by": "安德切尔",
+              "remaining": 5.13
+            },
+            {
+              "n": 16,
+              "name": "暴徒",
+              "spawn": 66.33,
+              "at": 79.9,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 4.54
+            },
+            {
+              "n": 18,
+              "name": "士兵",
+              "spawn": 72.4,
+              "at": 86.97,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 3.99
+            },
+            {
+              "n": 19,
+              "name": "持盾刀兵",
+              "spawn": 72.43,
+              "at": 87.17,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 4.63
+            },
+            {
+              "n": 20,
+              "name": "源石虫·α",
+              "spawn": 76.47,
+              "at": 88.77,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 5.85
+            },
+            {
+              "n": 21,
+              "name": "源石虫·α",
+              "spawn": 77.5,
+              "at": 90,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 5.75
+            },
+            {
+              "n": 22,
+              "name": "源石虫·α",
+              "spawn": 78.53,
+              "at": 91.97,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 5.28
+            },
+            {
+              "n": 23,
+              "name": "源石虫·α",
+              "spawn": 79.57,
+              "at": 93.57,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 5
+            },
+            {
+              "n": 24,
+              "name": "源石虫·α",
+              "spawn": 80.6,
+              "at": 95,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 4.8
+            },
+            {
+              "n": 25,
+              "name": "源石虫·α",
+              "spawn": 81.63,
+              "at": 95.73,
+              "outcome": "kill",
+              "by": "安德切尔",
+              "remaining": 4.95
+            },
+            {
+              "n": 27,
+              "name": "源石虫·α",
+              "spawn": 83.7,
+              "at": 97.67,
+              "outcome": "kill",
+              "by": "安德切尔",
+              "remaining": 5.02
+            },
+            {
+              "n": 26,
+              "name": "源石虫·α",
+              "spawn": 82.67,
+              "at": 98.37,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 4.15
+            },
+            {
+              "n": 28,
+              "name": "源石虫·α",
+              "spawn": 84.73,
+              "at": 100,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 4.37
+            },
+            {
+              "n": 29,
+              "name": "源石虫·α",
+              "spawn": 85.77,
+              "at": 101.53,
+              "outcome": "kill",
+              "by": "安德切尔",
+              "remaining": 4.12
+            },
+            {
+              "n": 31,
+              "name": "士兵",
+              "spawn": 88.83,
+              "at": 103.47,
+              "outcome": "kill",
+              "by": "安德切尔",
+              "remaining": 3.95
+            },
+            {
+              "n": 30,
+              "name": "士兵",
+              "spawn": 87.8,
+              "at": 105,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 2.54
+            },
+            {
+              "n": 33,
+              "name": "鸡尾酒投掷者",
+              "spawn": 95.93,
+              "at": 109.77,
+              "outcome": "kill",
+              "by": "安德切尔",
+              "remaining": 5.45
+            },
+            {
+              "n": 32,
+              "name": "鸡尾酒投掷者",
+              "spawn": 95.9,
+              "at": 111.43,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 4.42
+            },
+            {
+              "n": 34,
+              "name": "拾荒者",
+              "spawn": 100.97,
+              "at": 121.87,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 3.64
+            },
+            {
+              "n": 35,
+              "name": "源石虫·α",
+              "spawn": 109,
+              "at": 123.43,
+              "outcome": "kill",
+              "by": "安德切尔",
+              "remaining": 4.78
+            },
+            {
+              "n": 37,
+              "name": "源石虫·α",
+              "spawn": 110.07,
+              "at": 127.3,
+              "outcome": "kill",
+              "by": "安德切尔",
+              "remaining": 3.38
+            },
+            {
+              "n": 38,
+              "name": "源石虫·α",
+              "spawn": 111.1,
+              "at": 130.5,
+              "outcome": "kill",
+              "by": "米格鲁",
+              "remaining": 2.45
+            },
+            {
+              "n": 39,
+              "name": "源石虫·α",
+              "spawn": 118.13,
+              "at": 132.67,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 4.73
+            },
+            {
+              "n": 36,
+              "name": "拾荒者",
+              "spawn": 110.03,
+              "at": 133.1,
+              "outcome": "kill",
+              "by": "安德切尔",
+              "remaining": 2.77
+            },
+            {
+              "n": 40,
+              "name": "源石虫·α",
+              "spawn": 119.17,
+              "at": 134.7,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 4.23
+            },
+            {
+              "n": 41,
+              "name": "源石虫·α",
+              "spawn": 120.2,
+              "at": 136.67,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 3.77
+            }
+          ],
+          "units": [
+            {
+              "name": "克洛丝",
+              "stats": {
+                "atk": 343,
+                "hp": 995,
+                "def": 115,
+                "cost": 11,
+                "block": 0,
+                "interval": 1,
+                "arts": false
+              },
+              "kills": 17,
+              "damage": 26060,
+              "heal": 0,
+              "casts": 15,
+              "low": 995,
+              "ending": 995
+            },
+            {
+              "name": "安德切尔",
+              "stats": {
+                "atk": 333,
+                "hp": 1011,
+                "def": 123,
+                "cost": 11,
+                "block": 0,
+                "interval": 0.9615384615384616,
+                "arts": false
+              },
+              "kills": 13,
+              "damage": 18525,
+              "heal": 0,
+              "casts": 0,
+              "low": 1011,
+              "ending": 1011
+            },
+            {
+              "name": "米格鲁",
+              "stats": {
+                "atk": 279,
+                "hp": 1894,
+                "def": 476,
+                "cost": 18,
+                "block": 3,
+                "interval": 1.2,
+                "arts": false
+              },
+              "kills": 1,
+              "damage": 51,
+              "heal": 0,
+              "casts": 0,
+              "low": 1876,
+              "ending": 1876
+            },
+            {
+              "name": "史都华德",
+              "stats": {
+                "atk": 452,
+                "hp": 1030,
+                "def": 83,
+                "cost": 18,
+                "block": 0,
+                "interval": 1.6,
+                "arts": true
+              },
+              "kills": 10,
+              "damage": 16114,
+              "heal": 0,
+              "casts": 8,
+              "low": 642,
+              "ending": 642
+            }
+          ]
+        },
+        "checks": [
+          {
+            "name": "常规",
+            "settings": {},
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.62,
+            "closest": 2.45,
+            "finish": 48
+          },
+          {
+            "name": "直接累加出怪时间",
+            "settings": {
+              "raw": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.62,
+            "closest": 2.45,
+            "finish": 48
+          },
+          {
+            "name": "全部晚放 3 秒",
+            "settings": {
+              "delay": 3
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.72,
+            "closest": 2.77,
+            "finish": 51
+          },
+          {
+            "name": "全部晚放 5 秒",
+            "settings": {
+              "delay": 5
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.72,
+            "closest": 2.45,
+            "finish": 53
+          },
+          {
+            "name": "敌人移速提高 10%",
+            "settings": {
+              "enemySpeed": 1.1
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.72,
+            "closest": 2.44,
+            "finish": 48
+          },
+          {
+            "name": "敌人生命提高 10%",
+            "settings": {
+              "enemyHp": 1.1
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.62,
+            "closest": 2.45,
+            "finish": 48
+          },
+          {
+            "name": "敌人攻击提高 15%",
+            "settings": {
+              "enemyAtk": 1.15
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.52,
+            "closest": 2.45,
+            "finish": 48
+          },
+          {
+            "name": "我方攻击间隔延长 10%",
+            "settings": {
+              "slow": 1.1
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.62,
+            "closest": 2.45,
+            "finish": 48
+          },
+          {
+            "name": "我方输出与治疗降低 10%",
+            "settings": {
+              "output": 0.9
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.62,
+            "closest": 2.45,
+            "finish": 48
+          },
+          {
+            "name": "攻击前摇延长",
+            "settings": {
+              "windup": 0.64
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.62,
+            "closest": 2.45,
+            "finish": 48
+          },
+          {
+            "name": "关闭所有技能收益",
+            "settings": {
+              "skipSkills": true,
+              "noBonusDP": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.62,
+            "closest": 2.45,
+            "finish": 48
+          },
+          {
+            "name": "偏快出怪、反向处理同优先级目标",
+            "settings": {
+              "raw": true,
+              "swap": true,
+              "enemySpeed": 1.05
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.72,
+            "closest": 2.45,
+            "finish": 48
+          },
+          {
+            "name": "格边界与阻挡偏移",
+            "settings": {
+              "blockOffset": 0.53,
+              "rangeLoss": 0.05,
+              "exitPad": 0.5
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.62,
+            "closest": 2.52,
+            "finish": 48
+          },
+          {
+            "name": "阻挡目标贴近阻挡格",
+            "settings": {
+              "aimBlocked": true,
+              "blockOffset": 0.42,
+              "windup": 0.5
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.62,
+            "closest": 2.42,
+            "finish": 48
+          },
+          {
+            "name": "快慢敌人交错并延迟部署",
+            "settings": {
+              "speedShift": 0.085,
+              "delay": 3,
+              "swap": true,
+              "raw": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.62,
+            "closest": 2.45,
+            "finish": 51
+          },
+          {
+            "name": "组合压力",
+            "settings": {
+              "enemySpeed": 1.1,
+              "enemyHp": 1.08,
+              "slow": 1.08,
+              "delay": 3,
+              "enemyAtk": 1.1,
+              "raw": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.55,
+            "closest": 2.44,
+            "finish": 51
+          },
+          {
+            "name": "无技能组合压力",
+            "settings": {
+              "enemySpeed": 1.12,
+              "enemyHp": 1.1,
+              "enemyAtk": 1.15,
+              "slow": 1.1,
+              "skipSkills": true,
+              "noBonusDP": true,
+              "delay": 4,
+              "raw": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.52,
+            "closest": 1.32,
+            "finish": 52
+          },
+          {
+            "name": "晚放且减小瞄准范围",
+            "settings": {
+              "delay": 4,
+              "raw": true,
+              "rangeLoss": 0.09,
+              "swap": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.62,
+            "closest": 2.45,
+            "finish": 52
+          },
+          {
+            "name": "第 1 位晚放 3 秒",
+            "settings": {
+              "delay": 3,
+              "lateIndex": 0
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.62,
+            "closest": 2.45,
+            "finish": 48
+          },
+          {
+            "name": "第 2 位晚放 3 秒",
+            "settings": {
+              "delay": 3,
+              "lateIndex": 1
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.62,
+            "closest": 2.45,
+            "finish": 48
+          },
+          {
+            "name": "第 3 位晚放 3 秒",
+            "settings": {
+              "delay": 3,
+              "lateIndex": 2
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.62,
+            "closest": 2.45,
+            "finish": 48
+          },
+          {
+            "name": "第 4 位晚放 3 秒",
+            "settings": {
+              "delay": 3,
+              "lateIndex": 3
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.72,
+            "closest": 2.77,
+            "finish": 51
+          }
+        ],
+        "held": 22,
+        "minimum": 0.52,
+        "margin": 1.32,
+        "eligible": true,
+        "allPassed": true,
+        "cost": 58,
+        "stars": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "manualActions": 0,
+        "grid": {
+          "held": 96,
+          "total": 96,
+          "cases": [
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            }
+          ]
+        }
+      }
+    },
+    {
+      "variant": "three",
+      "title": "三人 · 全朝右",
+      "description": "三人都朝右。能天使和杰西卡带一技能，蛇屠箱负责阻挡，不开技能。",
+      "request": {
+        "stage": "1-7",
+        "maxOperators": 3,
+        "maxLeaks": 0,
+        "elite": 2,
+        "level": 40,
+        "skillLevel": 7,
+        "prefer": "safe",
+        "allow": [
+          "能天使",
+          "杰西卡",
+          "蛇屠箱"
+        ]
+      },
+      "solution": {
+        "plan": [
+          {
+            "name": "能天使",
+            "row": 4,
+            "col": 1,
+            "facing": "E"
+          },
+          {
+            "name": "杰西卡",
+            "row": 2,
+            "col": 1,
+            "facing": "E"
+          },
+          {
+            "name": "蛇屠箱",
+            "row": 3,
+            "col": 2,
+            "facing": "E"
+          }
+        ],
+        "main": {
+          "perfect": true,
+          "resolved": true,
+          "kills": 41,
+          "total": 41,
+          "leaks": 0,
+          "lives": 10,
+          "firstLeak": null,
+          "time": 135.97,
+          "remaining": 0,
+          "casualties": [],
+          "minHpFraction": 1,
+          "closest": 3.29,
+          "peakQueue": 0,
+          "steps": [
+            {
+              "n": 1,
+              "name": "能天使",
+              "operatorId": "char_103_angel",
+              "elite": 2,
+              "level": 40,
+              "skillId": "skchr_angel_1",
+              "skillName": "冲锋模式",
+              "skillType": "AUTO",
+              "skillLevel": 7,
+              "cost": 14,
+              "dp": 14,
+              "cell": "B3",
+              "row": 4,
+              "col": 1,
+              "facing": "E",
+              "at": 4
+            },
+            {
+              "n": 2,
+              "name": "杰西卡",
+              "operatorId": "char_235_jesica",
+              "elite": 2,
+              "level": 40,
+              "skillId": "skchr_jesica_1",
+              "skillName": "强力击·β型",
+              "skillType": "AUTO",
+              "skillLevel": 7,
+              "cost": 12,
+              "dp": 12,
+              "cell": "B5",
+              "row": 2,
+              "col": 1,
+              "facing": "E",
+              "at": 16
+            },
+            {
+              "n": 3,
+              "name": "蛇屠箱",
+              "operatorId": "char_150_snakek",
+              "elite": 2,
+              "level": 40,
+              "skillId": "skcom_def_up[2]",
+              "skillName": "防御力强化·β型",
+              "skillType": "MANUAL",
+              "skillLevel": 7,
+              "cost": 21,
+              "dp": 21,
+              "cell": "C4",
+              "row": 3,
+              "col": 2,
+              "facing": "E",
+              "at": 37
+            }
+          ],
+          "leaked": [],
+          "log": [
+            {
+              "at": 4,
+              "what": "部署",
+              "detail": "能天使 B3→"
+            },
+            {
+              "at": 16,
+              "what": "部署",
+              "detail": "杰西卡 B5→"
+            },
+            {
+              "at": 37,
+              "what": "部署",
+              "detail": "蛇屠箱 C4→"
+            }
+          ],
+          "resultEnemies": [
+            {
+              "n": 1,
+              "name": "源石虫·α",
+              "spawn": 6.13,
+              "at": 19.47,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.33
+            },
+            {
+              "n": 2,
+              "name": "源石虫·α",
+              "spawn": 12.23,
+              "at": 25.57,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 5.33
+            },
+            {
+              "n": 3,
+              "name": "源石虫·α",
+              "spawn": 13.27,
+              "at": 27.37,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 4.95
+            },
+            {
+              "n": 4,
+              "name": "源石虫·α",
+              "spawn": 18.43,
+              "at": 30.87,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.78
+            },
+            {
+              "n": 5,
+              "name": "源石虫·α",
+              "spawn": 19.47,
+              "at": 32.67,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.4
+            },
+            {
+              "n": 6,
+              "name": "源石虫·α",
+              "spawn": 23.5,
+              "at": 35.03,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 6.23
+            },
+            {
+              "n": 7,
+              "name": "源石虫·α",
+              "spawn": 24.53,
+              "at": 36.97,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.78
+            },
+            {
+              "n": 8,
+              "name": "暴徒",
+              "spawn": 32.67,
+              "at": 45.93,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 4.7
+            },
+            {
+              "n": 9,
+              "name": "士兵",
+              "spawn": 35.77,
+              "at": 49.03,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 4.7
+            },
+            {
+              "n": 10,
+              "name": "暴徒",
+              "spawn": 39.8,
+              "at": 51.27,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.69
+            },
+            {
+              "n": 11,
+              "name": "士兵",
+              "spawn": 42.83,
+              "at": 56.1,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 4.7
+            },
+            {
+              "n": 12,
+              "name": "鸡尾酒投掷者",
+              "spawn": 51.03,
+              "at": 65.27,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 4.88
+            },
+            {
+              "n": 13,
+              "name": "鸡尾酒投掷者",
+              "spawn": 51.07,
+              "at": 65.3,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 4.88
+            },
+            {
+              "n": 14,
+              "name": "士兵",
+              "spawn": 54.1,
+              "at": 67.97,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 4.37
+            },
+            {
+              "n": 15,
+              "name": "士兵",
+              "spawn": 57.13,
+              "at": 70.4,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 4.7
+            },
+            {
+              "n": 16,
+              "name": "暴徒",
+              "spawn": 66.33,
+              "at": 77.8,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.69
+            },
+            {
+              "n": 17,
+              "name": "暴徒",
+              "spawn": 66.37,
+              "at": 79.63,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 4.7
+            },
+            {
+              "n": 18,
+              "name": "士兵",
+              "spawn": 72.4,
+              "at": 85.67,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 4.7
+            },
+            {
+              "n": 19,
+              "name": "持盾刀兵",
+              "spawn": 72.43,
+              "at": 89.37,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 3.53
+            },
+            {
+              "n": 20,
+              "name": "源石虫·α",
+              "spawn": 76.47,
+              "at": 89.8,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.33
+            },
+            {
+              "n": 21,
+              "name": "源石虫·α",
+              "spawn": 77.5,
+              "at": 91.17,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 5.17
+            },
+            {
+              "n": 22,
+              "name": "源石虫·α",
+              "spawn": 78.53,
+              "at": 91.6,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.47
+            },
+            {
+              "n": 23,
+              "name": "源石虫·α",
+              "spawn": 79.57,
+              "at": 92.97,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 5.3
+            },
+            {
+              "n": 24,
+              "name": "源石虫·α",
+              "spawn": 80.6,
+              "at": 93.87,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 5.37
+            },
+            {
+              "n": 26,
+              "name": "源石虫·α",
+              "spawn": 82.67,
+              "at": 96.1,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.28
+            },
+            {
+              "n": 25,
+              "name": "源石虫·α",
+              "spawn": 81.63,
+              "at": 96.57,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 4.53
+            },
+            {
+              "n": 27,
+              "name": "源石虫·α",
+              "spawn": 83.7,
+              "at": 98.37,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 4.67
+            },
+            {
+              "n": 28,
+              "name": "源石虫·α",
+              "spawn": 84.73,
+              "at": 99.7,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 4.52
+            },
+            {
+              "n": 29,
+              "name": "源石虫·α",
+              "spawn": 85.77,
+              "at": 101.07,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 4.35
+            },
+            {
+              "n": 30,
+              "name": "士兵",
+              "spawn": 87.8,
+              "at": 101.5,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 4.47
+            },
+            {
+              "n": 31,
+              "name": "士兵",
+              "spawn": 88.83,
+              "at": 104.67,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 3.29
+            },
+            {
+              "n": 33,
+              "name": "鸡尾酒投掷者",
+              "spawn": 95.93,
+              "at": 109.27,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 5.33
+            },
+            {
+              "n": 32,
+              "name": "鸡尾酒投掷者",
+              "spawn": 95.9,
+              "at": 110.13,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 4.88
+            },
+            {
+              "n": 34,
+              "name": "拾荒者",
+              "spawn": 100.97,
+              "at": 120.67,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 4.12
+            },
+            {
+              "n": 35,
+              "name": "源石虫·α",
+              "spawn": 109,
+              "at": 121.43,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 5.78
+            },
+            {
+              "n": 37,
+              "name": "源石虫·α",
+              "spawn": 110.07,
+              "at": 124.13,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 4.97
+            },
+            {
+              "n": 38,
+              "name": "源石虫·α",
+              "spawn": 111.1,
+              "at": 125.93,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 4.58
+            },
+            {
+              "n": 36,
+              "name": "拾荒者",
+              "spawn": 110.03,
+              "at": 131.33,
+              "outcome": "kill",
+              "by": "杰西卡",
+              "remaining": 3.48
+            },
+            {
+              "n": 39,
+              "name": "源石虫·α",
+              "spawn": 118.13,
+              "at": 131.47,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.33
+            },
+            {
+              "n": 40,
+              "name": "源石虫·α",
+              "spawn": 119.17,
+              "at": 133.27,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 4.95
+            },
+            {
+              "n": 41,
+              "name": "源石虫·α",
+              "spawn": 120.2,
+              "at": 135.97,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 4.12
+            }
+          ],
+          "units": [
+            {
+              "name": "能天使",
+              "stats": {
+                "atk": 482,
+                "hp": 1485,
+                "def": 147,
+                "cost": 14,
+                "block": 0,
+                "interval": 0.8928571428571429,
+                "arts": false
+              },
+              "kills": 20,
+              "damage": 31702,
+              "heal": 0,
+              "casts": 13,
+              "low": 1485,
+              "ending": 1485
+            },
+            {
+              "name": "杰西卡",
+              "stats": {
+                "atk": 438,
+                "hp": 1228,
+                "def": 144,
+                "cost": 12,
+                "block": 0,
+                "interval": 0.8928571428571429,
+                "arts": false
+              },
+              "kills": 21,
+              "damage": 29048,
+              "heal": 0,
+              "casts": 15,
+              "low": 1228,
+              "ending": 1228
+            },
+            {
+              "name": "蛇屠箱",
+              "stats": {
+                "atk": 341,
+                "hp": 2700,
+                "def": 682,
+                "cost": 21,
+                "block": 3,
+                "interval": 1.2,
+                "arts": false
+              },
+              "kills": 0,
+              "damage": 0,
+              "heal": 0,
+              "casts": 0,
+              "low": 2700,
+              "ending": 2700
+            }
+          ]
+        },
+        "checks": [
+          {
+            "name": "常规",
+            "settings": {},
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 1,
+            "closest": 3.29,
+            "finish": 37
+          },
+          {
+            "name": "直接累加出怪时间",
+            "settings": {
+              "raw": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 1,
+            "closest": 2.45,
+            "finish": 37
+          },
+          {
+            "name": "全部晚放 3 秒",
+            "settings": {
+              "delay": 3
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 1,
+            "closest": 3.29,
+            "finish": 40
+          },
+          {
+            "name": "全部晚放 5 秒",
+            "settings": {
+              "delay": 5
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 1,
+            "closest": 3.29,
+            "finish": 42
+          },
+          {
+            "name": "敌人移速提高 10%",
+            "settings": {
+              "enemySpeed": 1.1
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 1,
+            "closest": 3.01,
+            "finish": 37
+          },
+          {
+            "name": "敌人生命提高 10%",
+            "settings": {
+              "enemyHp": 1.1
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.99,
+            "closest": 2.45,
+            "finish": 37
+          },
+          {
+            "name": "敌人攻击提高 15%",
+            "settings": {
+              "enemyAtk": 1.15
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 1,
+            "closest": 3.29,
+            "finish": 37
+          },
+          {
+            "name": "我方攻击间隔延长 10%",
+            "settings": {
+              "slow": 1.1
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.99,
+            "closest": 2.45,
+            "finish": 37
+          },
+          {
+            "name": "我方输出与治疗降低 10%",
+            "settings": {
+              "output": 0.9
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 1,
+            "closest": 2.63,
+            "finish": 37
+          },
+          {
+            "name": "攻击前摇延长",
+            "settings": {
+              "windup": 0.64
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 1,
+            "closest": 3.15,
+            "finish": 37
+          },
+          {
+            "name": "关闭所有技能收益",
+            "settings": {
+              "skipSkills": true,
+              "noBonusDP": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.97,
+            "closest": 2.45,
+            "finish": 37
+          },
+          {
+            "name": "偏快出怪、反向处理同优先级目标",
+            "settings": {
+              "raw": true,
+              "swap": true,
+              "enemySpeed": 1.05
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 1,
+            "closest": 2.45,
+            "finish": 37
+          },
+          {
+            "name": "格边界与阻挡偏移",
+            "settings": {
+              "blockOffset": 0.53,
+              "rangeLoss": 0.05,
+              "exitPad": 0.5
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 1,
+            "closest": 3.24,
+            "finish": 37
+          },
+          {
+            "name": "阻挡目标贴近阻挡格",
+            "settings": {
+              "aimBlocked": true,
+              "blockOffset": 0.42,
+              "windup": 0.5
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 1,
+            "closest": 3.24,
+            "finish": 37
+          },
+          {
+            "name": "快慢敌人交错并延迟部署",
+            "settings": {
+              "speedShift": 0.085,
+              "delay": 3,
+              "swap": true,
+              "raw": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.99,
+            "closest": 2.45,
+            "finish": 40
+          },
+          {
+            "name": "组合压力",
+            "settings": {
+              "enemySpeed": 1.1,
+              "enemyHp": 1.08,
+              "slow": 1.08,
+              "delay": 3,
+              "enemyAtk": 1.1,
+              "raw": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.97,
+            "closest": 2.44,
+            "finish": 40
+          },
+          {
+            "name": "无技能组合压力",
+            "settings": {
+              "enemySpeed": 1.12,
+              "enemyHp": 1.1,
+              "enemyAtk": 1.15,
+              "slow": 1.1,
+              "skipSkills": true,
+              "noBonusDP": true,
+              "delay": 4,
+              "raw": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.89,
+            "closest": 2.44,
+            "finish": 41
+          },
+          {
+            "name": "晚放且减小瞄准范围",
+            "settings": {
+              "delay": 4,
+              "raw": true,
+              "rangeLoss": 0.09,
+              "swap": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 1,
+            "closest": 2.45,
+            "finish": 41
+          },
+          {
+            "name": "第 1 位晚放 3 秒",
+            "settings": {
+              "delay": 3,
+              "lateIndex": 0
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 1,
+            "closest": 3.29,
+            "finish": 37
+          },
+          {
+            "name": "第 2 位晚放 3 秒",
+            "settings": {
+              "delay": 3,
+              "lateIndex": 1
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 1,
+            "closest": 3.29,
+            "finish": 37
+          },
+          {
+            "name": "第 3 位晚放 3 秒",
+            "settings": {
+              "delay": 3,
+              "lateIndex": 2
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 1,
+            "closest": 3.29,
+            "finish": 40
+          }
+        ],
+        "held": 21,
+        "minimum": 0.89,
+        "margin": 2.44,
+        "eligible": true,
+        "allPassed": true,
+        "cost": 47,
+        "stars": [
+          6,
+          4,
+          4
+        ],
+        "manualActions": 0,
+        "grid": {
+          "held": 96,
+          "total": 96,
+          "cases": [
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.98
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.98
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.98
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.98
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.96
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.96
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.98
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.98
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.98
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.98
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.98
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.98
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.95
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.95
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.95
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.95
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.96
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.96
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.99
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 1
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.97
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.98
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.98
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.98
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.98
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.94
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.94
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.95
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.95
+            }
+          ]
+        }
+      }
+    },
+    {
+      "variant": "auto",
+      "title": "四人 · 不带手动技能",
+      "description": "黑角没有技能，其余三人都带自动触发的一技能。",
+      "request": {
+        "stage": "1-7",
+        "maxOperators": 4,
+        "maxLeaks": 0,
+        "elite": 1,
+        "level": 40,
+        "skillLevel": 7,
+        "prefer": "safe",
+        "allowManualEquipped": false,
+        "allow": [
+          "克洛丝",
+          "能天使",
+          "黑角",
+          "史都华德"
+        ]
+      },
+      "solution": {
+        "plan": [
+          {
+            "name": "克洛丝",
+            "row": 4,
+            "col": 1,
+            "facing": "E"
+          },
+          {
+            "name": "能天使",
+            "row": 2,
+            "col": 1,
+            "facing": "E"
+          },
+          {
+            "name": "黑角",
+            "row": 3,
+            "col": 2,
+            "facing": "E"
+          },
+          {
+            "name": "史都华德",
+            "row": 1,
+            "col": 3,
+            "facing": "N"
+          }
+        ],
+        "main": {
+          "perfect": true,
+          "resolved": true,
+          "kills": 41,
+          "total": 41,
+          "leaks": 0,
+          "lives": 10,
+          "firstLeak": null,
+          "time": 136.67,
+          "remaining": 0,
+          "casualties": [],
+          "minHpFraction": 0.81,
+          "closest": 3.64,
+          "peakQueue": 0,
+          "steps": [
+            {
+              "n": 1,
+              "name": "克洛丝",
+              "operatorId": "char_124_kroos",
+              "elite": 1,
+              "level": 40,
+              "skillId": "skchr_kroos_1",
+              "skillName": "二连射·自动",
+              "skillType": "AUTO",
+              "skillLevel": 7,
+              "cost": 11,
+              "dp": 11,
+              "cell": "B3",
+              "row": 4,
+              "col": 1,
+              "facing": "E",
+              "at": 1
+            },
+            {
+              "n": 2,
+              "name": "能天使",
+              "operatorId": "char_103_angel",
+              "elite": 1,
+              "level": 40,
+              "skillId": "skchr_angel_1",
+              "skillName": "冲锋模式",
+              "skillType": "AUTO",
+              "skillLevel": 7,
+              "cost": 14,
+              "dp": 14,
+              "cell": "B5",
+              "row": 2,
+              "col": 1,
+              "facing": "E",
+              "at": 15
+            },
+            {
+              "n": 3,
+              "name": "黑角",
+              "operatorId": "char_500_noirc",
+              "elite": 0,
+              "level": 30,
+              "skillId": null,
+              "skillName": null,
+              "skillType": null,
+              "skillLevel": 0,
+              "cost": 14,
+              "dp": 14,
+              "cell": "C4",
+              "row": 3,
+              "col": 2,
+              "facing": "E",
+              "at": 29
+            },
+            {
+              "n": 4,
+              "name": "史都华德",
+              "operatorId": "char_210_stward",
+              "elite": 1,
+              "level": 40,
+              "skillId": "skchr_stward_1",
+              "skillName": "强力击·α型",
+              "skillType": "AUTO",
+              "skillLevel": 7,
+              "cost": 18,
+              "dp": 18,
+              "cell": "D6",
+              "row": 1,
+              "col": 3,
+              "facing": "N",
+              "at": 47
+            }
+          ],
+          "leaked": [],
+          "log": [
+            {
+              "at": 1,
+              "what": "部署",
+              "detail": "克洛丝 B3→"
+            },
+            {
+              "at": 15,
+              "what": "部署",
+              "detail": "能天使 B5→"
+            },
+            {
+              "at": 29,
+              "what": "部署",
+              "detail": "黑角 C4→"
+            },
+            {
+              "at": 47,
+              "what": "部署",
+              "detail": "史都华德 D6↑"
+            }
+          ],
+          "resultEnemies": [
+            {
+              "n": 1,
+              "name": "源石虫·α",
+              "spawn": 6.13,
+              "at": 20.67,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 4.73
+            },
+            {
+              "n": 2,
+              "name": "源石虫·α",
+              "spawn": 12.23,
+              "at": 25.63,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.3
+            },
+            {
+              "n": 3,
+              "name": "源石虫·α",
+              "spawn": 13.27,
+              "at": 27.5,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 4.88
+            },
+            {
+              "n": 4,
+              "name": "源石虫·α",
+              "spawn": 18.43,
+              "at": 29.97,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 6.23
+            },
+            {
+              "n": 5,
+              "name": "源石虫·α",
+              "spawn": 19.47,
+              "at": 31.93,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.77
+            },
+            {
+              "n": 6,
+              "name": "源石虫·α",
+              "spawn": 23.5,
+              "at": 35.97,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.77
+            },
+            {
+              "n": 7,
+              "name": "源石虫·α",
+              "spawn": 24.53,
+              "at": 37.03,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 5.75
+            },
+            {
+              "n": 8,
+              "name": "暴徒",
+              "spawn": 32.67,
+              "at": 47.23,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 3.99
+            },
+            {
+              "n": 9,
+              "name": "士兵",
+              "spawn": 35.77,
+              "at": 49.13,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 4.65
+            },
+            {
+              "n": 10,
+              "name": "暴徒",
+              "spawn": 39.8,
+              "at": 54.37,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 3.99
+            },
+            {
+              "n": 11,
+              "name": "士兵",
+              "spawn": 42.83,
+              "at": 55.27,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.16
+            },
+            {
+              "n": 13,
+              "name": "鸡尾酒投掷者",
+              "spawn": 51.07,
+              "at": 63.9,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.77
+            },
+            {
+              "n": 12,
+              "name": "鸡尾酒投掷者",
+              "spawn": 51.03,
+              "at": 66.57,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 4.42
+            },
+            {
+              "n": 14,
+              "name": "士兵",
+              "spawn": 54.1,
+              "at": 67.57,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 4.59
+            },
+            {
+              "n": 15,
+              "name": "士兵",
+              "spawn": 57.13,
+              "at": 69.47,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 5.22
+            },
+            {
+              "n": 17,
+              "name": "暴徒",
+              "spawn": 66.37,
+              "at": 78.53,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 5.31
+            },
+            {
+              "n": 16,
+              "name": "暴徒",
+              "spawn": 66.33,
+              "at": 79.9,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 4.54
+            },
+            {
+              "n": 18,
+              "name": "士兵",
+              "spawn": 72.4,
+              "at": 86.97,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 3.99
+            },
+            {
+              "n": 19,
+              "name": "持盾刀兵",
+              "spawn": 72.43,
+              "at": 87.17,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 4.63
+            },
+            {
+              "n": 20,
+              "name": "源石虫·α",
+              "spawn": 76.47,
+              "at": 88.77,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 5.85
+            },
+            {
+              "n": 21,
+              "name": "源石虫·α",
+              "spawn": 77.5,
+              "at": 89.57,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.97
+            },
+            {
+              "n": 22,
+              "name": "源石虫·α",
+              "spawn": 78.53,
+              "at": 91,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 5.77
+            },
+            {
+              "n": 23,
+              "name": "源石虫·α",
+              "spawn": 79.57,
+              "at": 92.37,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.6
+            },
+            {
+              "n": 24,
+              "name": "源石虫·α",
+              "spawn": 80.6,
+              "at": 93.57,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 5.52
+            },
+            {
+              "n": 25,
+              "name": "源石虫·α",
+              "spawn": 81.63,
+              "at": 94.23,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.7
+            },
+            {
+              "n": 26,
+              "name": "源石虫·α",
+              "spawn": 82.67,
+              "at": 95.17,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 5.75
+            },
+            {
+              "n": 27,
+              "name": "源石虫·α",
+              "spawn": 83.7,
+              "at": 96.1,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.8
+            },
+            {
+              "n": 28,
+              "name": "源石虫·α",
+              "spawn": 84.73,
+              "at": 97,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 5.87
+            },
+            {
+              "n": 29,
+              "name": "源石虫·α",
+              "spawn": 85.77,
+              "at": 98.37,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 5.7
+            },
+            {
+              "n": 31,
+              "name": "士兵",
+              "spawn": 88.83,
+              "at": 101.7,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 4.92
+            },
+            {
+              "n": 30,
+              "name": "士兵",
+              "spawn": 87.8,
+              "at": 103,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 3.64
+            },
+            {
+              "n": 33,
+              "name": "鸡尾酒投掷者",
+              "spawn": 95.93,
+              "at": 108.77,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.77
+            },
+            {
+              "n": 32,
+              "name": "鸡尾酒投掷者",
+              "spawn": 95.9,
+              "at": 110.43,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 4.73
+            },
+            {
+              "n": 35,
+              "name": "源石虫·α",
+              "spawn": 109,
+              "at": 121.47,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 5.77
+            },
+            {
+              "n": 34,
+              "name": "拾荒者",
+              "spawn": 100.97,
+              "at": 121.87,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 3.64
+            },
+            {
+              "n": 37,
+              "name": "源石虫·α",
+              "spawn": 110.07,
+              "at": 123.47,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 5.3
+            },
+            {
+              "n": 38,
+              "name": "源石虫·α",
+              "spawn": 111.1,
+              "at": 126.13,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 4.48
+            },
+            {
+              "n": 36,
+              "name": "拾荒者",
+              "spawn": 110.03,
+              "at": 130.8,
+              "outcome": "kill",
+              "by": "能天使",
+              "remaining": 3.69
+            },
+            {
+              "n": 39,
+              "name": "源石虫·α",
+              "spawn": 118.13,
+              "at": 131.67,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 5.23
+            },
+            {
+              "n": 40,
+              "name": "源石虫·α",
+              "spawn": 119.17,
+              "at": 134.7,
+              "outcome": "kill",
+              "by": "史都华德",
+              "remaining": 4.23
+            },
+            {
+              "n": 41,
+              "name": "源石虫·α",
+              "spawn": 120.2,
+              "at": 136.67,
+              "outcome": "kill",
+              "by": "克洛丝",
+              "remaining": 3.77
+            }
+          ],
+          "units": [
+            {
+              "name": "克洛丝",
+              "stats": {
+                "atk": 343,
+                "hp": 995,
+                "def": 115,
+                "cost": 11,
+                "block": 0,
+                "interval": 1,
+                "arts": false
+              },
+              "kills": 14,
+              "damage": 25162,
+              "heal": 0,
+              "casts": 15,
+              "low": 995,
+              "ending": 995
+            },
+            {
+              "name": "能天使",
+              "stats": {
+                "atk": 370,
+                "hp": 1175,
+                "def": 115,
+                "cost": 14,
+                "block": 0,
+                "interval": 0.9433962264150944,
+                "arts": false
+              },
+              "kills": 17,
+              "damage": 20921,
+              "heal": 0,
+              "casts": 13,
+              "low": 1175,
+              "ending": 1175
+            },
+            {
+              "name": "黑角",
+              "stats": {
+                "atk": 240,
+                "hp": 1870,
+                "def": 352,
+                "cost": 14,
+                "block": 3,
+                "interval": 1.2,
+                "arts": false
+              },
+              "kills": 0,
+              "damage": 0,
+              "heal": 0,
+              "casts": 0,
+              "low": 1861,
+              "ending": 1861
+            },
+            {
+              "name": "史都华德",
+              "stats": {
+                "atk": 452,
+                "hp": 1030,
+                "def": 83,
+                "cost": 18,
+                "block": 0,
+                "interval": 1.6,
+                "arts": true
+              },
+              "kills": 10,
+              "damage": 14667,
+              "heal": 0,
+              "casts": 7,
+              "low": 836,
+              "ending": 836
+            }
+          ]
+        },
+        "checks": [
+          {
+            "name": "常规",
+            "settings": {},
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.81,
+            "closest": 3.64,
+            "finish": 47
+          },
+          {
+            "name": "直接累加出怪时间",
+            "settings": {
+              "raw": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.81,
+            "closest": 3.44,
+            "finish": 47
+          },
+          {
+            "name": "全部晚放 3 秒",
+            "settings": {
+              "delay": 3
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.81,
+            "closest": 2.45,
+            "finish": 50
+          },
+          {
+            "name": "全部晚放 5 秒",
+            "settings": {
+              "delay": 5
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.81,
+            "closest": 2.45,
+            "finish": 52
+          },
+          {
+            "name": "敌人移速提高 10%",
+            "settings": {
+              "enemySpeed": 1.1
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.81,
+            "closest": 3.39,
+            "finish": 47
+          },
+          {
+            "name": "敌人生命提高 10%",
+            "settings": {
+              "enemyHp": 1.1
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.72,
+            "closest": 2.56,
+            "finish": 47
+          },
+          {
+            "name": "敌人攻击提高 15%",
+            "settings": {
+              "enemyAtk": 1.15
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.76,
+            "closest": 3.64,
+            "finish": 47
+          },
+          {
+            "name": "我方攻击间隔延长 10%",
+            "settings": {
+              "slow": 1.1
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.81,
+            "closest": 2.45,
+            "finish": 47
+          },
+          {
+            "name": "我方输出与治疗降低 10%",
+            "settings": {
+              "output": 0.9
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.81,
+            "closest": 2.56,
+            "finish": 47
+          },
+          {
+            "name": "攻击前摇延长",
+            "settings": {
+              "windup": 0.64
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.81,
+            "closest": 3.4,
+            "finish": 47
+          },
+          {
+            "name": "关闭所有技能收益",
+            "settings": {
+              "skipSkills": true,
+              "noBonusDP": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.62,
+            "closest": 2.45,
+            "finish": 47
+          },
+          {
+            "name": "偏快出怪、反向处理同优先级目标",
+            "settings": {
+              "raw": true,
+              "swap": true,
+              "enemySpeed": 1.05
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.81,
+            "closest": 3.47,
+            "finish": 47
+          },
+          {
+            "name": "格边界与阻挡偏移",
+            "settings": {
+              "blockOffset": 0.53,
+              "rangeLoss": 0.05,
+              "exitPad": 0.5
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.81,
+            "closest": 3.59,
+            "finish": 47
+          },
+          {
+            "name": "阻挡目标贴近阻挡格",
+            "settings": {
+              "aimBlocked": true,
+              "blockOffset": 0.42,
+              "windup": 0.5
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.81,
+            "closest": 3.49,
+            "finish": 47
+          },
+          {
+            "name": "快慢敌人交错并延迟部署",
+            "settings": {
+              "speedShift": 0.085,
+              "delay": 3,
+              "swap": true,
+              "raw": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.62,
+            "closest": 3.57,
+            "finish": 50
+          },
+          {
+            "name": "组合压力",
+            "settings": {
+              "enemySpeed": 1.1,
+              "enemyHp": 1.08,
+              "slow": 1.08,
+              "delay": 3,
+              "enemyAtk": 1.1,
+              "raw": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.78,
+            "closest": 2.44,
+            "finish": 50
+          },
+          {
+            "name": "无技能组合压力",
+            "settings": {
+              "enemySpeed": 1.12,
+              "enemyHp": 1.1,
+              "enemyAtk": 1.15,
+              "slow": 1.1,
+              "skipSkills": true,
+              "noBonusDP": true,
+              "delay": 4,
+              "raw": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.4,
+            "closest": 2.44,
+            "finish": 51
+          },
+          {
+            "name": "晚放且减小瞄准范围",
+            "settings": {
+              "delay": 4,
+              "raw": true,
+              "rangeLoss": 0.09,
+              "swap": true
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.81,
+            "closest": 2.45,
+            "finish": 51
+          },
+          {
+            "name": "第 1 位晚放 3 秒",
+            "settings": {
+              "delay": 3,
+              "lateIndex": 0
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.81,
+            "closest": 3.64,
+            "finish": 47
+          },
+          {
+            "name": "第 2 位晚放 3 秒",
+            "settings": {
+              "delay": 3,
+              "lateIndex": 1
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.81,
+            "closest": 3.64,
+            "finish": 47
+          },
+          {
+            "name": "第 3 位晚放 3 秒",
+            "settings": {
+              "delay": 3,
+              "lateIndex": 2
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.81,
+            "closest": 3.64,
+            "finish": 47
+          },
+          {
+            "name": "第 4 位晚放 3 秒",
+            "settings": {
+              "delay": 3,
+              "lateIndex": 3
+            },
+            "ok": true,
+            "kills": 41,
+            "leaks": 0,
+            "remaining": 0,
+            "down": [],
+            "minHp": 0.81,
+            "closest": 2.45,
+            "finish": 50
+          }
+        ],
+        "held": 22,
+        "minimum": 0.4,
+        "margin": 2.44,
+        "eligible": true,
+        "allPassed": true,
+        "cost": 57,
+        "stars": [
+          3,
+          6,
+          2,
+          3
+        ],
+        "manualActions": 0,
+        "grid": {
+          "held": 96,
+          "total": 96,
+          "cases": [
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.81
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.81
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.81
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.81
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.81
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.81
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": false,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.81
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.81
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.81
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.81
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.53
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.53
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 0.9,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.81
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.81
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.81
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.53
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.53
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 0.98,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.81
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.81
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": false,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.72
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.42,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 0
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            },
+            {
+              "settings": {
+                "raw": true,
+                "enemySpeed": 1.1,
+                "slow": 1.08,
+                "skipSkills": true,
+                "blockOffset": 0.54,
+                "delay": 5
+              },
+              "ok": true,
+              "kills": 41,
+              "leaks": 0,
+              "down": [],
+              "minHp": 0.62
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

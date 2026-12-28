@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f4f2">
+<title>摆完挂机 · 模拟回放</title>
+<link rel="icon" href="data:,">
+<style>/*PLAYER_CSS*/</style>
+</head>
+<body>
+<div id="app">
+  <header class="mast">
+    <div class="identity"><svg viewBox="0 0 38 38" width="37" height="37" fill="none" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#142e3d"/><path d="M10 26L19 10 28 26H10Z" stroke="#a6efd9" stroke-width="2.2" stroke-linejoin="round"/><circle cx="19" cy="21" r="2.6" fill="#a6efd9"/></svg>
+      <div><h1>摆完挂机 <span>模拟回放</span></h1><p>明日方舟 · 普通关卡</p></div>
+    </div>
+    <div class="mast-actions">
+      <label id="collection" hidden><select id="collection-select" aria-label="切换内置关卡"></select></label>
+      <button class="plain" id="info" type="button" title="查看数据与模型"><span data-i="info"></span><span>模拟说明</span></button>
+      <button class="primary" id="open-search" type="button"><span data-i="tune"></span>换条件重算</button>
+    </div>
+  </header>
+  <main>
+    <div class="choices">
+      <div class="stage"><b id="stage-code">1-7</b><strong id="stage-name">暴君</strong><span class="subdued">普通</span></div>
+      <div class="tabs" id="tabs" aria-label="切换方案"></div>
+    </div>
+    <div class="content">
+      <section class="player" aria-label="战斗回放">
+        <div class="statusbar">
+          <button type="button" class="stat kill-seek" id="seek-kill" title="按击杀数定位" aria-label="按击杀数定位"><span data-i="target"></span>击杀 <b id="kills">0</b><small id="total">/ 41</small><span class="caret">⌄</span></button>
+          <div class="stat" title="当前可用部署费用"><span data-i="dp"></span>费用 <b id="dp">10</b></div>
+          <div class="stat" title="已漏过的敌人数量"><span data-i="shield"></span>漏怪 <b id="leaks">0</b></div>
+          <div class="stat mobile-hide" title="已经部署的干员"><span data-i="person"></span>部署 <b id="placed">0</b></div>
+          <div class="board-options">
+            <button class="on-map" id="routes" aria-pressed="false" title="显示或隐藏行进路线"><span data-i="path"></span>路线</button>
+            <button class="on-map" id="ranges" aria-pressed="false" title="显示所选干员的普攻范围"><span data-i="area"></span>范围</button>
+            <button class="on-map icon" id="full" aria-label="全屏回放" title="全屏回放"><span data-i="full"></span></button>
+          </div>
+        </div>
+        <div class="board-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" id="board" role="img" aria-label="敌人移动与干员站位图" viewBox="0 0 1100 670" preserveAspectRatio="xMidYMid meet"></svg>
+          <div id="map-hint" class="map-hint" hidden></div>
+        </div>
+        <div class="hud">
+          <div class="legend"><span><i class="enemy-dot"></i>敌人</span><span><i class="op-dot"></i>干员</span><span><i class="raised-dot"></i>高台</span><span class="wide"><i class="road-dot"></i>地面</span></div>
+          <span class="hud-right" id="hud-note">编号是部署顺序，箭头是朝向</span>
+        </div>
+        <div class="player-controls">
+          <div id="contrast" hidden></div>
+          <div class="toolbar">
+            <button class="demo" id="restart" title="从零秒开始播放" aria-label="从头演示"><span data-i="restart"></span><span>从头演示</span></button>
+            <button class="icon" id="back" title="后退 5 秒 (←)" aria-label="后退 5 秒"><span data-i="back"></span></button>
+            <button class="play icon" id="play" title="播放或暂停 (空格)" aria-label="播放"><span data-i="play"></span></button>
+            <button class="icon" id="forward" title="前进 5 秒 (→)" aria-label="前进 5 秒"><span data-i="forward"></span></button>
+            <div class="timebox">
+              <form id="seek-form" autocomplete="off"><input id="seek-input" aria-label="输入分钟和秒或总秒数" title="输入 01:20 或 80，回车跳转" value="00:00" maxlength="9"><button type="submit" id="go" title="跳转到输入的时间" aria-label="跳转到输入的时间"><span data-i="go"></span></button></form>
+              <span class="duration" id="duration">/ 02:17</span>
+            </div>
+            <label class="rate"><span class="visually-hidden">播放速度</span><select id="rate" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+            <label class="stop-step"><input id="auto-pause" type="checkbox"><span>部署时暂停</span></label>
+          </div>
+          <div class="timeline" id="timeline">
+            <div class="graph" id="density"></div>
+            <div class="rail"></div>
+            <div class="filled" id="filled"></div>
+            <div class="head" id="head"></div>
+            <div class="ticks" id="ticks"></div>
+            <input type="range" id="scrubber" min="0" max="137" step="any" value="0" aria-label="选择回放时间">
+            <div id="markers"></div><div id="hover-time" hidden></div>
+          </div>
+          <div class="quicknav">
+            <div id="quick" aria-label="快速跳转"></div>
+            <button class="copy" id="share" title="复制当前时间、关卡和局面"><span data-i="copy"></span>复制此刻</button>
+          </div>
+        </div>
+      </section>
+      <aside class="sequence">
+        <div class="aside-top"><h2>部署顺序</h2><span id="relay-stat" hidden></span><button id="adjust" type="button" class="text" title="改变下人时刻并重新模拟"><span data-i="time"></span>调整部署时间</button></div>
+        <div id="steps" aria-label="按干员跳转至部署时刻"></div>
+        <div class="instruction" id="instruction"><span data-i="flag"></span><div><b id="cue"></b><p id="cue-detail"></p></div></div>
+        <div class="moment">
+          <div><b>当前局面</b><button id="jump-kill" class="text" title="选择任意击杀数">按击杀数跳转</button></div>
+          <p id="moment-line"></p>
+          <div class="events"><button type="button" id="last-event">上次击杀</button><button id="next-event" type="button">下次击杀</button></div>
+        </div>
+        <div class="conclusion">
+          <div class="aside-top"><h3>模拟结算</h3><span class="pending">待实测</span></div>
+          <div class="summary" id="summary"></div>
+          <div class="outcomes" id="outcomes"></div>
+          <div class="foot-actions"><button class="text" id="export"><span data-i="download"></span>存布阵图</button><button class="text" id="download"><span data-i="file"></span>存回放</button></div>
+        </div>
+      </aside>
+    </div>
+    <div id="challenge-caption" hidden></div>
+    <div class="lower"><span class="key-hints"><kbd>空格</kbd> 播放 / 暂停　<kbd>←</kbd> <kbd>→</kbd> 跳 5 秒　<kbd>1</kbd> – <kbd id="lastkey">4</kbd> 定位步骤</span><span class="fineprint" id="source-note">离线模拟 · 未经实战校准</span></div>
+  </main>
+</div>
+<dialog id="adjust-dialog">
+  <div class="dialog-title"><h2>调整部署时间</h2><button class="icon close" aria-label="关闭"><span data-i="close"></span></button></div>
+  <p class="help">输入一倍速下的开局秒数，实时重算后续战斗。保留原顺序，费用不足时顺延，连续部署至少间隔 1 秒。</p>
+  <form id="adjust-form">
+    <div class="timing-toolbar"><span>整体延后</span><button type="button" data-offset="3">3 秒</button><button type="button" data-offset="5">5 秒</button><button type="button" data-offset="10">10 秒</button><button type="button" data-offset="25">25 秒</button></div>
+    <div class="timing-row timing-head"><span>部署干员</span><span>原定</span><span>希望在</span><span>实际落地</span></div>
+    <div id="timing-inputs"></div>
+    <div id="timing-result" role="status"></div>
+    <div class="dialog-actions"><button class="ghost" id="reset-timing" type="button">恢复原时间</button><button class="primary" type="submit" id="apply-timing">查看这次回放</button></div>
+  </form>
+</dialog>
+<dialog id="kill-dialog">
+  <div class="dialog-title"><h2>按击杀数跳转</h2><button class="icon close" aria-label="关闭"><span data-i="close"></span></button></div>
+  <p class="help">选择游戏里显示的击杀数，回到模拟首次达到该进度的时刻。实战时序可能略有差异。</p>
+  <div id="kill-grid"></div>
+</dialog>
+<dialog id="search-dialog">
+  <div class="dialog-title"><h2>换条件重算</h2><button class="icon close" aria-label="关闭"><span data-i="close"></span></button></div>
+  <form id="search-form">
+    <label class="field">用逗号分隔你的要求<textarea rows="3" id="query" maxlength="400" spellcheck="false">1-7，最多4人，老干员，精一40级，零漏怪</textarea></label>
+    <div class="chips" id="examples"><button type="button">只用三星</button><button type="button">不带六星</button><button type="button">三人速摆</button><button type="button">限定四人</button></div>
+    <p class="conditions" id="conditions"></p>
+    <p class="help">可用「1-7，单人」「1-7，能天使单核，最多3人」「SK-1，自忍」。只计算一技能，自忍支持部分手动技能和撤退交接。单人、单核沿用摆完挂机操作。</p>
+    <details><summary>能参与计算的老干员</summary><p id="supported" class="help"></p></details>
+    <div class="search-status" role="status" id="search-status"></div>
+    <div class="dialog-actions"><button type="button" class="ghost" id="restore">恢复原方案</button><button class="primary" type="submit" id="run"><span data-i="play"></span>开始求解</button></div>
+  </form>
+</dialog>
+<dialog id="info-dialog">
+  <div class="dialog-title"><h2>模拟说明</h2><button class="icon close" aria-label="关闭"><span data-i="close"></span></button></div>
+  <div class="info-body" id="info-body"></div>
+</dialog>
+<dialog id="copy-dialog">
+  <div class="dialog-title"><h2>复制此刻</h2><button class="icon close" aria-label="关闭"><span data-i="close"></span></button></div>
+  <textarea id="copy-text" rows="7" readonly></textarea><p class="help">浏览器未开放剪贴板。可选中文字复制给我。</p>
+</dialog>
+<div id="toast" role="status"></div>
+<noscript>请用启用 JavaScript 的浏览器打开离线回放。</noscript>
+<script type="application/json" id="payload">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body></html>

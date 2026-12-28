@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="ark-local" content="%%TOKEN%%"><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/portal.css">
+<title>森空岛扫码 · 作战档案</title>
+<style>
+body{min-height:100vh;display:grid;place-items:center;padding:24px 14px;background:radial-gradient(ellipse at 50% 18%,#203840 0%,transparent 63%),var(--base)}
+main{width:min(100%,610px)}.label{font:700 14px var(--num);color:var(--mint);letter-spacing:2px}
+h1{font-size:clamp(24px,5vw,34px);letter-spacing:.01em;margin:8px 0 12px}p{color:#bdcbd3;font-size:16px;line-height:1.8;margin:8px 0}section{background:#121e28;border:1px solid #344d59;border-radius:10px;padding:clamp(16px,4vw,30px);margin:22px 0 18px}
+a{color:var(--mint)}button{min-height:46px}#start,.role{width:100%;margin-top:15px}.role{padding:14px 16px;display:flex;justify-content:space-between;text-align:left;gap:10px;background:#203341;border-radius:5px}.role b{white-space:normal;overflow-wrap:anywhere}
+.role:hover{background:#2a4455}.sub{font-size:14px;line-height:1.65;color:var(--sub)}.row-line{margin-top:18px;gap:12px}#status{color:var(--gold);font-size:16px;font-weight:650}.qr{display:grid;place-items:center;margin:auto}.qr svg{width:min(245px,100%);background:white;display:block}
+#list{max-height:30vh;overflow:auto;margin-top:14px;font-size:14px}.slot{padding:9px 2px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px}.role small{color:var(--mint)}.ok{font-size:52px;font-family:var(--num);color:var(--mint)}.banner{display:flex;justify-content:space-between;align-items:center}.banner a{font-size:14px}.progress{margin:15px 0;display:flex;gap:4px}.progress i{background:#304250;flex:1;height:3px}.progress i.on{background:var(--mint)}
+</style><script type="module" src="/link.js"></script></head><body><main>
+<div class="banner"><div class="label">作战档案　/　个人编队</div><a href="/#crew">跳过登录，直接选人</a></div><div class="progress"><i class="on"></i><i></i><i></i></div>
+<h1>用森空岛同步干员</h1><p>先在森空岛的「我的角色」绑定明日方舟 B 服角色。扫码后，选择角色并核对练度。</p>
+<section id="box"><div id="status" role="status">等待开始</div><div id="body"></div><div id="actions"></div></section>
+<p class="sub">非官方只读接入。开始登录后，本机通过 skland-kit 连接鹰角、森空岛及设备验证服务。登录凭证只在本次导入时暂存于内存，导入后清除。仅保存练度、档案名和本机角色标识。不会操作游戏、上传至 GitHub 或自动调用模型。</p>
+<p class="sub"><a href="https://customer-service.hypergryph.com/app/skland/question/ART176759521161909512843765" target="_blank" rel="noopener noreferrer">查看鹰角的角色绑定说明</a>　·　<a href="/#crew">改用干员表</a></p>
+</main></body></html>

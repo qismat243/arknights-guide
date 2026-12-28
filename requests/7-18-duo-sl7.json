@@ -1,0 +1,53 @@
+{
+  "stage": "main_07-16",
+  "request": {
+    "stage": "7-18",
+    "elite": 2,
+    "maxOperators": 2,
+    "maxLeaks": 0,
+    "strict": true,
+    "noDeaths": true,
+    "level": 90,
+    "skillLevel": 10,
+    "bench": [],
+    "training": {
+      "乌尔比安": {
+        "level": 90,
+        "module": "Y3",
+        "skill": 2,
+        "skillLevel": 10,
+        "potential": 1
+      },
+      "歌蕾蒂娅": {
+        "level": 90,
+        "module": "X3",
+        "skill": 1,
+        "skillLevel": 7,
+        "potential": 1
+      }
+    },
+    "trust": true,
+    "prefer": "few",
+    "challenge": "device",
+    "devices": [
+      {
+        "cell": "E2",
+        "at": 42
+      },
+      {
+        "cell": "C2",
+        "at": 54
+      },
+      {
+        "cell": "B3",
+        "at": 66
+      },
+      {
+        "cell": "H7",
+        "at": 78
+      }
+    ],
+    "maxDevices": 4
+  },
+  "solutions": 1
+}

@@ -1,0 +1,48 @@
+{
+  "stage": "main_01-07",
+  "request": {
+    "stage": "1-7",
+    "maxOperators": 4,
+    "elite": 1,
+    "level": 40,
+    "skillLevel": 7,
+    "maxLeaks": 0,
+    "strict": true,
+    "maxRarity": 3,
+    "prefer": "safe",
+    "allow": [
+      "克洛丝",
+      "安德切尔",
+      "米格鲁",
+      "史都华德"
+    ]
+  },
+  "plan": [
+    {
+      "name": "克洛丝",
+      "cell": "B3",
+      "facing": "E",
+      "earliest": 1
+    },
+    {
+      "name": "安德切尔",
+      "cell": "B5",
+      "facing": "E",
+      "earliest": 12
+    },
+    {
+      "name": "米格鲁",
+      "cell": "C4",
+      "facing": "E",
+      "earliest": 30
+    },
+    {
+      "name": "史都华德",
+      "cell": "D6",
+      "facing": "N",
+      "earliest": 48
+    }
+  ],
+  "save": false,
+  "exportReplay": false
+}

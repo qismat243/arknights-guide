@@ -1,0 +1,1960 @@
+[
+  {
+    "id": "example-ur-1",
+    "stageId": "act47side_01",
+    "title": "UR-1 · 四人守中路",
+    "request": {
+      "stage": "UR-1",
+      "maxOperators": 4,
+      "elite": 2,
+      "level": 70,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 4,
+        "facing": "W"
+      },
+      {
+        "name": "流星",
+        "row": 4,
+        "col": 5,
+        "facing": "S"
+      },
+      {
+        "name": "夜莺",
+        "row": 5,
+        "col": 5,
+        "facing": "S"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 3,
+        "col": 4,
+        "facing": "S"
+      }
+    ],
+    "notes": "前两位先拦截直飞和绕行的敌人，第三位夜莺覆盖中路。艾雅法拉最后部署，全部带一技能，手动技能不点。8 个热气球不计入 30 个目标。60 级在附加投弹时机测试中有失败。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ]
+  },
+  {
+    "id": "example-ur-1-six",
+    "stageId": "act47side_01",
+    "title": "UR-1 · 六人补火力",
+    "request": {
+      "stage": "UR-1",
+      "maxOperators": 6,
+      "elite": 2,
+      "level": 60,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 4,
+        "facing": "W"
+      },
+      {
+        "name": "杰西卡",
+        "row": 4,
+        "col": 5,
+        "facing": "S"
+      },
+      {
+        "name": "白面鸮",
+        "row": 5,
+        "col": 5,
+        "facing": "S"
+      },
+      {
+        "name": "蓝毒",
+        "row": 5,
+        "col": 4,
+        "facing": "S"
+      },
+      {
+        "name": "流星",
+        "row": 3,
+        "col": 5,
+        "facing": "S"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 3,
+        "col": 4,
+        "facing": "S"
+      }
+    ],
+    "notes": "第三位先下白面鸮保证覆盖，随后补第二排输出。按表中费用和顺序走，手动技能不点。核对面包机落点。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "6 人"
+    ]
+  },
+  {
+    "id": "example-ds-1",
+    "stageId": "act56side_01",
+    "title": "DS-1 · 白金收尾",
+    "request": {
+      "stage": "DS-1",
+      "maxOperators": 4,
+      "elite": 2,
+      "level": 50,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 1,
+        "col": 4,
+        "facing": "N"
+      },
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "流星",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "白金",
+        "row": 3,
+        "col": 2,
+        "facing": "S"
+      }
+    ],
+    "notes": "先摆杰西卡，再摆能天使、流星，最后摆白金。不点梦境通讯，注意飞天试卷被击倒后会使击杀者短暂沉睡。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ]
+  },
+  {
+    "id": "example-ds-1-blue",
+    "stageId": "act56side_01",
+    "title": "DS-1 · 蓝毒收尾",
+    "request": {
+      "stage": "DS-1",
+      "maxOperators": 4,
+      "elite": 2,
+      "level": 50,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 1,
+        "col": 4,
+        "facing": "N"
+      },
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "流星",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "蓝毒",
+        "row": 3,
+        "col": 2,
+        "facing": "S"
+      }
+    ],
+    "notes": "先摆杰西卡，再摆能天使、流星，最后摆蓝毒。不点梦境通讯，注意飞天试卷被击倒后会使击杀者短暂沉睡。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ]
+  },
+  {
+    "id": "example-ds-1-amiya",
+    "stageId": "act56side_01",
+    "title": "DS-1 · 阿米娅收尾",
+    "request": {
+      "stage": "DS-1",
+      "maxOperators": 4,
+      "elite": 2,
+      "level": 50,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 1,
+        "col": 4,
+        "facing": "N"
+      },
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "流星",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "阿米娅",
+        "row": 3,
+        "col": 2,
+        "facing": "S"
+      }
+    ],
+    "notes": "先摆杰西卡，再摆能天使、流星，最后摆阿米娅。不点梦境通讯，注意飞天试卷被击倒后会使击杀者短暂沉睡。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ]
+  },
+  {
+    "id": "example-ds-1-eyja",
+    "stageId": "act56side_01",
+    "title": "DS-1 · 艾雅法拉收尾",
+    "request": {
+      "stage": "DS-1",
+      "maxOperators": 4,
+      "elite": 2,
+      "level": 50,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 1,
+        "col": 4,
+        "facing": "N"
+      },
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "流星",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 3,
+        "col": 2,
+        "facing": "S"
+      }
+    ],
+    "notes": "先摆杰西卡，再摆能天使、流星，最后摆艾雅法拉。不点梦境通讯，注意飞天试卷被击倒后会使击杀者短暂沉睡。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ]
+  },
+  {
+    "id": "example-1-7-low",
+    "stageId": "main_01-07",
+    "title": "1-7 · 全三星",
+    "request": {
+      "stage": "1-7",
+      "maxOperators": 4,
+      "elite": 1,
+      "level": 40,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true,
+      "maxRarity": 3,
+      "prefer": "safe",
+      "allow": [
+        "克洛丝",
+        "安德切尔",
+        "米格鲁",
+        "史都华德"
+      ]
+    },
+    "plan": [
+      {
+        "name": "克洛丝",
+        "row": 4,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "安德切尔",
+        "row": 2,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "米格鲁",
+        "row": 3,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "史都华德",
+        "row": 1,
+        "col": 3,
+        "facing": "N"
+      }
+    ],
+    "notes": "两名狙击分守上下，米格鲁挡路，史都华德补法伤。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ]
+  },
+  {
+    "id": "example-1-7-three",
+    "stageId": "main_01-07",
+    "title": "1-7 · 三人朝右",
+    "request": {
+      "stage": "1-7",
+      "maxOperators": 3,
+      "elite": 2,
+      "level": 40,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true,
+      "prefer": "safe",
+      "allow": [
+        "能天使",
+        "杰西卡",
+        "蛇屠箱"
+      ]
+    },
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "杰西卡",
+        "row": 2,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "蛇屠箱",
+        "row": 3,
+        "col": 2,
+        "facing": "E"
+      }
+    ],
+    "notes": "全员朝右，蛇屠箱不开技能。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "3 人"
+    ]
+  },
+  {
+    "id": "example-1-7-auto",
+    "stageId": "main_01-07",
+    "title": "1-7 · 只带自动技能",
+    "request": {
+      "stage": "1-7",
+      "maxOperators": 4,
+      "elite": 1,
+      "level": 40,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true,
+      "prefer": "safe",
+      "allowManualEquipped": false,
+      "allow": [
+        "克洛丝",
+        "能天使",
+        "黑角",
+        "史都华德"
+      ]
+    },
+    "plan": [
+      {
+        "name": "克洛丝",
+        "row": 4,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "黑角",
+        "row": 3,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "史都华德",
+        "row": 1,
+        "col": 3,
+        "facing": "N"
+      }
+    ],
+    "notes": "黑角无技能，另外三位携带一技能。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ]
+  },
+  {
+    "id": "example-0-8",
+    "stageId": "main_00-08",
+    "title": "0-8 · 4 人挂机",
+    "request": {
+      "stage": "0-8",
+      "maxOperators": 4,
+      "elite": 1,
+      "level": 40,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "安德切尔",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "月见夜",
+        "row": 3,
+        "col": 5,
+        "facing": "W"
+      },
+      {
+        "name": "史都华德",
+        "row": 4,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "克洛丝",
+        "row": 1,
+        "col": 5,
+        "facing": "N"
+      }
+    ],
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ]
+  },
+  {
+    "id": "example-1-9",
+    "stageId": "main_01-09",
+    "title": "1-9 · 4 人挂机",
+    "request": {
+      "stage": "1-9",
+      "maxOperators": 4,
+      "elite": 1,
+      "level": 40,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "克洛丝",
+        "row": 1,
+        "col": 6,
+        "facing": "N"
+      },
+      {
+        "name": "月见夜",
+        "row": 1,
+        "col": 7,
+        "facing": "N"
+      },
+      {
+        "name": "米格鲁",
+        "row": 2,
+        "col": 7,
+        "facing": "E"
+      },
+      {
+        "name": "芙蓉",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      }
+    ],
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ]
+  },
+  {
+    "id": "example-sk-1",
+    "stageId": "wk_armor_1",
+    "title": "SK-1 · 2 人挂机",
+    "request": {
+      "stage": "SK-1",
+      "maxOperators": 2,
+      "elite": 1,
+      "level": 40,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "安德切尔",
+        "row": 2,
+        "col": 4,
+        "facing": "W"
+      },
+      {
+        "name": "史都华德",
+        "row": 2,
+        "col": 3,
+        "facing": "W"
+      }
+    ],
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "物资筹备",
+      "摆完挂机",
+      "模拟",
+      "2 人"
+    ]
+  },
+  {
+    "id": "example-0-9",
+    "stageId": "main_00-09",
+    "title": "0-9 · 4 人挂机",
+    "request": {
+      "stage": "0-9",
+      "maxOperators": 4,
+      "elite": 1,
+      "level": 55,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "克洛丝",
+        "row": 1,
+        "col": 5,
+        "facing": "N"
+      },
+      {
+        "name": "卡缇",
+        "row": 3,
+        "col": 5,
+        "facing": "E"
+      },
+      {
+        "name": "空爆",
+        "row": 4,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "史都华德",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      }
+    ],
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ]
+  },
+  {
+    "id": "example-2-1",
+    "stageId": "main_02-01",
+    "title": "2-1 · 3 人挂机",
+    "request": {
+      "stage": "2-1",
+      "maxOperators": 3,
+      "elite": 2,
+      "level": 40,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 2,
+        "col": 6,
+        "facing": "N"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 5,
+        "col": 9,
+        "facing": "W"
+      },
+      {
+        "name": "星熊",
+        "row": 4,
+        "col": 7,
+        "facing": "N"
+      }
+    ],
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "3 人"
+    ]
+  },
+  {
+    "id": "example-2-2",
+    "stageId": "main_02-02",
+    "title": "2-2 · 6 人挂机",
+    "request": {
+      "stage": "2-2",
+      "maxOperators": 6,
+      "elite": 2,
+      "level": 45,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "蓝毒",
+        "row": 3,
+        "col": 6,
+        "facing": "E"
+      },
+      {
+        "name": "阿米娅",
+        "row": 2,
+        "col": 9,
+        "facing": "W"
+      },
+      {
+        "name": "星熊",
+        "row": 3,
+        "col": 8,
+        "facing": "E"
+      },
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 5,
+        "facing": "E"
+      },
+      {
+        "name": "蛇屠箱",
+        "row": 3,
+        "col": 9,
+        "facing": "E"
+      },
+      {
+        "name": "调香师",
+        "row": 5,
+        "col": 8,
+        "facing": "S"
+      }
+    ],
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "6 人"
+    ]
+  },
+  {
+    "id": "example-s2-1",
+    "stageId": "sub_02-01",
+    "title": "S2-1 · 5 人挂机",
+    "request": {
+      "stage": "S2-1",
+      "maxOperators": 5,
+      "elite": 2,
+      "level": 45,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "蛇屠箱",
+        "row": 3,
+        "col": 8,
+        "facing": "E"
+      },
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 9,
+        "facing": "W"
+      },
+      {
+        "name": "调香师",
+        "row": 2,
+        "col": 6,
+        "facing": "E"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 3,
+        "col": 6,
+        "facing": "E"
+      },
+      {
+        "name": "杰西卡",
+        "row": 5,
+        "col": 8,
+        "facing": "S"
+      }
+    ],
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "5 人"
+    ]
+  },
+  {
+    "id": "example-tw-1",
+    "stageId": "act11d0_01",
+    "title": "TW-1 · 3 人挂机",
+    "request": {
+      "stage": "TW-1",
+      "maxOperators": 3,
+      "elite": 2,
+      "level": 50,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "蓝毒",
+        "row": 5,
+        "col": 6,
+        "facing": "E"
+      },
+      {
+        "name": "能天使",
+        "row": 5,
+        "col": 8,
+        "facing": "S"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 2,
+        "col": 6,
+        "facing": "E"
+      }
+    ],
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "3 人"
+    ]
+  },
+  {
+    "id": "example-wd-1",
+    "stageId": "act18d0_01",
+    "title": "WD-1 · 4 人挂机",
+    "request": {
+      "stage": "WD-1",
+      "maxOperators": 4,
+      "elite": 2,
+      "level": 50,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 2,
+        "col": 7,
+        "facing": "W"
+      },
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 4,
+        "facing": "E"
+      },
+      {
+        "name": "蓝毒",
+        "row": 4,
+        "col": 5,
+        "facing": "E"
+      },
+      {
+        "name": "流星",
+        "row": 2,
+        "col": 5,
+        "facing": "E"
+      }
+    ],
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ]
+  },
+  {
+    "id": "example-1-10",
+    "stageId": "main_01-10",
+    "title": "1-10 · 5 人挂机",
+    "request": {
+      "stage": "1-10",
+      "maxOperators": 5,
+      "elite": 2,
+      "level": 60,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "杰西卡",
+        "row": 5,
+        "col": 6,
+        "facing": "N"
+      },
+      {
+        "name": "星熊",
+        "row": 1,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "芙蓉",
+        "row": 3,
+        "col": 8,
+        "facing": "S"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 4,
+        "col": 8,
+        "facing": "W"
+      }
+    ],
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "5 人"
+    ]
+  },
+  {
+    "id": "example-sk-2",
+    "stageId": "wk_armor_2",
+    "title": "SK-2 · 6 人挂机",
+    "request": {
+      "stage": "SK-2",
+      "maxOperators": 6,
+      "elite": 2,
+      "level": 80,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 4,
+        "col": 3,
+        "facing": "E"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 3,
+        "col": 5,
+        "facing": "E"
+      },
+      {
+        "name": "史都华德",
+        "row": 3,
+        "col": 4,
+        "facing": "S"
+      },
+      {
+        "name": "星熊",
+        "row": 1,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "夜烟",
+        "row": 4,
+        "col": 4,
+        "facing": "N"
+      },
+      {
+        "name": "远山",
+        "row": 3,
+        "col": 3,
+        "facing": "S"
+      }
+    ],
+    "notes": "杰西卡先落地清理前锋，法术输出优先处理高防目标。",
+    "tags": [
+      "物资筹备",
+      "摆完挂机",
+      "模拟",
+      "6 人"
+    ]
+  },
+  {
+    "id": "example-sk-3",
+    "stageId": "wk_armor_3",
+    "title": "SK-3 · 6 人挂机",
+    "request": {
+      "stage": "SK-3",
+      "maxOperators": 6,
+      "elite": 2,
+      "level": 60,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "史都华德",
+        "row": 2,
+        "col": 7,
+        "facing": "W"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 4,
+        "col": 7,
+        "facing": "W"
+      },
+      {
+        "name": "阿米娅",
+        "row": 2,
+        "col": 5,
+        "facing": "N"
+      },
+      {
+        "name": "远山",
+        "row": 4,
+        "col": 6,
+        "facing": "S"
+      },
+      {
+        "name": "星熊",
+        "row": 3,
+        "col": 5,
+        "facing": "E"
+      },
+      {
+        "name": "调香师",
+        "row": 2,
+        "col": 6,
+        "facing": "N"
+      }
+    ],
+    "notes": "先摆史都华德，后摆艾雅法拉，注意最后调香师的朝向。",
+    "tags": [
+      "物资筹备",
+      "摆完挂机",
+      "模拟",
+      "6 人"
+    ]
+  },
+  {
+    "id": "example-1-1",
+    "stageId": "main_01-01",
+    "title": "1-1 · 4 人挂机",
+    "request": {
+      "stage": "1-1",
+      "maxOperators": 4,
+      "elite": 2,
+      "level": 60,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "山",
+        "row": 3,
+        "col": 4,
+        "facing": "W"
+      },
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 5,
+        "facing": "W"
+      },
+      {
+        "name": "蓝毒",
+        "row": 4,
+        "col": 3,
+        "facing": "E"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      }
+    ],
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ]
+  },
+  {
+    "id": "example-ri-1",
+    "stageId": "act12d0_01",
+    "title": "RI-1 · 4 人挂机",
+    "request": {
+      "stage": "RI-1",
+      "maxOperators": 4,
+      "elite": 2,
+      "level": 60,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "流星",
+        "row": 5,
+        "col": 3,
+        "facing": "W"
+      },
+      {
+        "name": "杰西卡",
+        "row": 4,
+        "col": 8,
+        "facing": "S"
+      },
+      {
+        "name": "蓝毒",
+        "row": 3,
+        "col": 8,
+        "facing": "S"
+      },
+      {
+        "name": "能天使",
+        "row": 5,
+        "col": 2,
+        "facing": "N"
+      }
+    ],
+    "notes": "按费用依次下人，装备一技能，不开手动技能。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ]
+  },
+  {
+    "id": "example-2-4",
+    "stageId": "main_02-04",
+    "title": "2-4 · 5 人挂机",
+    "request": {
+      "stage": "2-4",
+      "maxOperators": 5,
+      "elite": 2,
+      "level": 60,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 1,
+        "col": 2,
+        "facing": "N"
+      },
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 2,
+        "facing": "N"
+      },
+      {
+        "name": "塞雷娅",
+        "row": 2,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "星熊",
+        "row": 3,
+        "col": 1,
+        "facing": "S"
+      },
+      {
+        "name": "夜莺",
+        "row": 3,
+        "col": 2,
+        "facing": "E"
+      }
+    ],
+    "notes": "按费用依次下人，装备一技能，不开手动技能。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "5 人"
+    ]
+  },
+  {
+    "id": "example-4-2",
+    "stageId": "main_04-02",
+    "title": "4-2 · 5 人挂机",
+    "request": {
+      "stage": "4-2",
+      "maxOperators": 5,
+      "elite": 2,
+      "level": 60,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 5,
+        "facing": "E"
+      },
+      {
+        "name": "星熊",
+        "row": 4,
+        "col": 7,
+        "facing": "N"
+      },
+      {
+        "name": "史都华德",
+        "row": 4,
+        "col": 6,
+        "facing": "E"
+      },
+      {
+        "name": "杰西卡",
+        "row": 2,
+        "col": 7,
+        "facing": "N"
+      },
+      {
+        "name": "调香师",
+        "row": 3,
+        "col": 8,
+        "facing": "W"
+      }
+    ],
+    "notes": "按费用依次下人，装备一技能，不开手动技能。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "5 人"
+    ]
+  },
+  {
+    "id": "example-s2-5",
+    "stageId": "sub_02-05",
+    "title": "S2-5 · 3 人挂机",
+    "request": {
+      "stage": "S2-5",
+      "maxOperators": 3,
+      "elite": 2,
+      "level": 60,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "星熊",
+        "row": 2,
+        "col": 1,
+        "facing": "N"
+      },
+      {
+        "name": "能天使",
+        "row": 3,
+        "col": 2,
+        "facing": "W"
+      },
+      {
+        "name": "调香师",
+        "row": 2,
+        "col": 2,
+        "facing": "N"
+      }
+    ],
+    "notes": "按费用依次下人，装备一技能，不开手动技能。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "3 人"
+    ]
+  },
+  {
+    "id": "example-2-6",
+    "stageId": "main_02-06",
+    "title": "2-6 · 6 人挂机",
+    "request": {
+      "stage": "2-6",
+      "maxOperators": 6,
+      "elite": 2,
+      "level": 80,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 5,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "蓝毒",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "白面鸮",
+        "row": 5,
+        "col": 7,
+        "facing": "S"
+      },
+      {
+        "name": "流星",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "星熊",
+        "row": 5,
+        "col": 9,
+        "facing": "W"
+      },
+      {
+        "name": "蛇屠箱",
+        "row": 2,
+        "col": 9,
+        "facing": "W"
+      }
+    ],
+    "notes": "按费用依次下人，手动技能不点。先演习核对多路出怪的节奏。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "6 人"
+    ]
+  },
+  {
+    "id": "example-s2-7",
+    "stageId": "sub_02-07",
+    "title": "S2-7 · 6 人挂机",
+    "request": {
+      "stage": "S2-7",
+      "maxOperators": 6,
+      "elite": 2,
+      "level": 80,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "蓝毒",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "调香师",
+        "row": 3,
+        "col": 8,
+        "facing": "E"
+      },
+      {
+        "name": "星熊",
+        "row": 4,
+        "col": 9,
+        "facing": "W"
+      },
+      {
+        "name": "蛇屠箱",
+        "row": 2,
+        "col": 9,
+        "facing": "W"
+      },
+      {
+        "name": "白面鸮",
+        "row": 3,
+        "col": 6,
+        "facing": "E"
+      }
+    ],
+    "notes": "按费用依次下人，手动技能不点。先演习核对多路出怪的节奏。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "6 人"
+    ]
+  },
+  {
+    "id": "example-cb-1",
+    "stageId": "act5d0_01",
+    "title": "CB-1 · 7 人挂机",
+    "request": {
+      "stage": "CB-1",
+      "maxOperators": 7,
+      "elite": 2,
+      "level": 80,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 7,
+        "facing": "W"
+      },
+      {
+        "name": "杰西卡",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "调香师",
+        "row": 3,
+        "col": 7,
+        "facing": "W"
+      },
+      {
+        "name": "星熊",
+        "row": 5,
+        "col": 7,
+        "facing": "W"
+      },
+      {
+        "name": "蛇屠箱",
+        "row": 1,
+        "col": 7,
+        "facing": "W"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 2,
+        "col": 3,
+        "facing": "E"
+      },
+      {
+        "name": "史都华德",
+        "row": 3,
+        "col": 6,
+        "facing": "N"
+      }
+    ],
+    "notes": "按费用依次下人，手动技能不点。先演习核对多路出怪的节奏。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "7 人"
+    ]
+  },
+  {
+    "id": "example-s2-6",
+    "stageId": "sub_02-06",
+    "title": "S2-6 · 7 人挂机",
+    "request": {
+      "stage": "S2-6",
+      "maxOperators": 7,
+      "elite": 2,
+      "level": 80,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 4,
+        "facing": "W"
+      },
+      {
+        "name": "杰西卡",
+        "row": 4,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "蓝毒",
+        "row": 2,
+        "col": 4,
+        "facing": "W"
+      },
+      {
+        "name": "流星",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "调香师",
+        "row": 3,
+        "col": 4,
+        "facing": "E"
+      },
+      {
+        "name": "白面鸮",
+        "row": 3,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "安德切尔",
+        "row": 2,
+        "col": 3,
+        "facing": "W"
+      }
+    ],
+    "notes": "按费用依次下人，手动技能不点。先演习核对多路出怪的节奏。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "7 人"
+    ]
+  },
+  {
+    "id": "example-s2-10",
+    "stageId": "sub_02-10",
+    "title": "S2-10 · 8 人挂机",
+    "request": {
+      "stage": "S2-10",
+      "maxOperators": 8,
+      "elite": 2,
+      "level": 80,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "斑点",
+        "row": 5,
+        "col": 3,
+        "facing": "W"
+      },
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 2,
+        "facing": "N"
+      },
+      {
+        "name": "杰西卡",
+        "row": 4,
+        "col": 3,
+        "facing": "N"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 4,
+        "col": 4,
+        "facing": "N"
+      },
+      {
+        "name": "调香师",
+        "row": 4,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "星熊",
+        "row": 5,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "塞雷娅",
+        "row": 6,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "白面鸮",
+        "row": 4,
+        "col": 5,
+        "facing": "W"
+      }
+    ],
+    "notes": "按费用依次下人，手动技能不点。先演习核对多路出怪的节奏。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "8 人"
+    ]
+  },
+  {
+    "id": "example-s2-11",
+    "stageId": "sub_02-11",
+    "title": "S2-11 · 8 人挂机",
+    "request": {
+      "stage": "S2-11",
+      "maxOperators": 8,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 4,
+        "col": 3,
+        "facing": "N"
+      },
+      {
+        "name": "安德切尔",
+        "row": 4,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "翎羽",
+        "row": 6,
+        "col": 1,
+        "facing": "W"
+      },
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 2,
+        "facing": "N"
+      },
+      {
+        "name": "星熊",
+        "row": 5,
+        "col": 2,
+        "facing": "W"
+      },
+      {
+        "name": "闪灵",
+        "row": 2,
+        "col": 2,
+        "facing": "N"
+      },
+      {
+        "name": "夜莺",
+        "row": 2,
+        "col": 3,
+        "facing": "N"
+      },
+      {
+        "name": "白金",
+        "row": 2,
+        "col": 1,
+        "facing": "N"
+      }
+    ],
+    "notes": "先集中处理上路，第三步用翎羽拦住快怪。下路先由闪灵和夜莺补治疗，再放白金。请等足费用。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "8 人"
+    ]
+  },
+  {
+    "id": "example-5-1",
+    "stageId": "main_05-01",
+    "title": "5-1 · 8 人挂机",
+    "request": {
+      "stage": "5-1",
+      "maxOperators": 8,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 5,
+        "col": 2,
+        "facing": "S"
+      },
+      {
+        "name": "杰西卡",
+        "row": 4,
+        "col": 5,
+        "facing": "W"
+      },
+      {
+        "name": "蓝毒",
+        "row": 5,
+        "col": 1,
+        "facing": "S"
+      },
+      {
+        "name": "调香师",
+        "row": 2,
+        "col": 1,
+        "facing": "N"
+      },
+      {
+        "name": "临光",
+        "row": 5,
+        "col": 4,
+        "facing": "E"
+      },
+      {
+        "name": "山",
+        "row": 4,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "蛇屠箱",
+        "row": 3,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "闪灵",
+        "row": 3,
+        "col": 5,
+        "facing": "N"
+      }
+    ],
+    "notes": "仅供研究。基准模拟零漏，但有压力场景失败。请重点核对开局特战术师的攻击和下人时机。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "8 人",
+      "需复核"
+    ]
+  },
+  {
+    "id": "example-5-2",
+    "stageId": "main_05-02",
+    "title": "5-2 · 8 人挂机",
+    "request": {
+      "stage": "5-2",
+      "maxOperators": 8,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 3,
+        "col": 9,
+        "facing": "W"
+      },
+      {
+        "name": "杰西卡",
+        "row": 4,
+        "col": 9,
+        "facing": "W"
+      },
+      {
+        "name": "星熊",
+        "row": 5,
+        "col": 9,
+        "facing": "N"
+      },
+      {
+        "name": "蓝毒",
+        "row": 1,
+        "col": 7,
+        "facing": "N"
+      },
+      {
+        "name": "银灰",
+        "row": 1,
+        "col": 10,
+        "facing": "N"
+      },
+      {
+        "name": "白雪",
+        "row": 6,
+        "col": 10,
+        "facing": "S"
+      },
+      {
+        "name": "陨星",
+        "row": 1,
+        "col": 6,
+        "facing": "N"
+      },
+      {
+        "name": "安赛尔",
+        "row": 5,
+        "col": 6,
+        "facing": "E"
+      }
+    ],
+    "notes": "仅供研究。基准模拟零漏，但有压力场景失败。请重点核对末段破阵者与猎狗的去向。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "8 人",
+      "需复核"
+    ]
+  },
+  {
+    "id": "example-7-4",
+    "stageId": "main_07-03",
+    "title": "7-4 · 8 人挂机",
+    "request": {
+      "stage": "7-4",
+      "maxOperators": 8,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "推进之王",
+        "row": 3,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "凛冬",
+        "row": 5,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "山",
+        "row": 1,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "蓝毒",
+        "row": 2,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "暴行",
+        "row": 5,
+        "col": 4,
+        "facing": "E"
+      },
+      {
+        "name": "煌",
+        "row": 3,
+        "col": 4,
+        "facing": "E"
+      },
+      {
+        "name": "银灰",
+        "row": 1,
+        "col": 4,
+        "facing": "E"
+      }
+    ],
+    "notes": "仅供研究。基准模拟零漏，但有压力场景失败。请重点核对上、中、下三路的先锋首段阻挡。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "8 人",
+      "需复核"
+    ]
+  },
+  {
+    "id": "example-7-5",
+    "stageId": "main_07-04",
+    "title": "7-5 · 8 人挂机",
+    "request": {
+      "stage": "7-5",
+      "maxOperators": 8,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "plan": [
+      {
+        "name": "山",
+        "row": 6,
+        "col": 3,
+        "facing": "S"
+      },
+      {
+        "name": "推进之王",
+        "row": 6,
+        "col": 7,
+        "facing": "W"
+      },
+      {
+        "name": "能天使",
+        "row": 5,
+        "col": 4,
+        "facing": "S"
+      },
+      {
+        "name": "煌",
+        "row": 6,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "杰西卡",
+        "row": 3,
+        "col": 4,
+        "facing": "N"
+      },
+      {
+        "name": "苏苏洛",
+        "row": 1,
+        "col": 3,
+        "facing": "N"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 1,
+        "col": 2,
+        "facing": "N"
+      },
+      {
+        "name": "调香师",
+        "row": 6,
+        "col": 8,
+        "facing": "W"
+      }
+    ],
+    "notes": "仅供研究。基准模拟零漏，但有压力场景失败。请重点核对两路猎犬的进场时间与中路远程火力。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "8 人",
+      "需复核"
+    ]
+  }
+]

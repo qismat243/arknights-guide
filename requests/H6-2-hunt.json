@@ -1,0 +1,11 @@
+{
+  "text": "H6-2，全狙击，同排忍宗，三步，不凹概率",
+  "ref": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+  "profile": "precision",
+  "useLibrary": false,
+  "budget": 110784,
+  "workers": 6,
+  "finalists": 12,
+  "samples": 512,
+  "seed": 7249892
+}

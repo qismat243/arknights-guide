@@ -1,0 +1,24 @@
+{
+  "stage": "H6-2",
+  "request": {
+    "onlyClasses": [
+      "SNIPER"
+    ],
+    "styles": [
+      "ninja",
+      "no_rng",
+      "no_block",
+      "idle"
+    ],
+    "maxOperators": 3,
+    "maxLeaks": 0,
+    "strict": true,
+    "required": [
+      "白金",
+      "能天使",
+      "蓝毒"
+    ]
+  },
+  "save": false,
+  "exportReplay": false
+}

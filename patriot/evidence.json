@@ -1,0 +1,958 @@
+[
+  {
+    "id": "example-718-three",
+    "digest": "b6624c4dd100626f1158be240674d8e12611dd0915ad99df42e920aeae9317e1",
+    "input": "f13875e6657ae0232a8737bb04d5682f776ac58a16f24c379154830be6d0146c",
+    "variant": "三人同排",
+    "sensitivity": {
+      "held": 256,
+      "total": 256,
+      "worst": 0.22,
+      "first": [
+        124.3,
+        128.43
+      ],
+      "end": [
+        217.27,
+        223.07
+      ]
+    },
+    "test": [
+      {
+        "name": "歌蕾蒂娅仅普攻",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "noHook": true
+        }
+      },
+      {
+        "name": "双重速度压力",
+        "ok": false,
+        "leaks": 27,
+        "down": [
+          "乌尔比安",
+          "斯卡蒂",
+          "歌蕾蒂娅"
+        ],
+        "settings": {
+          "attackTime": 1.07,
+          "bossWait": 0.97,
+          "enemySpeed": 1.07
+        }
+      },
+      {
+        "name": "叠层仅计 6 层",
+        "ok": false,
+        "leaks": 27,
+        "down": [
+          "乌尔比安",
+          "斯卡蒂",
+          "歌蕾蒂娅"
+        ],
+        "settings": {
+          "stackCap": 6
+        }
+      },
+      {
+        "name": "叠层改为乘算后再加",
+        "ok": false,
+        "leaks": 27,
+        "down": [
+          "乌尔比安",
+          "斯卡蒂",
+          "歌蕾蒂娅"
+        ],
+        "settings": {
+          "flatAfter": true
+        }
+      },
+      {
+        "name": "输出降低 10%",
+        "ok": false,
+        "leaks": 27,
+        "down": [
+          "乌尔比安",
+          "斯卡蒂",
+          "歌蕾蒂娅"
+        ],
+        "settings": {
+          "output": 0.9
+        }
+      },
+      {
+        "name": "敌人攻击提高 15%",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "enemyAtk": 1.15
+        }
+      },
+      {
+        "name": "重生期间加速出怪",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "waveShift": -7,
+          "enemySpeed": 1.08,
+          "raw": true
+        }
+      },
+      {
+        "name": "全队晚放 7 秒",
+        "ok": false,
+        "leaks": 1,
+        "down": [],
+        "settings": {
+          "delay": 7
+        }
+      },
+      {
+        "name": "停留缩短且晚放",
+        "ok": false,
+        "leaks": 27,
+        "down": [
+          "乌尔比安",
+          "斯卡蒂",
+          "歌蕾蒂娅"
+        ],
+        "settings": {
+          "delay": 3,
+          "waitCut": 0.5,
+          "raw": true,
+          "enemySpeed": 1.055,
+          "hitDelay": 0.77,
+          "attackTime": 1.035,
+          "forceBossAttack": 2880,
+          "finishVolley": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "example-718-device",
+    "digest": "99f57b7d8248eabf75ab5b187ed4392a5861c84693316ee152293557dc20b52e",
+    "input": "f13875e6657ae0232a8737bb04d5682f776ac58a16f24c379154830be6d0146c",
+    "variant": "双人四枚",
+    "sensitivity": {
+      "held": 1024,
+      "total": 1024,
+      "worst": 0.46,
+      "first": [
+        116.5,
+        123.3
+      ],
+      "end": [
+        211.93,
+        219.53
+      ]
+    },
+    "test": [
+      {
+        "name": "歌蕾蒂娅仅普攻",
+        "ok": false,
+        "leaks": 1,
+        "down": [],
+        "settings": {
+          "noHook": true
+        }
+      },
+      {
+        "name": "双重速度压力",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "attackTime": 1.07,
+          "bossWait": 0.97,
+          "enemySpeed": 1.07
+        }
+      },
+      {
+        "name": "叠层仅计 6 层",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "stackCap": 6
+        }
+      },
+      {
+        "name": "叠层改为乘算后再加",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "flatAfter": true
+        }
+      },
+      {
+        "name": "输出降低 10%",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "output": 0.9
+        }
+      },
+      {
+        "name": "敌人攻击提高 15%",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "enemyAtk": 1.15
+        }
+      },
+      {
+        "name": "重生期间加速出怪",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "waveShift": -7,
+          "enemySpeed": 1.08,
+          "raw": true
+        }
+      },
+      {
+        "name": "全队晚放 7 秒",
+        "ok": false,
+        "leaks": 1,
+        "down": [],
+        "settings": {
+          "delay": 7
+        }
+      },
+      {
+        "name": "停留缩短且晚放",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "delay": 3,
+          "waitCut": 0.5,
+          "raw": true,
+          "enemySpeed": 1.055,
+          "hitDelay": 0.77,
+          "attackTime": 1.035,
+          "forceBossAttack": 2880,
+          "finishVolley": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "example-718-device-sl7",
+    "digest": "153e9d95e3b81840de63c15c619fb50ab77659c981be60025dd69eb2dcbe49e3",
+    "input": "f13875e6657ae0232a8737bb04d5682f776ac58a16f24c379154830be6d0146c",
+    "variant": "双人少专精",
+    "sensitivity": {
+      "held": 1024,
+      "total": 1024,
+      "worst": 0.46,
+      "first": [
+        116.5,
+        123.3
+      ],
+      "end": [
+        211.93,
+        219.53
+      ]
+    },
+    "test": [
+      {
+        "name": "歌蕾蒂娅仅普攻",
+        "ok": false,
+        "leaks": 1,
+        "down": [],
+        "settings": {
+          "noHook": true
+        }
+      },
+      {
+        "name": "双重速度压力",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "attackTime": 1.07,
+          "bossWait": 0.97,
+          "enemySpeed": 1.07
+        }
+      },
+      {
+        "name": "叠层仅计 6 层",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "stackCap": 6
+        }
+      },
+      {
+        "name": "叠层改为乘算后再加",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "flatAfter": true
+        }
+      },
+      {
+        "name": "输出降低 10%",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "output": 0.9
+        }
+      },
+      {
+        "name": "敌人攻击提高 15%",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "enemyAtk": 1.15
+        }
+      },
+      {
+        "name": "重生期间加速出怪",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "waveShift": -7,
+          "enemySpeed": 1.08,
+          "raw": true
+        }
+      },
+      {
+        "name": "全队晚放 7 秒",
+        "ok": false,
+        "leaks": 1,
+        "down": [],
+        "settings": {
+          "delay": 7
+        }
+      },
+      {
+        "name": "停留缩短且晚放",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "delay": 3,
+          "waitCut": 0.5,
+          "raw": true,
+          "enemySpeed": 1.055,
+          "hitDelay": 0.77,
+          "attackTime": 1.035,
+          "forceBossAttack": 2880,
+          "finishVolley": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "example-718-two-drops",
+    "digest": "b3df5d216b42ae1f172b7f82684a5370c51eabcfc82a2723c5bcd16300d4bfdd",
+    "input": "f13875e6657ae0232a8737bb04d5682f776ac58a16f24c379154830be6d0146c",
+    "variant": "少一步",
+    "sensitivity": {
+      "held": 256,
+      "total": 256,
+      "worst": 0.22,
+      "first": [
+        124.3,
+        128.43
+      ],
+      "end": [
+        217.27,
+        223.67
+      ]
+    },
+    "test": [
+      {
+        "name": "歌蕾蒂娅仅普攻",
+        "ok": false,
+        "leaks": 2,
+        "down": [],
+        "settings": {
+          "noHook": true
+        }
+      },
+      {
+        "name": "双重速度压力",
+        "ok": false,
+        "leaks": 27,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅"
+        ],
+        "settings": {
+          "attackTime": 1.07,
+          "bossWait": 0.97,
+          "enemySpeed": 1.07
+        }
+      },
+      {
+        "name": "叠层仅计 6 层",
+        "ok": false,
+        "leaks": 27,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅"
+        ],
+        "settings": {
+          "stackCap": 6
+        }
+      },
+      {
+        "name": "叠层改为乘算后再加",
+        "ok": false,
+        "leaks": 27,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅"
+        ],
+        "settings": {
+          "flatAfter": true
+        }
+      },
+      {
+        "name": "输出降低 10%",
+        "ok": false,
+        "leaks": 27,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅"
+        ],
+        "settings": {
+          "output": 0.9
+        }
+      },
+      {
+        "name": "敌人攻击提高 15%",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "enemyAtk": 1.15
+        }
+      },
+      {
+        "name": "重生期间加速出怪",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "waveShift": -7,
+          "enemySpeed": 1.08,
+          "raw": true
+        }
+      },
+      {
+        "name": "全队晚放 7 秒",
+        "ok": false,
+        "leaks": 1,
+        "down": [],
+        "settings": {
+          "delay": 7
+        }
+      },
+      {
+        "name": "停留缩短且晚放",
+        "ok": false,
+        "leaks": 27,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅"
+        ],
+        "settings": {
+          "delay": 3,
+          "waitCut": 0.5,
+          "raw": true,
+          "enemySpeed": 1.055,
+          "hitDelay": 0.77,
+          "attackTime": 1.035,
+          "forceBossAttack": 2880,
+          "finishVolley": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "example-718-safe",
+    "digest": "aaacf35b47426eddfff29e7a94af525b5b44e3f779ee411062c00e605f09bb1e",
+    "input": "f13875e6657ae0232a8737bb04d5682f776ac58a16f24c379154830be6d0146c",
+    "variant": "加速保险",
+    "sensitivity": {
+      "held": 256,
+      "total": 256,
+      "worst": 0.52,
+      "first": [
+        119.47,
+        123.67
+      ],
+      "end": [
+        209.6,
+        214.3
+      ]
+    },
+    "test": [
+      {
+        "name": "歌蕾蒂娅仅普攻",
+        "ok": false,
+        "leaks": 1,
+        "down": [],
+        "settings": {
+          "noHook": true
+        }
+      },
+      {
+        "name": "双重速度压力",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "attackTime": 1.07,
+          "bossWait": 0.97,
+          "enemySpeed": 1.07
+        }
+      },
+      {
+        "name": "叠层仅计 6 层",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "stackCap": 6
+        }
+      },
+      {
+        "name": "叠层改为乘算后再加",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "flatAfter": true
+        }
+      },
+      {
+        "name": "输出降低 10%",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "output": 0.9
+        }
+      },
+      {
+        "name": "敌人攻击提高 15%",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "enemyAtk": 1.15
+        }
+      },
+      {
+        "name": "重生期间加速出怪",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "waveShift": -7,
+          "enemySpeed": 1.08,
+          "raw": true
+        }
+      },
+      {
+        "name": "全队晚放 7 秒",
+        "ok": false,
+        "leaks": 1,
+        "down": [],
+        "settings": {
+          "delay": 7
+        }
+      },
+      {
+        "name": "停留缩短且晚放",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "delay": 3,
+          "waitCut": 0.5,
+          "raw": true,
+          "enemySpeed": 1.055,
+          "hitDelay": 0.77,
+          "attackTime": 1.035,
+          "forceBossAttack": 2880,
+          "finishVolley": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "example-718-cuttle",
+    "digest": "2de3f2f689a9b26e76aeaa374d0d22911e6fecab9839ef344ad0f85b7d75d573",
+    "input": "f13875e6657ae0232a8737bb04d5682f776ac58a16f24c379154830be6d0146c",
+    "variant": "安哲拉替换",
+    "sensitivity": {
+      "held": 256,
+      "total": 256,
+      "worst": 0.11,
+      "first": [
+        121.57,
+        125.8
+      ],
+      "end": [
+        214.07,
+        219.73
+      ]
+    },
+    "test": [
+      {
+        "name": "歌蕾蒂娅仅普攻",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "noHook": true
+        }
+      },
+      {
+        "name": "双重速度压力",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "attackTime": 1.07,
+          "bossWait": 0.97,
+          "enemySpeed": 1.07
+        }
+      },
+      {
+        "name": "叠层仅计 6 层",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "stackCap": 6
+        }
+      },
+      {
+        "name": "叠层改为乘算后再加",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "flatAfter": true
+        }
+      },
+      {
+        "name": "输出降低 10%",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "output": 0.9
+        }
+      },
+      {
+        "name": "敌人攻击提高 15%",
+        "ok": false,
+        "leaks": 0,
+        "down": [
+          "安哲拉"
+        ],
+        "settings": {
+          "enemyAtk": 1.15
+        }
+      },
+      {
+        "name": "重生期间加速出怪",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "waveShift": -7,
+          "enemySpeed": 1.08,
+          "raw": true
+        }
+      },
+      {
+        "name": "全队晚放 7 秒",
+        "ok": false,
+        "leaks": 1,
+        "down": [],
+        "settings": {
+          "delay": 7
+        }
+      },
+      {
+        "name": "停留缩短且晚放",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "delay": 3,
+          "waitCut": 0.5,
+          "raw": true,
+          "enemySpeed": 1.055,
+          "hitDelay": 0.77,
+          "attackTime": 1.035,
+          "forceBossAttack": 2880,
+          "finishVolley": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "example-718-duo",
+    "digest": "39ccb79759d37c24f8913474d05966325396d9256e6db0ffa8d283e665658ab7",
+    "input": "f13875e6657ae0232a8737bb04d5682f776ac58a16f24c379154830be6d0146c",
+    "variant": "挑战样例",
+    "sensitivity": {
+      "held": 196,
+      "total": 256,
+      "worst": 0,
+      "first": [
+        124.3,
+        128.43
+      ],
+      "end": [
+        219.77,
+        225.63
+      ]
+    },
+    "test": [
+      {
+        "name": "歌蕾蒂娅仅普攻",
+        "ok": false,
+        "leaks": 3,
+        "down": [],
+        "settings": {
+          "noHook": true
+        }
+      },
+      {
+        "name": "双重速度压力",
+        "ok": false,
+        "leaks": 27,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅"
+        ],
+        "settings": {
+          "attackTime": 1.07,
+          "bossWait": 0.97,
+          "enemySpeed": 1.07
+        }
+      },
+      {
+        "name": "叠层仅计 6 层",
+        "ok": false,
+        "leaks": 27,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅"
+        ],
+        "settings": {
+          "stackCap": 6
+        }
+      },
+      {
+        "name": "叠层改为乘算后再加",
+        "ok": false,
+        "leaks": 27,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅"
+        ],
+        "settings": {
+          "flatAfter": true
+        }
+      },
+      {
+        "name": "输出降低 10%",
+        "ok": false,
+        "leaks": 27,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅"
+        ],
+        "settings": {
+          "output": 0.9
+        }
+      },
+      {
+        "name": "敌人攻击提高 15%",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "enemyAtk": 1.15
+        }
+      },
+      {
+        "name": "重生期间加速出怪",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "waveShift": -7,
+          "enemySpeed": 1.08,
+          "raw": true
+        }
+      },
+      {
+        "name": "全队晚放 7 秒",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "delay": 7
+        }
+      },
+      {
+        "name": "停留缩短且晚放",
+        "ok": false,
+        "leaks": 27,
+        "down": [
+          "乌尔比安",
+          "歌蕾蒂娅"
+        ],
+        "settings": {
+          "delay": 3,
+          "waitCut": 0.5,
+          "raw": true,
+          "enemySpeed": 1.055,
+          "hitDelay": 0.77,
+          "attackTime": 1.035,
+          "forceBossAttack": 2880,
+          "finishVolley": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "example-718-trio-device",
+    "digest": "214475579d996438541b319388ba8f525f773143c8459edb329c61ed8999af54",
+    "input": "f13875e6657ae0232a8737bb04d5682f776ac58a16f24c379154830be6d0146c",
+    "variant": "双人三枚",
+    "sensitivity": {
+      "held": 1022,
+      "total": 1024,
+      "worst": 0,
+      "first": [
+        116.83,
+        123.3
+      ],
+      "end": [
+        212.5,
+        219.53
+      ]
+    },
+    "test": [
+      {
+        "name": "歌蕾蒂娅仅普攻",
+        "ok": false,
+        "leaks": 2,
+        "down": [],
+        "settings": {
+          "noHook": true
+        }
+      },
+      {
+        "name": "双重速度压力",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "attackTime": 1.07,
+          "bossWait": 0.97,
+          "enemySpeed": 1.07
+        }
+      },
+      {
+        "name": "叠层仅计 6 层",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "stackCap": 6
+        }
+      },
+      {
+        "name": "叠层改为乘算后再加",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "flatAfter": true
+        }
+      },
+      {
+        "name": "输出降低 10%",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "output": 0.9
+        }
+      },
+      {
+        "name": "敌人攻击提高 15%",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "enemyAtk": 1.15
+        }
+      },
+      {
+        "name": "重生期间加速出怪",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "waveShift": -7,
+          "enemySpeed": 1.08,
+          "raw": true
+        }
+      },
+      {
+        "name": "全队晚放 7 秒",
+        "ok": false,
+        "leaks": 1,
+        "down": [],
+        "settings": {
+          "delay": 7
+        }
+      },
+      {
+        "name": "停留缩短且晚放",
+        "ok": true,
+        "leaks": 0,
+        "down": [],
+        "settings": {
+          "delay": 3,
+          "waitCut": 0.5,
+          "raw": true,
+          "enemySpeed": 1.055,
+          "hitDelay": 0.77,
+          "attackTime": 1.035,
+          "forceBossAttack": 2880,
+          "finishVolley": true
+        }
+      }
+    ]
+  }
+]

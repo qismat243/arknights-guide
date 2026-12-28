@@ -1,0 +1,5 @@
+{
+  "stage": "1-7", "maxOperators": 4, "maxRarity": 3, "maxLeaks": 0,
+  "elite": 1, "level": 40, "skillLevel": 7, "prefer": "safe",
+  "allow": ["克洛丝", "安德切尔", "米格鲁", "史都华德"]
+}

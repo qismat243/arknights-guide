@@ -1,0 +1,502 @@
+{
+  "stage": "H8-4",
+  "ref": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+  "scene": "466395f67fc1ae68bd3f5943a62bb45b04a1d11d0dd80d2fc60cf321a22302e9",
+  "model": "H8-4/1.2",
+  "seed": 30169,
+  "request": {
+    "stage": "H8-4",
+    "challenge": "rescue",
+    "maxOperators": 5,
+    "minOperators": 1,
+    "maxLeaks": 0,
+    "noDeaths": true,
+    "elite": 2,
+    "level": 90,
+    "skillLevel": 10,
+    "trust": true,
+    "prefer": "show",
+    "minRedeploys": 2,
+    "requireMove": true,
+    "styles": [
+      "no_rng"
+    ],
+    "noBasicBy": [
+      "逻各斯"
+    ]
+  },
+  "plan": [
+    {
+      "name": "塔露拉",
+      "cell": "J4",
+      "facing": "W",
+      "earliest": 13,
+      "casts": [
+        {
+          "after": "start",
+          "at": 22
+        }
+      ],
+      "retire": {
+        "after": "start",
+        "at": 59
+      }
+    },
+    {
+      "name": "乌尔比安",
+      "cell": "H4",
+      "facing": "W",
+      "earliest": 37,
+      "casts": []
+    },
+    {
+      "name": "纯烬艾雅法拉",
+      "cell": "K3",
+      "facing": "W",
+      "earliest": 53,
+      "casts": []
+    },
+    {
+      "name": "斩业星熊",
+      "cell": "J6",
+      "facing": "W",
+      "earliest": 79,
+      "casts": [
+        {
+          "after": "start",
+          "at": 91
+        }
+      ],
+      "retire": {
+        "after": "start",
+        "at": 125
+      }
+    },
+    {
+      "name": "塔露拉",
+      "cell": "J5",
+      "facing": "W",
+      "earliest": 134,
+      "casts": [
+        {
+          "after": "start",
+          "at": 172
+        },
+        {
+          "after": "return",
+          "at": 1
+        }
+      ]
+    },
+    {
+      "name": "斩业星熊",
+      "cell": "I2",
+      "facing": "S",
+      "earliest": 198,
+      "casts": []
+    },
+    {
+      "name": "逻各斯",
+      "cell": "I5",
+      "facing": "W",
+      "earliest": 210,
+      "casts": [
+        {
+          "after": "first",
+          "at": 1
+        },
+        {
+          "after": "second",
+          "at": 2
+        }
+      ]
+    }
+  ],
+  "note": "first 为第一条血归零至逻各斯首次开技的设定延迟。rush 在无敌结束立即开斩业星熊三技能。hold 只删去这个动作。两边其余指令规则一致。结果均为模拟。各组使用完全相同的扰动，括号外的总数不代表实战胜率。",
+  "groups": [
+    {
+      "key": "single",
+      "total": 32,
+      "hash": "ac341914b7e81f0fab7281b26660b6157afe9fbf009e59ddfa3663f5277bb0d5"
+    },
+    {
+      "key": "grid",
+      "total": 96,
+      "hash": "069144a0017d0716d9debc528afdeb5a1cabe339021086de3c3f52691e0adff4"
+    },
+    {
+      "key": "jitter",
+      "total": 164,
+      "hash": "47a56d72dfa3e3b78f9261e2b366c004a683ed5879b1a56e01fc619a8efc1a0a"
+    }
+  ],
+  "cases": [
+    {
+      "first": 0,
+      "rush": {
+        "ok": true,
+        "kills": 39,
+        "leaks": 0,
+        "civil": 12,
+        "injured": 0,
+        "lost": 0,
+        "first": 225.9,
+        "second": 291.67,
+        "rainStart": 230.9,
+        "secondBall": 297.67,
+        "cleared": [
+          50,
+          48
+        ],
+        "logos": [
+          225.93,
+          300.93
+        ],
+        "nextReady": 300.93,
+        "fell": [],
+        "fireHits": [],
+        "basic": 0,
+        "rolls": 0
+      },
+      "hold": {
+        "ok": true,
+        "kills": 39,
+        "leaks": 0,
+        "civil": 12,
+        "injured": 0,
+        "lost": 0,
+        "first": 225.9,
+        "second": 297.67,
+        "rainStart": 230.9,
+        "secondBall": 303.67,
+        "cleared": [
+          50,
+          50
+        ],
+        "logos": [
+          225.93,
+          300.93
+        ],
+        "nextReady": 300.93,
+        "fell": [],
+        "fireHits": [],
+        "basic": 0,
+        "rolls": 0
+      },
+      "compare": {
+        "single": {
+          "total": 32,
+          "rushOnly": 0,
+          "holdOnly": 4,
+          "both": 25,
+          "neither": 3
+        },
+        "grid": {
+          "total": 96,
+          "rushOnly": 0,
+          "holdOnly": 62,
+          "both": 34,
+          "neither": 0
+        },
+        "jitter": {
+          "total": 164,
+          "rushOnly": 0,
+          "holdOnly": 63,
+          "both": 52,
+          "neither": 49
+        }
+      }
+    },
+    {
+      "first": 1,
+      "rush": {
+        "ok": false,
+        "kills": 39,
+        "leaks": 0,
+        "civil": 12,
+        "injured": 2,
+        "lost": 0,
+        "first": 225.9,
+        "second": 291.67,
+        "rainStart": 230.9,
+        "secondBall": 297.67,
+        "cleared": [
+          50,
+          44
+        ],
+        "logos": [
+          226.9,
+          301.9
+        ],
+        "nextReady": 301.9,
+        "fell": [],
+        "fireHits": [
+          {
+            "at": 313.83,
+            "key": "火雨",
+            "detail": "逻各斯",
+            "hp": 742,
+            "loss": 1200
+          }
+        ],
+        "basic": 0,
+        "rolls": 0
+      },
+      "hold": {
+        "ok": true,
+        "kills": 39,
+        "leaks": 0,
+        "civil": 12,
+        "injured": 0,
+        "lost": 0,
+        "first": 225.9,
+        "second": 297.67,
+        "rainStart": 230.9,
+        "secondBall": 303.67,
+        "cleared": [
+          50,
+          50
+        ],
+        "logos": [
+          226.9,
+          301.9
+        ],
+        "nextReady": 301.9,
+        "fell": [],
+        "fireHits": [],
+        "basic": 0,
+        "rolls": 0
+      },
+      "compare": {
+        "single": {
+          "total": 32,
+          "rushOnly": 0,
+          "holdOnly": 22,
+          "both": 7,
+          "neither": 3
+        },
+        "grid": {
+          "total": 96,
+          "rushOnly": 0,
+          "holdOnly": 62,
+          "both": 34,
+          "neither": 0
+        },
+        "jitter": {
+          "total": 164,
+          "rushOnly": 0,
+          "holdOnly": 85,
+          "both": 30,
+          "neither": 49
+        }
+      }
+    },
+    {
+      "first": 4,
+      "rush": {
+        "ok": false,
+        "kills": 39,
+        "leaks": 0,
+        "civil": 6,
+        "injured": 6,
+        "lost": 6,
+        "first": 225.9,
+        "second": 291.67,
+        "rainStart": 230.9,
+        "secondBall": 297.67,
+        "cleared": [
+          50,
+          0
+        ],
+        "logos": [
+          229.9
+        ],
+        "nextReady": 304.9,
+        "fell": [
+          {
+            "at": 304.9,
+            "name": "逻各斯"
+          },
+          {
+            "at": 305.73,
+            "name": "纯烬艾雅法拉"
+          },
+          {
+            "at": 311.1,
+            "name": "塔露拉"
+          }
+        ],
+        "fireHits": [
+          {
+            "at": 302.47,
+            "key": "火雨",
+            "detail": "逻各斯",
+            "hp": 548,
+            "loss": 1200
+          },
+          {
+            "at": 304.47,
+            "key": "火雨",
+            "detail": "逻各斯",
+            "hp": 67,
+            "loss": 1200
+          }
+        ],
+        "basic": 0,
+        "rolls": 0
+      },
+      "hold": {
+        "ok": true,
+        "kills": 39,
+        "leaks": 0,
+        "civil": 12,
+        "injured": 0,
+        "lost": 0,
+        "first": 225.9,
+        "second": 297.67,
+        "rainStart": 230.9,
+        "secondBall": 303.67,
+        "cleared": [
+          50,
+          49
+        ],
+        "logos": [
+          229.9,
+          304.9
+        ],
+        "nextReady": 304.9,
+        "fell": [],
+        "fireHits": [],
+        "basic": 0,
+        "rolls": 0
+      },
+      "compare": {
+        "single": {
+          "total": 32,
+          "rushOnly": 0,
+          "holdOnly": 27,
+          "both": 1,
+          "neither": 4
+        },
+        "grid": {
+          "total": 96,
+          "rushOnly": 0,
+          "holdOnly": 72,
+          "both": 0,
+          "neither": 24
+        },
+        "jitter": {
+          "total": 164,
+          "rushOnly": 0,
+          "holdOnly": 94,
+          "both": 1,
+          "neither": 69
+        }
+      }
+    },
+    {
+      "first": 5,
+      "rush": {
+        "ok": false,
+        "kills": 39,
+        "leaks": 0,
+        "civil": 6,
+        "injured": 6,
+        "lost": 6,
+        "first": 225.9,
+        "second": 291.67,
+        "rainStart": 230.9,
+        "secondBall": 297.67,
+        "cleared": [
+          50,
+          0
+        ],
+        "logos": [
+          230.9
+        ],
+        "nextReady": 305.9,
+        "fell": [
+          {
+            "at": 304.9,
+            "name": "逻各斯"
+          },
+          {
+            "at": 305.73,
+            "name": "纯烬艾雅法拉"
+          },
+          {
+            "at": 311.1,
+            "name": "塔露拉"
+          }
+        ],
+        "fireHits": [
+          {
+            "at": 302.47,
+            "key": "火雨",
+            "detail": "逻各斯",
+            "hp": 548,
+            "loss": 1200
+          },
+          {
+            "at": 304.47,
+            "key": "火雨",
+            "detail": "逻各斯",
+            "hp": 67,
+            "loss": 1200
+          }
+        ],
+        "basic": 0,
+        "rolls": 0
+      },
+      "hold": {
+        "ok": true,
+        "kills": 39,
+        "leaks": 0,
+        "civil": 12,
+        "injured": 0,
+        "lost": 0,
+        "first": 225.9,
+        "second": 297.67,
+        "rainStart": 230.9,
+        "secondBall": 303.67,
+        "cleared": [
+          50,
+          49
+        ],
+        "logos": [
+          230.9,
+          305.9
+        ],
+        "nextReady": 305.9,
+        "fell": [],
+        "fireHits": [],
+        "basic": 0,
+        "rolls": 0
+      },
+      "compare": {
+        "single": {
+          "total": 32,
+          "rushOnly": 0,
+          "holdOnly": 27,
+          "both": 1,
+          "neither": 4
+        },
+        "grid": {
+          "total": 96,
+          "rushOnly": 0,
+          "holdOnly": 72,
+          "both": 0,
+          "neither": 24
+        },
+        "jitter": {
+          "total": 164,
+          "rushOnly": 0,
+          "holdOnly": 83,
+          "both": 1,
+          "neither": 80
+        }
+      }
+    }
+  ],
+  "rendered": false
+}

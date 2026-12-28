@@ -1,0 +1,872 @@
+[
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "H7-4 · 深海三人全地面 · 夹击爱国者",
+    "notes": "只编三人，全地面，满级满信赖，专三。歌蕾蒂娅 4潜 X3、乌尔比安 5潜 Y3、归溟幽灵鲨 4潜 Y3。不开其他手动技能。爱国者进入两人中间，乌尔比安第 3 次命中后开归溟幽灵鲨三技能。下次技能亮起再开。 数值近似，未实战。",
+    "tags": [
+      "绝境作战",
+      "首领战",
+      "深海猎人",
+      "三人",
+      "全地面",
+      "无后备",
+      "手动开技",
+      "待实战",
+      "需复核"
+    ],
+    "source": "starfire/1 · 282d43b6688b479b05",
+    "context": {
+      "key": "282d43b6688b479b05",
+      "scene": "837cd5591cb201c1753fd6b67a6c091af8d6fca1e89589e87c459930c1f54254",
+      "holdout": {
+        "passed": 972,
+        "total": 1024,
+        "seed": 720436
+      },
+      "timings": [
+        {
+          "hits": 2,
+          "total": 144,
+          "passed": 90,
+          "above20": 90,
+          "byReaction": [
+            {
+              "react": 0.1,
+              "count": 18,
+              "passed": 0,
+              "minHp": 0
+            },
+            {
+              "react": 0.4,
+              "count": 18,
+              "passed": 0,
+              "minHp": 0
+            },
+            {
+              "react": 0.7,
+              "count": 18,
+              "passed": 0,
+              "minHp": 0
+            },
+            {
+              "react": 1,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.4
+            },
+            {
+              "react": 1.3,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.39
+            },
+            {
+              "react": 1.6,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.38
+            },
+            {
+              "react": 2,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.36
+            },
+            {
+              "react": 2.4,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.39
+            }
+          ]
+        },
+        {
+          "hits": 3,
+          "total": 144,
+          "passed": 144,
+          "above20": 126,
+          "byReaction": [
+            {
+              "react": 0.1,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.38
+            },
+            {
+              "react": 0.4,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.36
+            },
+            {
+              "react": 0.7,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.36
+            },
+            {
+              "react": 1,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.37
+            },
+            {
+              "react": 1.3,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.35
+            },
+            {
+              "react": 1.6,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.36
+            },
+            {
+              "react": 2,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.33
+            },
+            {
+              "react": 2.4,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.06
+            }
+          ]
+        },
+        {
+          "hits": 4,
+          "total": 144,
+          "passed": 144,
+          "above20": 54,
+          "byReaction": [
+            {
+              "react": 0.1,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.36
+            },
+            {
+              "react": 0.4,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.34
+            },
+            {
+              "react": 0.7,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.29
+            },
+            {
+              "react": 1,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.06
+            },
+            {
+              "react": 1.3,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.06
+            },
+            {
+              "react": 1.6,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.06
+            },
+            {
+              "react": 2,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.06
+            },
+            {
+              "react": 2.4,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.06
+            }
+          ]
+        },
+        {
+          "hits": 5,
+          "total": 144,
+          "passed": 144,
+          "above20": 0,
+          "byReaction": [
+            {
+              "react": 0.1,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.06
+            },
+            {
+              "react": 0.4,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.06
+            },
+            {
+              "react": 0.7,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.06
+            },
+            {
+              "react": 1,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.06
+            },
+            {
+              "react": 1.3,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.06
+            },
+            {
+              "react": 1.6,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.06
+            },
+            {
+              "react": 2,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.06
+            },
+            {
+              "react": 2.4,
+              "count": 18,
+              "passed": 18,
+              "minHp": 0.06
+            }
+          ]
+        }
+      ],
+      "controls": {
+        "fixed": {
+          "ok": true,
+          "kills": 96,
+          "total": 96,
+          "leaks": 0,
+          "down": [],
+          "time": 369.33,
+          "minHp": 0.41,
+          "first": null,
+          "phase1": 266.07,
+          "phase2": 329.97
+        },
+        "omission": [
+          {
+            "at": 239.06666666666666,
+            "ok": false,
+            "kills": 94,
+            "total": 96,
+            "leaks": 2,
+            "down": [],
+            "time": 413.8,
+            "minHp": 0.03,
+            "first": 259.73,
+            "phase1": 271.07,
+            "phase2": 341.63
+          },
+          {
+            "at": 291.43333333333334,
+            "ok": false,
+            "kills": 96,
+            "total": 96,
+            "leaks": 0,
+            "down": [
+              "归溟幽灵鲨"
+            ],
+            "time": 531.5,
+            "minHp": 0,
+            "first": null,
+            "phase1": 266.07,
+            "phase2": 336.97
+          }
+        ],
+        "alternate": {
+          "ok": true,
+          "kills": 96,
+          "total": 96,
+          "leaks": 0,
+          "down": [],
+          "time": 367.63,
+          "minHp": 0.04,
+          "first": null,
+          "phase1": 271.07,
+          "phase2": 341.63
+        },
+        "order": [
+          {
+            "hits": 2,
+            "ok": false,
+            "kills": 96,
+            "total": 96,
+            "leaks": 0,
+            "down": [
+              "归溟幽灵鲨"
+            ],
+            "time": 542.3,
+            "minHp": 0,
+            "first": null,
+            "phase1": 266.07,
+            "phase2": 336.97
+          },
+          {
+            "hits": 3,
+            "ok": true,
+            "kills": 96,
+            "total": 96,
+            "leaks": 0,
+            "down": [],
+            "time": 369.33,
+            "minHp": 0.41,
+            "first": null,
+            "phase1": 266.07,
+            "phase2": 329.97
+          },
+          {
+            "hits": 4,
+            "ok": true,
+            "kills": 96,
+            "total": 96,
+            "leaks": 0,
+            "down": [],
+            "time": 369.53,
+            "minHp": 0.38,
+            "first": null,
+            "phase1": 266.57,
+            "phase2": 329.63
+          },
+          {
+            "hits": 5,
+            "ok": true,
+            "kills": 96,
+            "total": 96,
+            "leaks": 0,
+            "down": [],
+            "time": 369.73,
+            "minHp": 0.06,
+            "first": null,
+            "phase1": 268.57,
+            "phase2": 331.63
+          }
+        ]
+      }
+    },
+    "request": {
+      "stage": "H7-4",
+      "challenge": "starfire",
+      "strict": false,
+      "maxOperators": 3,
+      "maxLeaks": 0,
+      "noDeaths": true,
+      "trust": true,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 10,
+      "minOperators": 3,
+      "prefer": "show",
+      "faction": "abyssal",
+      "groundOnly": true,
+      "styles": [
+        "no_rng",
+        "no_devices"
+      ],
+      "fireSignal": {
+        "hits": 3,
+        "atGate": true,
+        "react": 0.5,
+        "ready": 0.7
+      },
+      "training": {
+        "歌蕾蒂娅": {
+          "elite": 2,
+          "level": 90,
+          "trust": true,
+          "skillLevel": 10,
+          "potential": 4,
+          "module": "X3",
+          "skill": 1
+        },
+        "乌尔比安": {
+          "elite": 2,
+          "level": 90,
+          "trust": true,
+          "skillLevel": 10,
+          "potential": 5,
+          "module": "Y3",
+          "skill": 2
+        },
+        "归溟幽灵鲨": {
+          "elite": 2,
+          "level": 90,
+          "trust": true,
+          "skillLevel": 10,
+          "potential": 4,
+          "module": "Y3",
+          "skill": 3
+        }
+      },
+      "required": [
+        "歌蕾蒂娅",
+        "乌尔比安",
+        "归溟幽灵鲨"
+      ]
+    },
+    "steps": [
+      {
+        "name": "歌蕾蒂娅",
+        "n": 1,
+        "cell": "B5",
+        "facing": "E",
+        "cost": 14,
+        "operatorId": "char_474_glady",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 10,
+        "potential": 4,
+        "skillId": "skchr_glady_1",
+        "skillType": "AUTO",
+        "skillName": "缺水的大洋裂断",
+        "skill": 1,
+        "gear": "X3",
+        "module": "uniequip_002_glady",
+        "moduleName": "执政官手镜",
+        "trust": true,
+        "row": 4,
+        "col": 1,
+        "at": 4,
+        "dp": 14
+      },
+      {
+        "name": "乌尔比安",
+        "n": 2,
+        "cell": "D3",
+        "facing": "S",
+        "cost": 23,
+        "operatorId": "char_4145_ulpia",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 10,
+        "potential": 5,
+        "skillId": "skchr_ulpia_2",
+        "skillType": "AUTO",
+        "skillName": "必须维系的界限",
+        "skill": 2,
+        "gear": "Y3",
+        "module": "uniequip_003_ulpia",
+        "moduleName": "“前路”",
+        "trust": true,
+        "row": 6,
+        "col": 3,
+        "at": 27,
+        "dp": 23
+      },
+      {
+        "name": "归溟幽灵鲨",
+        "n": 3,
+        "cell": "D5",
+        "facing": "N",
+        "cost": 15,
+        "operatorId": "char_1023_ghost2",
+        "level": 90,
+        "elite": 2,
+        "skillLevel": 10,
+        "potential": 4,
+        "skillId": "skchr_ghost2_3",
+        "skillType": "MANUAL",
+        "skillName": "生存的重压",
+        "skill": 3,
+        "gear": "Y3",
+        "module": "uniequip_003_ghost2",
+        "moduleName": "未竟之美",
+        "trust": true,
+        "row": 4,
+        "col": 3,
+        "at": 42,
+        "dp": 15
+      }
+    ],
+    "plan": [
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "B5",
+        "facing": "E"
+      },
+      {
+        "name": "乌尔比安",
+        "cell": "D3",
+        "facing": "S"
+      },
+      {
+        "name": "归溟幽灵鲨",
+        "cell": "D5",
+        "facing": "N",
+        "casts": [
+          {
+            "at": 239.06666666666666
+          },
+          {
+            "at": 291.43333333333334
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 96,
+      "total": 96,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 369.33,
+      "finish": 42,
+      "checks": [
+        24,
+        28
+      ],
+      "grid": [
+        90,
+        96
+      ],
+      "failed": [
+        "输出减少 5%",
+        "首领移速增加 3%",
+        "技能额外攻击不生效",
+        "额外面板放在倍率后"
+      ],
+      "minHp": 0,
+      "manualActions": 2,
+      "actions": [
+        {
+          "name": "歌蕾蒂娅",
+          "n": 1,
+          "cell": "B5",
+          "facing": "E",
+          "cost": 14,
+          "operatorId": "char_474_glady",
+          "level": 90,
+          "elite": 2,
+          "skillLevel": 10,
+          "potential": 4,
+          "skillId": "skchr_glady_1",
+          "skillType": "AUTO",
+          "skillName": "缺水的大洋裂断",
+          "skill": 1,
+          "gear": "X3",
+          "module": "uniequip_002_glady",
+          "moduleName": "执政官手镜",
+          "trust": true,
+          "row": 4,
+          "col": 1,
+          "at": 4,
+          "dp": 14,
+          "index": 0,
+          "action": "deploy",
+          "kills": 0
+        },
+        {
+          "name": "乌尔比安",
+          "n": 2,
+          "cell": "D3",
+          "facing": "S",
+          "cost": 23,
+          "operatorId": "char_4145_ulpia",
+          "level": 90,
+          "elite": 2,
+          "skillLevel": 10,
+          "potential": 5,
+          "skillId": "skchr_ulpia_2",
+          "skillType": "AUTO",
+          "skillName": "必须维系的界限",
+          "skill": 2,
+          "gear": "Y3",
+          "module": "uniequip_003_ulpia",
+          "moduleName": "“前路”",
+          "trust": true,
+          "row": 6,
+          "col": 3,
+          "at": 27,
+          "dp": 23,
+          "index": 1,
+          "action": "deploy",
+          "kills": 1
+        },
+        {
+          "name": "归溟幽灵鲨",
+          "n": 3,
+          "cell": "D5",
+          "facing": "N",
+          "cost": 15,
+          "operatorId": "char_1023_ghost2",
+          "level": 90,
+          "elite": 2,
+          "skillLevel": 10,
+          "potential": 4,
+          "skillId": "skchr_ghost2_3",
+          "skillType": "MANUAL",
+          "skillName": "生存的重压",
+          "skill": 3,
+          "gear": "Y3",
+          "module": "uniequip_003_ghost2",
+          "moduleName": "未竟之美",
+          "trust": true,
+          "row": 4,
+          "col": 3,
+          "at": 42,
+          "dp": 15,
+          "index": 2,
+          "action": "deploy",
+          "kills": 6
+        },
+        {
+          "action": "skill",
+          "at": 239.07,
+          "name": "归溟幽灵鲨",
+          "index": 2,
+          "cell": "D5",
+          "skill": "生存的重压",
+          "kills": 60,
+          "dp": 99,
+          "signal": "boss",
+          "cueAt": 238.57,
+          "hp": 48954,
+          "until": 264.07,
+          "late": 0
+        },
+        {
+          "action": "skill",
+          "at": 291.43,
+          "name": "归溟幽灵鲨",
+          "index": 2,
+          "cell": "D5",
+          "skill": "生存的重压",
+          "kills": 78,
+          "dp": 99,
+          "signal": "ready",
+          "cueAt": 290.73,
+          "hp": 50667,
+          "until": 316.43,
+          "late": 0
+        }
+      ],
+      "peakSlots": 3,
+      "damageEvents": 472,
+      "split": [
+        {
+          "name": "歌蕾蒂娅",
+          "kills": 31
+        },
+        {
+          "name": "乌尔比安",
+          "kills": 42
+        },
+        {
+          "name": "归溟幽灵鲨",
+          "kills": 23
+        }
+      ],
+      "lastAction": 291.43,
+      "style": {
+        "version": "rules/1",
+        "complete": true,
+        "ok": true,
+        "matched": [
+          "禁医疗",
+          "不靠随机",
+          "禁装置"
+        ],
+        "unknown": [],
+        "facts": {
+          "people": 3,
+          "stars": 18,
+          "tiles": [
+            "B5",
+            "D3",
+            "D5"
+          ],
+          "classes": [
+            "SPECIAL",
+            "WARRIOR"
+          ],
+          "peak": 3,
+          "actions": 5,
+          "seconds": 369.33,
+          "deployments": 3,
+          "redeploys": 0,
+          "hitsTaken": 472,
+          "mitigations": 0,
+          "heals": 9366,
+          "blocks": 91,
+          "normalStarts": 374,
+          "skillStarts": 86,
+          "nonSkillDamage": 114919,
+          "skillDamage": 606381,
+          "maxAttacks": 152,
+          "longest": 365.33,
+          "randomOpportunities": 0
+        },
+        "checks": [
+          {
+            "rule": "no_rng",
+            "label": "不靠随机",
+            "pass": true
+          },
+          {
+            "rule": "no_devices",
+            "label": "禁装置",
+            "pass": true
+          }
+        ],
+        "stints": [
+          {
+            "name": "歌蕾蒂娅",
+            "job": "SPECIAL",
+            "stars": 6,
+            "fast": false,
+            "noBasicTrait": false,
+            "cell": "B5",
+            "kills": 31,
+            "attacks": 145,
+            "basics": 145,
+            "casts": 83,
+            "otherDamage": 34008,
+            "skillDamage": 150077,
+            "duration": 365.33
+          },
+          {
+            "name": "乌尔比安",
+            "job": "WARRIOR",
+            "stars": 6,
+            "fast": false,
+            "noBasicTrait": false,
+            "cell": "D3",
+            "kills": 42,
+            "attacks": 77,
+            "basics": 77,
+            "casts": 1,
+            "otherDamage": 29200,
+            "skillDamage": 342013,
+            "duration": 342.33
+          },
+          {
+            "name": "归溟幽灵鲨",
+            "job": "SPECIAL",
+            "stars": 6,
+            "fast": false,
+            "noBasicTrait": false,
+            "cell": "D5",
+            "kills": 23,
+            "attacks": 152,
+            "basics": 152,
+            "casts": 2,
+            "otherDamage": 51711,
+            "skillDamage": 114291,
+            "duration": 327.33
+          }
+        ]
+      },
+      "team": 3,
+      "deployments": 3,
+      "redeployed": 0,
+      "headless": true,
+      "headline": {
+        "ok": true,
+        "stage": "H7-4",
+        "people": 3,
+        "classes": [
+          "SPECIAL",
+          "WARRIOR"
+        ],
+        "stars": 6,
+        "fewMax": 3,
+        "topics": [
+          {
+            "id": "few",
+            "label": "三人"
+          },
+          {
+            "id": "abyssal",
+            "label": "深海猎人"
+          },
+          {
+            "id": "ground",
+            "label": "全地面"
+          }
+        ],
+        "title": "H7-4 · 深海三人全地面 · 夹击爱国者",
+        "reason": null
+      },
+      "phases": {
+        "skill": 73.67,
+        "focus": 233.57,
+        "firstContactCell": "D4",
+        "block": 262.47,
+        "blockHp": 8120,
+        "blockBy": "乌尔比安",
+        "hits": 4,
+        "first": 266.07,
+        "firstCell": "D4",
+        "rise": 296.07,
+        "block2": 296.07,
+        "vulnerable": 311.07,
+        "wave2": 312.6,
+        "end": 329.97,
+        "finalCell": "D4"
+      },
+      "lowest": {
+        "at": 310.37,
+        "name": "归溟幽灵鲨",
+        "source": "技能流失",
+        "hp": 5367,
+        "max": 13044
+      },
+      "sensitivity": null
+    },
+    "stageId": "hard_07-04",
+    "stage": "H7-4",
+    "name": "星火行动-4",
+    "mode": "hard",
+    "group": "main_7",
+    "topic": "第七章 · 苦难摇篮",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "H7-4/hunters-1",
+    "dependency": {
+      "hash": "0a26ed08e362f898f143b81fc4fcdc34fc668a1539038eb0e04015c7fdf65489",
+      "stamps": {
+        "stage:hard_07-04": "c268b5f4378707eb68f3dd7a3e1bfc5a59709e762059e7811d2a1db0755c4c7f",
+        "skill:sktok_ore": "5d59ff84354ca8cb1159b839b47d1205f81f9f545732207a0dfb039954f16336",
+        "devices:H7-4": "5dee6f8c6efc26fd2c1fce5d22551617e465ac5a2d7d5deca6158dbb31b6e834",
+        "enemy:enemy_1506_patrt": "a2989a3a60abdc003fe1c03504cbcf897f38be9399a91f4ce4367517eb05a926",
+        "enemy:enemy_1081_sotisd_2": "e3fb60eb77f57460c3ef6412d4aebd904ac13a8049e411a1dd40d404bc74ffaa",
+        "enemy:enemy_1077_sotihd": "9a783391cbe11a36de0797544c7580c1b3e77a05bc14b518101324a929b4dd98",
+        "enemy:enemy_1078_sotisc": "1dcbd751ad384cbb962cd298e4e05111d9a8a5d98925b9dd59ab3b8f984112c8",
+        "enemy:enemy_1078_sotisc_2": "cf2e2c51b5dbeff557d2f19c2964ff00b3bac1155ddbf5414aa065e020da0a7b",
+        "enemy:enemy_1079_sotisp_2": "931664fba9ceeafac29da0ffd68380bc73120faceb1f111389a8593ce924e021",
+        "enemy:enemy_1084_sotidm_2": "1a07efc46382a111fd338160d14d1974daefcdac4a692651e6292e6b5d1c56f9",
+        "enemy:enemy_1083_sotiab_2": "d052e1a041cd02fc98291c797a721d0de71e85a519127fca0cf1d06f7b1699e7",
+        "operator:char_474_glady": "ce300d47d3e420cfddc097ae7ccd78033bfcf6fd107fcf0422e9f2cda3dc91f6",
+        "operator:char_4145_ulpia": "0fbb3bb0618744a0b98011469b0102143ab2ae8fa1838ec3e5b9849ca0f35c74",
+        "operator:char_1023_ghost2": "9041d5eaf118445bdbb1de1b276214e7f5d5b5977eb0301916356e4bdf951bf5",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "64f47deccce317585a013f37ebe96dc35416faf5277e41d2a6f5594be6f1ae47",
+    "id": "example-h74-hunters",
+    "revision": 1,
+    "saved": "2026-12-27T05:33:15.000Z"
+  }
+]

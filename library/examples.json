@@ -1,0 +1,7367 @@
+[
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "UR-1 · 四人守中路",
+    "notes": "前两位先拦截直飞和绕行的敌人，第三位夜莺覆盖中路。艾雅法拉最后部署，全部带一技能，手动技能不点。8 个热气球不计入 30 个目标。60 级在附加投弹时机测试中有失败。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "UR-1",
+      "maxOperators": 4,
+      "elite": 2,
+      "level": 70,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "E3",
+        "row": 4,
+        "col": 4,
+        "facing": "W",
+        "at": 4
+      },
+      {
+        "n": 2,
+        "name": "流星",
+        "operatorId": "char_126_shotst",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skchr_shotst_1",
+        "skillName": "碎甲击",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "F3",
+        "row": 4,
+        "col": 5,
+        "facing": "S",
+        "at": 16
+      },
+      {
+        "n": 3,
+        "name": "夜莺",
+        "operatorId": "char_179_cgbird",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skcom_heal_up[3]",
+        "skillName": "治疗强化·γ型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 18,
+        "dp": 18,
+        "cell": "F2",
+        "row": 5,
+        "col": 5,
+        "facing": "S",
+        "at": 34
+      },
+      {
+        "n": 4,
+        "name": "艾雅法拉",
+        "operatorId": "char_180_amgoat",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skchr_amgoat_1",
+        "skillName": "二重咏唱",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "E4",
+        "row": 3,
+        "col": 4,
+        "facing": "S",
+        "at": 55
+      }
+    ],
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 4,
+        "facing": "W"
+      },
+      {
+        "name": "流星",
+        "row": 4,
+        "col": 5,
+        "facing": "S"
+      },
+      {
+        "name": "夜莺",
+        "row": 5,
+        "col": 5,
+        "facing": "S"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 3,
+        "col": 4,
+        "facing": "S"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 30,
+      "total": 30,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 188.77,
+      "finish": 55,
+      "checks": [
+        27,
+        27
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.1,
+      "manualActions": 0
+    },
+    "stageId": "act47side_01",
+    "stage": "UR-1",
+    "name": "嘈杂的天空",
+    "mode": "activity",
+    "group": "act47sre",
+    "topic": "未许之地·复刻",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "0f5e1d3f8e44ca3c205ac2d2b2a0697bf443e549f33080101ae8e930e728eea9",
+      "stamps": {
+        "stage:act47side_01": "a6b00f0e98c3ca968cf78ebf41334d870ce8340d6e52b48ad96a9b2e1ea89ad6",
+        "tile:tile_fence_bound": "7c209311cdbbbf58ca9f9c848607225a74ab2f8d1092f684ccc0625ffd211c73",
+        "tile:tile_balloon": "307cd76f0911b42ce32d96c3a68053e768c343d5a601da66526d491514cc1281",
+        "tile:tile_balloon_fbd": "3d8dc5384cfaa4892fd7734f88c561b3870cf17dfdcc127665a23eb19b2f5e31",
+        "enemy:enemy_10153_nsblon": "8c6095a962d97828fe088388206e4dcf85027eb9dc4d27b527fb912b1399c776",
+        "enemy:enemy_1005_yokai_2": "5c78160bd2fad891de8db98c94c46cd900886223d44be089d1172a7fd15b3f0d",
+        "enemy:enemy_10146_nscola": "dc14ab068038444caec6f41fac4542fa354572419d1a958ed657b61f5f0f6da4",
+        "enemy:enemy_10147_nsbomb": "dab36f613613cd52b7b12e6e87c96b9d563fc163327554ae7805e306f7650ce5",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_126_shotst": "84ff7f5a536d0212f2d97c69455a2217d6fd38569fb17c4a2ca68050b6b99bbe",
+        "operator:char_179_cgbird": "7b39cdd01138fc2de36ea15bd76937a2e70044b04a2523b4c4e1435c34cabefc",
+        "operator:char_180_amgoat": "9d5d54e71bc59771a340930d6d96389cc9883fea08e31b0b272b2e583a0a7585",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "d8f0f02f2893b4fa4333441e59903204829de566ee15315d1d00a42fce53c7f2",
+    "id": "example-ur-1",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "UR-1 · 六人补火力",
+    "notes": "第三位先下白面鸮保证覆盖，随后补第二排输出。按表中费用和顺序走，手动技能不点。核对面包机落点。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "6 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "UR-1",
+      "maxOperators": 6,
+      "elite": 2,
+      "level": 60,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "E3",
+        "row": 4,
+        "col": 4,
+        "facing": "W",
+        "at": 4
+      },
+      {
+        "n": 2,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "F3",
+        "row": 4,
+        "col": 5,
+        "facing": "S",
+        "at": 16
+      },
+      {
+        "n": 3,
+        "name": "白面鸮",
+        "operatorId": "char_128_plosis",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skcom_heal_up[3]",
+        "skillName": "治疗强化·γ型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 17,
+        "dp": 17,
+        "cell": "F2",
+        "row": 5,
+        "col": 5,
+        "facing": "S",
+        "at": 33
+      },
+      {
+        "n": 4,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_bluep_1",
+        "skillName": "二重射击·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 13,
+        "cell": "E2",
+        "row": 5,
+        "col": 4,
+        "facing": "S",
+        "at": 46
+      },
+      {
+        "n": 5,
+        "name": "流星",
+        "operatorId": "char_126_shotst",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_shotst_1",
+        "skillName": "碎甲击",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "F4",
+        "row": 3,
+        "col": 5,
+        "facing": "S",
+        "at": 58
+      },
+      {
+        "n": 6,
+        "name": "艾雅法拉",
+        "operatorId": "char_180_amgoat",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_amgoat_1",
+        "skillName": "二重咏唱",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "E4",
+        "row": 3,
+        "col": 4,
+        "facing": "S",
+        "at": 79
+      }
+    ],
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 4,
+        "facing": "W"
+      },
+      {
+        "name": "杰西卡",
+        "row": 4,
+        "col": 5,
+        "facing": "S"
+      },
+      {
+        "name": "白面鸮",
+        "row": 5,
+        "col": 5,
+        "facing": "S"
+      },
+      {
+        "name": "蓝毒",
+        "row": 5,
+        "col": 4,
+        "facing": "S"
+      },
+      {
+        "name": "流星",
+        "row": 3,
+        "col": 5,
+        "facing": "S"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 3,
+        "col": 4,
+        "facing": "S"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 30,
+      "total": 30,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 187.53,
+      "finish": 79,
+      "checks": [
+        29,
+        29
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.37,
+      "manualActions": 0
+    },
+    "stageId": "act47side_01",
+    "stage": "UR-1",
+    "name": "嘈杂的天空",
+    "mode": "activity",
+    "group": "act47sre",
+    "topic": "未许之地·复刻",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "218f4781deb5f34e547074d4d5787c5ca898349cf669c5dbdf639f8a8d4634d5",
+      "stamps": {
+        "stage:act47side_01": "a6b00f0e98c3ca968cf78ebf41334d870ce8340d6e52b48ad96a9b2e1ea89ad6",
+        "tile:tile_fence_bound": "7c209311cdbbbf58ca9f9c848607225a74ab2f8d1092f684ccc0625ffd211c73",
+        "tile:tile_balloon": "307cd76f0911b42ce32d96c3a68053e768c343d5a601da66526d491514cc1281",
+        "tile:tile_balloon_fbd": "3d8dc5384cfaa4892fd7734f88c561b3870cf17dfdcc127665a23eb19b2f5e31",
+        "enemy:enemy_10153_nsblon": "8c6095a962d97828fe088388206e4dcf85027eb9dc4d27b527fb912b1399c776",
+        "enemy:enemy_1005_yokai_2": "5c78160bd2fad891de8db98c94c46cd900886223d44be089d1172a7fd15b3f0d",
+        "enemy:enemy_10146_nscola": "dc14ab068038444caec6f41fac4542fa354572419d1a958ed657b61f5f0f6da4",
+        "enemy:enemy_10147_nsbomb": "dab36f613613cd52b7b12e6e87c96b9d563fc163327554ae7805e306f7650ce5",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_128_plosis": "92db15547e6aea44e9de10f3643a6d6cab664a97911cd143f2a32cdd72270e75",
+        "operator:char_129_bluep": "91bb305cd00b56d7a270f1964868cc0300d14dbe54de45b309f4b89fd30a0e9f",
+        "operator:char_126_shotst": "84ff7f5a536d0212f2d97c69455a2217d6fd38569fb17c4a2ca68050b6b99bbe",
+        "operator:char_180_amgoat": "9d5d54e71bc59771a340930d6d96389cc9883fea08e31b0b272b2e583a0a7585",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "8ff2cd5894b1e66f98cc53032c21905c1692fc4df330996b1c2350908ecfb914",
+    "id": "example-ur-1-six",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "DS-1 · 白金收尾",
+    "notes": "先摆杰西卡，再摆能天使、流星，最后摆白金。不点梦境通讯，注意飞天试卷被击倒后会使击杀者短暂沉睡。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "DS-1",
+      "maxOperators": 4,
+      "elite": 2,
+      "level": 50,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "E5",
+        "row": 1,
+        "col": 4,
+        "facing": "N",
+        "at": 2
+      },
+      {
+        "n": 2,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "I4",
+        "row": 2,
+        "col": 8,
+        "facing": "W",
+        "at": 16
+      },
+      {
+        "n": 3,
+        "name": "流星",
+        "operatorId": "char_126_shotst",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_shotst_1",
+        "skillName": "碎甲击",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "G4",
+        "row": 2,
+        "col": 6,
+        "facing": "W",
+        "at": 28
+      },
+      {
+        "n": 4,
+        "name": "白金",
+        "operatorId": "char_204_platnm",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skcom_atk_up[3]",
+        "skillName": "攻击力强化·γ型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 13,
+        "cell": "C3",
+        "row": 3,
+        "col": 2,
+        "facing": "S",
+        "at": 41
+      }
+    ],
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 1,
+        "col": 4,
+        "facing": "N"
+      },
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "流星",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "白金",
+        "row": 3,
+        "col": 2,
+        "facing": "S"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 13,
+      "total": 13,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 117.5,
+      "finish": 41,
+      "checks": [
+        26,
+        26
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.32,
+      "manualActions": 0
+    },
+    "stageId": "act56side_01",
+    "stage": "DS-1",
+    "name": "小仙女",
+    "mode": "activity",
+    "group": "act56side",
+    "topic": "星星不愿入睡",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "5a465302550181cf48826931b6a2ebe47b6f1ab4430c2d407eb39eb79b22e0eb",
+      "stamps": {
+        "stage:act56side_01": "8759dd94f4fb2ee50077a9d5b9530e29212a85d408a2c6081a468dbdf9324957",
+        "tile:tile_act56side_dream_wall": "8593c3c1347493a280a926d653e1defa31273ab872218145e030b88ef34b6784",
+        "tile:tile_act56side_dream_road": "6dbb44ff2787a883795b25c0420479df052420b9493862ac19cb5968e8b3b60e",
+        "enemy:enemy_10244_dctdog": "6192021f5dfa07fec045f1b55e3a4214c8d0ff06654dd70b9ebfb36b43f1992d",
+        "enemy:enemy_10243_dctppr": "1e14fc4698e1e9786ceb25e3521237b74201c7c67f31d451f6124da62692049b",
+        "enemy:enemy_10252_dctmcn": "b2e9734daa00937df2254cb20895cc3e147ab92d3f9f23c329e392cf6d001e24",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_126_shotst": "84ff7f5a536d0212f2d97c69455a2217d6fd38569fb17c4a2ca68050b6b99bbe",
+        "operator:char_204_platnm": "c313dfc350907f7b07c106b1104b1fccf332433282becb94006531f6df9eaa91",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "68cf3eba55fa08d6f70288184bfd029b9c4127d37af38fa12186cfa356c9686e",
+    "id": "example-ds-1",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "DS-1 · 蓝毒收尾",
+    "notes": "先摆杰西卡，再摆能天使、流星，最后摆蓝毒。不点梦境通讯，注意飞天试卷被击倒后会使击杀者短暂沉睡。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "DS-1",
+      "maxOperators": 4,
+      "elite": 2,
+      "level": 50,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "E5",
+        "row": 1,
+        "col": 4,
+        "facing": "N",
+        "at": 2
+      },
+      {
+        "n": 2,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "I4",
+        "row": 2,
+        "col": 8,
+        "facing": "W",
+        "at": 16
+      },
+      {
+        "n": 3,
+        "name": "流星",
+        "operatorId": "char_126_shotst",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_shotst_1",
+        "skillName": "碎甲击",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "G4",
+        "row": 2,
+        "col": 6,
+        "facing": "W",
+        "at": 28
+      },
+      {
+        "n": 4,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_bluep_1",
+        "skillName": "二重射击·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 13,
+        "cell": "C3",
+        "row": 3,
+        "col": 2,
+        "facing": "S",
+        "at": 41
+      }
+    ],
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 1,
+        "col": 4,
+        "facing": "N"
+      },
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "流星",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "蓝毒",
+        "row": 3,
+        "col": 2,
+        "facing": "S"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 13,
+      "total": 13,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 116.5,
+      "finish": 41,
+      "checks": [
+        26,
+        26
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.21,
+      "manualActions": 0
+    },
+    "stageId": "act56side_01",
+    "stage": "DS-1",
+    "name": "小仙女",
+    "mode": "activity",
+    "group": "act56side",
+    "topic": "星星不愿入睡",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "b259d9e79caa7f7701233108ca55ec792189d0200c3eb11e13f8946219c03cd0",
+      "stamps": {
+        "stage:act56side_01": "8759dd94f4fb2ee50077a9d5b9530e29212a85d408a2c6081a468dbdf9324957",
+        "tile:tile_act56side_dream_wall": "8593c3c1347493a280a926d653e1defa31273ab872218145e030b88ef34b6784",
+        "tile:tile_act56side_dream_road": "6dbb44ff2787a883795b25c0420479df052420b9493862ac19cb5968e8b3b60e",
+        "enemy:enemy_10244_dctdog": "6192021f5dfa07fec045f1b55e3a4214c8d0ff06654dd70b9ebfb36b43f1992d",
+        "enemy:enemy_10243_dctppr": "1e14fc4698e1e9786ceb25e3521237b74201c7c67f31d451f6124da62692049b",
+        "enemy:enemy_10252_dctmcn": "b2e9734daa00937df2254cb20895cc3e147ab92d3f9f23c329e392cf6d001e24",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_126_shotst": "84ff7f5a536d0212f2d97c69455a2217d6fd38569fb17c4a2ca68050b6b99bbe",
+        "operator:char_129_bluep": "91bb305cd00b56d7a270f1964868cc0300d14dbe54de45b309f4b89fd30a0e9f",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "a5083b03a5b6c3c226a4f8dfa3df2306f709447120d130bfd609af2ae1efcc83",
+    "id": "example-ds-1-blue",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "DS-1 · 阿米娅收尾",
+    "notes": "先摆杰西卡，再摆能天使、流星，最后摆阿米娅。不点梦境通讯，注意飞天试卷被击倒后会使击杀者短暂沉睡。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "DS-1",
+      "maxOperators": 4,
+      "elite": 2,
+      "level": 50,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "E5",
+        "row": 1,
+        "col": 4,
+        "facing": "N",
+        "at": 2
+      },
+      {
+        "n": 2,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "I4",
+        "row": 2,
+        "col": 8,
+        "facing": "W",
+        "at": 16
+      },
+      {
+        "n": 3,
+        "name": "流星",
+        "operatorId": "char_126_shotst",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_shotst_1",
+        "skillName": "碎甲击",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "G4",
+        "row": 2,
+        "col": 6,
+        "facing": "W",
+        "at": 28
+      },
+      {
+        "n": 4,
+        "name": "阿米娅",
+        "operatorId": "char_002_amiya",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skcom_magic_rage[3]",
+        "skillName": "战术咏唱·γ型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 20,
+        "dp": 20,
+        "cell": "C3",
+        "row": 3,
+        "col": 2,
+        "facing": "S",
+        "at": 48
+      }
+    ],
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 1,
+        "col": 4,
+        "facing": "N"
+      },
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "流星",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "阿米娅",
+        "row": 3,
+        "col": 2,
+        "facing": "S"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 13,
+      "total": 13,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 118,
+      "finish": 48,
+      "checks": [
+        26,
+        26
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.01,
+      "manualActions": 0
+    },
+    "stageId": "act56side_01",
+    "stage": "DS-1",
+    "name": "小仙女",
+    "mode": "activity",
+    "group": "act56side",
+    "topic": "星星不愿入睡",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "40599a72e043bbdde5c2bda15b3e8827b1b238ffb29ebb7693e49ad8a782c7ad",
+      "stamps": {
+        "stage:act56side_01": "8759dd94f4fb2ee50077a9d5b9530e29212a85d408a2c6081a468dbdf9324957",
+        "tile:tile_act56side_dream_wall": "8593c3c1347493a280a926d653e1defa31273ab872218145e030b88ef34b6784",
+        "tile:tile_act56side_dream_road": "6dbb44ff2787a883795b25c0420479df052420b9493862ac19cb5968e8b3b60e",
+        "enemy:enemy_10244_dctdog": "6192021f5dfa07fec045f1b55e3a4214c8d0ff06654dd70b9ebfb36b43f1992d",
+        "enemy:enemy_10243_dctppr": "1e14fc4698e1e9786ceb25e3521237b74201c7c67f31d451f6124da62692049b",
+        "enemy:enemy_10252_dctmcn": "b2e9734daa00937df2254cb20895cc3e147ab92d3f9f23c329e392cf6d001e24",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_126_shotst": "84ff7f5a536d0212f2d97c69455a2217d6fd38569fb17c4a2ca68050b6b99bbe",
+        "operator:char_002_amiya": "c3b0fac5d395d67348d282f97e449ec78b65dda6c5f08b5dac44acf68f6f57b1",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "b560492d7e58b100415c81b77174e889becbcb921af290e74826a0af19ad397b",
+    "id": "example-ds-1-amiya",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "DS-1 · 艾雅法拉收尾",
+    "notes": "先摆杰西卡，再摆能天使、流星，最后摆艾雅法拉。不点梦境通讯，注意飞天试卷被击倒后会使击杀者短暂沉睡。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "DS-1",
+      "maxOperators": 4,
+      "elite": 2,
+      "level": 50,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "E5",
+        "row": 1,
+        "col": 4,
+        "facing": "N",
+        "at": 2
+      },
+      {
+        "n": 2,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "I4",
+        "row": 2,
+        "col": 8,
+        "facing": "W",
+        "at": 16
+      },
+      {
+        "n": 3,
+        "name": "流星",
+        "operatorId": "char_126_shotst",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_shotst_1",
+        "skillName": "碎甲击",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "G4",
+        "row": 2,
+        "col": 6,
+        "facing": "W",
+        "at": 28
+      },
+      {
+        "n": 4,
+        "name": "艾雅法拉",
+        "operatorId": "char_180_amgoat",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_amgoat_1",
+        "skillName": "二重咏唱",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "C3",
+        "row": 3,
+        "col": 2,
+        "facing": "S",
+        "at": 49
+      }
+    ],
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 1,
+        "col": 4,
+        "facing": "N"
+      },
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "流星",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 3,
+        "col": 2,
+        "facing": "S"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 13,
+      "total": 13,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 117,
+      "finish": 49,
+      "checks": [
+        26,
+        26
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.21,
+      "manualActions": 0
+    },
+    "stageId": "act56side_01",
+    "stage": "DS-1",
+    "name": "小仙女",
+    "mode": "activity",
+    "group": "act56side",
+    "topic": "星星不愿入睡",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "9ea41873c8b3d56e1ae4afdc83b549a089e9c6a361b2c37b732ecbe78025c2bf",
+      "stamps": {
+        "stage:act56side_01": "8759dd94f4fb2ee50077a9d5b9530e29212a85d408a2c6081a468dbdf9324957",
+        "tile:tile_act56side_dream_wall": "8593c3c1347493a280a926d653e1defa31273ab872218145e030b88ef34b6784",
+        "tile:tile_act56side_dream_road": "6dbb44ff2787a883795b25c0420479df052420b9493862ac19cb5968e8b3b60e",
+        "enemy:enemy_10244_dctdog": "6192021f5dfa07fec045f1b55e3a4214c8d0ff06654dd70b9ebfb36b43f1992d",
+        "enemy:enemy_10243_dctppr": "1e14fc4698e1e9786ceb25e3521237b74201c7c67f31d451f6124da62692049b",
+        "enemy:enemy_10252_dctmcn": "b2e9734daa00937df2254cb20895cc3e147ab92d3f9f23c329e392cf6d001e24",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_126_shotst": "84ff7f5a536d0212f2d97c69455a2217d6fd38569fb17c4a2ca68050b6b99bbe",
+        "operator:char_180_amgoat": "9d5d54e71bc59771a340930d6d96389cc9883fea08e31b0b272b2e583a0a7585",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "876800d3469d2bb214b39189c392ee0bad414442db7d96db3a702314a1755313",
+    "id": "example-ds-1-eyja",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "1-7 · 全三星",
+    "notes": "两名狙击分守上下，米格鲁挡路，史都华德补法伤。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "1-7",
+      "maxOperators": 4,
+      "elite": 1,
+      "level": 40,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true,
+      "maxRarity": 3,
+      "prefer": "safe",
+      "allow": [
+        "克洛丝",
+        "安德切尔",
+        "米格鲁",
+        "史都华德"
+      ]
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "克洛丝",
+        "operatorId": "char_124_kroos",
+        "elite": 1,
+        "level": 40,
+        "skillId": "skchr_kroos_1",
+        "skillName": "二连射·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "B3",
+        "row": 4,
+        "col": 1,
+        "facing": "E",
+        "at": 1
+      },
+      {
+        "n": 2,
+        "name": "安德切尔",
+        "operatorId": "char_211_adnach",
+        "elite": 1,
+        "level": 40,
+        "skillId": "skcom_atk_up[1]",
+        "skillName": "攻击力强化·α型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "B5",
+        "row": 2,
+        "col": 1,
+        "facing": "E",
+        "at": 12
+      },
+      {
+        "n": 3,
+        "name": "米格鲁",
+        "operatorId": "char_122_beagle",
+        "elite": 1,
+        "level": 40,
+        "skillId": "skcom_def_up[1]",
+        "skillName": "防御力强化·α型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 18,
+        "dp": 18,
+        "cell": "C4",
+        "row": 3,
+        "col": 2,
+        "facing": "E",
+        "at": 30
+      },
+      {
+        "n": 4,
+        "name": "史都华德",
+        "operatorId": "char_210_stward",
+        "elite": 1,
+        "level": 40,
+        "skillId": "skchr_stward_1",
+        "skillName": "强力击·α型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 18,
+        "dp": 18,
+        "cell": "D6",
+        "row": 1,
+        "col": 3,
+        "facing": "N",
+        "at": 48
+      }
+    ],
+    "plan": [
+      {
+        "name": "克洛丝",
+        "row": 4,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "安德切尔",
+        "row": 2,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "米格鲁",
+        "row": 3,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "史都华德",
+        "row": 1,
+        "col": 3,
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 41,
+      "total": 41,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 136.67,
+      "finish": 48,
+      "checks": [
+        22,
+        22
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.52,
+      "manualActions": 0
+    },
+    "stageId": "main_01-07",
+    "stage": "1-7",
+    "name": "暴君",
+    "mode": "main",
+    "group": "main_1",
+    "topic": "第一章 · 黑暗时代·下",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "ab02a7e08858a1fe2bc1a1e2416b453c81e0e854011faf341b164dcc38656aa6",
+      "stamps": {
+        "stage:main_01-07": "f6c4ed6116949cdcfcae865d70482f5b5afdba0c266db25124f0ef720c7e24d2",
+        "enemy:enemy_1007_slime_2": "05a20610817370bd60263b84502bdc9faee6f493ed0ec6e5de43772938bd2636",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1028_mocock": "b4b6ab84a79bb95598aaf8702481e198cb6408295bab6c59eff9d17188a4520b",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "enemy:enemy_1030_wteeth": "41a00ff4a557d438d2cfebb1fc8023e89f8d54f580b615a2a7c0f42bf7ce5fdd",
+        "operator:char_124_kroos": "d22ea849c865ec2f9c4d8dc6d8db30cd99d0f1d63862839fc00d511dd8cd25d9",
+        "operator:char_211_adnach": "e13475f7d3a32b1a95b665925c7eedcd7f798252b1492520413824ba60f4c56c",
+        "operator:char_122_beagle": "e5f28c505467687af78808adce8ef9dc92fc6c9014393c44ec10ed7b6b85243c",
+        "operator:char_210_stward": "5831e450a0e9498ce14d3afa969cb54e1d9e0cb7d90536abb222ec982104921d",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "32118244c835784384d147ea58f1cc50e0b8f400dbfb9e3c59521907b4fec524",
+    "id": "example-1-7-low",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "1-7 · 三人朝右",
+    "notes": "全员朝右，蛇屠箱不开技能。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "3 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "1-7",
+      "maxOperators": 3,
+      "elite": 2,
+      "level": 40,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true,
+      "prefer": "safe",
+      "allow": [
+        "能天使",
+        "杰西卡",
+        "蛇屠箱"
+      ]
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 40,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "B3",
+        "row": 4,
+        "col": 1,
+        "facing": "E",
+        "at": 4
+      },
+      {
+        "n": 2,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 40,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "B5",
+        "row": 2,
+        "col": 1,
+        "facing": "E",
+        "at": 16
+      },
+      {
+        "n": 3,
+        "name": "蛇屠箱",
+        "operatorId": "char_150_snakek",
+        "elite": 2,
+        "level": 40,
+        "skillId": "skcom_def_up[2]",
+        "skillName": "防御力强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "C4",
+        "row": 3,
+        "col": 2,
+        "facing": "E",
+        "at": 37
+      }
+    ],
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "杰西卡",
+        "row": 2,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "蛇屠箱",
+        "row": 3,
+        "col": 2,
+        "facing": "E"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 41,
+      "total": 41,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 135.97,
+      "finish": 37,
+      "checks": [
+        21,
+        21
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.89,
+      "manualActions": 0
+    },
+    "stageId": "main_01-07",
+    "stage": "1-7",
+    "name": "暴君",
+    "mode": "main",
+    "group": "main_1",
+    "topic": "第一章 · 黑暗时代·下",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "e013648205ee25463e6afef5d915c10e3e2b51c4f52f62f9251f4035d7ee8377",
+      "stamps": {
+        "stage:main_01-07": "f6c4ed6116949cdcfcae865d70482f5b5afdba0c266db25124f0ef720c7e24d2",
+        "enemy:enemy_1007_slime_2": "05a20610817370bd60263b84502bdc9faee6f493ed0ec6e5de43772938bd2636",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1028_mocock": "b4b6ab84a79bb95598aaf8702481e198cb6408295bab6c59eff9d17188a4520b",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "enemy:enemy_1030_wteeth": "41a00ff4a557d438d2cfebb1fc8023e89f8d54f580b615a2a7c0f42bf7ce5fdd",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_150_snakek": "c32081fb9d5aa418338b6a87a4c3416f018d6c2d196431cfb9bfc5fd02a2783c",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "7f2faa0b8bef5d393287dd18348fd8c48cc9c562b3c87bd08343e2158a3ca71c",
+    "id": "example-1-7-three",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "1-7 · 只带自动技能",
+    "notes": "黑角无技能，另外三位携带一技能。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "1-7",
+      "maxOperators": 4,
+      "elite": 1,
+      "level": 40,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true,
+      "prefer": "safe",
+      "allowManualEquipped": false,
+      "allow": [
+        "克洛丝",
+        "能天使",
+        "黑角",
+        "史都华德"
+      ]
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "克洛丝",
+        "operatorId": "char_124_kroos",
+        "elite": 1,
+        "level": 40,
+        "skillId": "skchr_kroos_1",
+        "skillName": "二连射·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "B3",
+        "row": 4,
+        "col": 1,
+        "facing": "E",
+        "at": 1
+      },
+      {
+        "n": 2,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 1,
+        "level": 40,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "B5",
+        "row": 2,
+        "col": 1,
+        "facing": "E",
+        "at": 15
+      },
+      {
+        "n": 3,
+        "name": "黑角",
+        "operatorId": "char_500_noirc",
+        "elite": 0,
+        "level": 30,
+        "skillId": null,
+        "skillName": null,
+        "skillType": null,
+        "skillLevel": 0,
+        "cost": 14,
+        "dp": 14,
+        "cell": "C4",
+        "row": 3,
+        "col": 2,
+        "facing": "E",
+        "at": 29
+      },
+      {
+        "n": 4,
+        "name": "史都华德",
+        "operatorId": "char_210_stward",
+        "elite": 1,
+        "level": 40,
+        "skillId": "skchr_stward_1",
+        "skillName": "强力击·α型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 18,
+        "dp": 18,
+        "cell": "D6",
+        "row": 1,
+        "col": 3,
+        "facing": "N",
+        "at": 47
+      }
+    ],
+    "plan": [
+      {
+        "name": "克洛丝",
+        "row": 4,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "黑角",
+        "row": 3,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "史都华德",
+        "row": 1,
+        "col": 3,
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 41,
+      "total": 41,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 136.67,
+      "finish": 47,
+      "checks": [
+        22,
+        22
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.4,
+      "manualActions": 0
+    },
+    "stageId": "main_01-07",
+    "stage": "1-7",
+    "name": "暴君",
+    "mode": "main",
+    "group": "main_1",
+    "topic": "第一章 · 黑暗时代·下",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "946282b8037a80d77dee6dbabc8c10435c0a383cb280098cf8f06cf96e042e0b",
+      "stamps": {
+        "stage:main_01-07": "f6c4ed6116949cdcfcae865d70482f5b5afdba0c266db25124f0ef720c7e24d2",
+        "enemy:enemy_1007_slime_2": "05a20610817370bd60263b84502bdc9faee6f493ed0ec6e5de43772938bd2636",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1028_mocock": "b4b6ab84a79bb95598aaf8702481e198cb6408295bab6c59eff9d17188a4520b",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "enemy:enemy_1030_wteeth": "41a00ff4a557d438d2cfebb1fc8023e89f8d54f580b615a2a7c0f42bf7ce5fdd",
+        "operator:char_124_kroos": "d22ea849c865ec2f9c4d8dc6d8db30cd99d0f1d63862839fc00d511dd8cd25d9",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_500_noirc": "64ddc7b99c3446485a5390d0ba2d7cb6008f328624dc3da7672a8e6591f0df40",
+        "operator:char_210_stward": "5831e450a0e9498ce14d3afa969cb54e1d9e0cb7d90536abb222ec982104921d",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "129af89e284cfe23854933534bbaf9184497c47255448c7fbb57bf1769ae1581",
+    "id": "example-1-7-auto",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "0-8 · 4 人挂机",
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "0-8",
+      "maxOperators": 4,
+      "elite": 1,
+      "level": 40,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "安德切尔",
+        "operatorId": "char_211_adnach",
+        "elite": 1,
+        "level": 40,
+        "skillId": "skcom_atk_up[1]",
+        "skillName": "攻击力强化·α型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "G5",
+        "row": 2,
+        "col": 6,
+        "facing": "W",
+        "at": 1
+      },
+      {
+        "n": 2,
+        "name": "月见夜",
+        "operatorId": "char_283_midn",
+        "elite": 1,
+        "level": 40,
+        "skillId": "skchr_midn_1",
+        "skillName": "武器附魔·α型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 16,
+        "dp": 16,
+        "cell": "F4",
+        "row": 3,
+        "col": 5,
+        "facing": "W",
+        "at": 17
+      },
+      {
+        "n": 3,
+        "name": "史都华德",
+        "operatorId": "char_210_stward",
+        "elite": 1,
+        "level": 40,
+        "skillId": "skchr_stward_1",
+        "skillName": "强力击·α型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 18,
+        "dp": 18,
+        "cell": "G3",
+        "row": 4,
+        "col": 6,
+        "facing": "W",
+        "at": 35
+      },
+      {
+        "n": 4,
+        "name": "克洛丝",
+        "operatorId": "char_124_kroos",
+        "elite": 1,
+        "level": 40,
+        "skillId": "skchr_kroos_1",
+        "skillName": "二连射·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "F6",
+        "row": 1,
+        "col": 5,
+        "facing": "N",
+        "at": 46
+      }
+    ],
+    "plan": [
+      {
+        "name": "安德切尔",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "月见夜",
+        "row": 3,
+        "col": 5,
+        "facing": "W"
+      },
+      {
+        "name": "史都华德",
+        "row": 4,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "克洛丝",
+        "row": 1,
+        "col": 5,
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 40,
+      "total": 40,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 112.57,
+      "finish": 46,
+      "checks": [
+        22,
+        22
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.99,
+      "manualActions": 0
+    },
+    "stageId": "main_00-08",
+    "stage": "0-8",
+    "name": "狩猎",
+    "mode": "main",
+    "group": "main_0",
+    "topic": "序章 · 黑暗时代·上",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "c3a9ff53bad8d8cfde2ad1db7279f6fddbce6fbbdc077cafaa48aa77cf7d17be",
+      "stamps": {
+        "stage:main_00-08": "c0bcfd0b7b7a1ed80f640e78a8bf83005331e7e8ca75eeed7e06cb7c270bd044",
+        "enemy:enemy_1007_slime": "aaf13d21981a167791f220d09bcbe6cdbc16d8bca1e63c943dee483ac327eb97",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "operator:char_211_adnach": "e13475f7d3a32b1a95b665925c7eedcd7f798252b1492520413824ba60f4c56c",
+        "operator:char_283_midn": "ed673237d4c4b9c02005dde645bd21e557af7a6537b17d7ea9e377842d5bdb59",
+        "operator:char_210_stward": "5831e450a0e9498ce14d3afa969cb54e1d9e0cb7d90536abb222ec982104921d",
+        "operator:char_124_kroos": "d22ea849c865ec2f9c4d8dc6d8db30cd99d0f1d63862839fc00d511dd8cd25d9",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "3609922dd1bd09fa01e79168021455d9f5817898f35b99b296e1200809087d27",
+    "id": "example-0-8",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "1-9 · 4 人挂机",
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "1-9",
+      "maxOperators": 4,
+      "elite": 1,
+      "level": 40,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "克洛丝",
+        "operatorId": "char_124_kroos",
+        "elite": 1,
+        "level": 40,
+        "skillId": "skchr_kroos_1",
+        "skillName": "二连射·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "G7",
+        "row": 1,
+        "col": 6,
+        "facing": "N",
+        "at": 1
+      },
+      {
+        "n": 2,
+        "name": "月见夜",
+        "operatorId": "char_283_midn",
+        "elite": 1,
+        "level": 40,
+        "skillId": "skchr_midn_1",
+        "skillName": "武器附魔·α型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 16,
+        "dp": 16,
+        "cell": "H7",
+        "row": 1,
+        "col": 7,
+        "facing": "N",
+        "at": 17
+      },
+      {
+        "n": 3,
+        "name": "米格鲁",
+        "operatorId": "char_122_beagle",
+        "elite": 1,
+        "level": 40,
+        "skillId": "skcom_def_up[1]",
+        "skillName": "防御力强化·α型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 18,
+        "dp": 18,
+        "cell": "H6",
+        "row": 2,
+        "col": 7,
+        "facing": "E",
+        "at": 35
+      },
+      {
+        "n": 4,
+        "name": "芙蓉",
+        "operatorId": "char_120_hibisc",
+        "elite": 1,
+        "level": 40,
+        "skillId": "skcom_heal_up[1]",
+        "skillName": "治疗强化·α型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 17,
+        "dp": 17,
+        "cell": "I6",
+        "row": 2,
+        "col": 8,
+        "facing": "W",
+        "at": 52
+      }
+    ],
+    "plan": [
+      {
+        "name": "克洛丝",
+        "row": 1,
+        "col": 6,
+        "facing": "N"
+      },
+      {
+        "name": "月见夜",
+        "row": 1,
+        "col": 7,
+        "facing": "N"
+      },
+      {
+        "name": "米格鲁",
+        "row": 2,
+        "col": 7,
+        "facing": "E"
+      },
+      {
+        "name": "芙蓉",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 35,
+      "total": 35,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 150.67,
+      "finish": 52,
+      "checks": [
+        22,
+        22
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.59,
+      "manualActions": 0
+    },
+    "stageId": "main_01-09",
+    "stage": "1-9",
+    "name": "溃散",
+    "mode": "main",
+    "group": "main_1",
+    "topic": "第一章 · 黑暗时代·下",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "ffa1d3b5761ddd0dd49e331c02356f8c88c0490bea3ef6638fc6bbc174cac153",
+      "stamps": {
+        "stage:main_01-09": "603aa2e1f6574569fa253a694704aaf22d501d4ad2dcecc0f001db170d924dff",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1000_gopro": "3c80ef8025e2a580d933b855fbec8cebf557aa68874c5d0e5057ea579450b82e",
+        "enemy:enemy_1028_mocock": "b4b6ab84a79bb95598aaf8702481e198cb6408295bab6c59eff9d17188a4520b",
+        "enemy:enemy_1030_wteeth": "41a00ff4a557d438d2cfebb1fc8023e89f8d54f580b615a2a7c0f42bf7ce5fdd",
+        "operator:char_124_kroos": "d22ea849c865ec2f9c4d8dc6d8db30cd99d0f1d63862839fc00d511dd8cd25d9",
+        "operator:char_283_midn": "ed673237d4c4b9c02005dde645bd21e557af7a6537b17d7ea9e377842d5bdb59",
+        "operator:char_122_beagle": "e5f28c505467687af78808adce8ef9dc92fc6c9014393c44ec10ed7b6b85243c",
+        "operator:char_120_hibisc": "1dfe315854f1753b24aedb5d6991156ed00878d83c9cb7ebdcac5d52ec9f2c9b",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "540c337ae95a905402ed9787e444dead585bb93106f61430251dc3abc7b63796",
+    "id": "example-1-9",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "SK-1 · 2 人挂机",
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "物资筹备",
+      "摆完挂机",
+      "模拟",
+      "2 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "SK-1",
+      "maxOperators": 2,
+      "elite": 1,
+      "level": 40,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "安德切尔",
+        "operatorId": "char_211_adnach",
+        "elite": 1,
+        "level": 40,
+        "skillId": "skcom_atk_up[1]",
+        "skillName": "攻击力强化·α型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "E5",
+        "row": 2,
+        "col": 4,
+        "facing": "W",
+        "at": 1
+      },
+      {
+        "n": 2,
+        "name": "史都华德",
+        "operatorId": "char_210_stward",
+        "elite": 1,
+        "level": 40,
+        "skillId": "skchr_stward_1",
+        "skillName": "强力击·α型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 18,
+        "dp": 18,
+        "cell": "D5",
+        "row": 2,
+        "col": 3,
+        "facing": "W",
+        "at": 19
+      }
+    ],
+    "plan": [
+      {
+        "name": "安德切尔",
+        "row": 2,
+        "col": 4,
+        "facing": "W"
+      },
+      {
+        "name": "史都华德",
+        "row": 2,
+        "col": 3,
+        "facing": "W"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 22,
+      "total": 22,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 114,
+      "finish": 19,
+      "checks": [
+        20,
+        20
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 1,
+      "manualActions": 0
+    },
+    "stageId": "wk_armor_1",
+    "stage": "SK-1",
+    "name": "废墟清剿",
+    "mode": "daily",
+    "group": "weekly_8",
+    "topic": "资源保障",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "f43d92d0d6b000f79dd8e78601dc6a1997513bd7194a576186f40ec7b7963a9e",
+      "stamps": {
+        "stage:wk_armor_1": "504d66cbb79ae625957937a21624352b7d52f4afd69d59923fae6cfda1b69c99",
+        "enemy:enemy_1007_slime": "aaf13d21981a167791f220d09bcbe6cdbc16d8bca1e63c943dee483ac327eb97",
+        "enemy:enemy_1007_slime_2": "05a20610817370bd60263b84502bdc9faee6f493ed0ec6e5de43772938bd2636",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "operator:char_211_adnach": "e13475f7d3a32b1a95b665925c7eedcd7f798252b1492520413824ba60f4c56c",
+        "operator:char_210_stward": "5831e450a0e9498ce14d3afa969cb54e1d9e0cb7d90536abb222ec982104921d",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "b69db22d5c44579f6c0a89bb94dea6c173ac3f6bad38d5bc1011ac1bc686022a",
+    "id": "example-sk-1",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "0-9 · 4 人挂机",
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "0-9",
+      "maxOperators": 4,
+      "elite": 1,
+      "level": 55,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "克洛丝",
+        "operatorId": "char_124_kroos",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skchr_kroos_1",
+        "skillName": "二连射·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "F6",
+        "row": 1,
+        "col": 5,
+        "facing": "N",
+        "at": 1
+      },
+      {
+        "n": 2,
+        "name": "卡缇",
+        "operatorId": "char_209_ardign",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skcom_heal_self[1]",
+        "skillName": "生命回复·α型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 18,
+        "dp": 18,
+        "cell": "F4",
+        "row": 3,
+        "col": 5,
+        "facing": "E",
+        "at": 19
+      },
+      {
+        "n": 3,
+        "name": "空爆",
+        "operatorId": "char_282_catap",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skchr_catap_1",
+        "skillName": "爆破范围提升·α型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 22,
+        "dp": 22,
+        "cell": "G3",
+        "row": 4,
+        "col": 6,
+        "facing": "W",
+        "at": 41
+      },
+      {
+        "n": 4,
+        "name": "史都华德",
+        "operatorId": "char_210_stward",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skchr_stward_1",
+        "skillName": "强力击·α型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 18,
+        "dp": 18,
+        "cell": "G5",
+        "row": 2,
+        "col": 6,
+        "facing": "W",
+        "at": 59
+      }
+    ],
+    "plan": [
+      {
+        "name": "克洛丝",
+        "row": 1,
+        "col": 5,
+        "facing": "N"
+      },
+      {
+        "name": "卡缇",
+        "row": 3,
+        "col": 5,
+        "facing": "E"
+      },
+      {
+        "name": "空爆",
+        "row": 4,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "史都华德",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 64,
+      "total": 64,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 115.83,
+      "finish": 59,
+      "checks": [
+        22,
+        22
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.78,
+      "manualActions": 0
+    },
+    "stageId": "main_00-09",
+    "stage": "0-9",
+    "name": "临光",
+    "mode": "main",
+    "group": "main_0",
+    "topic": "序章 · 黑暗时代·上",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "9199e2ea7e7744c44990319f16741863d1d67b7fe26841269d634b950be5b02a",
+      "stamps": {
+        "stage:main_00-09": "d3d98ebed8accbd34c825e854eaa2f43b26e93263371f0d1140d8575afcecc2a",
+        "enemy:enemy_1007_slime": "aaf13d21981a167791f220d09bcbe6cdbc16d8bca1e63c943dee483ac327eb97",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "operator:char_124_kroos": "d22ea849c865ec2f9c4d8dc6d8db30cd99d0f1d63862839fc00d511dd8cd25d9",
+        "operator:char_209_ardign": "572b92145be721225e03667ec8a4c7484f05f5d4f367d9a27c126473a312aaba",
+        "operator:char_282_catap": "275479da902fceeb7cad71367f2b8a9781d19f3a6eb43e4ddf0aff9894b0a845",
+        "operator:char_210_stward": "5831e450a0e9498ce14d3afa969cb54e1d9e0cb7d90536abb222ec982104921d",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "40941ea19d3955026eef5c707ba4e6a92d6a09a31e25c8ed26522329d2582bc9",
+    "id": "example-0-9",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "2-1 · 3 人挂机",
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "3 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "2-1",
+      "maxOperators": 3,
+      "elite": 2,
+      "level": 40,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 40,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "G5",
+        "row": 2,
+        "col": 6,
+        "facing": "N",
+        "at": 2
+      },
+      {
+        "n": 2,
+        "name": "艾雅法拉",
+        "operatorId": "char_180_amgoat",
+        "elite": 2,
+        "level": 40,
+        "skillId": "skchr_amgoat_1",
+        "skillName": "二重咏唱",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "J2",
+        "row": 5,
+        "col": 9,
+        "facing": "W",
+        "at": 23
+      },
+      {
+        "n": 3,
+        "name": "星熊",
+        "operatorId": "char_136_hsguma",
+        "elite": 2,
+        "level": 40,
+        "skillId": "skchr_hsguma_1",
+        "skillName": "战意",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 23,
+        "dp": 23,
+        "cell": "H3",
+        "row": 4,
+        "col": 7,
+        "facing": "N",
+        "at": 46
+      }
+    ],
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 2,
+        "col": 6,
+        "facing": "N"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 5,
+        "col": 9,
+        "facing": "W"
+      },
+      {
+        "name": "星熊",
+        "row": 4,
+        "col": 7,
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 50,
+      "total": 50,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 211.37,
+      "finish": 46,
+      "checks": [
+        21,
+        21
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.65,
+      "manualActions": 0
+    },
+    "stageId": "main_02-01",
+    "stage": "2-1",
+    "name": "龙门之行",
+    "mode": "main",
+    "group": "main_2",
+    "topic": "第二章 · 异卵同生",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "2548837c612035258569c195b30eec2a9307ca54be0d519fec8bda0f816c9a08",
+      "stamps": {
+        "stage:main_02-01": "3d3b6cbc7f70e8b98e011a16dfad14906b59315fa65094a32d42647bba53e55e",
+        "enemy:enemy_1006_shield": "a00abbba5d3706d777369346034d58705dbd89685fa0f1e38a0db8c209b6609f",
+        "enemy:enemy_1000_gopro": "3c80ef8025e2a580d933b855fbec8cebf557aa68874c5d0e5057ea579450b82e",
+        "enemy:enemy_1007_slime_2": "05a20610817370bd60263b84502bdc9faee6f493ed0ec6e5de43772938bd2636",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "enemy:enemy_1028_mocock": "b4b6ab84a79bb95598aaf8702481e198cb6408295bab6c59eff9d17188a4520b",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_180_amgoat": "9d5d54e71bc59771a340930d6d96389cc9883fea08e31b0b272b2e583a0a7585",
+        "operator:char_136_hsguma": "8378f3601601ee13f68e45334d9496e634063802247fe0f5f0548012cc99857b",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "739df7263b532093ffcb697b1d07c43905187d753ca8ef8ff660edff365a09f5",
+    "id": "example-2-1",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "2-2 · 6 人挂机",
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "6 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "2-2",
+      "maxOperators": 6,
+      "elite": 2,
+      "level": 45,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "elite": 2,
+        "level": 45,
+        "skillId": "skchr_bluep_1",
+        "skillName": "二重射击·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 13,
+        "cell": "G4",
+        "row": 3,
+        "col": 6,
+        "facing": "E",
+        "at": 3
+      },
+      {
+        "n": 2,
+        "name": "阿米娅",
+        "operatorId": "char_002_amiya",
+        "elite": 2,
+        "level": 45,
+        "skillId": "skcom_magic_rage[3]",
+        "skillName": "战术咏唱·γ型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 20,
+        "dp": 20,
+        "cell": "J5",
+        "row": 2,
+        "col": 9,
+        "facing": "W",
+        "at": 23
+      },
+      {
+        "n": 3,
+        "name": "星熊",
+        "operatorId": "char_136_hsguma",
+        "elite": 2,
+        "level": 45,
+        "skillId": "skchr_hsguma_1",
+        "skillName": "战意",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 23,
+        "dp": 23,
+        "cell": "I4",
+        "row": 3,
+        "col": 8,
+        "facing": "E",
+        "at": 46
+      },
+      {
+        "n": 4,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 45,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "F3",
+        "row": 4,
+        "col": 5,
+        "facing": "E",
+        "at": 60
+      },
+      {
+        "n": 5,
+        "name": "蛇屠箱",
+        "operatorId": "char_150_snakek",
+        "elite": 2,
+        "level": 45,
+        "skillId": "skcom_def_up[2]",
+        "skillName": "防御力强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "J4",
+        "row": 3,
+        "col": 9,
+        "facing": "E",
+        "at": 81
+      },
+      {
+        "n": 6,
+        "name": "调香师",
+        "operatorId": "char_181_flower",
+        "elite": 2,
+        "level": 45,
+        "skillId": "skcom_heal_up[2]",
+        "skillName": "治疗强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 16,
+        "dp": 16,
+        "cell": "I2",
+        "row": 5,
+        "col": 8,
+        "facing": "S",
+        "at": 97
+      }
+    ],
+    "plan": [
+      {
+        "name": "蓝毒",
+        "row": 3,
+        "col": 6,
+        "facing": "E"
+      },
+      {
+        "name": "阿米娅",
+        "row": 2,
+        "col": 9,
+        "facing": "W"
+      },
+      {
+        "name": "星熊",
+        "row": 3,
+        "col": 8,
+        "facing": "E"
+      },
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 5,
+        "facing": "E"
+      },
+      {
+        "name": "蛇屠箱",
+        "row": 3,
+        "col": 9,
+        "facing": "E"
+      },
+      {
+        "name": "调香师",
+        "row": 5,
+        "col": 8,
+        "facing": "S"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 51,
+      "total": 51,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 235.5,
+      "finish": 97,
+      "checks": [
+        24,
+        24
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.65,
+      "manualActions": 0
+    },
+    "stageId": "main_02-02",
+    "stage": "2-2",
+    "name": "兵不接刃",
+    "mode": "main",
+    "group": "main_2",
+    "topic": "第二章 · 异卵同生",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "6d1f7618d894e922346b2a91b7d21c40d737ed7e33353ac6cbf10cbea1f4e4a4",
+      "stamps": {
+        "stage:main_02-02": "96eb549a8072390da945e82884e35a1656800b8b178924604504f82337279a96",
+        "enemy:enemy_1006_shield": "a00abbba5d3706d777369346034d58705dbd89685fa0f1e38a0db8c209b6609f",
+        "enemy:enemy_1000_gopro": "3c80ef8025e2a580d933b855fbec8cebf557aa68874c5d0e5057ea579450b82e",
+        "enemy:enemy_1007_slime_2": "05a20610817370bd60263b84502bdc9faee6f493ed0ec6e5de43772938bd2636",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1028_mocock": "b4b6ab84a79bb95598aaf8702481e198cb6408295bab6c59eff9d17188a4520b",
+        "enemy:enemy_1027_mob_2": "17bf4bac9398a36475951655fb57134b5337977f67cb21de0a40ed90f5777e3b",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "enemy:enemy_1003_ncbow": "ad90ba7c90bed149781a31585d88ac39303a9a76aa61bec6de9d1207bcdac04d",
+        "operator:char_129_bluep": "91bb305cd00b56d7a270f1964868cc0300d14dbe54de45b309f4b89fd30a0e9f",
+        "operator:char_002_amiya": "c3b0fac5d395d67348d282f97e449ec78b65dda6c5f08b5dac44acf68f6f57b1",
+        "operator:char_136_hsguma": "8378f3601601ee13f68e45334d9496e634063802247fe0f5f0548012cc99857b",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_150_snakek": "c32081fb9d5aa418338b6a87a4c3416f018d6c2d196431cfb9bfc5fd02a2783c",
+        "operator:char_181_flower": "400d09ac1c9370457e314a01f32c6708cb64adc9f187c88245f87e4d3b9c65e9",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "b3a9acf69e4d96f3c5526e1cee1f43f28535a5e1dacde91084539beb4a98ad74",
+    "id": "example-2-2",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "S2-1 · 5 人挂机",
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "5 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "S2-1",
+      "maxOperators": 5,
+      "elite": 2,
+      "level": 45,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "蛇屠箱",
+        "operatorId": "char_150_snakek",
+        "elite": 2,
+        "level": 45,
+        "skillId": "skcom_def_up[2]",
+        "skillName": "防御力强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "I4",
+        "row": 3,
+        "col": 8,
+        "facing": "E",
+        "at": 11
+      },
+      {
+        "n": 2,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 45,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "J5",
+        "row": 2,
+        "col": 9,
+        "facing": "W",
+        "at": 25
+      },
+      {
+        "n": 3,
+        "name": "调香师",
+        "operatorId": "char_181_flower",
+        "elite": 2,
+        "level": 45,
+        "skillId": "skcom_heal_up[2]",
+        "skillName": "治疗强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 16,
+        "dp": 16,
+        "cell": "G5",
+        "row": 2,
+        "col": 6,
+        "facing": "E",
+        "at": 41
+      },
+      {
+        "n": 4,
+        "name": "艾雅法拉",
+        "operatorId": "char_180_amgoat",
+        "elite": 2,
+        "level": 45,
+        "skillId": "skchr_amgoat_1",
+        "skillName": "二重咏唱",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "G4",
+        "row": 3,
+        "col": 6,
+        "facing": "E",
+        "at": 62
+      },
+      {
+        "n": 5,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 45,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "I2",
+        "row": 5,
+        "col": 8,
+        "facing": "S",
+        "at": 74
+      }
+    ],
+    "plan": [
+      {
+        "name": "蛇屠箱",
+        "row": 3,
+        "col": 8,
+        "facing": "E"
+      },
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 9,
+        "facing": "W"
+      },
+      {
+        "name": "调香师",
+        "row": 2,
+        "col": 6,
+        "facing": "E"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 3,
+        "col": 6,
+        "facing": "E"
+      },
+      {
+        "name": "杰西卡",
+        "row": 5,
+        "col": 8,
+        "facing": "S"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 25,
+      "total": 25,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 169.17,
+      "finish": 74,
+      "checks": [
+        23,
+        23
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.8,
+      "manualActions": 0
+    },
+    "stageId": "sub_02-01",
+    "stage": "S2-1",
+    "name": "迟缓-1",
+    "mode": "main",
+    "group": "main_2",
+    "topic": "第二章 · 异卵同生",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "b48bcb988e1d33ca3a0df0ba1bd2786d371e687cd5a4e04f42a06ac32b58be08",
+      "stamps": {
+        "stage:sub_02-01": "c70aaec4df606f4e7e204ce5312d6d6f0f6c922368c717f956e8f4ccaa839acf",
+        "enemy:enemy_1006_shield": "a00abbba5d3706d777369346034d58705dbd89685fa0f1e38a0db8c209b6609f",
+        "enemy:enemy_1033_handax": "6ccffe48e46036bfcad76fe7c4cb0de6a73776065524109f188c0cfb7d8f9ec2",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1028_mocock": "b4b6ab84a79bb95598aaf8702481e198cb6408295bab6c59eff9d17188a4520b",
+        "enemy:enemy_1027_mob_2": "17bf4bac9398a36475951655fb57134b5337977f67cb21de0a40ed90f5777e3b",
+        "operator:char_150_snakek": "c32081fb9d5aa418338b6a87a4c3416f018d6c2d196431cfb9bfc5fd02a2783c",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_181_flower": "400d09ac1c9370457e314a01f32c6708cb64adc9f187c88245f87e4d3b9c65e9",
+        "operator:char_180_amgoat": "9d5d54e71bc59771a340930d6d96389cc9883fea08e31b0b272b2e583a0a7585",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "4348d68b35a00042d9ba63f2506208473d93a22d2cc9c28fb8c82c263d1cb9f9",
+    "id": "example-s2-1",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "TW-1 · 3 人挂机",
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "3 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "TW-1",
+      "maxOperators": 3,
+      "elite": 2,
+      "level": 50,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_bluep_1",
+        "skillName": "二重射击·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 13,
+        "cell": "G3",
+        "row": 5,
+        "col": 6,
+        "facing": "E",
+        "at": 3
+      },
+      {
+        "n": 2,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "I3",
+        "row": 5,
+        "col": 8,
+        "facing": "S",
+        "at": 17
+      },
+      {
+        "n": 3,
+        "name": "艾雅法拉",
+        "operatorId": "char_180_amgoat",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_amgoat_1",
+        "skillName": "二重咏唱",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "G6",
+        "row": 2,
+        "col": 6,
+        "facing": "E",
+        "at": 38
+      }
+    ],
+    "plan": [
+      {
+        "name": "蓝毒",
+        "row": 5,
+        "col": 6,
+        "facing": "E"
+      },
+      {
+        "name": "能天使",
+        "row": 5,
+        "col": 8,
+        "facing": "S"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 2,
+        "col": 6,
+        "facing": "E"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 40,
+      "total": 40,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 180.5,
+      "finish": 38,
+      "checks": [
+        21,
+        21
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 1,
+      "manualActions": 0
+    },
+    "stageId": "act11d0_01",
+    "stage": "TW-1",
+    "name": "缄默不言",
+    "mode": "activity",
+    "group": "act5sre",
+    "topic": "沃伦姆德的薄暮·复刻",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "cd9432a8232cb9f6ed6011a784ba7f372f6db4799cb673733079ae4855d043d9",
+      "stamps": {
+        "stage:act11d0_01": "22db2e95d7eaeff5d92bbf83422249eb26f9c3c5cf98597a4d1d611002c60a58",
+        "enemy:enemy_1007_slime": "aaf13d21981a167791f220d09bcbe6cdbc16d8bca1e63c943dee483ac327eb97",
+        "enemy:enemy_1086_ltsodr": "89d0b4493dbfa123b4e2a74f0c53017f438b9b2e10b90a60101d573802174ed3",
+        "enemy:enemy_1007_slime_2": "05a20610817370bd60263b84502bdc9faee6f493ed0ec6e5de43772938bd2636",
+        "enemy:enemy_1052_noramr": "1de20a813fe3a3fc5b65e0de2191d29679d78edf6ba88d59a566f23a180abf2a",
+        "operator:char_129_bluep": "91bb305cd00b56d7a270f1964868cc0300d14dbe54de45b309f4b89fd30a0e9f",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_180_amgoat": "9d5d54e71bc59771a340930d6d96389cc9883fea08e31b0b272b2e583a0a7585",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "2d3783ec644396400b085dde18fd2a50f3dd2df56ae382fafb009ea8cc58018e",
+    "id": "example-tw-1",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "WD-1 · 4 人挂机",
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "WD-1",
+      "maxOperators": 4,
+      "elite": 2,
+      "level": 50,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "H5",
+        "row": 2,
+        "col": 7,
+        "facing": "W",
+        "at": 2
+      },
+      {
+        "n": 2,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "E3",
+        "row": 4,
+        "col": 4,
+        "facing": "E",
+        "at": 16
+      },
+      {
+        "n": 3,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_bluep_1",
+        "skillName": "二重射击·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 13,
+        "cell": "F3",
+        "row": 4,
+        "col": 5,
+        "facing": "E",
+        "at": 29
+      },
+      {
+        "n": 4,
+        "name": "流星",
+        "operatorId": "char_126_shotst",
+        "elite": 2,
+        "level": 50,
+        "skillId": "skchr_shotst_1",
+        "skillName": "碎甲击",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "F5",
+        "row": 2,
+        "col": 5,
+        "facing": "E",
+        "at": 41
+      }
+    ],
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 2,
+        "col": 7,
+        "facing": "W"
+      },
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 4,
+        "facing": "E"
+      },
+      {
+        "name": "蓝毒",
+        "row": 4,
+        "col": 5,
+        "facing": "E"
+      },
+      {
+        "name": "流星",
+        "row": 2,
+        "col": 5,
+        "facing": "E"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 49,
+      "total": 49,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 204.8,
+      "finish": 41,
+      "checks": [
+        22,
+        22
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 1,
+      "manualActions": 0
+    },
+    "stageId": "act18d0_01",
+    "stage": "WD-1",
+    "name": "赤角小镇之围",
+    "mode": "activity",
+    "group": "act10sre",
+    "topic": "遗尘漫步·复刻",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "d9802e5a1b0bc4a701b4658f40c17231514443b6daf2b406865359078f6e34f4",
+      "stamps": {
+        "stage:act18d0_01": "2eab4a5636af6d152a18965aa16a802933fe131b13c079567b9fc6abcc64467c",
+        "enemy:enemy_1046_agent": "0f7683eba4a287e94afb4c03b0e994686c2e147315e420998a5eee867000e9e4",
+        "enemy:enemy_1140_merhd": "72bc0f5b0036752f855efe2b82cc8f0bbae01423e653bddf4a8e4f6bf6b9a865",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_129_bluep": "91bb305cd00b56d7a270f1964868cc0300d14dbe54de45b309f4b89fd30a0e9f",
+        "operator:char_126_shotst": "84ff7f5a536d0212f2d97c69455a2217d6fd38569fb17c4a2ca68050b6b99bbe",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "ac9adac82b21cc9611e9c337c2070ceb6d6b23d9f91a3cbae02d1b9305916b9e",
+    "id": "example-wd-1",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "1-10 · 5 人挂机",
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "5 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "1-10",
+      "maxOperators": 5,
+      "elite": 2,
+      "level": 60,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "I6",
+        "row": 2,
+        "col": 8,
+        "facing": "W",
+        "at": 4
+      },
+      {
+        "n": 2,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "G3",
+        "row": 5,
+        "col": 6,
+        "facing": "N",
+        "at": 16
+      },
+      {
+        "n": 3,
+        "name": "星熊",
+        "operatorId": "char_136_hsguma",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_hsguma_1",
+        "skillName": "战意",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 23,
+        "dp": 23,
+        "cell": "I7",
+        "row": 1,
+        "col": 8,
+        "facing": "W",
+        "at": 39
+      },
+      {
+        "n": 4,
+        "name": "芙蓉",
+        "operatorId": "char_120_hibisc",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skcom_heal_up[1]",
+        "skillName": "治疗强化·α型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 17,
+        "dp": 17,
+        "cell": "I5",
+        "row": 3,
+        "col": 8,
+        "facing": "S",
+        "at": 56
+      },
+      {
+        "n": 5,
+        "name": "艾雅法拉",
+        "operatorId": "char_180_amgoat",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_amgoat_1",
+        "skillName": "二重咏唱",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "I4",
+        "row": 4,
+        "col": 8,
+        "facing": "W",
+        "at": 77
+      }
+    ],
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "杰西卡",
+        "row": 5,
+        "col": 6,
+        "facing": "N"
+      },
+      {
+        "name": "星熊",
+        "row": 1,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "芙蓉",
+        "row": 3,
+        "col": 8,
+        "facing": "S"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 4,
+        "col": 8,
+        "facing": "W"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 49,
+      "total": 49,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 144.93,
+      "finish": 77,
+      "checks": [
+        23,
+        23
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.72,
+      "manualActions": 0
+    },
+    "stageId": "main_01-10",
+    "stage": "1-10",
+    "name": "残留",
+    "mode": "main",
+    "group": "main_1",
+    "topic": "第一章 · 黑暗时代·下",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "e9e8f4b9c8ffc6cd738956907365265fbb01585f66136fbaa4cfd289168416fd",
+      "stamps": {
+        "stage:main_01-10": "33d2deb9e8512c613ee6595101885083739b92363e42c8a42990bf30597d9f11",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1007_slime": "aaf13d21981a167791f220d09bcbe6cdbc16d8bca1e63c943dee483ac327eb97",
+        "enemy:enemy_1007_slime_2": "05a20610817370bd60263b84502bdc9faee6f493ed0ec6e5de43772938bd2636",
+        "enemy:enemy_1028_mocock": "b4b6ab84a79bb95598aaf8702481e198cb6408295bab6c59eff9d17188a4520b",
+        "enemy:enemy_1000_gopro": "3c80ef8025e2a580d933b855fbec8cebf557aa68874c5d0e5057ea579450b82e",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "enemy:enemy_1030_wteeth": "41a00ff4a557d438d2cfebb1fc8023e89f8d54f580b615a2a7c0f42bf7ce5fdd",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_136_hsguma": "8378f3601601ee13f68e45334d9496e634063802247fe0f5f0548012cc99857b",
+        "operator:char_120_hibisc": "1dfe315854f1753b24aedb5d6991156ed00878d83c9cb7ebdcac5d52ec9f2c9b",
+        "operator:char_180_amgoat": "9d5d54e71bc59771a340930d6d96389cc9883fea08e31b0b272b2e583a0a7585",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "fea41b0f6841f7ac150ad756f63ea86e62a65dab21e04bd1744f6b8ddfff7b84",
+    "id": "example-1-10",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "SK-2 · 6 人挂机",
+    "notes": "杰西卡先落地清理前锋，法术输出优先处理高防目标。",
+    "tags": [
+      "物资筹备",
+      "摆完挂机",
+      "模拟",
+      "6 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "SK-2",
+      "maxOperators": 6,
+      "elite": 2,
+      "level": 80,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "D4",
+        "row": 4,
+        "col": 3,
+        "facing": "E",
+        "at": 2
+      },
+      {
+        "n": 2,
+        "name": "艾雅法拉",
+        "operatorId": "char_180_amgoat",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_amgoat_1",
+        "skillName": "二重咏唱",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "F5",
+        "row": 3,
+        "col": 5,
+        "facing": "E",
+        "at": 23
+      },
+      {
+        "n": 3,
+        "name": "史都华德",
+        "operatorId": "char_210_stward",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skchr_stward_1",
+        "skillName": "强力击·α型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 18,
+        "dp": 18,
+        "cell": "E5",
+        "row": 3,
+        "col": 4,
+        "facing": "S",
+        "at": 41
+      },
+      {
+        "n": 4,
+        "name": "星熊",
+        "operatorId": "char_136_hsguma",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_hsguma_1",
+        "skillName": "战意",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 23,
+        "dp": 23,
+        "cell": "B7",
+        "row": 1,
+        "col": 1,
+        "facing": "E",
+        "at": 64
+      },
+      {
+        "n": 5,
+        "name": "夜烟",
+        "operatorId": "char_141_nights",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skcom_atk_up[2]",
+        "skillName": "攻击力强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 19,
+        "dp": 19,
+        "cell": "E4",
+        "row": 4,
+        "col": 4,
+        "facing": "N",
+        "at": 83
+      },
+      {
+        "n": 6,
+        "name": "远山",
+        "operatorId": "char_109_fmout",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skcom_magic_rage[2]",
+        "skillName": "战术咏唱·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 32,
+        "dp": 32,
+        "cell": "D5",
+        "row": 3,
+        "col": 3,
+        "facing": "S",
+        "at": 115
+      }
+    ],
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 4,
+        "col": 3,
+        "facing": "E"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 3,
+        "col": 5,
+        "facing": "E"
+      },
+      {
+        "name": "史都华德",
+        "row": 3,
+        "col": 4,
+        "facing": "S"
+      },
+      {
+        "name": "星熊",
+        "row": 1,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "夜烟",
+        "row": 4,
+        "col": 4,
+        "facing": "N"
+      },
+      {
+        "name": "远山",
+        "row": 3,
+        "col": 3,
+        "facing": "S"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 25,
+      "total": 25,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 154.7,
+      "finish": 115,
+      "checks": [
+        24,
+        24
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.44,
+      "manualActions": 0
+    },
+    "stageId": "wk_armor_2",
+    "stage": "SK-2",
+    "name": "窝点清剿",
+    "mode": "daily",
+    "group": "weekly_8",
+    "topic": "资源保障",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "fd79fcab037a8c269d628bed2ad839041e8f5c1a3b788f9087d09fbf4e8ee499",
+      "stamps": {
+        "stage:wk_armor_2": "480e0337acd13abd7c2dcb6fd9afa70752ecd436138edbb4f7bf5deb6903b489",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "enemy:enemy_1029_shdsbr_2": "3f4673450560796d3695a13b308e3a6b30c29abf462d2b2dba2449eb6a488947",
+        "enemy:enemy_1006_shield": "a00abbba5d3706d777369346034d58705dbd89685fa0f1e38a0db8c209b6609f",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_180_amgoat": "9d5d54e71bc59771a340930d6d96389cc9883fea08e31b0b272b2e583a0a7585",
+        "operator:char_210_stward": "5831e450a0e9498ce14d3afa969cb54e1d9e0cb7d90536abb222ec982104921d",
+        "operator:char_136_hsguma": "8378f3601601ee13f68e45334d9496e634063802247fe0f5f0548012cc99857b",
+        "operator:char_141_nights": "c7ba7d31e31a7aee880824997eaf75431a2788bcab6607822c559a36f426dc44",
+        "operator:char_109_fmout": "dac00bbe00f5fe78cc699a875ad8981a19dff3e13456c33d57370ed7c9b5f1d2",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "6e69f24291fb98796963c710379f2e5db0dff8431998b63185b6e124b4113a50",
+    "id": "example-sk-2",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "SK-3 · 6 人挂机",
+    "notes": "先摆史都华德，后摆艾雅法拉，注意最后调香师的朝向。",
+    "tags": [
+      "物资筹备",
+      "摆完挂机",
+      "模拟",
+      "6 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "SK-3",
+      "maxOperators": 6,
+      "elite": 2,
+      "level": 60,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "史都华德",
+        "operatorId": "char_210_stward",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skchr_stward_1",
+        "skillName": "强力击·α型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 18,
+        "dp": 18,
+        "cell": "H5",
+        "row": 2,
+        "col": 7,
+        "facing": "W",
+        "at": 8
+      },
+      {
+        "n": 2,
+        "name": "艾雅法拉",
+        "operatorId": "char_180_amgoat",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_amgoat_1",
+        "skillName": "二重咏唱",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "H3",
+        "row": 4,
+        "col": 7,
+        "facing": "W",
+        "at": 29
+      },
+      {
+        "n": 3,
+        "name": "阿米娅",
+        "operatorId": "char_002_amiya",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skcom_magic_rage[3]",
+        "skillName": "战术咏唱·γ型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 20,
+        "dp": 20,
+        "cell": "F5",
+        "row": 2,
+        "col": 5,
+        "facing": "N",
+        "at": 49
+      },
+      {
+        "n": 4,
+        "name": "远山",
+        "operatorId": "char_109_fmout",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skcom_magic_rage[2]",
+        "skillName": "战术咏唱·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 32,
+        "dp": 32,
+        "cell": "G3",
+        "row": 4,
+        "col": 6,
+        "facing": "S",
+        "at": 81
+      },
+      {
+        "n": 5,
+        "name": "星熊",
+        "operatorId": "char_136_hsguma",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_hsguma_1",
+        "skillName": "战意",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 23,
+        "dp": 23,
+        "cell": "F4",
+        "row": 3,
+        "col": 5,
+        "facing": "E",
+        "at": 104
+      },
+      {
+        "n": 6,
+        "name": "调香师",
+        "operatorId": "char_181_flower",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skcom_heal_up[2]",
+        "skillName": "治疗强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 16,
+        "dp": 16,
+        "cell": "G5",
+        "row": 2,
+        "col": 6,
+        "facing": "N",
+        "at": 120
+      }
+    ],
+    "plan": [
+      {
+        "name": "史都华德",
+        "row": 2,
+        "col": 7,
+        "facing": "W"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 4,
+        "col": 7,
+        "facing": "W"
+      },
+      {
+        "name": "阿米娅",
+        "row": 2,
+        "col": 5,
+        "facing": "N"
+      },
+      {
+        "name": "远山",
+        "row": 4,
+        "col": 6,
+        "facing": "S"
+      },
+      {
+        "name": "星熊",
+        "row": 3,
+        "col": 5,
+        "facing": "E"
+      },
+      {
+        "name": "调香师",
+        "row": 2,
+        "col": 6,
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 27,
+      "total": 27,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 188.2,
+      "finish": 120,
+      "checks": [
+        24,
+        24
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.21,
+      "manualActions": 0
+    },
+    "stageId": "wk_armor_3",
+    "stage": "SK-3",
+    "name": "哨所清剿",
+    "mode": "daily",
+    "group": "weekly_8",
+    "topic": "资源保障",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "1f71bc719e9eecba398a8bf734b830b271b362730d3c3a69bcaa9846ede9a4c5",
+      "stamps": {
+        "stage:wk_armor_3": "0fc2d884e2e593a4868c14beb4ed5ee5a20c8392687dd53b12d5df32f7bd6c1b",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "enemy:enemy_1029_shdsbr_2": "3f4673450560796d3695a13b308e3a6b30c29abf462d2b2dba2449eb6a488947",
+        "enemy:enemy_1006_shield": "a00abbba5d3706d777369346034d58705dbd89685fa0f1e38a0db8c209b6609f",
+        "enemy:enemy_1035_haxe": "0e0d72d09131c18248972bf593af8438ef21990721579db7e42017d1cf6480fc",
+        "operator:char_210_stward": "5831e450a0e9498ce14d3afa969cb54e1d9e0cb7d90536abb222ec982104921d",
+        "operator:char_180_amgoat": "9d5d54e71bc59771a340930d6d96389cc9883fea08e31b0b272b2e583a0a7585",
+        "operator:char_002_amiya": "c3b0fac5d395d67348d282f97e449ec78b65dda6c5f08b5dac44acf68f6f57b1",
+        "operator:char_109_fmout": "dac00bbe00f5fe78cc699a875ad8981a19dff3e13456c33d57370ed7c9b5f1d2",
+        "operator:char_136_hsguma": "8378f3601601ee13f68e45334d9496e634063802247fe0f5f0548012cc99857b",
+        "operator:char_181_flower": "400d09ac1c9370457e314a01f32c6708cb64adc9f187c88245f87e4d3b9c65e9",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "2baafd7351a471fc45ec1520c2af9703e80734116ee1ac1da1953f5f8d0e3200",
+    "id": "example-sk-3",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "1-1 · 4 人挂机",
+    "notes": "按顺序等费用部署。携带一技能，手动技能全程不按。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "1-1",
+      "maxOperators": 4,
+      "elite": 2,
+      "level": 60,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "山",
+        "operatorId": "char_264_f12yin",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_f12yin_1",
+        "skillName": "左勾扫拳",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "E4",
+        "row": 3,
+        "col": 4,
+        "facing": "W",
+        "at": 1
+      },
+      {
+        "n": 2,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "F3",
+        "row": 4,
+        "col": 5,
+        "facing": "W",
+        "at": 15
+      },
+      {
+        "n": 3,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_bluep_1",
+        "skillName": "二重射击·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 13,
+        "cell": "D3",
+        "row": 4,
+        "col": 3,
+        "facing": "E",
+        "at": 28
+      },
+      {
+        "n": 4,
+        "name": "艾雅法拉",
+        "operatorId": "char_180_amgoat",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_amgoat_1",
+        "skillName": "二重咏唱",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "G5",
+        "row": 2,
+        "col": 6,
+        "facing": "W",
+        "at": 49
+      }
+    ],
+    "plan": [
+      {
+        "name": "山",
+        "row": 3,
+        "col": 4,
+        "facing": "W"
+      },
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 5,
+        "facing": "W"
+      },
+      {
+        "name": "蓝毒",
+        "row": 4,
+        "col": 3,
+        "facing": "E"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 33,
+      "total": 33,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 144.23,
+      "finish": 49,
+      "checks": [
+        22,
+        22
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.65,
+      "manualActions": 0
+    },
+    "stageId": "main_01-01",
+    "stage": "1-1",
+    "name": "孤岛",
+    "mode": "main",
+    "group": "main_1",
+    "topic": "第一章 · 黑暗时代·下",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "a827e57e2a8a51e800c01609774eb4b3ed5d9856d180fb090ccb802208f922e0",
+      "stamps": {
+        "stage:main_01-01": "5cd161eef42f9703e3b0768615932784469d969946dcd01a38e64e8885c43aae",
+        "enemy:enemy_1000_gopro_2": "b75c0bf8c02b7d7f4fa1e06ed0ebe36f9b2c7642ef4d0f2f8ed1e21168ffd0f9",
+        "enemy:enemy_1000_gopro": "3c80ef8025e2a580d933b855fbec8cebf557aa68874c5d0e5057ea579450b82e",
+        "enemy:enemy_1007_slime_2": "05a20610817370bd60263b84502bdc9faee6f493ed0ec6e5de43772938bd2636",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1028_mocock": "b4b6ab84a79bb95598aaf8702481e198cb6408295bab6c59eff9d17188a4520b",
+        "enemy:enemy_1030_wteeth": "41a00ff4a557d438d2cfebb1fc8023e89f8d54f580b615a2a7c0f42bf7ce5fdd",
+        "operator:char_264_f12yin": "60eb7e2d75c76a61b4c821ec2e0bc8fe88a74d9b0b77ef0793f1447c6fc91470",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_129_bluep": "91bb305cd00b56d7a270f1964868cc0300d14dbe54de45b309f4b89fd30a0e9f",
+        "operator:char_180_amgoat": "9d5d54e71bc59771a340930d6d96389cc9883fea08e31b0b272b2e583a0a7585",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "0e226809fd95b31af66104621d9b8f404ad28667e77506a050a92fc43db76908",
+    "id": "example-1-1",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "RI-1 · 4 人挂机",
+    "notes": "按费用依次下人，装备一技能，不开手动技能。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "4 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "RI-1",
+      "maxOperators": 4,
+      "elite": 2,
+      "level": 60,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "流星",
+        "operatorId": "char_126_shotst",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_shotst_1",
+        "skillName": "碎甲击",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "D3",
+        "row": 5,
+        "col": 3,
+        "facing": "W",
+        "at": 2
+      },
+      {
+        "n": 2,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "I4",
+        "row": 4,
+        "col": 8,
+        "facing": "S",
+        "at": 14
+      },
+      {
+        "n": 3,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_bluep_1",
+        "skillName": "二重射击·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 13,
+        "cell": "I5",
+        "row": 3,
+        "col": 8,
+        "facing": "S",
+        "at": 27
+      },
+      {
+        "n": 4,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "C3",
+        "row": 5,
+        "col": 2,
+        "facing": "N",
+        "at": 41
+      }
+    ],
+    "plan": [
+      {
+        "name": "流星",
+        "row": 5,
+        "col": 3,
+        "facing": "W"
+      },
+      {
+        "name": "杰西卡",
+        "row": 4,
+        "col": 8,
+        "facing": "S"
+      },
+      {
+        "name": "蓝毒",
+        "row": 3,
+        "col": 8,
+        "facing": "S"
+      },
+      {
+        "name": "能天使",
+        "row": 5,
+        "col": 2,
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 49,
+      "total": 49,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 149.2,
+      "finish": 41,
+      "checks": [
+        22,
+        22
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 1,
+      "manualActions": 0
+    },
+    "stageId": "act12d0_01",
+    "stage": "RI-1",
+    "name": "高空坠物",
+    "mode": "activity",
+    "group": "act6sre",
+    "topic": "密林悍将归来·复刻",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "dd6e646212ef7e94901adbde2c664fd0abaf311080a88313f9180c3eb289e38b",
+      "stamps": {
+        "stage:act12d0_01": "840dedb054bdccc199153bae0c573b2506625780d70a6bcda874ebcd3e52eee8",
+        "enemy:enemy_1007_slime": "aaf13d21981a167791f220d09bcbe6cdbc16d8bca1e63c943dee483ac327eb97",
+        "enemy:enemy_1093_ccsbr": "f06f8b4e1a3a953c16f1bfdd1f3bc31d69f70d2db030d98a184b0c516335fbb2",
+        "enemy:enemy_1000_gopro": "3c80ef8025e2a580d933b855fbec8cebf557aa68874c5d0e5057ea579450b82e",
+        "operator:char_126_shotst": "84ff7f5a536d0212f2d97c69455a2217d6fd38569fb17c4a2ca68050b6b99bbe",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_129_bluep": "91bb305cd00b56d7a270f1964868cc0300d14dbe54de45b309f4b89fd30a0e9f",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "cbc70422ac512b11a159092746ff028931d0cca2341b816e90df45550e6ae0f7",
+    "id": "example-ri-1",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "2-4 · 5 人挂机",
+    "notes": "按费用依次下人，装备一技能，不开手动技能。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "5 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "2-4",
+      "maxOperators": 5,
+      "elite": 2,
+      "level": 60,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "C6",
+        "row": 1,
+        "col": 2,
+        "facing": "N",
+        "at": 2
+      },
+      {
+        "n": 2,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "C5",
+        "row": 2,
+        "col": 2,
+        "facing": "N",
+        "at": 16
+      },
+      {
+        "n": 3,
+        "name": "塞雷娅",
+        "operatorId": "char_202_demkni",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_demkni_1",
+        "skillName": "急救",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 22,
+        "dp": 22,
+        "cell": "B5",
+        "row": 2,
+        "col": 1,
+        "facing": "E",
+        "at": 38
+      },
+      {
+        "n": 4,
+        "name": "星熊",
+        "operatorId": "char_136_hsguma",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_hsguma_1",
+        "skillName": "战意",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 23,
+        "dp": 23,
+        "cell": "B4",
+        "row": 3,
+        "col": 1,
+        "facing": "S",
+        "at": 61
+      },
+      {
+        "n": 5,
+        "name": "夜莺",
+        "operatorId": "char_179_cgbird",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skcom_heal_up[3]",
+        "skillName": "治疗强化·γ型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 18,
+        "dp": 18,
+        "cell": "C4",
+        "row": 3,
+        "col": 2,
+        "facing": "E",
+        "at": 79
+      }
+    ],
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 1,
+        "col": 2,
+        "facing": "N"
+      },
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 2,
+        "facing": "N"
+      },
+      {
+        "name": "塞雷娅",
+        "row": 2,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "星熊",
+        "row": 3,
+        "col": 1,
+        "facing": "S"
+      },
+      {
+        "name": "夜莺",
+        "row": 3,
+        "col": 2,
+        "facing": "E"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 26,
+      "total": 26,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 165.2,
+      "finish": 79,
+      "checks": [
+        23,
+        23
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.86,
+      "manualActions": 0
+    },
+    "stageId": "main_02-04",
+    "stage": "2-4",
+    "name": "企鹅物流",
+    "mode": "main",
+    "group": "main_2",
+    "topic": "第二章 · 异卵同生",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "802422159b98aa5a0e8ceea68f5431a5b1edc537aa92deef9c51f374f8bf048c",
+      "stamps": {
+        "stage:main_02-04": "bf35a8e473eaad75b3e1a1e0d7478877d4c5ca73c857b3293849c3f9c451a28f",
+        "enemy:enemy_1018_aoemag": "1a2dff9735db5ec7ea1f6ebc990e53c720de34de1999e654e4402054d0288501",
+        "enemy:enemy_1014_rogue": "d7a2f7ff76151c11c003311600e6dd8c46644fb758df0b8c4196cb5f5f82a3f7",
+        "enemy:enemy_1011_wizard": "dcf05a54277e02225e6df477c1ffae061e8d856ab9e9356279ae92cfff135de4",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1003_ncbow": "ad90ba7c90bed149781a31585d88ac39303a9a76aa61bec6de9d1207bcdac04d",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_202_demkni": "4a2ff83acf78c84c2a46548999668c4f020bf6f248c224f29712393fae483aba",
+        "operator:char_136_hsguma": "8378f3601601ee13f68e45334d9496e634063802247fe0f5f0548012cc99857b",
+        "operator:char_179_cgbird": "7b39cdd01138fc2de36ea15bd76937a2e70044b04a2523b4c4e1435c34cabefc",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "7db00d5d73b3b4227ff23e1efe71744587f25909a322e7ea264504cac3a72168",
+    "id": "example-2-4",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "4-2 · 5 人挂机",
+    "notes": "按费用依次下人，装备一技能，不开手动技能。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "5 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "4-2",
+      "maxOperators": 5,
+      "elite": 2,
+      "level": 60,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "F3",
+        "row": 4,
+        "col": 5,
+        "facing": "E",
+        "at": 4
+      },
+      {
+        "n": 2,
+        "name": "星熊",
+        "operatorId": "char_136_hsguma",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_hsguma_1",
+        "skillName": "战意",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 23,
+        "dp": 23,
+        "cell": "H3",
+        "row": 4,
+        "col": 7,
+        "facing": "N",
+        "at": 27
+      },
+      {
+        "n": 3,
+        "name": "史都华德",
+        "operatorId": "char_210_stward",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skchr_stward_1",
+        "skillName": "强力击·α型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 18,
+        "dp": 18,
+        "cell": "G3",
+        "row": 4,
+        "col": 6,
+        "facing": "E",
+        "at": 45
+      },
+      {
+        "n": 4,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "H5",
+        "row": 2,
+        "col": 7,
+        "facing": "N",
+        "at": 57
+      },
+      {
+        "n": 5,
+        "name": "调香师",
+        "operatorId": "char_181_flower",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skcom_heal_up[2]",
+        "skillName": "治疗强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 16,
+        "dp": 16,
+        "cell": "I4",
+        "row": 3,
+        "col": 8,
+        "facing": "W",
+        "at": 73
+      }
+    ],
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 5,
+        "facing": "E"
+      },
+      {
+        "name": "星熊",
+        "row": 4,
+        "col": 7,
+        "facing": "N"
+      },
+      {
+        "name": "史都华德",
+        "row": 4,
+        "col": 6,
+        "facing": "E"
+      },
+      {
+        "name": "杰西卡",
+        "row": 2,
+        "col": 7,
+        "facing": "N"
+      },
+      {
+        "name": "调香师",
+        "row": 3,
+        "col": 8,
+        "facing": "W"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 35,
+      "total": 35,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 181.5,
+      "finish": 73,
+      "checks": [
+        23,
+        23
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.07,
+      "manualActions": 0
+    },
+    "stageId": "main_04-02",
+    "stage": "4-2",
+    "name": "雨中漫步",
+    "mode": "main",
+    "group": "main_4",
+    "topic": "第四章 · 急性衰竭",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "cf75c43a4a34d57340c6a12479299fe32eb7435b978e3639d3f983a928e8b312",
+      "stamps": {
+        "stage:main_04-02": "ba878edb39a6569efb1a5e036e669e6e99b1dcd9eace3139d6909e9061e3cf57",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1010_demon": "edc69b8fb7f321a31ab80280b1f5d69f4288d334a78b67fda6b6a600f6d6289e",
+        "enemy:enemy_1011_wizard_2": "69f9134597e6b2d0d4033bf38afb13082de87b4a4d3da27a3d0f9f3b3bcfc1e2",
+        "enemy:enemy_1000_gopro_3": "6a925f08b0f80268682aee274063327822f05fe8c46ef39aa76748b417aacdfe",
+        "enemy:enemy_1003_ncbow_2": "3b316669397d0cee59e157453eb24ef08521cff729fafca3a307e712f1a0956b",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_136_hsguma": "8378f3601601ee13f68e45334d9496e634063802247fe0f5f0548012cc99857b",
+        "operator:char_210_stward": "5831e450a0e9498ce14d3afa969cb54e1d9e0cb7d90536abb222ec982104921d",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_181_flower": "400d09ac1c9370457e314a01f32c6708cb64adc9f187c88245f87e4d3b9c65e9",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "b34d0fc6854dc10189174be502cb7cd157968e3e023522dfcfb36f5bfe70809e",
+    "id": "example-4-2",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "S2-5 · 3 人挂机",
+    "notes": "按费用依次下人，装备一技能，不开手动技能。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "3 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "S2-5",
+      "maxOperators": 3,
+      "elite": 2,
+      "level": 60,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "星熊",
+        "operatorId": "char_136_hsguma",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_hsguma_1",
+        "skillName": "战意",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 23,
+        "dp": 23,
+        "cell": "B5",
+        "row": 2,
+        "col": 1,
+        "facing": "N",
+        "at": 13
+      },
+      {
+        "n": 2,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "C4",
+        "row": 3,
+        "col": 2,
+        "facing": "W",
+        "at": 27
+      },
+      {
+        "n": 3,
+        "name": "调香师",
+        "operatorId": "char_181_flower",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skcom_heal_up[2]",
+        "skillName": "治疗强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 16,
+        "dp": 16,
+        "cell": "C5",
+        "row": 2,
+        "col": 2,
+        "facing": "N",
+        "at": 43
+      }
+    ],
+    "plan": [
+      {
+        "name": "星熊",
+        "row": 2,
+        "col": 1,
+        "facing": "N"
+      },
+      {
+        "name": "能天使",
+        "row": 3,
+        "col": 2,
+        "facing": "W"
+      },
+      {
+        "name": "调香师",
+        "row": 2,
+        "col": 2,
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 31,
+      "total": 31,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 224.63,
+      "finish": 43,
+      "checks": [
+        21,
+        21
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.75,
+      "manualActions": 0
+    },
+    "stageId": "sub_02-05",
+    "stage": "S2-5",
+    "name": "术师-1",
+    "mode": "main",
+    "group": "main_2",
+    "topic": "第二章 · 异卵同生",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "bbdeaef616d0e6648cad273cc95a48c7fd8f22d9ba9b82ba695fe9798fc232c6",
+      "stamps": {
+        "stage:sub_02-05": "68f022e0c3f28fd6744217f1ae18dd595722e4b68c51fc356c47ad3ace97f9bf",
+        "enemy:enemy_1018_aoemag": "1a2dff9735db5ec7ea1f6ebc990e53c720de34de1999e654e4402054d0288501",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1003_ncbow": "ad90ba7c90bed149781a31585d88ac39303a9a76aa61bec6de9d1207bcdac04d",
+        "enemy:enemy_1014_rogue": "d7a2f7ff76151c11c003311600e6dd8c46644fb758df0b8c4196cb5f5f82a3f7",
+        "enemy:enemy_1011_wizard": "dcf05a54277e02225e6df477c1ffae061e8d856ab9e9356279ae92cfff135de4",
+        "enemy:enemy_1033_handax": "6ccffe48e46036bfcad76fe7c4cb0de6a73776065524109f188c0cfb7d8f9ec2",
+        "operator:char_136_hsguma": "8378f3601601ee13f68e45334d9496e634063802247fe0f5f0548012cc99857b",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_181_flower": "400d09ac1c9370457e314a01f32c6708cb64adc9f187c88245f87e4d3b9c65e9",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "a789f24e259a1b8fb78595fb18094f3607db36d58277cc87f51a5b8302714335",
+    "id": "example-s2-5",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "2-6 · 6 人挂机",
+    "notes": "按费用依次下人，手动技能不点。先演习核对多路出怪的节奏。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "6 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "2-6",
+      "maxOperators": 6,
+      "elite": 2,
+      "level": 80,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "I3",
+        "row": 5,
+        "col": 8,
+        "facing": "W",
+        "at": 4
+      },
+      {
+        "n": 2,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_bluep_1",
+        "skillName": "二重射击·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 13,
+        "cell": "I6",
+        "row": 2,
+        "col": 8,
+        "facing": "W",
+        "at": 17
+      },
+      {
+        "n": 3,
+        "name": "白面鸮",
+        "operatorId": "char_128_plosis",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skcom_heal_up[3]",
+        "skillName": "治疗强化·γ型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 17,
+        "dp": 17,
+        "cell": "H3",
+        "row": 5,
+        "col": 7,
+        "facing": "S",
+        "at": 34
+      },
+      {
+        "n": 4,
+        "name": "流星",
+        "operatorId": "char_126_shotst",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skchr_shotst_1",
+        "skillName": "碎甲击",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "G6",
+        "row": 2,
+        "col": 6,
+        "facing": "W",
+        "at": 46
+      },
+      {
+        "n": 5,
+        "name": "星熊",
+        "operatorId": "char_136_hsguma",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_hsguma_1",
+        "skillName": "战意",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 23,
+        "dp": 23,
+        "cell": "J3",
+        "row": 5,
+        "col": 9,
+        "facing": "W",
+        "at": 69
+      },
+      {
+        "n": 6,
+        "name": "蛇屠箱",
+        "operatorId": "char_150_snakek",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skcom_def_up[2]",
+        "skillName": "防御力强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "J6",
+        "row": 2,
+        "col": 9,
+        "facing": "W",
+        "at": 90
+      }
+    ],
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 5,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "蓝毒",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "白面鸮",
+        "row": 5,
+        "col": 7,
+        "facing": "S"
+      },
+      {
+        "name": "流星",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "星熊",
+        "row": 5,
+        "col": 9,
+        "facing": "W"
+      },
+      {
+        "name": "蛇屠箱",
+        "row": 2,
+        "col": 9,
+        "facing": "W"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 54,
+      "total": 54,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 191.53,
+      "finish": 90,
+      "checks": [
+        24,
+        24
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.16,
+      "manualActions": 0
+    },
+    "stageId": "main_02-06",
+    "stage": "2-6",
+    "name": "握紧扶手",
+    "mode": "main",
+    "group": "main_2",
+    "topic": "第二章 · 异卵同生",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "a6c37d0347989113d48467bd32b2a2a1199d1660052f6a6b8181b2227d97f357",
+      "stamps": {
+        "stage:main_02-06": "a37818e36f13472a0d3fd396b63b31e488de69ef89fbf610588bb032d15e8c6a",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1003_ncbow": "ad90ba7c90bed149781a31585d88ac39303a9a76aa61bec6de9d1207bcdac04d",
+        "enemy:enemy_1003_ncbow_2": "3b316669397d0cee59e157453eb24ef08521cff729fafca3a307e712f1a0956b",
+        "enemy:enemy_1000_gopro": "3c80ef8025e2a580d933b855fbec8cebf557aa68874c5d0e5057ea579450b82e",
+        "enemy:enemy_1011_wizard": "dcf05a54277e02225e6df477c1ffae061e8d856ab9e9356279ae92cfff135de4",
+        "enemy:enemy_1030_wteeth": "41a00ff4a557d438d2cfebb1fc8023e89f8d54f580b615a2a7c0f42bf7ce5fdd",
+        "enemy:enemy_1013_airdrp": "9373b6a379a0e16e602d2305e263939a441445206a1453033d6631fbb651d545",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_129_bluep": "91bb305cd00b56d7a270f1964868cc0300d14dbe54de45b309f4b89fd30a0e9f",
+        "operator:char_128_plosis": "92db15547e6aea44e9de10f3643a6d6cab664a97911cd143f2a32cdd72270e75",
+        "operator:char_126_shotst": "84ff7f5a536d0212f2d97c69455a2217d6fd38569fb17c4a2ca68050b6b99bbe",
+        "operator:char_136_hsguma": "8378f3601601ee13f68e45334d9496e634063802247fe0f5f0548012cc99857b",
+        "operator:char_150_snakek": "c32081fb9d5aa418338b6a87a4c3416f018d6c2d196431cfb9bfc5fd02a2783c",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "0fd59774806f109279949416fad0caa9e762cc0a61b1d8870a2b5c0df58686c2",
+    "id": "example-2-6",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "S2-7 · 6 人挂机",
+    "notes": "按费用依次下人，手动技能不点。先演习核对多路出怪的节奏。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "6 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "S2-7",
+      "maxOperators": 6,
+      "elite": 2,
+      "level": 80,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "I3",
+        "row": 4,
+        "col": 8,
+        "facing": "W",
+        "at": 4
+      },
+      {
+        "n": 2,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_bluep_1",
+        "skillName": "二重射击·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 13,
+        "cell": "I5",
+        "row": 2,
+        "col": 8,
+        "facing": "W",
+        "at": 17
+      },
+      {
+        "n": 3,
+        "name": "调香师",
+        "operatorId": "char_181_flower",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skcom_heal_up[2]",
+        "skillName": "治疗强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 16,
+        "dp": 16,
+        "cell": "I4",
+        "row": 3,
+        "col": 8,
+        "facing": "E",
+        "at": 33
+      },
+      {
+        "n": 4,
+        "name": "星熊",
+        "operatorId": "char_136_hsguma",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_hsguma_1",
+        "skillName": "战意",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 23,
+        "dp": 23,
+        "cell": "J3",
+        "row": 4,
+        "col": 9,
+        "facing": "W",
+        "at": 56
+      },
+      {
+        "n": 5,
+        "name": "蛇屠箱",
+        "operatorId": "char_150_snakek",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skcom_def_up[2]",
+        "skillName": "防御力强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "J5",
+        "row": 2,
+        "col": 9,
+        "facing": "W",
+        "at": 77
+      },
+      {
+        "n": 6,
+        "name": "白面鸮",
+        "operatorId": "char_128_plosis",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skcom_heal_up[3]",
+        "skillName": "治疗强化·γ型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 17,
+        "dp": 17,
+        "cell": "G4",
+        "row": 3,
+        "col": 6,
+        "facing": "E",
+        "at": 94
+      }
+    ],
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "蓝毒",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "调香师",
+        "row": 3,
+        "col": 8,
+        "facing": "E"
+      },
+      {
+        "name": "星熊",
+        "row": 4,
+        "col": 9,
+        "facing": "W"
+      },
+      {
+        "name": "蛇屠箱",
+        "row": 2,
+        "col": 9,
+        "facing": "W"
+      },
+      {
+        "name": "白面鸮",
+        "row": 3,
+        "col": 6,
+        "facing": "E"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 32,
+      "total": 32,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 197.9,
+      "finish": 94,
+      "checks": [
+        24,
+        24
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.99,
+      "manualActions": 0
+    },
+    "stageId": "sub_02-07",
+    "stage": "S2-7",
+    "name": "术师-3",
+    "mode": "main",
+    "group": "main_2",
+    "topic": "第二章 · 异卵同生",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "0546c6702b46336323872cdab567b476b31a7f6feddefe54c14e49151df19f5b",
+      "stamps": {
+        "stage:sub_02-07": "fc4804893abbe1b2a9d697e1182cb4e997a2fd29a8557bdaee33ff84a23f3b29",
+        "enemy:enemy_1018_aoemag": "1a2dff9735db5ec7ea1f6ebc990e53c720de34de1999e654e4402054d0288501",
+        "enemy:enemy_1000_gopro": "3c80ef8025e2a580d933b855fbec8cebf557aa68874c5d0e5057ea579450b82e",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1030_wteeth": "41a00ff4a557d438d2cfebb1fc8023e89f8d54f580b615a2a7c0f42bf7ce5fdd",
+        "enemy:enemy_1011_wizard": "dcf05a54277e02225e6df477c1ffae061e8d856ab9e9356279ae92cfff135de4",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_129_bluep": "91bb305cd00b56d7a270f1964868cc0300d14dbe54de45b309f4b89fd30a0e9f",
+        "operator:char_181_flower": "400d09ac1c9370457e314a01f32c6708cb64adc9f187c88245f87e4d3b9c65e9",
+        "operator:char_136_hsguma": "8378f3601601ee13f68e45334d9496e634063802247fe0f5f0548012cc99857b",
+        "operator:char_150_snakek": "c32081fb9d5aa418338b6a87a4c3416f018d6c2d196431cfb9bfc5fd02a2783c",
+        "operator:char_128_plosis": "92db15547e6aea44e9de10f3643a6d6cab664a97911cd143f2a32cdd72270e75",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "acbc1ea604fbe856edd821e81a8846ea1933387291cdf326ce0ee9183da97821",
+    "id": "example-s2-7",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "CB-1 · 7 人挂机",
+    "notes": "按费用依次下人，手动技能不点。先演习核对多路出怪的节奏。",
+    "tags": [
+      "活动",
+      "摆完挂机",
+      "模拟",
+      "7 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "CB-1",
+      "maxOperators": 7,
+      "elite": 2,
+      "level": 80,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "H3",
+        "row": 4,
+        "col": 7,
+        "facing": "W",
+        "at": 4
+      },
+      {
+        "n": 2,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "G5",
+        "row": 2,
+        "col": 6,
+        "facing": "W",
+        "at": 16
+      },
+      {
+        "n": 3,
+        "name": "调香师",
+        "operatorId": "char_181_flower",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skcom_heal_up[2]",
+        "skillName": "治疗强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 16,
+        "dp": 16,
+        "cell": "H4",
+        "row": 3,
+        "col": 7,
+        "facing": "W",
+        "at": 32
+      },
+      {
+        "n": 4,
+        "name": "星熊",
+        "operatorId": "char_136_hsguma",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_hsguma_1",
+        "skillName": "战意",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 23,
+        "dp": 23,
+        "cell": "H2",
+        "row": 5,
+        "col": 7,
+        "facing": "W",
+        "at": 55
+      },
+      {
+        "n": 5,
+        "name": "蛇屠箱",
+        "operatorId": "char_150_snakek",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skcom_def_up[2]",
+        "skillName": "防御力强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "H6",
+        "row": 1,
+        "col": 7,
+        "facing": "W",
+        "at": 76
+      },
+      {
+        "n": 6,
+        "name": "艾雅法拉",
+        "operatorId": "char_180_amgoat",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_amgoat_1",
+        "skillName": "二重咏唱",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "D5",
+        "row": 2,
+        "col": 3,
+        "facing": "E",
+        "at": 97
+      },
+      {
+        "n": 7,
+        "name": "史都华德",
+        "operatorId": "char_210_stward",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skchr_stward_1",
+        "skillName": "强力击·α型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 18,
+        "dp": 18,
+        "cell": "G4",
+        "row": 3,
+        "col": 6,
+        "facing": "N",
+        "at": 115
+      }
+    ],
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 7,
+        "facing": "W"
+      },
+      {
+        "name": "杰西卡",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "调香师",
+        "row": 3,
+        "col": 7,
+        "facing": "W"
+      },
+      {
+        "name": "星熊",
+        "row": 5,
+        "col": 7,
+        "facing": "W"
+      },
+      {
+        "name": "蛇屠箱",
+        "row": 1,
+        "col": 7,
+        "facing": "W"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 2,
+        "col": 3,
+        "facing": "E"
+      },
+      {
+        "name": "史都华德",
+        "row": 3,
+        "col": 6,
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 23,
+      "total": 23,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 152.93,
+      "finish": 115,
+      "checks": [
+        25,
+        25
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.57,
+      "manualActions": 0
+    },
+    "stageId": "act5d0_01",
+    "stage": "CB-1",
+    "name": "6:44P.M.",
+    "mode": "activity",
+    "group": "act14d7",
+    "topic": "喧闹法则·复刻",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "2a860c6b8f1c178c8ed0cf3b3464cd99cfd7dc4fc5cd566853133649f8af26ad",
+      "stamps": {
+        "stage:act5d0_01": "ba2505fed123e23734be03c8f8745ff60f06fa74a1548f2d470b45fa72a4005f",
+        "enemy:enemy_1055_ganman": "b226779fbd5055b18e0e069c51018490baeb1360759cc4ec7e70d6b7f62808db",
+        "enemy:enemy_1052_noramr": "1de20a813fe3a3fc5b65e0de2191d29679d78edf6ba88d59a566f23a180abf2a",
+        "enemy:enemy_1051_norwiz": "6678acfe476063dcffe9ffded0ed6b6b25637f6a24122ea91cc4c939e0f9097d",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_181_flower": "400d09ac1c9370457e314a01f32c6708cb64adc9f187c88245f87e4d3b9c65e9",
+        "operator:char_136_hsguma": "8378f3601601ee13f68e45334d9496e634063802247fe0f5f0548012cc99857b",
+        "operator:char_150_snakek": "c32081fb9d5aa418338b6a87a4c3416f018d6c2d196431cfb9bfc5fd02a2783c",
+        "operator:char_180_amgoat": "9d5d54e71bc59771a340930d6d96389cc9883fea08e31b0b272b2e583a0a7585",
+        "operator:char_210_stward": "5831e450a0e9498ce14d3afa969cb54e1d9e0cb7d90536abb222ec982104921d",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "281265c014f70eb2162ce13b443e0ebdefb9c52702af05c09824d2701c6bc606",
+    "id": "example-cb-1",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "S2-6 · 7 人挂机",
+    "notes": "按费用依次下人，手动技能不点。先演习核对多路出怪的节奏。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "7 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "S2-6",
+      "maxOperators": 7,
+      "elite": 2,
+      "level": 80,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "E3",
+        "row": 4,
+        "col": 4,
+        "facing": "W",
+        "at": 4
+      },
+      {
+        "n": 2,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "I3",
+        "row": 4,
+        "col": 8,
+        "facing": "W",
+        "at": 16
+      },
+      {
+        "n": 3,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_bluep_1",
+        "skillName": "二重射击·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 13,
+        "cell": "E5",
+        "row": 2,
+        "col": 4,
+        "facing": "W",
+        "at": 29
+      },
+      {
+        "n": 4,
+        "name": "流星",
+        "operatorId": "char_126_shotst",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skchr_shotst_1",
+        "skillName": "碎甲击",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "I5",
+        "row": 2,
+        "col": 8,
+        "facing": "W",
+        "at": 41
+      },
+      {
+        "n": 5,
+        "name": "调香师",
+        "operatorId": "char_181_flower",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skcom_heal_up[2]",
+        "skillName": "治疗强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 16,
+        "dp": 16,
+        "cell": "E4",
+        "row": 3,
+        "col": 4,
+        "facing": "E",
+        "at": 57
+      },
+      {
+        "n": 6,
+        "name": "白面鸮",
+        "operatorId": "char_128_plosis",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skcom_heal_up[3]",
+        "skillName": "治疗强化·γ型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 17,
+        "dp": 17,
+        "cell": "I4",
+        "row": 3,
+        "col": 8,
+        "facing": "W",
+        "at": 74
+      },
+      {
+        "n": 7,
+        "name": "安德切尔",
+        "operatorId": "char_211_adnach",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skcom_atk_up[1]",
+        "skillName": "攻击力强化·α型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "D5",
+        "row": 2,
+        "col": 3,
+        "facing": "W",
+        "at": 85
+      }
+    ],
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 4,
+        "facing": "W"
+      },
+      {
+        "name": "杰西卡",
+        "row": 4,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "蓝毒",
+        "row": 2,
+        "col": 4,
+        "facing": "W"
+      },
+      {
+        "name": "流星",
+        "row": 2,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "调香师",
+        "row": 3,
+        "col": 4,
+        "facing": "E"
+      },
+      {
+        "name": "白面鸮",
+        "row": 3,
+        "col": 8,
+        "facing": "W"
+      },
+      {
+        "name": "安德切尔",
+        "row": 2,
+        "col": 3,
+        "facing": "W"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 40,
+      "total": 40,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 151.7,
+      "finish": 85,
+      "checks": [
+        25,
+        25
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.41,
+      "manualActions": 0
+    },
+    "stageId": "sub_02-06",
+    "stage": "S2-6",
+    "name": "术师-2",
+    "mode": "main",
+    "group": "main_2",
+    "topic": "第二章 · 异卵同生",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "938121e0a69fc425491b359ae6c3fa7ea5e605ce03252e0474ff2022eb0c1a8e",
+      "stamps": {
+        "stage:sub_02-06": "d2c96eedcaa72d887b216403d6549182fb2cbd9213bae2e5a4da0d5cdde7a8cb",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1000_gopro_2": "b75c0bf8c02b7d7f4fa1e06ed0ebe36f9b2c7642ef4d0f2f8ed1e21168ffd0f9",
+        "enemy:enemy_1033_handax": "6ccffe48e46036bfcad76fe7c4cb0de6a73776065524109f188c0cfb7d8f9ec2",
+        "enemy:enemy_1011_wizard": "dcf05a54277e02225e6df477c1ffae061e8d856ab9e9356279ae92cfff135de4",
+        "enemy:enemy_1018_aoemag": "1a2dff9735db5ec7ea1f6ebc990e53c720de34de1999e654e4402054d0288501",
+        "enemy:enemy_1030_wteeth": "41a00ff4a557d438d2cfebb1fc8023e89f8d54f580b615a2a7c0f42bf7ce5fdd",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_129_bluep": "91bb305cd00b56d7a270f1964868cc0300d14dbe54de45b309f4b89fd30a0e9f",
+        "operator:char_126_shotst": "84ff7f5a536d0212f2d97c69455a2217d6fd38569fb17c4a2ca68050b6b99bbe",
+        "operator:char_181_flower": "400d09ac1c9370457e314a01f32c6708cb64adc9f187c88245f87e4d3b9c65e9",
+        "operator:char_128_plosis": "92db15547e6aea44e9de10f3643a6d6cab664a97911cd143f2a32cdd72270e75",
+        "operator:char_211_adnach": "e13475f7d3a32b1a95b665925c7eedcd7f798252b1492520413824ba60f4c56c",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "1467de0c090adce1ca6bd64fe85429aa18cac2e89f45a0acd85c8fd7122a77be",
+    "id": "example-s2-6",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "S2-10 · 8 人挂机",
+    "notes": "按费用依次下人，手动技能不点。先演习核对多路出怪的节奏。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "8 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "S2-10",
+      "maxOperators": 8,
+      "elite": 2,
+      "level": 80,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "斑点",
+        "operatorId": "char_284_spot",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skchr_spot_1",
+        "skillName": "次级治疗模式",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 17,
+        "dp": 17,
+        "cell": "D3",
+        "row": 5,
+        "col": 3,
+        "facing": "W",
+        "at": 7
+      },
+      {
+        "n": 2,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "C4",
+        "row": 4,
+        "col": 2,
+        "facing": "N",
+        "at": 21
+      },
+      {
+        "n": 3,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "D4",
+        "row": 4,
+        "col": 3,
+        "facing": "N",
+        "at": 33
+      },
+      {
+        "n": 4,
+        "name": "艾雅法拉",
+        "operatorId": "char_180_amgoat",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_amgoat_1",
+        "skillName": "二重咏唱",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "E4",
+        "row": 4,
+        "col": 4,
+        "facing": "N",
+        "at": 54
+      },
+      {
+        "n": 5,
+        "name": "调香师",
+        "operatorId": "char_181_flower",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skcom_heal_up[2]",
+        "skillName": "治疗强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 16,
+        "dp": 16,
+        "cell": "B4",
+        "row": 4,
+        "col": 1,
+        "facing": "E",
+        "at": 70
+      },
+      {
+        "n": 6,
+        "name": "星熊",
+        "operatorId": "char_136_hsguma",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_hsguma_1",
+        "skillName": "战意",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 23,
+        "dp": 23,
+        "cell": "C3",
+        "row": 5,
+        "col": 2,
+        "facing": "E",
+        "at": 93
+      },
+      {
+        "n": 7,
+        "name": "塞雷娅",
+        "operatorId": "char_202_demkni",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_demkni_1",
+        "skillName": "急救",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 22,
+        "dp": 22,
+        "cell": "C2",
+        "row": 6,
+        "col": 2,
+        "facing": "E",
+        "at": 115
+      },
+      {
+        "n": 8,
+        "name": "白面鸮",
+        "operatorId": "char_128_plosis",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skcom_heal_up[3]",
+        "skillName": "治疗强化·γ型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 17,
+        "dp": 17,
+        "cell": "F4",
+        "row": 4,
+        "col": 5,
+        "facing": "W",
+        "at": 132
+      }
+    ],
+    "plan": [
+      {
+        "name": "斑点",
+        "row": 5,
+        "col": 3,
+        "facing": "W"
+      },
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 2,
+        "facing": "N"
+      },
+      {
+        "name": "杰西卡",
+        "row": 4,
+        "col": 3,
+        "facing": "N"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 4,
+        "col": 4,
+        "facing": "N"
+      },
+      {
+        "name": "调香师",
+        "row": 4,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "星熊",
+        "row": 5,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "塞雷娅",
+        "row": 6,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "白面鸮",
+        "row": 4,
+        "col": 5,
+        "facing": "W"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 41,
+      "total": 41,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 195.13,
+      "finish": 132,
+      "checks": [
+        26,
+        26
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.07,
+      "manualActions": 0
+    },
+    "stageId": "sub_02-10",
+    "stage": "S2-10",
+    "name": "窒息-1",
+    "mode": "main",
+    "group": "main_2",
+    "topic": "第二章 · 异卵同生",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "32f6637b9f43595cf1c969635312f3cda20188e2ce7fe9ff16a9da63db8b5fef",
+      "stamps": {
+        "stage:sub_02-10": "05adb2d06a5b5b09e973d61039e664e36d89f6e34a759ccb2665ea5de2a65933",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1018_aoemag": "1a2dff9735db5ec7ea1f6ebc990e53c720de34de1999e654e4402054d0288501",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "enemy:enemy_1030_wteeth": "41a00ff4a557d438d2cfebb1fc8023e89f8d54f580b615a2a7c0f42bf7ce5fdd",
+        "enemy:enemy_1011_wizard": "dcf05a54277e02225e6df477c1ffae061e8d856ab9e9356279ae92cfff135de4",
+        "enemy:enemy_1014_rogue": "d7a2f7ff76151c11c003311600e6dd8c46644fb758df0b8c4196cb5f5f82a3f7",
+        "operator:char_284_spot": "9d549c4da12bea159e22f36752e60e0f8cd300645bd120d8c7969712d7fcd7df",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_180_amgoat": "9d5d54e71bc59771a340930d6d96389cc9883fea08e31b0b272b2e583a0a7585",
+        "operator:char_181_flower": "400d09ac1c9370457e314a01f32c6708cb64adc9f187c88245f87e4d3b9c65e9",
+        "operator:char_136_hsguma": "8378f3601601ee13f68e45334d9496e634063802247fe0f5f0548012cc99857b",
+        "operator:char_202_demkni": "4a2ff83acf78c84c2a46548999668c4f020bf6f248c224f29712393fae483aba",
+        "operator:char_128_plosis": "92db15547e6aea44e9de10f3643a6d6cab664a97911cd143f2a32cdd72270e75",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "6fe8b70c15ae2b06a56d1691bf22282d04bd429692a2d6ad92b44c674350b5d5",
+    "id": "example-s2-10",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "S2-11 · 8 人挂机",
+    "notes": "先集中处理上路，第三步用翎羽拦住快怪。下路先由闪灵和夜莺补治疗，再放白金。请等足费用。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "8 人"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "S2-11",
+      "maxOperators": 8,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "D4",
+        "row": 4,
+        "col": 3,
+        "facing": "N",
+        "at": 2
+      },
+      {
+        "n": 2,
+        "name": "安德切尔",
+        "operatorId": "char_211_adnach",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skcom_atk_up[1]",
+        "skillName": "攻击力强化·α型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "B4",
+        "row": 4,
+        "col": 1,
+        "facing": "E",
+        "at": 13
+      },
+      {
+        "n": 3,
+        "name": "翎羽",
+        "operatorId": "char_192_falco",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skcom_quickattack[1]",
+        "skillName": "迅捷打击·α型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 10,
+        "dp": 10,
+        "cell": "B2",
+        "row": 6,
+        "col": 1,
+        "facing": "W",
+        "at": 23
+      },
+      {
+        "n": 4,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "C4",
+        "row": 4,
+        "col": 2,
+        "facing": "N",
+        "at": 37
+      },
+      {
+        "n": 5,
+        "name": "星熊",
+        "operatorId": "char_136_hsguma",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_hsguma_1",
+        "skillName": "战意",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 23,
+        "dp": 23,
+        "cell": "C3",
+        "row": 5,
+        "col": 2,
+        "facing": "W",
+        "at": 60
+      },
+      {
+        "n": 6,
+        "name": "闪灵",
+        "operatorId": "char_147_shining",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_shining_1",
+        "skillName": "信条",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 20,
+        "dp": 20,
+        "cell": "C6",
+        "row": 2,
+        "col": 2,
+        "facing": "N",
+        "at": 80
+      },
+      {
+        "n": 7,
+        "name": "夜莺",
+        "operatorId": "char_179_cgbird",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skcom_heal_up[3]",
+        "skillName": "治疗强化·γ型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 18,
+        "dp": 18,
+        "cell": "D6",
+        "row": 2,
+        "col": 3,
+        "facing": "N",
+        "at": 98
+      },
+      {
+        "n": 8,
+        "name": "白金",
+        "operatorId": "char_204_platnm",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skcom_atk_up[3]",
+        "skillName": "攻击力强化·γ型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 13,
+        "cell": "B6",
+        "row": 2,
+        "col": 1,
+        "facing": "N",
+        "at": 111
+      }
+    ],
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 4,
+        "col": 3,
+        "facing": "N"
+      },
+      {
+        "name": "安德切尔",
+        "row": 4,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "翎羽",
+        "row": 6,
+        "col": 1,
+        "facing": "W"
+      },
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 2,
+        "facing": "N"
+      },
+      {
+        "name": "星熊",
+        "row": 5,
+        "col": 2,
+        "facing": "W"
+      },
+      {
+        "name": "闪灵",
+        "row": 2,
+        "col": 2,
+        "facing": "N"
+      },
+      {
+        "name": "夜莺",
+        "row": 2,
+        "col": 3,
+        "facing": "N"
+      },
+      {
+        "name": "白金",
+        "row": 2,
+        "col": 1,
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 48,
+      "total": 48,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 202.5,
+      "finish": 111,
+      "checks": [
+        26,
+        26
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.26,
+      "manualActions": 0
+    },
+    "stageId": "sub_02-11",
+    "stage": "S2-11",
+    "name": "窒息-2",
+    "mode": "main",
+    "group": "main_2",
+    "topic": "第二章 · 异卵同生",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "e4f6cdb3e59b1c2a10225849983b88a077151a6770989c5eaa5c87d935d5787d",
+      "stamps": {
+        "stage:sub_02-11": "17aee1100fd5956ad1661f933ca67eb96a0e5c6669d5d0479297f4fd49ae3243",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "enemy:enemy_1028_mocock": "b4b6ab84a79bb95598aaf8702481e198cb6408295bab6c59eff9d17188a4520b",
+        "enemy:enemy_1030_wteeth": "41a00ff4a557d438d2cfebb1fc8023e89f8d54f580b615a2a7c0f42bf7ce5fdd",
+        "enemy:enemy_1018_aoemag": "1a2dff9735db5ec7ea1f6ebc990e53c720de34de1999e654e4402054d0288501",
+        "enemy:enemy_1028_mocock_2": "d9a5f311e43e4bf2c9dfe9f16b5c2d77ae9727fee830478f0218998825047e97",
+        "enemy:enemy_1027_mob_2": "17bf4bac9398a36475951655fb57134b5337977f67cb21de0a40ed90f5777e3b",
+        "enemy:enemy_1011_wizard": "dcf05a54277e02225e6df477c1ffae061e8d856ab9e9356279ae92cfff135de4",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_211_adnach": "e13475f7d3a32b1a95b665925c7eedcd7f798252b1492520413824ba60f4c56c",
+        "operator:char_192_falco": "e32713b9879f5dc656cf47b97c99c6a2bfddfaca93951e55c2c0ca00b45b67a2",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_136_hsguma": "8378f3601601ee13f68e45334d9496e634063802247fe0f5f0548012cc99857b",
+        "operator:char_147_shining": "af6c15c0fe80a39f9cec416bb48bb682fc8b7b574fb642fff5de991ccb02e40b",
+        "operator:char_179_cgbird": "7b39cdd01138fc2de36ea15bd76937a2e70044b04a2523b4c4e1435c34cabefc",
+        "operator:char_204_platnm": "c313dfc350907f7b07c106b1104b1fccf332433282becb94006531f6df9eaa91",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "d6e12659cd61adf655f907c45d1e36b36a127617cbf77e662bb07ff2a0701aba",
+    "id": "example-s2-11",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "5-1 · 8 人挂机",
+    "notes": "仅供研究。基准模拟零漏，但有压力场景失败。请重点核对开局特战术师的攻击和下人时机。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "8 人",
+      "需复核"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "5-1",
+      "maxOperators": 8,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "C2",
+        "row": 5,
+        "col": 2,
+        "facing": "S",
+        "at": 4
+      },
+      {
+        "n": 2,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "F3",
+        "row": 4,
+        "col": 5,
+        "facing": "W",
+        "at": 16
+      },
+      {
+        "n": 3,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_bluep_1",
+        "skillName": "二重射击·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 13,
+        "cell": "B2",
+        "row": 5,
+        "col": 1,
+        "facing": "S",
+        "at": 29
+      },
+      {
+        "n": 4,
+        "name": "调香师",
+        "operatorId": "char_181_flower",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skcom_heal_up[2]",
+        "skillName": "治疗强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 16,
+        "dp": 16,
+        "cell": "B5",
+        "row": 2,
+        "col": 1,
+        "facing": "N",
+        "at": 45
+      },
+      {
+        "n": 5,
+        "name": "临光",
+        "operatorId": "char_148_nearl",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_nearl_1",
+        "skillName": "急救",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "E2",
+        "row": 5,
+        "col": 4,
+        "facing": "E",
+        "at": 66
+      },
+      {
+        "n": 6,
+        "name": "山",
+        "operatorId": "char_264_f12yin",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_f12yin_1",
+        "skillName": "左勾扫拳",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "C3",
+        "row": 4,
+        "col": 2,
+        "facing": "E",
+        "at": 77
+      },
+      {
+        "n": 7,
+        "name": "蛇屠箱",
+        "operatorId": "char_150_snakek",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skcom_def_up[2]",
+        "skillName": "防御力强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 21,
+        "cell": "C4",
+        "row": 3,
+        "col": 2,
+        "facing": "E",
+        "at": 98
+      },
+      {
+        "n": 8,
+        "name": "闪灵",
+        "operatorId": "char_147_shining",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_shining_1",
+        "skillName": "信条",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 20,
+        "dp": 20,
+        "cell": "F4",
+        "row": 3,
+        "col": 5,
+        "facing": "N",
+        "at": 118
+      }
+    ],
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 5,
+        "col": 2,
+        "facing": "S"
+      },
+      {
+        "name": "杰西卡",
+        "row": 4,
+        "col": 5,
+        "facing": "W"
+      },
+      {
+        "name": "蓝毒",
+        "row": 5,
+        "col": 1,
+        "facing": "S"
+      },
+      {
+        "name": "调香师",
+        "row": 2,
+        "col": 1,
+        "facing": "N"
+      },
+      {
+        "name": "临光",
+        "row": 5,
+        "col": 4,
+        "facing": "E"
+      },
+      {
+        "name": "山",
+        "row": 4,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "蛇屠箱",
+        "row": 3,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "闪灵",
+        "row": 3,
+        "col": 5,
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 43,
+      "total": 43,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 183.53,
+      "finish": 118,
+      "checks": [
+        24,
+        26
+      ],
+      "grid": [
+        76,
+        96
+      ],
+      "failed": [
+        "关闭所有技能收益",
+        "无技能组合压力"
+      ],
+      "minHp": 0,
+      "manualActions": 0
+    },
+    "stageId": "main_05-01",
+    "stage": "5-1",
+    "name": "冤家易结",
+    "mode": "main",
+    "group": "main_5",
+    "topic": "第五章 · 靶向药物",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "06a2c96e0f97159f5ea3449856527418c39dd895166c72c16353dbafe87d5e1d",
+      "stamps": {
+        "stage:main_05-01": "40804c9db7578ae0ffad222232dc92c62ea4da72c3ce908c299f0c79359ca1ff",
+        "enemy:enemy_1038_lunmag": "091d827c3506a645bb231874b485ca097f3eaea2f613b652dbb60b99d5191717",
+        "enemy:enemy_1037_lunsbr": "7eb4d5dba7ddeea42b498ebee3a8c7e463646c90dcca7560a9fa63387d84c3b1",
+        "enemy:enemy_1033_handax": "6ccffe48e46036bfcad76fe7c4cb0de6a73776065524109f188c0cfb7d8f9ec2",
+        "enemy:enemy_1039_breakr": "d9caf0b6652c40f7e9c1e5c42d54af4bc81fcb57430047c6dc4c99e6f2347f46",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_129_bluep": "91bb305cd00b56d7a270f1964868cc0300d14dbe54de45b309f4b89fd30a0e9f",
+        "operator:char_181_flower": "400d09ac1c9370457e314a01f32c6708cb64adc9f187c88245f87e4d3b9c65e9",
+        "operator:char_148_nearl": "12cf24249a031504ae9f142cf5ab2759f2a3fa71034c7f27a1744c0885996830",
+        "operator:char_264_f12yin": "60eb7e2d75c76a61b4c821ec2e0bc8fe88a74d9b0b77ef0793f1447c6fc91470",
+        "operator:char_150_snakek": "c32081fb9d5aa418338b6a87a4c3416f018d6c2d196431cfb9bfc5fd02a2783c",
+        "operator:char_147_shining": "af6c15c0fe80a39f9cec416bb48bb682fc8b7b574fb642fff5de991ccb02e40b",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "7724e641635ff13881f0789a9e24ff651c6a605495f8d5f337c1739b54669859",
+    "id": "example-5-1",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "5-2 · 8 人挂机",
+    "notes": "仅供研究。基准模拟零漏，但有压力场景失败。请重点核对末段破阵者与猎狗的去向。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "8 人",
+      "需复核"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "5-2",
+      "maxOperators": 8,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "J5",
+        "row": 3,
+        "col": 9,
+        "facing": "W",
+        "at": 4
+      },
+      {
+        "n": 2,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "J4",
+        "row": 4,
+        "col": 9,
+        "facing": "W",
+        "at": 16
+      },
+      {
+        "n": 3,
+        "name": "星熊",
+        "operatorId": "char_136_hsguma",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_hsguma_1",
+        "skillName": "战意",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 23,
+        "dp": 23,
+        "cell": "J3",
+        "row": 5,
+        "col": 9,
+        "facing": "N",
+        "at": 39
+      },
+      {
+        "n": 4,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_bluep_1",
+        "skillName": "二重射击·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 13,
+        "cell": "H7",
+        "row": 1,
+        "col": 7,
+        "facing": "N",
+        "at": 52
+      },
+      {
+        "n": 5,
+        "name": "银灰",
+        "operatorId": "char_172_svrash",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_svrash_1",
+        "skillName": "强力击·γ型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 20,
+        "dp": 20,
+        "cell": "K7",
+        "row": 1,
+        "col": 10,
+        "facing": "N",
+        "at": 72
+      },
+      {
+        "n": 6,
+        "name": "白雪",
+        "operatorId": "char_118_yuki",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skchr_yuki_1",
+        "skillName": "敌飙",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 27,
+        "dp": 27,
+        "cell": "K2",
+        "row": 6,
+        "col": 10,
+        "facing": "S",
+        "at": 99
+      },
+      {
+        "n": 7,
+        "name": "陨星",
+        "operatorId": "char_219_meteo",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_meteo_1",
+        "skillName": "霰射弹头",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 28,
+        "dp": 28,
+        "cell": "G7",
+        "row": 1,
+        "col": 6,
+        "facing": "N",
+        "at": 127
+      },
+      {
+        "n": 8,
+        "name": "安赛尔",
+        "operatorId": "char_212_ansel",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skcom_range_extend",
+        "skillName": "治疗范围强化",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 17,
+        "dp": 17,
+        "cell": "G3",
+        "row": 5,
+        "col": 6,
+        "facing": "E",
+        "at": 144
+      }
+    ],
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 3,
+        "col": 9,
+        "facing": "W"
+      },
+      {
+        "name": "杰西卡",
+        "row": 4,
+        "col": 9,
+        "facing": "W"
+      },
+      {
+        "name": "星熊",
+        "row": 5,
+        "col": 9,
+        "facing": "N"
+      },
+      {
+        "name": "蓝毒",
+        "row": 1,
+        "col": 7,
+        "facing": "N"
+      },
+      {
+        "name": "银灰",
+        "row": 1,
+        "col": 10,
+        "facing": "N"
+      },
+      {
+        "name": "白雪",
+        "row": 6,
+        "col": 10,
+        "facing": "S"
+      },
+      {
+        "name": "陨星",
+        "row": 1,
+        "col": 6,
+        "facing": "N"
+      },
+      {
+        "name": "安赛尔",
+        "row": 5,
+        "col": 6,
+        "facing": "E"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 51,
+      "total": 51,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 216.5,
+      "finish": 144,
+      "checks": [
+        25,
+        26
+      ],
+      "grid": [
+        84,
+        96
+      ],
+      "failed": [
+        "无技能组合压力"
+      ],
+      "minHp": 0,
+      "manualActions": 0
+    },
+    "stageId": "main_05-02",
+    "stage": "5-2",
+    "name": "有口难言",
+    "mode": "main",
+    "group": "main_5",
+    "topic": "第五章 · 靶向药物",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "2bfc6c7bd3128936db43b2abb428811d087f6bd87f3773369ce3ca2e5d58e068",
+      "stamps": {
+        "stage:main_05-02": "7f123284b9d19ab4176daf7309b8b5ade329b73dd76563f8e1768a758ce68cf9",
+        "enemy:enemy_1037_lunsbr": "7eb4d5dba7ddeea42b498ebee3a8c7e463646c90dcca7560a9fa63387d84c3b1",
+        "enemy:enemy_1039_breakr": "d9caf0b6652c40f7e9c1e5c42d54af4bc81fcb57430047c6dc4c99e6f2347f46",
+        "enemy:enemy_1038_lunmag": "091d827c3506a645bb231874b485ca097f3eaea2f613b652dbb60b99d5191717",
+        "enemy:enemy_1000_gopro_3": "6a925f08b0f80268682aee274063327822f05fe8c46ef39aa76748b417aacdfe",
+        "enemy:enemy_1033_handax_2": "76a4c9c989045458aa7b6e9fc0dcc2fe7ac844041dda1cae23e41ef4a814b09e",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_136_hsguma": "8378f3601601ee13f68e45334d9496e634063802247fe0f5f0548012cc99857b",
+        "operator:char_129_bluep": "91bb305cd00b56d7a270f1964868cc0300d14dbe54de45b309f4b89fd30a0e9f",
+        "operator:char_172_svrash": "b1a0d4ea64c4de953038f4028cfd9bac26227145f20b1735308f17e9e2da22e4",
+        "operator:char_118_yuki": "e2b61490acb7b9e67964ae9e3a0264df5a8577d4726be3a93bbaa8f7a323a67f",
+        "operator:char_219_meteo": "6732e54f15006a91db72ab69db277a3915560efcaea956abbc2fa8b0d523e71a",
+        "operator:char_212_ansel": "7060307c4e4d36f7e8cd40fcdbb55c56491262e55063309b9d9904dfe1f7bf1b",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "bb1de429a70fe962920171518730e5c484f75e26928de0a1d25501bcebd4a934",
+    "id": "example-5-2",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "7-4 · 8 人挂机",
+    "notes": "仅供研究。基准模拟零漏，但有压力场景失败。请重点核对上、中、下三路的先锋首段阻挡。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "8 人",
+      "需复核"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "7-4",
+      "maxOperators": 8,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "推进之王",
+        "operatorId": "char_112_siege",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skcom_charge_cost[3]",
+        "skillName": "冲锋号令·γ型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "C4",
+        "row": 3,
+        "col": 2,
+        "facing": "E",
+        "at": 4
+      },
+      {
+        "n": 2,
+        "name": "凛冬",
+        "operatorId": "char_115_headbr",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skcom_charge_cost[3]",
+        "skillName": "冲锋号令·γ型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "C2",
+        "row": 5,
+        "col": 2,
+        "facing": "E",
+        "at": 16
+      },
+      {
+        "n": 3,
+        "name": "山",
+        "operatorId": "char_264_f12yin",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_f12yin_1",
+        "skillName": "左勾扫拳",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "C6",
+        "row": 1,
+        "col": 2,
+        "facing": "E",
+        "at": 27
+      },
+      {
+        "n": 4,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 38,
+        "cell": "C3",
+        "row": 4,
+        "col": 2,
+        "facing": "E",
+        "at": 41
+      },
+      {
+        "n": 5,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_bluep_1",
+        "skillName": "二重射击·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 37,
+        "cell": "C5",
+        "row": 2,
+        "col": 2,
+        "facing": "E",
+        "at": 54
+      },
+      {
+        "n": 6,
+        "name": "暴行",
+        "operatorId": "char_230_savage",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_savage_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 22,
+        "dp": 58,
+        "cell": "E2",
+        "row": 5,
+        "col": 4,
+        "facing": "E",
+        "at": 76
+      },
+      {
+        "n": 7,
+        "name": "煌",
+        "operatorId": "char_017_huang",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_huang_1",
+        "skillName": "强力击·γ型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 24,
+        "dp": 72,
+        "cell": "E4",
+        "row": 3,
+        "col": 4,
+        "facing": "E",
+        "at": 100
+      },
+      {
+        "n": 8,
+        "name": "银灰",
+        "operatorId": "char_172_svrash",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_svrash_1",
+        "skillName": "强力击·γ型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 20,
+        "dp": 92,
+        "cell": "E6",
+        "row": 1,
+        "col": 4,
+        "facing": "E",
+        "at": 120
+      }
+    ],
+    "plan": [
+      {
+        "name": "推进之王",
+        "row": 3,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "凛冬",
+        "row": 5,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "山",
+        "row": 1,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "蓝毒",
+        "row": 2,
+        "col": 2,
+        "facing": "E"
+      },
+      {
+        "name": "暴行",
+        "row": 5,
+        "col": 4,
+        "facing": "E"
+      },
+      {
+        "name": "煌",
+        "row": 3,
+        "col": 4,
+        "facing": "E"
+      },
+      {
+        "name": "银灰",
+        "row": 1,
+        "col": 4,
+        "facing": "E"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 95,
+      "total": 95,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 201.27,
+      "finish": 120,
+      "checks": [
+        8,
+        26
+      ],
+      "grid": [
+        5,
+        96
+      ],
+      "failed": [
+        "直接累加出怪时间",
+        "全部晚放 3 秒",
+        "全部晚放 5 秒",
+        "敌人移速提高 10%",
+        "敌人生命提高 10%",
+        "我方攻击间隔延长 10%",
+        "我方输出与治疗降低 10%",
+        "攻击前摇延长",
+        "关闭所有技能收益",
+        "偏快出怪、反向处理同优先级目标",
+        "格边界与阻挡偏移",
+        "阻挡目标贴近阻挡格",
+        "快慢敌人交错并延迟部署",
+        "组合压力",
+        "无技能组合压力",
+        "晚放且减小瞄准范围",
+        "第 4 位晚放 3 秒",
+        "第 5 位晚放 3 秒"
+      ],
+      "minHp": 0,
+      "manualActions": 0
+    },
+    "stageId": "main_07-03",
+    "stage": "7-4",
+    "name": "并肩之约-1",
+    "mode": "main",
+    "group": "main_7",
+    "topic": "第七章 · 苦难摇篮",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "40cf0b6bc1e0821a6ace6a9f10ba04a2394f456164d83f163edda3bdb0f15383",
+      "stamps": {
+        "stage:main_07-03": "2e3f7b53c45474c24df0e6cfc8e9fc2166c50babca7af754d5b5cf9e36ce416e",
+        "enemy:enemy_1078_sotisc": "1dcbd751ad384cbb962cd298e4e05111d9a8a5d98925b9dd59ab3b8f984112c8",
+        "enemy:enemy_1077_sotihd": "9a783391cbe11a36de0797544c7580c1b3e77a05bc14b518101324a929b4dd98",
+        "operator:char_112_siege": "5c4cdc9fc9455ca0370b6a373fd2ba7ee6a0a0294aa56adcb361e2591c2e8b89",
+        "operator:char_115_headbr": "369bef6ceb0171f9946847da988602e42b6f8bd82e68cd9be8788c5f577deada",
+        "operator:char_264_f12yin": "60eb7e2d75c76a61b4c821ec2e0bc8fe88a74d9b0b77ef0793f1447c6fc91470",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_129_bluep": "91bb305cd00b56d7a270f1964868cc0300d14dbe54de45b309f4b89fd30a0e9f",
+        "operator:char_230_savage": "cb8bcfcc1bd379cbcb27399619e5ab6b78c0d4b4cf0f0eb62c94b53b35c64ba8",
+        "operator:char_017_huang": "7759e8258d9241938fb5eb73994be60effb5bd3891bc18882772f1da4e410964",
+        "operator:char_172_svrash": "b1a0d4ea64c4de953038f4028cfd9bac26227145f20b1735308f17e9e2da22e4",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "289b920ac81ce85fc0e065574f14dac2cfd696f586e78e202a3b23f45997cb51",
+    "id": "example-7-4",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "7-5 · 8 人挂机",
+    "notes": "仅供研究。基准模拟零漏，但有压力场景失败。请重点核对两路猎犬的进场时间与中路远程火力。",
+    "tags": [
+      "主线",
+      "摆完挂机",
+      "模拟",
+      "8 人",
+      "需复核"
+    ],
+    "source": "本地模拟，尚未实战",
+    "context": {},
+    "request": {
+      "stage": "7-5",
+      "maxOperators": 8,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 7,
+      "maxLeaks": 0,
+      "strict": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "山",
+        "operatorId": "char_264_f12yin",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_f12yin_1",
+        "skillName": "左勾扫拳",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "D2",
+        "row": 6,
+        "col": 3,
+        "facing": "S",
+        "at": 1
+      },
+      {
+        "n": 2,
+        "name": "推进之王",
+        "operatorId": "char_112_siege",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skcom_charge_cost[3]",
+        "skillName": "冲锋号令·γ型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "H2",
+        "row": 6,
+        "col": 7,
+        "facing": "W",
+        "at": 15
+      },
+      {
+        "n": 3,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "E3",
+        "row": 5,
+        "col": 4,
+        "facing": "S",
+        "at": 29
+      },
+      {
+        "n": 4,
+        "name": "煌",
+        "operatorId": "char_017_huang",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_huang_1",
+        "skillName": "强力击·γ型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 24,
+        "dp": 36,
+        "cell": "G2",
+        "row": 6,
+        "col": 6,
+        "facing": "W",
+        "at": 53
+      },
+      {
+        "n": 5,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 24,
+        "cell": "E5",
+        "row": 3,
+        "col": 4,
+        "facing": "N",
+        "at": 65
+      },
+      {
+        "n": 6,
+        "name": "苏苏洛",
+        "operatorId": "char_298_susuro",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skcom_heal_up[2]",
+        "skillName": "治疗强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 18,
+        "dp": 42,
+        "cell": "D7",
+        "row": 1,
+        "col": 3,
+        "facing": "N",
+        "at": 83
+      },
+      {
+        "n": 7,
+        "name": "艾雅法拉",
+        "operatorId": "char_180_amgoat",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_amgoat_1",
+        "skillName": "二重咏唱",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 45,
+        "cell": "C7",
+        "row": 1,
+        "col": 2,
+        "facing": "N",
+        "at": 104
+      },
+      {
+        "n": 8,
+        "name": "调香师",
+        "operatorId": "char_181_flower",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skcom_heal_up[2]",
+        "skillName": "治疗强化·β型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 16,
+        "dp": 52,
+        "cell": "I2",
+        "row": 6,
+        "col": 8,
+        "facing": "W",
+        "at": 120
+      }
+    ],
+    "plan": [
+      {
+        "name": "山",
+        "row": 6,
+        "col": 3,
+        "facing": "S"
+      },
+      {
+        "name": "推进之王",
+        "row": 6,
+        "col": 7,
+        "facing": "W"
+      },
+      {
+        "name": "能天使",
+        "row": 5,
+        "col": 4,
+        "facing": "S"
+      },
+      {
+        "name": "煌",
+        "row": 6,
+        "col": 6,
+        "facing": "W"
+      },
+      {
+        "name": "杰西卡",
+        "row": 3,
+        "col": 4,
+        "facing": "N"
+      },
+      {
+        "name": "苏苏洛",
+        "row": 1,
+        "col": 3,
+        "facing": "N"
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 1,
+        "col": 2,
+        "facing": "N"
+      },
+      {
+        "name": "调香师",
+        "row": 6,
+        "col": 8,
+        "facing": "W"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 70,
+      "total": 70,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 231.03,
+      "finish": 120,
+      "checks": [
+        15,
+        26
+      ],
+      "grid": [
+        13,
+        96
+      ],
+      "failed": [
+        "全部晚放 3 秒",
+        "全部晚放 5 秒",
+        "敌人移速提高 10%",
+        "敌人生命提高 10%",
+        "我方输出与治疗降低 10%",
+        "关闭所有技能收益",
+        "快慢敌人交错并延迟部署",
+        "组合压力",
+        "无技能组合压力",
+        "晚放且减小瞄准范围",
+        "第 3 位晚放 3 秒"
+      ],
+      "minHp": 0,
+      "manualActions": 0
+    },
+    "stageId": "main_07-04",
+    "stage": "7-5",
+    "name": "并肩之约-2",
+    "mode": "main",
+    "group": "main_7",
+    "topic": "第七章 · 苦难摇篮",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "25d6d22d969074e092b33c3d78cfd94ffe5624f0821fbf7737af7049a4203008",
+      "stamps": {
+        "stage:main_07-04": "f319dabe204b141dd6285ed93d1d00e6f344f21f14a396f31841b2cdb7ca99f5",
+        "enemy:enemy_1077_sotihd": "9a783391cbe11a36de0797544c7580c1b3e77a05bc14b518101324a929b4dd98",
+        "enemy:enemy_1078_sotisc": "1dcbd751ad384cbb962cd298e4e05111d9a8a5d98925b9dd59ab3b8f984112c8",
+        "enemy:enemy_1079_sotisp": "b45c41ba87c922d3242586abe93e9fc6d0d22a921049c88f90f703125310937d",
+        "enemy:enemy_1079_sotisp_2": "931664fba9ceeafac29da0ffd68380bc73120faceb1f111389a8593ce924e021",
+        "enemy:enemy_1077_sotihd_2": "303bec09e58a0c3f17bd9d354165d8a504bc35b3e25d01c8557552d9d731ab40",
+        "enemy:enemy_1078_sotisc_2": "cf2e2c51b5dbeff557d2f19c2964ff00b3bac1155ddbf5414aa065e020da0a7b",
+        "operator:char_264_f12yin": "60eb7e2d75c76a61b4c821ec2e0bc8fe88a74d9b0b77ef0793f1447c6fc91470",
+        "operator:char_112_siege": "5c4cdc9fc9455ca0370b6a373fd2ba7ee6a0a0294aa56adcb361e2591c2e8b89",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_017_huang": "7759e8258d9241938fb5eb73994be60effb5bd3891bc18882772f1da4e410964",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_298_susuro": "e5c2f8ce9088ce17ca37dda8466c161c7d12362c3279cb6c7b5048d09bf09216",
+        "operator:char_180_amgoat": "9d5d54e71bc59771a340930d6d96389cc9883fea08e31b0b272b2e583a0a7585",
+        "operator:char_181_flower": "400d09ac1c9370457e314a01f32c6708cb64adc9f187c88245f87e4d3b9c65e9",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "a08e2d9f4705e1da32a6f18ba3449a317e1fa3487ea5a7aa1a2cf64df2597c39",
+    "id": "example-7-5",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  }
+]

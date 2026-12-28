@@ -1,0 +1,444 @@
+{
+  "asOf": "2026-12-16",
+  "unit": "万次播放，B 站网页展示值或搜索索引快照，各页面不同时更新",
+  "source": "https://www.bilibili.com/opus/773680110260715556",
+  "records": [
+    {
+      "stage": "危机合约β 59区废墟",
+      "people": 9,
+      "level": 26,
+      "rank": 1,
+      "playWan": 19.1,
+      "duration": "12:34"
+    },
+    {
+      "stage": "0 荒芜行动 破碎大道",
+      "people": 13,
+      "level": 28,
+      "rank": 1,
+      "playWan": 363.3,
+      "duration": "48:51"
+    },
+    {
+      "stage": "1 黄铁行动 黄铁峡谷",
+      "people": 10,
+      "level": 27,
+      "rank": 1,
+      "playWan": 333.7,
+      "duration": "11:39"
+    },
+    {
+      "stage": "1 黄铁行动 黄铁峡谷",
+      "people": 10,
+      "level": 27,
+      "rank": 2,
+      "playWan": 53.7,
+      "duration": "07:32"
+    },
+    {
+      "stage": "1 黄铁行动 黄铁峡谷",
+      "people": 10,
+      "level": 27,
+      "rank": 3,
+      "playWan": 21.6,
+      "duration": "11:14"
+    },
+    {
+      "stage": "1 黄铁行动 黄铁峡谷",
+      "people": 9,
+      "level": 27,
+      "rank": 1,
+      "flag": "外服",
+      "playWan": 4.3,
+      "duration": "10:30"
+    },
+    {
+      "stage": "2 利刃行动 荒废工厂",
+      "people": 9,
+      "level": 31,
+      "rank": 1,
+      "playWan": 65.3,
+      "duration": "26:55"
+    },
+    {
+      "stage": "3 燃灰行动 风蚀高地",
+      "people": 7,
+      "level": 33,
+      "rank": 1,
+      "playWan": 301.9,
+      "duration": "09:47"
+    },
+    {
+      "stage": "4 铅封行动 无序矿区",
+      "people": 8,
+      "level": 32,
+      "rank": 1,
+      "playWan": 78.8,
+      "duration": "18:11"
+    },
+    {
+      "stage": "5 光谱行动 八号竞技场",
+      "people": 11,
+      "level": 31,
+      "rank": 1,
+      "playWan": 47.9,
+      "duration": "18:27"
+    },
+    {
+      "stage": "6 蛮鳞行动 狂嚎沙原",
+      "people": 13,
+      "level": 33,
+      "rank": 1,
+      "playWan": 270.6,
+      "duration": "15:28"
+    },
+    {
+      "stage": "6 蛮鳞行动 狂嚎沙原",
+      "people": 13,
+      "level": 33,
+      "rank": 2,
+      "playWan": 54.3,
+      "duration": "13:55"
+    },
+    {
+      "stage": "7 松烟行动 灰齐山麓",
+      "people": 6,
+      "level": 32,
+      "rank": 1,
+      "playWan": 131.3,
+      "duration": "11:40"
+    },
+    {
+      "stage": "7 松烟行动 灰齐山麓",
+      "people": 6,
+      "level": 32,
+      "rank": 2,
+      "playWan": 5.9,
+      "duration": "09:44"
+    },
+    {
+      "stage": "7 松烟行动 灰齐山麓",
+      "people": 6,
+      "level": 32,
+      "rank": 3,
+      "playWan": 4.1,
+      "duration": "07:54"
+    },
+    {
+      "stage": "8 寻昼行动 大骑士领酒吧街",
+      "people": 9,
+      "level": 33,
+      "rank": 1,
+      "playWan": 43.2,
+      "duration": "11:32"
+    },
+    {
+      "stage": "9 渊默行动 盐风溶洞",
+      "people": 13,
+      "level": 39,
+      "rank": 1,
+      "playWan": 225.8,
+      "duration": "18:12"
+    },
+    {
+      "stage": "9 渊默行动 盐风溶洞",
+      "people": 13,
+      "level": 39,
+      "rank": 2,
+      "playWan": 78,
+      "duration": "16:35"
+    },
+    {
+      "stage": "10 尘环行动 伦蒂尼姆边缘区块",
+      "people": 6,
+      "level": 36,
+      "rank": 1,
+      "playWan": 141,
+      "duration": "10:11"
+    },
+    {
+      "stage": "10 尘环行动 伦蒂尼姆边缘区块",
+      "people": 6,
+      "level": 36,
+      "rank": 2,
+      "playWan": 40.5,
+      "duration": "10:13"
+    },
+    {
+      "stage": "10 尘环行动 伦蒂尼姆边缘区块",
+      "people": 6,
+      "level": 36,
+      "rank": 3,
+      "playWan": 21.9,
+      "duration": "13:01"
+    },
+    {
+      "stage": "10 尘环行动 伦蒂尼姆边缘区块",
+      "people": 6,
+      "level": 36,
+      "rank": 5,
+      "playWan": 5.6,
+      "duration": "12:03"
+    },
+    {
+      "stage": "11 赝波行动 在建沙滩",
+      "people": 10,
+      "level": 36,
+      "rank": 1,
+      "playWan": 26,
+      "duration": "14:18"
+    },
+    {
+      "stage": "12 起源行动 无名庇护所",
+      "people": 7,
+      "level": 34,
+      "rank": 1,
+      "playWan": 170.4,
+      "duration": "25:35"
+    },
+    {
+      "stage": "12 起源行动 无名庇护所",
+      "people": 7,
+      "level": 34,
+      "rank": 2,
+      "playWan": 15.3,
+      "duration": "11:49"
+    },
+    {
+      "stage": "12 起源行动 无名庇护所",
+      "people": 7,
+      "level": 34,
+      "rank": 3,
+      "playWan": 26.5,
+      "duration": "08:33"
+    },
+    {
+      "stage": "尖灭测试作战 实验基地封锁区",
+      "people": 13,
+      "level": 850,
+      "rank": 1,
+      "playWan": 55.9,
+      "duration": "17:22"
+    },
+    {
+      "stage": "尖灭测试作战 实验基地封锁区",
+      "people": 13,
+      "level": 850,
+      "rank": 2,
+      "flag": "未结算",
+      "playWan": 26.8,
+      "duration": "17:03"
+    },
+    {
+      "stage": "1 浊燃作战 灰烬泽地",
+      "people": 11,
+      "level": 860,
+      "rank": 1,
+      "flag": "未结算",
+      "playWan": 16.4,
+      "duration": "07:44"
+    },
+    {
+      "stage": "2 潮曦作战 不朽厅堂",
+      "people": 11,
+      "level": 890,
+      "rank": 1,
+      "playWan": 62.4,
+      "duration": "09:01"
+    },
+    {
+      "stage": "2 潮曦作战 不朽厅堂",
+      "people": 11,
+      "level": 890,
+      "rank": 2,
+      "playWan": 24.8,
+      "duration": "07:02"
+    },
+    {
+      "stage": "3 净罪作战 浸血焦土",
+      "people": 7,
+      "level": 940,
+      "rank": 1,
+      "playWan": 205,
+      "duration": "10:42"
+    },
+    {
+      "stage": "3 净罪作战 浸血焦土",
+      "people": 7,
+      "level": 940,
+      "rank": 2,
+      "playWan": 56,
+      "duration": "10:46"
+    },
+    {
+      "stage": "3 净罪作战 浸血焦土",
+      "people": 7,
+      "level": 940,
+      "rank": 3,
+      "playWan": 37.6,
+      "duration": "12:49"
+    },
+    {
+      "stage": "3 净罪作战 浸血焦土",
+      "people": 7,
+      "level": 940,
+      "rank": 4,
+      "playWan": 15.8,
+      "duration": "11:29"
+    },
+    {
+      "stage": "3 净罪作战 浸血焦土",
+      "people": 7,
+      "level": 940,
+      "rank": 5,
+      "playWan": 8,
+      "duration": "08:26"
+    },
+    {
+      "stage": "3 净罪作战 浸血焦土",
+      "people": 7,
+      "level": 940,
+      "rank": 6,
+      "playWan": 12.1,
+      "duration": "10:05"
+    },
+    {
+      "stage": "4 弧光作战 滞空焦点",
+      "people": 7,
+      "level": 880,
+      "rank": 1,
+      "playWan": 118.4,
+      "duration": "17:20"
+    },
+    {
+      "stage": "5 涤墨作战 墨染书阁",
+      "people": 7,
+      "level": 920,
+      "rank": 1,
+      "playWan": 128.2,
+      "duration": "20:47"
+    },
+    {
+      "stage": "5 涤墨作战 墨染书阁",
+      "people": 7,
+      "level": 920,
+      "rank": 2,
+      "playWan": 78.6,
+      "duration": "11:38"
+    }
+  ],
+  "examples": [
+    {
+      "stage": "H8-4",
+      "topic": "双六星低练讲解",
+      "playWan": 117.6,
+      "id": "BV1xr4y1w7Tm",
+      "date": "2020-11-10"
+    },
+    {
+      "stage": "H8-4",
+      "topic": "不升级干员挑战",
+      "playWan": 84.3,
+      "id": "BV141tUeyEou",
+      "date": "2024-09-22"
+    },
+    {
+      "stage": "H8-4",
+      "topic": "双人用逻各斯应对火雨",
+      "playWan": 35.4,
+      "id": "BV1St421u79z",
+      "date": "2024-05-11"
+    },
+    {
+      "stage": "H8-4",
+      "topic": "四深海猎人",
+      "playWan": 0.665,
+      "id": "BV1Ci421m7JS",
+      "date": "2024-06-06"
+    },
+    {
+      "stage": "H8-4",
+      "topic": "逻各斯单核",
+      "playWan": 3.8,
+      "id": "BV1EFYqe5ECy",
+      "date": "2024-08-13"
+    },
+    {
+      "stage": "H8-4",
+      "topic": "夕带队四人",
+      "playWan": 4.1,
+      "id": "BV1Fh411k7dY",
+      "date": "2021-02-22"
+    },
+    {
+      "stage": "H8-4",
+      "topic": "五人主题队",
+      "playWan": 6.3,
+      "id": "BV1zcHaztEnj",
+      "date": "2025-09-11"
+    },
+    {
+      "stage": "H8-4",
+      "topic": "六辅助",
+      "playWan": 0.8556,
+      "id": "BV1wK4y1V7TA",
+      "date": "2021-05-29"
+    },
+    {
+      "stage": "H12-4",
+      "topic": "纯狙击",
+      "playWan": 22.1,
+      "id": "BV1Gm4y1H7pY",
+      "date": "2023-08-20"
+    },
+    {
+      "stage": "H7-4",
+      "topic": "低配讲解",
+      "playWan": 56.4,
+      "id": "BV1me411p7Xa",
+      "date": "2020-05-10"
+    },
+    {
+      "stage": "H7-4",
+      "topic": "精一 1 级",
+      "playWan": 4.9,
+      "id": "BV1bQ4y1A7fr",
+      "date": "2020-05-15"
+    },
+    {
+      "stage": "对比演示",
+      "topic": "塔露拉对决首领",
+      "playWan": 50.6,
+      "id": "BV1wAxs6BEu4",
+      "date": "2026-11-01"
+    },
+    {
+      "stage": "对比演示",
+      "topic": "不同干员挑战演示关",
+      "playWan": 114.8,
+      "id": "BV1o8HM6gEpy",
+      "date": "2026-10-24"
+    },
+    {
+      "stage": "合集",
+      "topic": "第七章低配",
+      "playWan": 229,
+      "id": "BV1RQ4y1P7qi",
+      "date": "2020-05-01"
+    },
+    {
+      "stage": "合集",
+      "topic": "第八章自动技能",
+      "playWan": 109.2,
+      "id": "BV1b341177PU",
+      "date": "2022-02-14"
+    },
+    {
+      "stage": "合集",
+      "topic": "辞岁行 EX 突袭",
+      "playWan": 102.7,
+      "id": "BV1oJZyB8ExY",
+      "date": "2026-02-17"
+    }
+  ]
+}

@@ -1,0 +1,2193 @@
+[
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "SK-1 · 三人自忍",
+    "notes": "三个接力段各击杀 8、8、6 名敌人。先撤克洛丝，等两秒再将阿米娅下在原位。约 58 秒开一技能，第二个交接点换到上方 D3。击杀数只作定位参考。",
+    "tags": [
+      "物资筹备",
+      "自忍",
+      "无伤"
+    ],
+    "source": "国服社区快照 · 挑战模拟，未实测",
+    "context": {},
+    "request": {
+      "stage": "SK-1",
+      "challenge": "relay",
+      "elite": 2,
+      "level": 60,
+      "maxOperators": 3,
+      "maxLeaks": 0,
+      "skillLevel": 7
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "克洛丝",
+        "operatorId": "char_124_kroos",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skchr_kroos_1",
+        "skillName": "二连射·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "G5",
+        "row": 2,
+        "col": 6,
+        "facing": "W",
+        "at": 1
+      },
+      {
+        "n": 2,
+        "name": "阿米娅",
+        "operatorId": "char_002_amiya",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skcom_magic_rage[3]",
+        "skillName": "战术咏唱·γ型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 20,
+        "dp": 37,
+        "cell": "G5",
+        "row": 2,
+        "col": 6,
+        "facing": "W",
+        "at": 33
+      },
+      {
+        "n": 3,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 74,
+        "cell": "D3",
+        "row": 4,
+        "col": 3,
+        "facing": "E",
+        "at": 80
+      }
+    ],
+    "plan": [
+      {
+        "name": "克洛丝",
+        "row": 2,
+        "col": 6,
+        "facing": "W",
+        "earliest": 1,
+        "retreatAt": 31
+      },
+      {
+        "name": "阿米娅",
+        "row": 2,
+        "col": 6,
+        "facing": "W",
+        "earliest": 33,
+        "retreatAt": 78,
+        "skillAt": 58
+      },
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 3,
+        "facing": "E",
+        "earliest": 80
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 22,
+      "total": 22,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 124.5,
+      "finish": 80,
+      "checks": [
+        21,
+        21
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 1,
+      "manualActions": 3,
+      "actions": [
+        {
+          "action": "deploy",
+          "at": 1,
+          "name": "克洛丝",
+          "index": 0,
+          "cell": "G5",
+          "facing": "W",
+          "cost": 11,
+          "kills": 0
+        },
+        {
+          "action": "retreat",
+          "at": 31,
+          "name": "克洛丝",
+          "index": 0,
+          "cell": "G5",
+          "refund": 5,
+          "kills": 8
+        },
+        {
+          "action": "deploy",
+          "at": 33,
+          "name": "阿米娅",
+          "index": 1,
+          "cell": "G5",
+          "facing": "W",
+          "cost": 20,
+          "kills": 8
+        },
+        {
+          "action": "skill",
+          "at": 58,
+          "name": "阿米娅",
+          "index": 1,
+          "cell": "G5",
+          "skill": "战术咏唱·γ型",
+          "until": 78,
+          "kills": 11
+        },
+        {
+          "action": "retreat",
+          "at": 78,
+          "name": "阿米娅",
+          "index": 1,
+          "cell": "G5",
+          "refund": 10,
+          "kills": 16
+        },
+        {
+          "action": "deploy",
+          "at": 80,
+          "name": "能天使",
+          "index": 2,
+          "cell": "D3",
+          "facing": "E",
+          "cost": 14,
+          "kills": 16
+        }
+      ],
+      "peakSlots": 1,
+      "damageEvents": 0,
+      "split": [
+        {
+          "name": "克洛丝",
+          "kills": 8
+        },
+        {
+          "name": "阿米娅",
+          "kills": 8
+        },
+        {
+          "name": "能天使",
+          "kills": 6
+        }
+      ],
+      "lastAction": 80
+    },
+    "stageId": "wk_armor_1",
+    "stage": "SK-1",
+    "name": "废墟清剿",
+    "mode": "daily",
+    "group": "weekly_8",
+    "topic": "资源保障",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "4ec071adde5ff96995392205687a1ab9a4f4e5a3d9a7081541365e9ee8345220",
+      "stamps": {
+        "stage:wk_armor_1": "504d66cbb79ae625957937a21624352b7d52f4afd69d59923fae6cfda1b69c99",
+        "enemy:enemy_1007_slime": "aaf13d21981a167791f220d09bcbe6cdbc16d8bca1e63c943dee483ac327eb97",
+        "enemy:enemy_1007_slime_2": "05a20610817370bd60263b84502bdc9faee6f493ed0ec6e5de43772938bd2636",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "operator:char_124_kroos": "d22ea849c865ec2f9c4d8dc6d8db30cd99d0f1d63862839fc00d511dd8cd25d9",
+        "operator:char_002_amiya": "c3b0fac5d395d67348d282f97e449ec78b65dda6c5f08b5dac44acf68f6f57b1",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "338ecaa76e1f974a0ab39eaed284ddb7672c91b519039c39facdb30a90a4cf55",
+    "id": "example-sk1-relay",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "SK-1 · 双人自忍",
+    "notes": "安德切尔在第 9 杀左右开一技能处理士兵，50 秒撤退，往左一格交给艾雅法拉。后半程艾雅法拉只普攻。",
+    "tags": [
+      "物资筹备",
+      "自忍",
+      "无伤"
+    ],
+    "source": "国服社区快照 · 挑战模拟，未实测",
+    "context": {},
+    "request": {
+      "stage": "SK-1",
+      "challenge": "relay",
+      "elite": 2,
+      "level": 60,
+      "maxOperators": 2,
+      "maxLeaks": 0,
+      "skillLevel": 7
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "安德切尔",
+        "operatorId": "char_211_adnach",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skcom_atk_up[1]",
+        "skillName": "攻击力强化·α型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "E5",
+        "row": 2,
+        "col": 4,
+        "facing": "W",
+        "at": 1
+      },
+      {
+        "n": 2,
+        "name": "艾雅法拉",
+        "operatorId": "char_180_amgoat",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_amgoat_1",
+        "skillName": "二重咏唱",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 57,
+        "cell": "D5",
+        "row": 2,
+        "col": 3,
+        "facing": "W",
+        "at": 53
+      }
+    ],
+    "plan": [
+      {
+        "name": "安德切尔",
+        "row": 2,
+        "col": 4,
+        "facing": "W",
+        "earliest": 1,
+        "retreatAt": 50,
+        "skillAt": 43
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 2,
+        "col": 3,
+        "facing": "W",
+        "earliest": 53
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 22,
+      "total": 22,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 112.4,
+      "finish": 53,
+      "checks": [
+        20,
+        20
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 1,
+      "manualActions": 2,
+      "actions": [
+        {
+          "action": "deploy",
+          "at": 1,
+          "name": "安德切尔",
+          "index": 0,
+          "cell": "E5",
+          "facing": "W",
+          "cost": 11,
+          "kills": 0
+        },
+        {
+          "action": "skill",
+          "at": 43,
+          "name": "安德切尔",
+          "index": 0,
+          "cell": "E5",
+          "skill": "攻击力强化·α型",
+          "until": 50,
+          "kills": 9
+        },
+        {
+          "action": "retreat",
+          "at": 50,
+          "name": "安德切尔",
+          "index": 0,
+          "cell": "E5",
+          "refund": 5,
+          "kills": 10
+        },
+        {
+          "action": "deploy",
+          "at": 53,
+          "name": "艾雅法拉",
+          "index": 1,
+          "cell": "D5",
+          "facing": "W",
+          "cost": 21,
+          "kills": 10
+        }
+      ],
+      "peakSlots": 1,
+      "damageEvents": 0,
+      "split": [
+        {
+          "name": "安德切尔",
+          "kills": 10
+        },
+        {
+          "name": "艾雅法拉",
+          "kills": 12
+        }
+      ],
+      "lastAction": 53
+    },
+    "stageId": "wk_armor_1",
+    "stage": "SK-1",
+    "name": "废墟清剿",
+    "mode": "daily",
+    "group": "weekly_8",
+    "topic": "资源保障",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "a4d223e224b9acb1ac49b5ce5536fe4811054daa14b3dd3a4fd7473fdab5e331",
+      "stamps": {
+        "stage:wk_armor_1": "504d66cbb79ae625957937a21624352b7d52f4afd69d59923fae6cfda1b69c99",
+        "enemy:enemy_1007_slime": "aaf13d21981a167791f220d09bcbe6cdbc16d8bca1e63c943dee483ac327eb97",
+        "enemy:enemy_1007_slime_2": "05a20610817370bd60263b84502bdc9faee6f493ed0ec6e5de43772938bd2636",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "operator:char_211_adnach": "e13475f7d3a32b1a95b665925c7eedcd7f798252b1492520413824ba60f4c56c",
+        "operator:char_180_amgoat": "9d5d54e71bc59771a340930d6d96389cc9883fea08e31b0b272b2e583a0a7585",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "1646dd55063d73c3c099b64752a458d43fdf8fb3a8283a4feed3cef427c03f50",
+    "id": "example-sk1-pair",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "1-7 · 煌单人",
+    "notes": "精二 60，携带一技能 7 级。24 费在 C4 朝下，靠阻挡同时打多个目标。一人编队，零后备。",
+    "tags": [
+      "主线",
+      "单人",
+      "摆完挂机"
+    ],
+    "source": "国服社区快照 · 挑战模拟，未实测",
+    "context": {},
+    "request": {
+      "stage": "1-7",
+      "challenge": "solo",
+      "elite": 2,
+      "level": 60,
+      "maxOperators": 1,
+      "maxLeaks": 0,
+      "skillLevel": 7
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "煌",
+        "operatorId": "char_017_huang",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_huang_1",
+        "skillName": "强力击·γ型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 24,
+        "dp": 24,
+        "cell": "C4",
+        "row": 3,
+        "col": 2,
+        "facing": "S",
+        "at": 14
+      }
+    ],
+    "plan": [
+      {
+        "name": "煌",
+        "row": 3,
+        "col": 2,
+        "facing": "S"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 41,
+      "total": 41,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 141.93,
+      "finish": 14,
+      "checks": [
+        19,
+        19
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.03,
+      "manualActions": 0
+    },
+    "stageId": "main_01-07",
+    "stage": "1-7",
+    "name": "暴君",
+    "mode": "main",
+    "group": "main_1",
+    "topic": "第一章 · 黑暗时代·下",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "ab1f9b41a5087cb6d352cf901a96e2a608d3f96ba027d1afe7a22fd7ae7a01b4",
+      "stamps": {
+        "stage:main_01-07": "f6c4ed6116949cdcfcae865d70482f5b5afdba0c266db25124f0ef720c7e24d2",
+        "enemy:enemy_1007_slime_2": "05a20610817370bd60263b84502bdc9faee6f493ed0ec6e5de43772938bd2636",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1028_mocock": "b4b6ab84a79bb95598aaf8702481e198cb6408295bab6c59eff9d17188a4520b",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "enemy:enemy_1030_wteeth": "41a00ff4a557d438d2cfebb1fc8023e89f8d54f580b615a2a7c0f42bf7ce5fdd",
+        "operator:char_017_huang": "7759e8258d9241938fb5eb73994be60effb5bd3891bc18882772f1da4e410964",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "648ace64f2e59b3a9772fc3d1342469fa12aa31806fcd559c653e7e10684dac3",
+    "id": "example-17-solo",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "1-7 · 暴行单人",
+    "notes": "精二 60，一技能 7 级。22 费在蓝门右边第一格 B4 朝右。模拟不计潜能减费和信赖加成。",
+    "tags": [
+      "主线",
+      "单人",
+      "摆完挂机"
+    ],
+    "source": "国服社区快照 · 挑战模拟，未实测",
+    "context": {},
+    "request": {
+      "stage": "1-7",
+      "challenge": "solo",
+      "elite": 2,
+      "level": 60,
+      "maxOperators": 1,
+      "maxLeaks": 0,
+      "skillLevel": 7
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "暴行",
+        "operatorId": "char_230_savage",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_savage_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 22,
+        "dp": 22,
+        "cell": "B4",
+        "row": 3,
+        "col": 1,
+        "facing": "E",
+        "at": 12
+      }
+    ],
+    "plan": [
+      {
+        "name": "暴行",
+        "row": 3,
+        "col": 1,
+        "facing": "E"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 41,
+      "total": 41,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 141.93,
+      "finish": 12,
+      "checks": [
+        19,
+        19
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.06,
+      "manualActions": 0
+    },
+    "stageId": "main_01-07",
+    "stage": "1-7",
+    "name": "暴君",
+    "mode": "main",
+    "group": "main_1",
+    "topic": "第一章 · 黑暗时代·下",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "1b61ea680f5e65a32bb4f9b819f6c80b8ca3aff3fda54938ec62ccb13b0f817e",
+      "stamps": {
+        "stage:main_01-07": "f6c4ed6116949cdcfcae865d70482f5b5afdba0c266db25124f0ef720c7e24d2",
+        "enemy:enemy_1007_slime_2": "05a20610817370bd60263b84502bdc9faee6f493ed0ec6e5de43772938bd2636",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1028_mocock": "b4b6ab84a79bb95598aaf8702481e198cb6408295bab6c59eff9d17188a4520b",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "enemy:enemy_1030_wteeth": "41a00ff4a557d438d2cfebb1fc8023e89f8d54f580b615a2a7c0f42bf7ce5fdd",
+        "operator:char_230_savage": "cb8bcfcc1bd379cbcb27399619e5ab6b78c0d4b4cf0f0eb62c94b53b35c64ba8",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "be1971a4415c1c3b00e2fb0c167cbe93b16c807610e0129d1f9923cb57fd4d46",
+    "id": "example-17-savage",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "1-7 · 双人单核",
+    "notes": "能天使精二 80 一技能 7 级，F3 朝左覆盖中路。泡普卡精一 55，B4 朝右收尾。能天使降至精二 60 时，交叉测试仅通过 94/96。",
+    "tags": [
+      "主线",
+      "单核",
+      "摆完挂机"
+    ],
+    "source": "国服社区快照 · 挑战模拟，未实测",
+    "context": {},
+    "request": {
+      "stage": "1-7",
+      "challenge": "single_core",
+      "elite": 2,
+      "level": 80,
+      "maxOperators": 2,
+      "maxLeaks": 0,
+      "skillLevel": 7,
+      "core": "能天使"
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "F3",
+        "row": 4,
+        "col": 5,
+        "facing": "W",
+        "at": 4
+      },
+      {
+        "n": 2,
+        "name": "泡普卡",
+        "operatorId": "char_281_popka",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skcom_atk_up[1]",
+        "skillName": "攻击力强化·α型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 19,
+        "dp": 19,
+        "cell": "B4",
+        "row": 3,
+        "col": 1,
+        "facing": "E",
+        "at": 23
+      }
+    ],
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 5,
+        "facing": "W"
+      },
+      {
+        "name": "泡普卡",
+        "row": 3,
+        "col": 1,
+        "facing": "E"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 41,
+      "total": 41,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 134.87,
+      "finish": 23,
+      "checks": [
+        20,
+        20
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.29,
+      "manualActions": 0
+    },
+    "stageId": "main_01-07",
+    "stage": "1-7",
+    "name": "暴君",
+    "mode": "main",
+    "group": "main_1",
+    "topic": "第一章 · 黑暗时代·下",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "6d3f7b1f0910d0cbdb7b4e10b801598fe0d994a568608f24033132ad739fe189",
+      "stamps": {
+        "stage:main_01-07": "f6c4ed6116949cdcfcae865d70482f5b5afdba0c266db25124f0ef720c7e24d2",
+        "enemy:enemy_1007_slime_2": "05a20610817370bd60263b84502bdc9faee6f493ed0ec6e5de43772938bd2636",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1028_mocock": "b4b6ab84a79bb95598aaf8702481e198cb6408295bab6c59eff9d17188a4520b",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "enemy:enemy_1030_wteeth": "41a00ff4a557d438d2cfebb1fc8023e89f8d54f580b615a2a7c0f42bf7ce5fdd",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_281_popka": "cb5222bf0baa2225bbfb6729fd48076d8f1c60f66c5fd341ff6242d6f8998c26",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "e87979a0ce5a72d109a879ce64426e4b438fec93c338e639ed9dcafa1acc8f69",
+    "id": "example-17-core",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "1-7 · 三狙单核",
+    "notes": "双三星狙击守住上下两条路线，再放精二 60 能天使朝上同时覆盖多路。全队站高台，不靠阻挡。",
+    "tags": [
+      "主线",
+      "单核",
+      "摆完挂机"
+    ],
+    "source": "国服社区快照 · 挑战模拟，未实测",
+    "context": {},
+    "request": {
+      "stage": "1-7",
+      "challenge": "single_core",
+      "elite": 2,
+      "level": 60,
+      "maxOperators": 3,
+      "maxLeaks": 0,
+      "skillLevel": 7,
+      "core": "能天使"
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "克洛丝",
+        "operatorId": "char_124_kroos",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skchr_kroos_1",
+        "skillName": "二连射·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "B3",
+        "row": 4,
+        "col": 1,
+        "facing": "E",
+        "at": 1
+      },
+      {
+        "n": 2,
+        "name": "安德切尔",
+        "operatorId": "char_211_adnach",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skcom_atk_up[1]",
+        "skillName": "攻击力强化·α型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "B5",
+        "row": 2,
+        "col": 1,
+        "facing": "E",
+        "at": 12
+      },
+      {
+        "n": 3,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "D6",
+        "row": 1,
+        "col": 3,
+        "facing": "N",
+        "at": 26
+      }
+    ],
+    "plan": [
+      {
+        "name": "克洛丝",
+        "row": 4,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "安德切尔",
+        "row": 2,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "能天使",
+        "row": 1,
+        "col": 3,
+        "facing": "N"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 41,
+      "total": 41,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 135.4,
+      "finish": 26,
+      "checks": [
+        21,
+        21
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.86,
+      "manualActions": 0
+    },
+    "stageId": "main_01-07",
+    "stage": "1-7",
+    "name": "暴君",
+    "mode": "main",
+    "group": "main_1",
+    "topic": "第一章 · 黑暗时代·下",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "b738c23ba8fbe484062f8b004c1a604c018acac90dc2d1cc1d4737ff4d353c26",
+      "stamps": {
+        "stage:main_01-07": "f6c4ed6116949cdcfcae865d70482f5b5afdba0c266db25124f0ef720c7e24d2",
+        "enemy:enemy_1007_slime_2": "05a20610817370bd60263b84502bdc9faee6f493ed0ec6e5de43772938bd2636",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1028_mocock": "b4b6ab84a79bb95598aaf8702481e198cb6408295bab6c59eff9d17188a4520b",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "enemy:enemy_1030_wteeth": "41a00ff4a557d438d2cfebb1fc8023e89f8d54f580b615a2a7c0f42bf7ce5fdd",
+        "operator:char_124_kroos": "d22ea849c865ec2f9c4d8dc6d8db30cd99d0f1d63862839fc00d511dd8cd25d9",
+        "operator:char_211_adnach": "e13475f7d3a32b1a95b665925c7eedcd7f798252b1492520413824ba60f4c56c",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "33c0776800723b70655a1676f20ae95344336a6e7edb9b0e57b08924bf936ee1",
+    "id": "example-17-core-3",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "SK-1 · 能天使单人",
+    "notes": "14 费在 G5 朝左，利用折返路线多次攻击同一批敌人。精二 60，一技能 7 级。",
+    "tags": [
+      "物资筹备",
+      "单人",
+      "摆完挂机"
+    ],
+    "source": "国服社区快照 · 挑战模拟，未实测",
+    "context": {},
+    "request": {
+      "stage": "SK-1",
+      "challenge": "solo",
+      "elite": 2,
+      "level": 60,
+      "maxOperators": 1,
+      "maxLeaks": 0,
+      "skillLevel": 7
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "G5",
+        "row": 2,
+        "col": 6,
+        "facing": "W",
+        "at": 4
+      }
+    ],
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 22,
+      "total": 22,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 106.53,
+      "finish": 4,
+      "checks": [
+        19,
+        19
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 1,
+      "manualActions": 0
+    },
+    "stageId": "wk_armor_1",
+    "stage": "SK-1",
+    "name": "废墟清剿",
+    "mode": "daily",
+    "group": "weekly_8",
+    "topic": "资源保障",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "76503d445a76816dcfd1fc491dc48dbb5733bb5cb439775e2a4ee4fc917afc22",
+      "stamps": {
+        "stage:wk_armor_1": "504d66cbb79ae625957937a21624352b7d52f4afd69d59923fae6cfda1b69c99",
+        "enemy:enemy_1007_slime": "aaf13d21981a167791f220d09bcbe6cdbc16d8bca1e63c943dee483ac327eb97",
+        "enemy:enemy_1007_slime_2": "05a20610817370bd60263b84502bdc9faee6f493ed0ec6e5de43772938bd2636",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "95e155d5f352a902abcc597af616651e47cf040997305a56ac57771313e0c399",
+    "id": "example-sk1-solo",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "0-8 · 同格接力",
+    "notes": "三人依次下在 E4 朝左。白金 64 秒开一技能处理虫群。其他条件固定时，59 至 68 秒开技可过，不开漏 15 个。压力测试有失败场景。",
+    "tags": [
+      "主线",
+      "自忍",
+      "无伤",
+      "需复核"
+    ],
+    "source": "国服社区快照 · 挑战模拟，未实测",
+    "context": {},
+    "request": {
+      "stage": "0-8",
+      "challenge": "relay",
+      "elite": 2,
+      "level": 80,
+      "maxOperators": 3,
+      "maxLeaks": 0,
+      "skillLevel": 7
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "克洛丝",
+        "operatorId": "char_124_kroos",
+        "elite": 1,
+        "level": 55,
+        "skillId": "skchr_kroos_1",
+        "skillName": "二连射·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 11,
+        "dp": 11,
+        "cell": "E4",
+        "row": 3,
+        "col": 4,
+        "facing": "W",
+        "at": 1
+      },
+      {
+        "n": 2,
+        "name": "白金",
+        "operatorId": "char_204_platnm",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skcom_atk_up[3]",
+        "skillName": "攻击力强化·γ型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 38,
+        "cell": "E4",
+        "row": 3,
+        "col": 4,
+        "facing": "W",
+        "at": 34
+      },
+      {
+        "n": 3,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 88,
+        "cell": "E4",
+        "row": 3,
+        "col": 4,
+        "facing": "W",
+        "at": 91
+      }
+    ],
+    "plan": [
+      {
+        "name": "克洛丝",
+        "row": 3,
+        "col": 4,
+        "facing": "W",
+        "earliest": 1,
+        "retreatAt": 32
+      },
+      {
+        "name": "白金",
+        "row": 3,
+        "col": 4,
+        "facing": "W",
+        "earliest": 34,
+        "retreatAt": 89,
+        "skillAt": 64
+      },
+      {
+        "name": "能天使",
+        "row": 3,
+        "col": 4,
+        "facing": "W",
+        "earliest": 91
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 40,
+      "total": 40,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 109,
+      "finish": 91,
+      "checks": [
+        16,
+        21
+      ],
+      "grid": [
+        32,
+        96
+      ],
+      "failed": [
+        "敌人生命提高 10%",
+        "我方输出与治疗降低 10%",
+        "关闭所有技能收益",
+        "组合压力",
+        "无技能组合压力"
+      ],
+      "minHp": 1,
+      "manualActions": 3,
+      "actions": [
+        {
+          "action": "deploy",
+          "at": 1,
+          "name": "克洛丝",
+          "index": 0,
+          "cell": "E4",
+          "facing": "W",
+          "cost": 11,
+          "kills": 0
+        },
+        {
+          "action": "retreat",
+          "at": 32,
+          "name": "克洛丝",
+          "index": 0,
+          "cell": "E4",
+          "refund": 5,
+          "kills": 7
+        },
+        {
+          "action": "deploy",
+          "at": 34,
+          "name": "白金",
+          "index": 1,
+          "cell": "E4",
+          "facing": "W",
+          "cost": 13,
+          "kills": 7
+        },
+        {
+          "action": "skill",
+          "at": 64,
+          "name": "白金",
+          "index": 1,
+          "cell": "E4",
+          "skill": "攻击力强化·γ型",
+          "until": 89,
+          "kills": 11
+        },
+        {
+          "action": "retreat",
+          "at": 89,
+          "name": "白金",
+          "index": 1,
+          "cell": "E4",
+          "refund": 6,
+          "kills": 35
+        },
+        {
+          "action": "deploy",
+          "at": 91,
+          "name": "能天使",
+          "index": 2,
+          "cell": "E4",
+          "facing": "W",
+          "cost": 14,
+          "kills": 35
+        }
+      ],
+      "peakSlots": 1,
+      "damageEvents": 0,
+      "split": [
+        {
+          "name": "克洛丝",
+          "kills": 7
+        },
+        {
+          "name": "白金",
+          "kills": 28
+        },
+        {
+          "name": "能天使",
+          "kills": 5
+        }
+      ],
+      "lastAction": 91
+    },
+    "stageId": "main_00-08",
+    "stage": "0-8",
+    "name": "狩猎",
+    "mode": "main",
+    "group": "main_0",
+    "topic": "序章 · 黑暗时代·上",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "b7e6e36a3b2b7fa21b6d12d27abf618e834b731885aed0344101074f775cac7f",
+      "stamps": {
+        "stage:main_00-08": "c0bcfd0b7b7a1ed80f640e78a8bf83005331e7e8ca75eeed7e06cb7c270bd044",
+        "enemy:enemy_1007_slime": "aaf13d21981a167791f220d09bcbe6cdbc16d8bca1e63c943dee483ac327eb97",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "operator:char_124_kroos": "d22ea849c865ec2f9c4d8dc6d8db30cd99d0f1d63862839fc00d511dd8cd25d9",
+        "operator:char_204_platnm": "c313dfc350907f7b07c106b1104b1fccf332433282becb94006531f6df9eaa91",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "74677cbd19f4634b55d6e93bb5ae894b789de63f8a12fbb85f41945e9df95967",
+    "id": "example-08-relay",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "SK-1 · 双人返场",
+    "notes": "能天使先在 E5 向右，22 秒撤。阿米娅守 D5，68 秒开一技能，92 秒撤。93 秒能天使从 D3 向右收尾，三段分别击杀 5、12、5 个。取消最后一次再部署会漏 5 个。",
+    "tags": [
+      "物资筹备",
+      "自忍",
+      "无伤",
+      "撤退",
+      "再部署",
+      "换位"
+    ],
+    "source": "国服社区快照 · 挑战模拟，未实测",
+    "context": {},
+    "request": {
+      "stage": "SK-1",
+      "challenge": "relay",
+      "prefer": "show",
+      "maxOperators": 2,
+      "minRedeploys": 1,
+      "requireMove": true,
+      "elite": 2,
+      "level": 60
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "E5",
+        "row": 2,
+        "col": 4,
+        "facing": "E",
+        "at": 4
+      },
+      {
+        "n": 2,
+        "name": "阿米娅",
+        "operatorId": "char_002_amiya",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skcom_magic_rage[3]",
+        "skillName": "战术咏唱·γ型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 20,
+        "dp": 26,
+        "cell": "D5",
+        "row": 2,
+        "col": 3,
+        "facing": "W",
+        "at": 23
+      },
+      {
+        "n": 3,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 60,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 86,
+        "cell": "D3",
+        "row": 4,
+        "col": 3,
+        "facing": "E",
+        "at": 93,
+        "pass": 2,
+        "from": "E5",
+        "cooldown": 70,
+        "waited": 71
+      }
+    ],
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 4,
+        "facing": "E",
+        "earliest": 0,
+        "retreatAt": 22
+      },
+      {
+        "name": "阿米娅",
+        "row": 2,
+        "col": 3,
+        "facing": "W",
+        "earliest": 23,
+        "retreatAt": 92,
+        "skillAt": 68
+      },
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 3,
+        "facing": "E",
+        "earliest": 93
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 22,
+      "total": 22,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 124.5,
+      "finish": 93,
+      "checks": [
+        21,
+        21
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 1,
+      "manualActions": 3,
+      "actions": [
+        {
+          "action": "deploy",
+          "at": 4,
+          "name": "能天使",
+          "index": 0,
+          "cell": "E5",
+          "facing": "E",
+          "cost": 14,
+          "kills": 0
+        },
+        {
+          "action": "retreat",
+          "at": 22,
+          "name": "能天使",
+          "index": 0,
+          "cell": "E5",
+          "refund": 7,
+          "kills": 5
+        },
+        {
+          "action": "deploy",
+          "at": 23,
+          "name": "阿米娅",
+          "index": 1,
+          "cell": "D5",
+          "facing": "W",
+          "cost": 20,
+          "kills": 5
+        },
+        {
+          "action": "skill",
+          "at": 68,
+          "name": "阿米娅",
+          "index": 1,
+          "cell": "D5",
+          "skill": "战术咏唱·γ型",
+          "until": 92,
+          "kills": 12
+        },
+        {
+          "action": "retreat",
+          "at": 92,
+          "name": "阿米娅",
+          "index": 1,
+          "cell": "D5",
+          "refund": 10,
+          "kills": 17
+        },
+        {
+          "action": "redeploy",
+          "at": 93,
+          "name": "能天使",
+          "index": 2,
+          "cell": "D3",
+          "facing": "E",
+          "cost": 21,
+          "kills": 17,
+          "pass": 2,
+          "from": "E5",
+          "cooldown": 70,
+          "waited": 71
+        }
+      ],
+      "peakSlots": 1,
+      "damageEvents": 0,
+      "split": [
+        {
+          "name": "能天使",
+          "kills": 5
+        },
+        {
+          "name": "阿米娅",
+          "kills": 12
+        },
+        {
+          "name": "能天使",
+          "kills": 5
+        }
+      ],
+      "lastAction": 93,
+      "team": 2,
+      "deployments": 3,
+      "redeployed": 1,
+      "movements": 1
+    },
+    "stageId": "wk_armor_1",
+    "stage": "SK-1",
+    "name": "废墟清剿",
+    "mode": "daily",
+    "group": "weekly_8",
+    "topic": "资源保障",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "8bd0222c65eb0171f2f73dab0e49640db3dc25d95bf6c4b32818abf2beb54449",
+      "stamps": {
+        "stage:wk_armor_1": "504d66cbb79ae625957937a21624352b7d52f4afd69d59923fae6cfda1b69c99",
+        "enemy:enemy_1007_slime": "aaf13d21981a167791f220d09bcbe6cdbc16d8bca1e63c943dee483ac327eb97",
+        "enemy:enemy_1007_slime_2": "05a20610817370bd60263b84502bdc9faee6f493ed0ec6e5de43772938bd2636",
+        "enemy:enemy_1002_nsabr": "8a400c9e648658d31596b8b6afb6622e35923690fcd44becabe8cc2d8e373a7f",
+        "enemy:enemy_1029_shdsbr": "66ffc222b8f950747f1e71d22bf1409c04177a386493a116a19ee5968c79200c",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_002_amiya": "c3b0fac5d395d67348d282f97e449ec78b65dda6c5f08b5dac44acf68f6f57b1",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "9e5dbead7c02c769ac410fc4d0d75aa267cc6c06e3ac388a1fe7f79524f2bfa3",
+    "id": "example-sk1-return",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "2-6 · 四狙双转线",
+    "notes": "杰西卡和蓝毒从 E2、E7 撤退，交给能天使和流星守 I 列。冷却结束后再部署到 G3 和 G6，朝右夹击。若前两人没有撤退，基准漏 3 个。撤退后仍回原位则漏 4 个。",
+    "tags": [
+      "主线",
+      "撤退",
+      "再部署",
+      "换位",
+      "纯狙击"
+    ],
+    "source": "国服社区快照 · 挑战模拟，未实测",
+    "context": {},
+    "request": {
+      "stage": "2-6",
+      "challenge": "maneuver",
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 7,
+      "maxOperators": 4,
+      "minRedeploys": 2,
+      "requireMove": true,
+      "prefer": "show"
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 12,
+        "cell": "E2",
+        "row": 6,
+        "col": 4,
+        "facing": "W",
+        "at": 2
+      },
+      {
+        "n": 2,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_bluep_1",
+        "skillName": "二重射击·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 13,
+        "cell": "E7",
+        "row": 1,
+        "col": 4,
+        "facing": "N",
+        "at": 15
+      },
+      {
+        "n": 3,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "I6",
+        "row": 2,
+        "col": 8,
+        "facing": "N",
+        "at": 29
+      },
+      {
+        "n": 4,
+        "name": "流星",
+        "operatorId": "char_126_shotst",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skchr_shotst_1",
+        "skillName": "碎甲击",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 12,
+        "dp": 18,
+        "cell": "I3",
+        "row": 5,
+        "col": 8,
+        "facing": "S",
+        "at": 41
+      },
+      {
+        "n": 5,
+        "name": "杰西卡",
+        "operatorId": "char_235_jesica",
+        "elite": 2,
+        "level": 70,
+        "skillId": "skchr_jesica_1",
+        "skillName": "强力击·β型",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 18,
+        "dp": 82,
+        "cell": "G3",
+        "row": 5,
+        "col": 6,
+        "facing": "E",
+        "at": 111,
+        "pass": 2,
+        "from": "E2",
+        "cooldown": 70,
+        "waited": 71
+      },
+      {
+        "n": 6,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_bluep_1",
+        "skillName": "二重射击·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 19,
+        "dp": 72,
+        "cell": "G6",
+        "row": 2,
+        "col": 6,
+        "facing": "E",
+        "at": 119,
+        "pass": 2,
+        "from": "E7",
+        "cooldown": 70,
+        "waited": 72
+      }
+    ],
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 6,
+        "col": 4,
+        "facing": "W",
+        "retreatAt": 40
+      },
+      {
+        "name": "蓝毒",
+        "row": 1,
+        "col": 4,
+        "facing": "N",
+        "retreatAt": 47
+      },
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 8,
+        "facing": "N"
+      },
+      {
+        "name": "流星",
+        "row": 5,
+        "col": 8,
+        "facing": "S"
+      },
+      {
+        "name": "杰西卡",
+        "row": 5,
+        "col": 6,
+        "facing": "E",
+        "earliest": 111
+      },
+      {
+        "name": "蓝毒",
+        "row": 2,
+        "col": 6,
+        "facing": "E",
+        "earliest": 119
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 54,
+      "total": 54,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 196.4,
+      "finish": 119,
+      "checks": [
+        24,
+        24
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.05,
+      "manualActions": 2,
+      "actions": [
+        {
+          "action": "deploy",
+          "at": 2,
+          "name": "杰西卡",
+          "index": 0,
+          "cell": "E2",
+          "facing": "W",
+          "cost": 12,
+          "kills": 0
+        },
+        {
+          "action": "deploy",
+          "at": 15,
+          "name": "蓝毒",
+          "index": 1,
+          "cell": "E7",
+          "facing": "N",
+          "cost": 13,
+          "kills": 2
+        },
+        {
+          "action": "deploy",
+          "at": 29,
+          "name": "能天使",
+          "index": 2,
+          "cell": "I6",
+          "facing": "N",
+          "cost": 14,
+          "kills": 3
+        },
+        {
+          "action": "retreat",
+          "at": 40,
+          "name": "杰西卡",
+          "index": 0,
+          "cell": "E2",
+          "refund": 6,
+          "kills": 4
+        },
+        {
+          "action": "deploy",
+          "at": 41,
+          "name": "流星",
+          "index": 3,
+          "cell": "I3",
+          "facing": "S",
+          "cost": 12,
+          "kills": 4
+        },
+        {
+          "action": "retreat",
+          "at": 47,
+          "name": "蓝毒",
+          "index": 1,
+          "cell": "E7",
+          "refund": 6,
+          "kills": 5
+        },
+        {
+          "action": "redeploy",
+          "at": 111,
+          "name": "杰西卡",
+          "index": 4,
+          "cell": "G3",
+          "facing": "E",
+          "cost": 18,
+          "kills": 19,
+          "pass": 2,
+          "from": "E2",
+          "cooldown": 70,
+          "waited": 71
+        },
+        {
+          "action": "redeploy",
+          "at": 119,
+          "name": "蓝毒",
+          "index": 5,
+          "cell": "G6",
+          "facing": "E",
+          "cost": 19,
+          "kills": 20,
+          "pass": 2,
+          "from": "E7",
+          "cooldown": 70,
+          "waited": 72
+        }
+      ],
+      "peakSlots": 4,
+      "damageEvents": 18,
+      "split": [
+        {
+          "name": "杰西卡",
+          "kills": 4
+        },
+        {
+          "name": "蓝毒",
+          "kills": 1
+        },
+        {
+          "name": "能天使",
+          "kills": 15
+        },
+        {
+          "name": "流星",
+          "kills": 13
+        },
+        {
+          "name": "杰西卡",
+          "kills": 12
+        },
+        {
+          "name": "蓝毒",
+          "kills": 9
+        }
+      ],
+      "lastAction": 119,
+      "team": 4,
+      "deployments": 6,
+      "redeployed": 2,
+      "movements": 2
+    },
+    "stageId": "main_02-06",
+    "stage": "2-6",
+    "name": "握紧扶手",
+    "mode": "main",
+    "group": "main_2",
+    "topic": "第二章 · 异卵同生",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "a956b580d5b6bad543ea7475c2851a0250ae5667d104bcba1f6ed6055ee59d70",
+      "stamps": {
+        "stage:main_02-06": "a37818e36f13472a0d3fd396b63b31e488de69ef89fbf610588bb032d15e8c6a",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1003_ncbow": "ad90ba7c90bed149781a31585d88ac39303a9a76aa61bec6de9d1207bcdac04d",
+        "enemy:enemy_1003_ncbow_2": "3b316669397d0cee59e157453eb24ef08521cff729fafca3a307e712f1a0956b",
+        "enemy:enemy_1000_gopro": "3c80ef8025e2a580d933b855fbec8cebf557aa68874c5d0e5057ea579450b82e",
+        "enemy:enemy_1011_wizard": "dcf05a54277e02225e6df477c1ffae061e8d856ab9e9356279ae92cfff135de4",
+        "enemy:enemy_1030_wteeth": "41a00ff4a557d438d2cfebb1fc8023e89f8d54f580b615a2a7c0f42bf7ce5fdd",
+        "enemy:enemy_1013_airdrp": "9373b6a379a0e16e602d2305e263939a441445206a1453033d6631fbb651d545",
+        "operator:char_235_jesica": "eb12632e53dc43bf9f8373a43d07cd80ecc0a63c2251d0a8c1bb0d7325c14e45",
+        "operator:char_129_bluep": "91bb305cd00b56d7a270f1964868cc0300d14dbe54de45b309f4b89fd30a0e9f",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_126_shotst": "84ff7f5a536d0212f2d97c69455a2217d6fd38569fb17c4a2ca68050b6b99bbe",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "cf72631b84b39ee0d2d403a4ec6d8e62f358ad273210278e97335be7216508e7",
+    "id": "example-26-motion",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  },
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "2-6 · 能天使与蓝毒返场",
+    "notes": "能天使和蓝毒先在 E 列清前两路。寒芒克洛丝和白金守 I 列，前两人再去 G 列向右夹击。取消两个返场步骤会漏 27 个，留在原地会漏 4 个。",
+    "tags": [
+      "主线",
+      "撤退",
+      "再部署",
+      "换位",
+      "纯狙击"
+    ],
+    "source": "国服社区快照 · 挑战模拟，未实测",
+    "context": {},
+    "request": {
+      "stage": "2-6",
+      "challenge": "maneuver",
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 7,
+      "maxOperators": 4,
+      "minRedeploys": 2,
+      "requireMove": true,
+      "prefer": "show"
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 14,
+        "dp": 14,
+        "cell": "E2",
+        "row": 6,
+        "col": 4,
+        "facing": "W",
+        "at": 4
+      },
+      {
+        "n": 2,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_bluep_1",
+        "skillName": "二重射击·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 13,
+        "cell": "E7",
+        "row": 1,
+        "col": 4,
+        "facing": "N",
+        "at": 17
+      },
+      {
+        "n": 3,
+        "name": "寒芒克洛丝",
+        "operatorId": "char_1021_kroos2",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_kroos2_1",
+        "skillName": "无痕",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 15,
+        "dp": 15,
+        "cell": "I6",
+        "row": 2,
+        "col": 8,
+        "facing": "N",
+        "at": 32
+      },
+      {
+        "n": 4,
+        "name": "白金",
+        "operatorId": "char_204_platnm",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skcom_atk_up[3]",
+        "skillName": "攻击力强化·γ型",
+        "skillType": "MANUAL",
+        "skillLevel": 7,
+        "cost": 13,
+        "dp": 20,
+        "cell": "I3",
+        "row": 5,
+        "col": 8,
+        "facing": "S",
+        "at": 45
+      },
+      {
+        "n": 5,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "elite": 2,
+        "level": 90,
+        "skillId": "skchr_angel_1",
+        "skillName": "冲锋模式",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 21,
+        "dp": 73,
+        "cell": "G3",
+        "row": 5,
+        "col": 6,
+        "facing": "E",
+        "at": 105,
+        "pass": 2,
+        "from": "E2",
+        "cooldown": 70,
+        "waited": 71
+      },
+      {
+        "n": 6,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "elite": 2,
+        "level": 80,
+        "skillId": "skchr_bluep_1",
+        "skillName": "二重射击·自动",
+        "skillType": "AUTO",
+        "skillLevel": 7,
+        "cost": 19,
+        "dp": 65,
+        "cell": "G6",
+        "row": 2,
+        "col": 6,
+        "facing": "E",
+        "at": 118,
+        "pass": 2,
+        "from": "E7",
+        "cooldown": 70,
+        "waited": 72
+      }
+    ],
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 6,
+        "col": 4,
+        "facing": "W",
+        "retreatAt": 34
+      },
+      {
+        "name": "蓝毒",
+        "row": 1,
+        "col": 4,
+        "facing": "N",
+        "retreatAt": 46
+      },
+      {
+        "name": "寒芒克洛丝",
+        "row": 2,
+        "col": 8,
+        "facing": "N"
+      },
+      {
+        "name": "白金",
+        "row": 5,
+        "col": 8,
+        "facing": "S"
+      },
+      {
+        "name": "能天使",
+        "row": 5,
+        "col": 6,
+        "facing": "E",
+        "earliest": 105
+      },
+      {
+        "name": "蓝毒",
+        "row": 2,
+        "col": 6,
+        "facing": "E",
+        "earliest": 118
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 54,
+      "total": 54,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 195.5,
+      "finish": 118,
+      "checks": [
+        24,
+        24
+      ],
+      "grid": [
+        96,
+        96
+      ],
+      "failed": [],
+      "minHp": 0.14,
+      "manualActions": 2,
+      "actions": [
+        {
+          "action": "deploy",
+          "at": 4,
+          "name": "能天使",
+          "index": 0,
+          "cell": "E2",
+          "facing": "W",
+          "cost": 14,
+          "kills": 0
+        },
+        {
+          "action": "deploy",
+          "at": 17,
+          "name": "蓝毒",
+          "index": 1,
+          "cell": "E7",
+          "facing": "N",
+          "cost": 13,
+          "kills": 2
+        },
+        {
+          "action": "deploy",
+          "at": 32,
+          "name": "寒芒克洛丝",
+          "index": 2,
+          "cell": "I6",
+          "facing": "N",
+          "cost": 15,
+          "kills": 3
+        },
+        {
+          "action": "retreat",
+          "at": 34,
+          "name": "能天使",
+          "index": 0,
+          "cell": "E2",
+          "refund": 7,
+          "kills": 4
+        },
+        {
+          "action": "deploy",
+          "at": 45,
+          "name": "白金",
+          "index": 3,
+          "cell": "I3",
+          "facing": "S",
+          "cost": 13,
+          "kills": 5
+        },
+        {
+          "action": "retreat",
+          "at": 46,
+          "name": "蓝毒",
+          "index": 1,
+          "cell": "E7",
+          "refund": 6,
+          "kills": 5
+        },
+        {
+          "action": "redeploy",
+          "at": 105,
+          "name": "能天使",
+          "index": 4,
+          "cell": "G3",
+          "facing": "E",
+          "cost": 21,
+          "kills": 18,
+          "pass": 2,
+          "from": "E2",
+          "cooldown": 70,
+          "waited": 71
+        },
+        {
+          "action": "redeploy",
+          "at": 118,
+          "name": "蓝毒",
+          "index": 5,
+          "cell": "G6",
+          "facing": "E",
+          "cost": 19,
+          "kills": 21,
+          "pass": 2,
+          "from": "E7",
+          "cooldown": 70,
+          "waited": 72
+        }
+      ],
+      "peakSlots": 4,
+      "damageEvents": 20,
+      "split": [
+        {
+          "name": "能天使",
+          "kills": 4
+        },
+        {
+          "name": "蓝毒",
+          "kills": 1
+        },
+        {
+          "name": "寒芒克洛丝",
+          "kills": 7
+        },
+        {
+          "name": "白金",
+          "kills": 17
+        },
+        {
+          "name": "能天使",
+          "kills": 13
+        },
+        {
+          "name": "蓝毒",
+          "kills": 12
+        }
+      ],
+      "lastAction": 118,
+      "team": 4,
+      "deployments": 6,
+      "redeployed": 2,
+      "movements": 2
+    },
+    "stageId": "main_02-06",
+    "stage": "2-6",
+    "name": "握紧扶手",
+    "mode": "main",
+    "group": "main_2",
+    "topic": "第二章 · 异卵同生",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "0.5.0",
+    "dependency": {
+      "hash": "dcf6735fdb9079b95fbaea2ae4bde0389b85ee7fce451fedfd5caa4a9821a7ac",
+      "stamps": {
+        "stage:main_02-06": "a37818e36f13472a0d3fd396b63b31e488de69ef89fbf610588bb032d15e8c6a",
+        "enemy:enemy_1027_mob": "1fa653aea4e6cacf1340cb84d6e69ee9ec04f95a581ea0ffc2d3cdf406a9d894",
+        "enemy:enemy_1003_ncbow": "ad90ba7c90bed149781a31585d88ac39303a9a76aa61bec6de9d1207bcdac04d",
+        "enemy:enemy_1003_ncbow_2": "3b316669397d0cee59e157453eb24ef08521cff729fafca3a307e712f1a0956b",
+        "enemy:enemy_1000_gopro": "3c80ef8025e2a580d933b855fbec8cebf557aa68874c5d0e5057ea579450b82e",
+        "enemy:enemy_1011_wizard": "dcf05a54277e02225e6df477c1ffae061e8d856ab9e9356279ae92cfff135de4",
+        "enemy:enemy_1030_wteeth": "41a00ff4a557d438d2cfebb1fc8023e89f8d54f580b615a2a7c0f42bf7ce5fdd",
+        "enemy:enemy_1013_airdrp": "9373b6a379a0e16e602d2305e263939a441445206a1453033d6631fbb651d545",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_129_bluep": "91bb305cd00b56d7a270f1964868cc0300d14dbe54de45b309f4b89fd30a0e9f",
+        "operator:char_1021_kroos2": "db2a652f3de668d3ac950eeafaacd3fdff384662cb4355ebb2699c5c1fb774da",
+        "operator:char_204_platnm": "c313dfc350907f7b07c106b1104b1fccf332433282becb94006531f6df9eaa91",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "3a53c02a973af2f0d49aad53a313d36abc990bc3401e0faf356afcbc5c5cbb90",
+    "id": "example-26-pair",
+    "revision": 1,
+    "saved": "2026-12-15T14:25:06.304Z"
+  }
+]

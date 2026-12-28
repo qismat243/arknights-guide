@@ -1,0 +1,166 @@
+{
+  "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+  "model": "7-18/1.1",
+  "digest": "f13875e6657ae0232a8737bb04d5682f776ac58a16f24c379154830be6d0146c",
+  "startTrial": 1025,
+  "endTrial": 3072,
+  "note": "与前 1024 组序号不重叠，沿用同一近似模型与扰动分布，不是实战统计。",
+  "rows": [
+    {
+      "id": "example-718-device",
+      "request": {
+        "stage": "7-18",
+        "elite": 2,
+        "maxOperators": 2,
+        "maxLeaks": 0,
+        "strict": true,
+        "noDeaths": true,
+        "level": 90,
+        "skillLevel": 10,
+        "bench": [],
+        "training": {
+          "乌尔比安": {
+            "level": 90,
+            "module": "Y3",
+            "skill": 2,
+            "skillLevel": 10,
+            "potential": 1
+          },
+          "歌蕾蒂娅": {
+            "level": 90,
+            "module": "X3",
+            "skill": 1,
+            "skillLevel": 10,
+            "potential": 1
+          }
+        },
+        "trust": true,
+        "prefer": "few",
+        "challenge": "device",
+        "devices": [
+          {
+            "cell": "E2",
+            "at": 42
+          },
+          {
+            "cell": "C2",
+            "at": 54
+          },
+          {
+            "cell": "B3",
+            "at": 66
+          },
+          {
+            "cell": "H7",
+            "at": 78
+          }
+        ],
+        "maxDevices": 4
+      },
+      "plan": [
+        {
+          "name": "乌尔比安",
+          "cell": "G7",
+          "facing": "E"
+        },
+        {
+          "name": "歌蕾蒂娅",
+          "cell": "B7",
+          "facing": "N"
+        }
+      ],
+      "total": 2048,
+      "held": 2048,
+      "min": 0.4599569447403295,
+      "worst": {
+        "trial": 2068,
+        "low": {
+          "at": 121.27,
+          "name": "乌尔比安",
+          "source": "四连击",
+          "hp": 6132,
+          "max": 13331
+        }
+      },
+      "failed": []
+    },
+    {
+      "id": "example-718-device-sl7",
+      "request": {
+        "stage": "7-18",
+        "elite": 2,
+        "maxOperators": 2,
+        "maxLeaks": 0,
+        "strict": true,
+        "noDeaths": true,
+        "level": 90,
+        "skillLevel": 10,
+        "bench": [],
+        "training": {
+          "乌尔比安": {
+            "level": 90,
+            "module": "Y3",
+            "skill": 2,
+            "skillLevel": 10,
+            "potential": 1
+          },
+          "歌蕾蒂娅": {
+            "level": 90,
+            "module": "X3",
+            "skill": 1,
+            "skillLevel": 7,
+            "potential": 1
+          }
+        },
+        "trust": true,
+        "prefer": "few",
+        "challenge": "device",
+        "devices": [
+          {
+            "cell": "E2",
+            "at": 42
+          },
+          {
+            "cell": "C2",
+            "at": 54
+          },
+          {
+            "cell": "B3",
+            "at": 66
+          },
+          {
+            "cell": "H7",
+            "at": 78
+          }
+        ],
+        "maxDevices": 4
+      },
+      "plan": [
+        {
+          "name": "乌尔比安",
+          "cell": "G7",
+          "facing": "E"
+        },
+        {
+          "name": "歌蕾蒂娅",
+          "cell": "B7",
+          "facing": "N"
+        }
+      ],
+      "total": 2048,
+      "held": 2048,
+      "min": 0.4599569447403295,
+      "worst": {
+        "trial": 2068,
+        "low": {
+          "at": 121.27,
+          "name": "乌尔比安",
+          "source": "四连击",
+          "hp": 6132,
+          "max": 13331
+        }
+      },
+      "failed": []
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "stage": "H7-4",
+  "ref": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+  "request": {
+    "stage": "H7-4",
+    "challenge": "starfire",
+    "strict": false,
+    "maxOperators": 3,
+    "maxLeaks": 0,
+    "noDeaths": true,
+    "trust": true,
+    "elite": 2,
+    "level": 90,
+    "skillLevel": 10,
+    "minOperators": 3,
+    "prefer": "show",
+    "faction": "abyssal",
+    "groundOnly": true,
+    "styles": [
+      "no_rng",
+      "no_devices"
+    ],
+    "fireSignal": {
+      "hits": 3,
+      "atGate": true,
+      "react": 0.5,
+      "ready": 0.7
+    },
+    "training": {
+      "歌蕾蒂娅": {
+        "elite": 2,
+        "level": 90,
+        "trust": true,
+        "skillLevel": 10,
+        "potential": 4,
+        "module": "X3",
+        "skill": 1
+      },
+      "乌尔比安": {
+        "elite": 2,
+        "level": 90,
+        "trust": true,
+        "skillLevel": 10,
+        "potential": 5,
+        "module": "Y3",
+        "skill": 2
+      },
+      "归溟幽灵鲨": {
+        "elite": 2,
+        "level": 90,
+        "trust": true,
+        "skillLevel": 10,
+        "potential": 4,
+        "module": "Y3",
+        "skill": 3
+      }
+    },
+    "required": [
+      "歌蕾蒂娅",
+      "乌尔比安",
+      "归溟幽灵鲨"
+    ]
+  },
+  "plan": [
+    {
+      "name": "歌蕾蒂娅",
+      "cell": "B5",
+      "facing": "E"
+    },
+    {
+      "name": "乌尔比安",
+      "cell": "D3",
+      "facing": "S"
+    },
+    {
+      "name": "归溟幽灵鲨",
+      "cell": "D5",
+      "facing": "N",
+      "casts": [
+        {
+          "at": 239.06666666666666
+        },
+        {
+          "at": 291.43333333333334
+        }
+      ]
+    }
+  ],
+  "save": false,
+  "exportReplay": false
+}

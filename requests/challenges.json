@@ -1,0 +1,464 @@
+[
+  {
+    "id": "example-sk1-relay",
+    "title": "SK-1 · 三人自忍",
+    "notes": "三个接力段各击杀 8、8、6 名敌人。先撤克洛丝，等两秒再将阿米娅下在原位。约 58 秒开一技能，第二个交接点换到上方 D3。击杀数只作定位参考。",
+    "tags": [
+      "物资筹备",
+      "自忍",
+      "无伤"
+    ],
+    "request": {
+      "stage": "SK-1",
+      "challenge": "relay",
+      "elite": 2,
+      "level": 60,
+      "maxOperators": 3,
+      "maxLeaks": 0,
+      "skillLevel": 7
+    },
+    "plan": [
+      {
+        "name": "克洛丝",
+        "row": 2,
+        "col": 6,
+        "facing": "W",
+        "earliest": 1,
+        "retreatAt": 31
+      },
+      {
+        "name": "阿米娅",
+        "row": 2,
+        "col": 6,
+        "facing": "W",
+        "earliest": 33,
+        "retreatAt": 78,
+        "skillAt": 58
+      },
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 3,
+        "facing": "E",
+        "earliest": 80
+      }
+    ]
+  },
+  {
+    "id": "example-sk1-pair",
+    "title": "SK-1 · 双人自忍",
+    "notes": "安德切尔在第 9 杀左右开一技能处理士兵，50 秒撤退，往左一格交给艾雅法拉。后半程艾雅法拉只普攻。",
+    "tags": [
+      "物资筹备",
+      "自忍",
+      "无伤"
+    ],
+    "request": {
+      "stage": "SK-1",
+      "challenge": "relay",
+      "elite": 2,
+      "level": 60,
+      "maxOperators": 2,
+      "maxLeaks": 0,
+      "skillLevel": 7
+    },
+    "plan": [
+      {
+        "name": "安德切尔",
+        "row": 2,
+        "col": 4,
+        "facing": "W",
+        "earliest": 1,
+        "retreatAt": 50,
+        "skillAt": 43
+      },
+      {
+        "name": "艾雅法拉",
+        "row": 2,
+        "col": 3,
+        "facing": "W",
+        "earliest": 53
+      }
+    ]
+  },
+  {
+    "id": "example-17-solo",
+    "title": "1-7 · 煌单人",
+    "notes": "精二 60，携带一技能 7 级。24 费在 C4 朝下，靠阻挡同时打多个目标。一人编队，零后备。",
+    "tags": [
+      "主线",
+      "单人",
+      "摆完挂机"
+    ],
+    "request": {
+      "stage": "1-7",
+      "challenge": "solo",
+      "elite": 2,
+      "level": 60,
+      "maxOperators": 1,
+      "maxLeaks": 0,
+      "skillLevel": 7
+    },
+    "plan": [
+      {
+        "name": "煌",
+        "row": 3,
+        "col": 2,
+        "facing": "S"
+      }
+    ]
+  },
+  {
+    "id": "example-17-savage",
+    "title": "1-7 · 暴行单人",
+    "notes": "精二 60，一技能 7 级。22 费在蓝门右边第一格 B4 朝右。模拟不计潜能减费和信赖加成。",
+    "tags": [
+      "主线",
+      "单人",
+      "摆完挂机"
+    ],
+    "request": {
+      "stage": "1-7",
+      "challenge": "solo",
+      "elite": 2,
+      "level": 60,
+      "maxOperators": 1,
+      "maxLeaks": 0,
+      "skillLevel": 7
+    },
+    "plan": [
+      {
+        "name": "暴行",
+        "row": 3,
+        "col": 1,
+        "facing": "E"
+      }
+    ]
+  },
+  {
+    "id": "example-17-core",
+    "title": "1-7 · 双人单核",
+    "notes": "能天使精二 80 一技能 7 级，F3 朝左覆盖中路。泡普卡精一 55，B4 朝右收尾。能天使降至精二 60 时，交叉测试仅通过 94/96。",
+    "tags": [
+      "主线",
+      "单核",
+      "摆完挂机"
+    ],
+    "request": {
+      "stage": "1-7",
+      "challenge": "single_core",
+      "elite": 2,
+      "level": 80,
+      "maxOperators": 2,
+      "maxLeaks": 0,
+      "skillLevel": 7,
+      "core": "能天使"
+    },
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 5,
+        "facing": "W"
+      },
+      {
+        "name": "泡普卡",
+        "row": 3,
+        "col": 1,
+        "facing": "E"
+      }
+    ]
+  },
+  {
+    "id": "example-17-core-3",
+    "title": "1-7 · 三狙单核",
+    "notes": "双三星狙击守住上下两条路线，再放精二 60 能天使朝上同时覆盖多路。全队站高台，不靠阻挡。",
+    "tags": [
+      "主线",
+      "单核",
+      "摆完挂机"
+    ],
+    "request": {
+      "stage": "1-7",
+      "challenge": "single_core",
+      "elite": 2,
+      "level": 60,
+      "maxOperators": 3,
+      "maxLeaks": 0,
+      "skillLevel": 7,
+      "core": "能天使"
+    },
+    "plan": [
+      {
+        "name": "克洛丝",
+        "row": 4,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "安德切尔",
+        "row": 2,
+        "col": 1,
+        "facing": "E"
+      },
+      {
+        "name": "能天使",
+        "row": 1,
+        "col": 3,
+        "facing": "N"
+      }
+    ]
+  },
+  {
+    "id": "example-sk1-solo",
+    "title": "SK-1 · 能天使单人",
+    "notes": "14 费在 G5 朝左，利用折返路线多次攻击同一批敌人。精二 60，一技能 7 级。",
+    "tags": [
+      "物资筹备",
+      "单人",
+      "摆完挂机"
+    ],
+    "request": {
+      "stage": "SK-1",
+      "challenge": "solo",
+      "elite": 2,
+      "level": 60,
+      "maxOperators": 1,
+      "maxLeaks": 0,
+      "skillLevel": 7
+    },
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 6,
+        "facing": "W"
+      }
+    ]
+  },
+  {
+    "id": "example-08-relay",
+    "title": "0-8 · 同格接力",
+    "notes": "三人依次下在 E4 朝左。白金 64 秒开一技能处理虫群。其他条件固定时，59 至 68 秒开技可过，不开漏 15 个。压力测试有失败场景。",
+    "tags": [
+      "主线",
+      "自忍",
+      "无伤",
+      "需复核"
+    ],
+    "request": {
+      "stage": "0-8",
+      "challenge": "relay",
+      "elite": 2,
+      "level": 80,
+      "maxOperators": 3,
+      "maxLeaks": 0,
+      "skillLevel": 7
+    },
+    "plan": [
+      {
+        "name": "克洛丝",
+        "row": 3,
+        "col": 4,
+        "facing": "W",
+        "earliest": 1,
+        "retreatAt": 32
+      },
+      {
+        "name": "白金",
+        "row": 3,
+        "col": 4,
+        "facing": "W",
+        "earliest": 34,
+        "retreatAt": 89,
+        "skillAt": 64
+      },
+      {
+        "name": "能天使",
+        "row": 3,
+        "col": 4,
+        "facing": "W",
+        "earliest": 91
+      }
+    ]
+  },
+  {
+    "id": "example-sk1-return",
+    "title": "SK-1 · 双人返场",
+    "notes": "能天使先在 E5 向右，22 秒撤。阿米娅守 D5，68 秒开一技能，92 秒撤。93 秒能天使从 D3 向右收尾，三段分别击杀 5、12、5 个。取消最后一次再部署会漏 5 个。",
+    "tags": [
+      "物资筹备",
+      "自忍",
+      "无伤",
+      "撤退",
+      "再部署",
+      "换位"
+    ],
+    "request": {
+      "stage": "SK-1",
+      "challenge": "relay",
+      "prefer": "show",
+      "maxOperators": 2,
+      "minRedeploys": 1,
+      "requireMove": true,
+      "elite": 2,
+      "level": 60
+    },
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 4,
+        "facing": "E",
+        "earliest": 0,
+        "retreatAt": 22
+      },
+      {
+        "name": "阿米娅",
+        "row": 2,
+        "col": 3,
+        "facing": "W",
+        "earliest": 23,
+        "retreatAt": 92,
+        "skillAt": 68
+      },
+      {
+        "name": "能天使",
+        "row": 4,
+        "col": 3,
+        "facing": "E",
+        "earliest": 93
+      }
+    ]
+  },
+  {
+    "id": "example-26-motion",
+    "title": "2-6 · 四狙双转线",
+    "request": {
+      "stage": "2-6",
+      "challenge": "maneuver",
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 7,
+      "maxOperators": 4,
+      "minRedeploys": 2,
+      "requireMove": true,
+      "prefer": "show"
+    },
+    "notes": "杰西卡和蓝毒从 E2、E7 撤退，交给能天使和流星守 I 列。冷却结束后再部署到 G3 和 G6，朝右夹击。若前两人没有撤退，基准漏 3 个。撤退后仍回原位则漏 4 个。",
+    "plan": [
+      {
+        "name": "杰西卡",
+        "row": 6,
+        "col": 4,
+        "facing": "W",
+        "retreatAt": 40
+      },
+      {
+        "name": "蓝毒",
+        "row": 1,
+        "col": 4,
+        "facing": "N",
+        "retreatAt": 47
+      },
+      {
+        "name": "能天使",
+        "row": 2,
+        "col": 8,
+        "facing": "N"
+      },
+      {
+        "name": "流星",
+        "row": 5,
+        "col": 8,
+        "facing": "S"
+      },
+      {
+        "name": "杰西卡",
+        "row": 5,
+        "col": 6,
+        "facing": "E",
+        "earliest": 111
+      },
+      {
+        "name": "蓝毒",
+        "row": 2,
+        "col": 6,
+        "facing": "E",
+        "earliest": 119
+      }
+    ],
+    "tags": [
+      "主线",
+      "撤退",
+      "再部署",
+      "换位",
+      "纯狙击"
+    ]
+  },
+  {
+    "id": "example-26-pair",
+    "title": "2-6 · 能天使与蓝毒返场",
+    "request": {
+      "stage": "2-6",
+      "challenge": "maneuver",
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 7,
+      "maxOperators": 4,
+      "minRedeploys": 2,
+      "requireMove": true,
+      "prefer": "show"
+    },
+    "notes": "能天使和蓝毒先在 E 列清前两路。寒芒克洛丝和白金守 I 列，前两人再去 G 列向右夹击。取消两个返场步骤会漏 27 个，留在原地会漏 4 个。",
+    "plan": [
+      {
+        "name": "能天使",
+        "row": 6,
+        "col": 4,
+        "facing": "W",
+        "retreatAt": 34
+      },
+      {
+        "name": "蓝毒",
+        "row": 1,
+        "col": 4,
+        "facing": "N",
+        "retreatAt": 46
+      },
+      {
+        "name": "寒芒克洛丝",
+        "row": 2,
+        "col": 8,
+        "facing": "N"
+      },
+      {
+        "name": "白金",
+        "row": 5,
+        "col": 8,
+        "facing": "S"
+      },
+      {
+        "name": "能天使",
+        "row": 5,
+        "col": 6,
+        "facing": "E",
+        "earliest": 105
+      },
+      {
+        "name": "蓝毒",
+        "row": 2,
+        "col": 6,
+        "facing": "E",
+        "earliest": 118
+      }
+    ],
+    "tags": [
+      "主线",
+      "撤退",
+      "再部署",
+      "换位",
+      "纯狙击"
+    ]
+  }
+]

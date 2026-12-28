@@ -1,0 +1,1484 @@
+[
+  {
+    "id": "enemy_1000_gopro",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 820,
+          "atk": 190,
+          "def": 0,
+          "magicResistance": 20,
+          "moveSpeed": 1.9,
+          "baseAttackTime": 1.4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "猎狗",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      },
+      {
+        "level": 1,
+        "attributes": {
+          "maxHp": 2350,
+          "atk": 400,
+          "def": 190,
+          "magicResistance": 30,
+          "moveSpeed": 1.9,
+          "baseAttackTime": 1.4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "猎狗",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1000_gopro_2",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 1700,
+          "atk": 260,
+          "def": 0,
+          "magicResistance": 20,
+          "moveSpeed": 1.9,
+          "baseAttackTime": 1.4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "猎狗pro",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      },
+      {
+        "level": 1,
+        "attributes": {
+          "maxHp": 2900,
+          "atk": 460,
+          "def": 210,
+          "magicResistance": 35,
+          "moveSpeed": 1.9,
+          "baseAttackTime": 1.4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "猎狗pro",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1000_gopro_3",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 3000,
+          "atk": 370,
+          "def": 0,
+          "magicResistance": 20,
+          "moveSpeed": 1.9,
+          "baseAttackTime": 1.4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "狂暴的猎狗pro",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1002_nsabr",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 1650,
+          "atk": 200,
+          "def": 100,
+          "magicResistance": 0,
+          "moveSpeed": 1.1,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "士兵",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      },
+      {
+        "level": 1,
+        "attributes": {
+          "maxHp": 2750,
+          "atk": 300,
+          "def": 130,
+          "magicResistance": 0,
+          "moveSpeed": 1.1,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "士兵",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1003_ncbow",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 1400,
+          "atk": 240,
+          "def": 100,
+          "magicResistance": 0,
+          "moveSpeed": 0.9,
+          "baseAttackTime": 2.4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "弩手",
+        "motion": "WALK",
+        "applyWay": "RANGED",
+        "rangeRadius": 1.9,
+        "lifePointReduce": 1
+      },
+      {
+        "level": 1,
+        "attributes": {
+          "maxHp": 1850,
+          "atk": 310,
+          "def": 100,
+          "magicResistance": 0,
+          "moveSpeed": 0.9,
+          "baseAttackTime": 2.4,
+          "attackSpeed": 0
+        },
+        "skills": [],
+        "name": "弩手",
+        "motion": "WALK",
+        "applyWay": "RANGED",
+        "rangeRadius": 1.9,
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1003_ncbow_2",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 1900,
+          "atk": 310,
+          "def": 150,
+          "magicResistance": 0,
+          "moveSpeed": 0.9,
+          "baseAttackTime": 2.4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "弩手组长",
+        "motion": "WALK",
+        "applyWay": "RANGED",
+        "rangeRadius": 1.9,
+        "lifePointReduce": 1
+      },
+      {
+        "level": 1,
+        "attributes": {
+          "maxHp": 2500,
+          "atk": 380,
+          "def": 150,
+          "magicResistance": 0,
+          "moveSpeed": 0.9,
+          "baseAttackTime": 2.4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "弩手组长",
+        "motion": "WALK",
+        "applyWay": "RANGED",
+        "rangeRadius": 1.9,
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1005_yokai_2",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 1550,
+          "atk": 220,
+          "def": 50,
+          "magicResistance": 0,
+          "moveSpeed": 0.9,
+          "baseAttackTime": 3,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "妖怪MKII",
+        "motion": "FLY",
+        "applyWay": "RANGED",
+        "rangeRadius": 2,
+        "lifePointReduce": 1
+      },
+      {
+        "level": 1,
+        "attributes": {
+          "maxHp": 2500,
+          "atk": 330,
+          "def": 125,
+          "magicResistance": 0,
+          "moveSpeed": 0.9,
+          "baseAttackTime": 3,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "妖怪MKII",
+        "motion": "FLY",
+        "applyWay": "RANGED",
+        "rangeRadius": 2,
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1006_shield",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 6000,
+          "atk": 600,
+          "def": 800,
+          "magicResistance": 0,
+          "moveSpeed": 0.75,
+          "baseAttackTime": 2.6,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "重装防御者",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1,
+        "levelType": "ELITE"
+      },
+      {
+        "level": 1,
+        "attributes": {
+          "maxHp": 8000,
+          "atk": 600,
+          "def": 850,
+          "magicResistance": 0,
+          "moveSpeed": 0.75,
+          "baseAttackTime": 2.6,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "重装防御者",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1,
+        "levelType": "ELITE"
+      }
+    ]
+  },
+  {
+    "id": "enemy_1007_slime",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 550,
+          "atk": 130,
+          "def": 0,
+          "magicResistance": 0,
+          "moveSpeed": 1,
+          "baseAttackTime": 1.7,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "源石虫",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      },
+      {
+        "level": 1,
+        "attributes": {
+          "maxHp": 2050,
+          "atk": 300,
+          "def": 0,
+          "magicResistance": 0,
+          "moveSpeed": 1,
+          "baseAttackTime": 1.7,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "源石虫",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1007_slime_2",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 1050,
+          "atk": 185,
+          "def": 0,
+          "magicResistance": 0,
+          "moveSpeed": 1,
+          "baseAttackTime": 1.7,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "源石虫·α",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      },
+      {
+        "level": 1,
+        "attributes": {
+          "maxHp": 2850,
+          "atk": 400,
+          "def": 0,
+          "magicResistance": 0,
+          "moveSpeed": 1,
+          "baseAttackTime": 1.7,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "源石虫·α",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1010_demon",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 7500,
+          "atk": 600,
+          "def": 230,
+          "magicResistance": 50,
+          "moveSpeed": 0.85,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "萨卡兹大剑手",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1,
+        "levelType": "ELITE"
+      },
+      {
+        "level": 1,
+        "attributes": {
+          "maxHp": 10000,
+          "atk": 900,
+          "def": 350,
+          "magicResistance": 50,
+          "moveSpeed": 0.85,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "萨卡兹大剑手",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1,
+        "levelType": "ELITE"
+      }
+    ]
+  },
+  {
+    "id": "enemy_1011_wizard",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 1600,
+          "atk": 200,
+          "def": 50,
+          "magicResistance": 50,
+          "moveSpeed": 0.8,
+          "baseAttackTime": 4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "术师",
+        "motion": "WALK",
+        "applyWay": "RANGED",
+        "rangeRadius": 1.8,
+        "lifePointReduce": 1
+      },
+      {
+        "level": 1,
+        "attributes": {
+          "maxHp": 1770,
+          "atk": 350,
+          "def": 80,
+          "magicResistance": 0,
+          "moveSpeed": 0.8,
+          "baseAttackTime": 4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "术师",
+        "motion": "WALK",
+        "applyWay": "RANGED",
+        "rangeRadius": 1.8,
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1011_wizard_2",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 2400,
+          "atk": 300,
+          "def": 80,
+          "magicResistance": 50,
+          "moveSpeed": 0.8,
+          "baseAttackTime": 4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "术师组长",
+        "motion": "WALK",
+        "applyWay": "RANGED",
+        "rangeRadius": 2,
+        "lifePointReduce": 1
+      },
+      {
+        "level": 1,
+        "attributes": {
+          "maxHp": 2300,
+          "atk": 420,
+          "def": 100,
+          "magicResistance": 50,
+          "moveSpeed": 0.8,
+          "baseAttackTime": 4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "术师组长",
+        "motion": "WALK",
+        "applyWay": "RANGED",
+        "rangeRadius": 2,
+        "lifePointReduce": 1
+      },
+      {
+        "level": 2,
+        "attributes": {
+          "maxHp": 6500,
+          "atk": 600,
+          "def": 500,
+          "magicResistance": 50,
+          "moveSpeed": 0.8,
+          "baseAttackTime": 4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "术师组长",
+        "motion": "WALK",
+        "applyWay": "RANGED",
+        "rangeRadius": 2,
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1013_airdrp",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 1450,
+          "atk": 220,
+          "def": 100,
+          "magicResistance": 0,
+          "moveSpeed": 1,
+          "baseAttackTime": 1.9,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "空降兵",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      },
+      {
+        "level": 1,
+        "attributes": {
+          "maxHp": 2570,
+          "atk": 320,
+          "def": 180,
+          "magicResistance": 20,
+          "moveSpeed": 1,
+          "baseAttackTime": 1.9,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "空降兵",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_10146_nscola",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 5000,
+          "atk": 350,
+          "def": 100,
+          "magicResistance": 10,
+          "moveSpeed": 0.3,
+          "baseAttackTime": 3,
+          "attackSpeed": 100,
+          "tauntLevel": 0
+        },
+        "skills": [],
+        "name": "开天汽水瓶",
+        "motion": "FLY",
+        "applyWay": "MELEE",
+        "rangeRadius": -1,
+        "lifePointReduce": 1,
+        "levelType": "NORMAL"
+      }
+    ]
+  },
+  {
+    "id": "enemy_10147_nsbomb",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 7000,
+          "atk": 330,
+          "def": 300,
+          "magicResistance": 20,
+          "moveSpeed": 0.6,
+          "baseAttackTime": 2.5,
+          "attackSpeed": 100,
+          "tauntLevel": 0
+        },
+        "skills": [],
+        "name": "遮天面包机",
+        "motion": "FLY",
+        "applyWay": "MELEE",
+        "rangeRadius": -1,
+        "lifePointReduce": 1,
+        "levelType": "NORMAL"
+      }
+    ]
+  },
+  {
+    "id": "enemy_1014_rogue",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 2000,
+          "atk": 350,
+          "def": 100,
+          "magicResistance": 0,
+          "moveSpeed": 1.1,
+          "baseAttackTime": 1.2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "双持剑士",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      },
+      {
+        "level": 1,
+        "attributes": {
+          "maxHp": 1950,
+          "atk": 310,
+          "def": 150,
+          "magicResistance": 0,
+          "moveSpeed": 1.1,
+          "baseAttackTime": 1.2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "双持剑士",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_10153_nsblon",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 8000,
+          "atk": 0,
+          "def": 0,
+          "magicResistance": 60,
+          "moveSpeed": 1.5,
+          "baseAttackTime": 1,
+          "attackSpeed": 100,
+          "tauntLevel": -1
+        },
+        "skills": [],
+        "name": "热气球",
+        "motion": "FLY",
+        "applyWay": "NONE",
+        "rangeRadius": 1,
+        "lifePointReduce": 0,
+        "levelType": "NORMAL"
+      }
+    ]
+  },
+  {
+    "id": "enemy_1015_litamr",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 2500,
+          "atk": 250,
+          "def": 400,
+          "magicResistance": 0,
+          "moveSpeed": 1,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "轻甲卫兵",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1017_defdrn",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 4000,
+          "atk": 0,
+          "def": 150,
+          "magicResistance": 20,
+          "moveSpeed": 0.8,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "御4",
+        "motion": "FLY",
+        "applyWay": "NONE",
+        "rangeRadius": 2.5,
+        "lifePointReduce": 1
+      },
+      {
+        "level": 1,
+        "attributes": {
+          "maxHp": 8000,
+          "atk": 0,
+          "def": 200,
+          "magicResistance": 20,
+          "moveSpeed": 0.8,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "御4",
+        "motion": "FLY",
+        "applyWay": "NONE",
+        "rangeRadius": 2.5,
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1018_aoemag",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 7000,
+          "atk": 240,
+          "def": 120,
+          "magicResistance": 50,
+          "moveSpeed": 0.7,
+          "baseAttackTime": 3.8,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "高阶术师",
+        "motion": "WALK",
+        "applyWay": "RANGED",
+        "rangeRadius": 2.2,
+        "lifePointReduce": 1,
+        "levelType": "ELITE"
+      }
+    ]
+  },
+  {
+    "id": "enemy_10243_dctppr",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 5500,
+          "atk": 360,
+          "def": 100,
+          "magicResistance": 0,
+          "moveSpeed": 0.7,
+          "baseAttackTime": 1,
+          "attackSpeed": 100,
+          "tauntLevel": 0
+        },
+        "skills": [
+          "Deathrattle"
+        ],
+        "name": "飞天试卷",
+        "motion": "FLY",
+        "applyWay": "NONE",
+        "rangeRadius": -1,
+        "lifePointReduce": 1,
+        "levelType": "NORMAL"
+      }
+    ]
+  },
+  {
+    "id": "enemy_10244_dctdog",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 4500,
+          "atk": 300,
+          "def": 100,
+          "magicResistance": 10,
+          "moveSpeed": 1.5,
+          "baseAttackTime": 1.4,
+          "attackSpeed": 100,
+          "tauntLevel": 0
+        },
+        "skills": [],
+        "name": "“吱呀”邮差",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "rangeRadius": 0,
+        "lifePointReduce": 1,
+        "levelType": "NORMAL"
+      }
+    ]
+  },
+  {
+    "id": "enemy_10252_dctmcn",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 10000,
+          "atk": 0,
+          "def": 0,
+          "magicResistance": 0,
+          "moveSpeed": 0,
+          "baseAttackTime": 1,
+          "attackSpeed": 100,
+          "tauntLevel": -1
+        },
+        "skills": [],
+        "name": "“梦境通讯”",
+        "motion": "WALK",
+        "applyWay": "NONE",
+        "rangeRadius": 0,
+        "lifePointReduce": 0,
+        "levelType": "NORMAL"
+      }
+    ]
+  },
+  {
+    "id": "enemy_1027_mob",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 1700,
+          "atk": 250,
+          "def": 50,
+          "magicResistance": 0,
+          "moveSpeed": 1.1,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "暴徒",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1027_mob_2",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 2650,
+          "atk": 350,
+          "def": 85,
+          "magicResistance": 0,
+          "moveSpeed": 1.1,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "暴乱分子",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1028_mocock",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 1550,
+          "atk": 180,
+          "def": 50,
+          "magicResistance": 0,
+          "moveSpeed": 1,
+          "baseAttackTime": 2.7,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "鸡尾酒投掷者",
+        "motion": "WALK",
+        "applyWay": "RANGED",
+        "rangeRadius": 1.75,
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1028_mocock_2",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 2000,
+          "atk": 250,
+          "def": 85,
+          "magicResistance": 0,
+          "moveSpeed": 1,
+          "baseAttackTime": 2.2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "燃烧瓶投掷者",
+        "motion": "WALK",
+        "applyWay": "RANGED",
+        "rangeRadius": 1.75,
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1029_shdsbr",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 2050,
+          "atk": 240,
+          "def": 250,
+          "magicResistance": 0,
+          "moveSpeed": 1,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "持盾刀兵",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1029_shdsbr_2",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 3000,
+          "atk": 280,
+          "def": 300,
+          "magicResistance": 0,
+          "moveSpeed": 1,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "机动盾组长",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1030_wteeth",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 5000,
+          "atk": 500,
+          "def": 50,
+          "magicResistance": 20,
+          "moveSpeed": 0.8,
+          "baseAttackTime": 3,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "拾荒者",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1033_handax",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 8000,
+          "atk": 750,
+          "def": 80,
+          "magicResistance": 30,
+          "moveSpeed": 0.75,
+          "baseAttackTime": 3.3,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "伐木机",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1,
+        "levelType": "ELITE"
+      }
+    ]
+  },
+  {
+    "id": "enemy_1033_handax_2",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 12000,
+          "atk": 850,
+          "def": 100,
+          "magicResistance": 30,
+          "moveSpeed": 0.75,
+          "baseAttackTime": 3.3,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "伐木老手",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1,
+        "levelType": "ELITE"
+      }
+    ]
+  },
+  {
+    "id": "enemy_1035_haxe",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 12000,
+          "atk": 1050,
+          "def": 700,
+          "magicResistance": 30,
+          "moveSpeed": 0.65,
+          "baseAttackTime": 3.5,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "武装人员",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1,
+        "levelType": "ELITE"
+      }
+    ]
+  },
+  {
+    "id": "enemy_1037_lunsbr",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 3200,
+          "atk": 350,
+          "def": 50,
+          "magicResistance": 0,
+          "moveSpeed": 1.1,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "特战士兵",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1038_lunmag",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 4000,
+          "atk": 400,
+          "def": 250,
+          "magicResistance": 50,
+          "moveSpeed": 0.8,
+          "baseAttackTime": 4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "特战术师",
+        "motion": "WALK",
+        "applyWay": "RANGED",
+        "rangeRadius": 2,
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1039_breakr",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 3500,
+          "atk": 410,
+          "def": 50,
+          "magicResistance": 25,
+          "moveSpeed": 1.9,
+          "baseAttackTime": 1.4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "破阵者",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1046_agent",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 2500,
+          "atk": 280,
+          "def": 85,
+          "magicResistance": 40,
+          "moveSpeed": 1.1,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "步兵",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1051_norwiz",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 3000,
+          "atk": 320,
+          "def": 100,
+          "magicResistance": 50,
+          "moveSpeed": 0.8,
+          "baseAttackTime": 4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "编制术士",
+        "motion": "WALK",
+        "applyWay": "RANGED",
+        "rangeRadius": 1.8,
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1052_noramr",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 2500,
+          "atk": 200,
+          "def": 400,
+          "magicResistance": 0,
+          "moveSpeed": 1,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "机动卫兵",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1055_ganman",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 2700,
+          "atk": 250,
+          "def": 100,
+          "magicResistance": 10,
+          "moveSpeed": 1,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "西西里人",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1077_sotihd",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 2900,
+          "atk": 350,
+          "def": 150,
+          "magicResistance": 20,
+          "moveSpeed": 1.9,
+          "baseAttackTime": 1.4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "游击队猎犬",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1077_sotihd_2",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 3800,
+          "atk": 420,
+          "def": 150,
+          "magicResistance": 20,
+          "moveSpeed": 1.9,
+          "baseAttackTime": 1.4,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "游击队猎犬pro",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1078_sotisc",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 3300,
+          "atk": 300,
+          "def": 300,
+          "magicResistance": 20,
+          "moveSpeed": 1.1,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "游击队战士",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1078_sotisc_2",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 4500,
+          "atk": 330,
+          "def": 350,
+          "magicResistance": 20,
+          "moveSpeed": 1.1,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "游击队战士组长",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1079_sotisp",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 3000,
+          "atk": 340,
+          "def": 300,
+          "magicResistance": 20,
+          "moveSpeed": 0.9,
+          "baseAttackTime": 2.5,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "游击队狙击手",
+        "motion": "WALK",
+        "applyWay": "RANGED",
+        "rangeRadius": 2.2,
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1079_sotisp_2",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 4000,
+          "atk": 390,
+          "def": 300,
+          "magicResistance": 20,
+          "moveSpeed": 0.9,
+          "baseAttackTime": 2.7,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "游击队狙击手组长",
+        "motion": "WALK",
+        "applyWay": "RANGED",
+        "rangeRadius": 2.2,
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1086_ltsodr",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 3000,
+          "atk": 130,
+          "def": 130,
+          "magicResistance": 20,
+          "moveSpeed": 1.1,
+          "baseAttackTime": 2,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "莱塔尼亚叛兵",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1093_ccsbr",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 2600,
+          "atk": 290,
+          "def": 60,
+          "magicResistance": 10,
+          "moveSpeed": 0.8,
+          "baseAttackTime": 1.8,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "提亚卡乌战士",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1140_merhd",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 2200,
+          "atk": 310,
+          "def": 0,
+          "magicResistance": 20,
+          "moveSpeed": 1.9,
+          "baseAttackTime": 1.5,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "战术猎犬",
+        "motion": "WALK",
+        "applyWay": "MELEE",
+        "lifePointReduce": 1
+      }
+    ]
+  },
+  {
+    "id": "enemy_1500_skulsr",
+    "levels": [
+      {
+        "level": 0,
+        "attributes": {
+          "maxHp": 10500,
+          "atk": 1000,
+          "def": 150,
+          "magicResistance": 30,
+          "moveSpeed": 0.6,
+          "baseAttackTime": 3,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "碎骨",
+        "motion": "WALK",
+        "applyWay": "ALL",
+        "rangeRadius": 2.6,
+        "lifePointReduce": 2,
+        "levelType": "BOSS"
+      },
+      {
+        "level": 1,
+        "attributes": {
+          "maxHp": 30000,
+          "atk": 1300,
+          "def": 240,
+          "magicResistance": 30,
+          "moveSpeed": 0.6,
+          "baseAttackTime": 3,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "碎骨",
+        "motion": "WALK",
+        "applyWay": "ALL",
+        "rangeRadius": 2.6,
+        "lifePointReduce": 2,
+        "levelType": "BOSS"
+      },
+      {
+        "level": 2,
+        "attributes": {
+          "maxHp": 80000,
+          "atk": 1950,
+          "def": 400,
+          "magicResistance": 30,
+          "moveSpeed": 0.6,
+          "baseAttackTime": 3,
+          "attackSpeed": 100
+        },
+        "skills": [],
+        "name": "碎骨",
+        "motion": "WALK",
+        "applyWay": "ALL",
+        "rangeRadius": 2.6,
+        "lifePointReduce": 2,
+        "levelType": "BOSS"
+      }
+    ]
+  }
+]

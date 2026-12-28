@@ -1,0 +1,65 @@
+{
+  "revision": "reference/1",
+  "scope": "按主题筛查。只比对已核实的标题、作者说明和留言，不能断言某一打法首次出现。",
+  "stages": {
+    "main_07-16": [
+      {"key":"solo","topic":"普通 7-18 单人通关","source":"https://www.bilibili.com/video/BV16zGV6TEAU/","people":1,"evidence":"作品标题与简介。只用于复核编队人数，未按同装置或同练度验证。","exactMatch":false}
+    ],
+    "hard_07-04": [
+      {"key":"hunters","topic":"H7-4 深海猎人三人","source":"https://www.youtube.com/watch?v=3-A7lKot8wY","people":3,"evidence":"作者在视频简介中明确标出 H7-4 3ops。技能、站位、操作数和潜能未核对。","exactMatch":false},
+      {"key":"sniper","topic":"H7-4 四狙击","source":"https://www.bilibili.com/video/BV1744y1k77x/","people":4,"classOnly":"SNIPER","evidence":"作者简介。只比较纯狙击方向。","exactMatch":false}
+    ],
+    "hard_05-03": [
+      {"key":"solo","topic":"H5-3 单人","source":"https://www.bilibili.com/video/BV1r1tq65E3w/","people":1,"evidence":"作品标题。仅作已公开人数样本。","exactMatch":false}
+    ],
+    "hard_06-02": [
+      {
+        "key": "solo",
+        "topic": "H6-2 单人一步",
+        "source": "https://www.bilibili.com/video/BV1SWKc6TE2V/",
+        "evidence": "同作者合集目录的主线前8章栏收录结城理单人一步，时长 01:23。仅作人数参考，未验证操作或练度。",
+        "people": 1,
+        "exactMatch": false
+      },
+      {
+        "key": "duo",
+        "topic": "H6-2 令、棘刺双人",
+        "source": "https://www.bilibili.com/video/BV1gr4y1W7ZJ/",
+        "evidence": "第六章合集的 H6-2 分集标题，时长 03:48。不限定单一职业。",
+        "people": 2,
+        "exactMatch": false
+      }
+    ],
+    "hard_08-04": [
+      {
+        "key": "defense-cycle",
+        "topic": "先等防守技能转好，再击破第二条血",
+        "source": "https://www.youtube.com/watch?v=gLTAXLzt3BY",
+        "evidence": "作者说明，夜莺与白面鸮",
+        "exactMatch": false
+      },
+      {
+        "key": "early-defense",
+        "topic": "提前开第一轮防守技给第二轮留出回转时间",
+        "source": "https://forum.gamer.com.tw/C.php?bsn=33651&gothis=55461&page=1&snA=5244",
+        "evidence": "玩家通关反馈，夜莺圣域",
+        "exactMatch": false
+      },
+      {
+        "key": "projectile",
+        "topic": "逻各斯应对黑蛇火雨",
+        "source": "https://www.bilibili.com/video/BV1St421u79z/",
+        "evidence": "标题，双人 H8-4",
+        "people": 2,
+        "exactMatch": false
+      },
+      {
+        "key": "logos-core",
+        "topic": "用逻各斯做 H8-4 单核",
+        "source": "https://www.bilibili.com/video/BV1EFYqe5ECy/",
+        "evidence": "标题，单核",
+        "exactMatch": false
+      }
+    ]
+  }
+}

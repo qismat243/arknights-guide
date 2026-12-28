@@ -1,0 +1,14 @@
+{
+  "stage": "act47side_01",
+  "request": {
+    "maxOperators": 4,
+    "elite": 2,
+    "level": 70,
+    "skillLevel": 7,
+    "maxLeaks": 0,
+    "noDeaths": true
+  },
+  "solutions": 1,
+  "save": true,
+  "exportReplay": true
+}

@@ -1,0 +1,762 @@
+[
+  {
+    "format": 1,
+    "kind": "simulation",
+    "title": "H6-2 · 零模组 · 开服三速射手同排忍宗",
+    "notes": "三人精二满级、满信赖、专三，无模组。蓝毒1潜、能天使1潜、白金1潜。蓝毒二技能手动，能天使三技能和白金二技能自动。整局同排，无地面阻挡。仅数值推演，尚未实战。 第 133 秒与第 204 秒开启毒液散射。一潜基准中，约 220 秒蓝毒收右上组长，左下组长被白金打到 126 血后自行流失退场。部分扰动会漏怪。注意第 3 行右侧和第 7 行左侧两处蓝门。",
+    "tags": [
+      "绝境作战",
+      "全狙击",
+      "开服干员",
+      "三人",
+      "速射手",
+      "忍宗",
+      "同排",
+      "零模组",
+      "零阻挡",
+      "不靠随机",
+      "待实战",
+      "需复核"
+    ],
+    "source": "frost-e9e99a2f54fc6cea / fa07728893e04dd780",
+    "context": {
+      "run": "frost-e9e99a2f54fc6cea",
+      "candidate": "fa07728893e04dd780",
+      "finish": {
+        "lanes": [
+          {
+            "id": 34,
+            "at": 220.067,
+            "cell": "J3",
+            "margin": 2.833,
+            "by": "蓝毒",
+            "kind": "skill"
+          },
+          {
+            "id": 29,
+            "at": 220.633,
+            "cell": "B7",
+            "margin": 0.433,
+            "by": "持续伤害",
+            "kind": "持续伤害"
+          }
+        ],
+        "hit": {
+          "at": 220.467,
+          "id": 29,
+          "by": "白金",
+          "skill": true,
+          "damage": 1074,
+          "hp": 126
+        },
+        "frameHit": {
+          "at": 220.367,
+          "id": 29,
+          "src": "白金",
+          "skill": true,
+          "damage": 1074,
+          "hp": 126
+        },
+        "frameLanes": [
+          {
+            "id": 34,
+            "by": "蓝毒",
+            "at": 220,
+            "x": 8.92,
+            "y": 2
+          },
+          {
+            "id": 29,
+            "by": "自身流失",
+            "at": 220.633,
+            "x": 0.6,
+            "y": 6
+          }
+        ],
+        "split": true
+      },
+      "remove": [
+        {
+          "at": 133,
+          "kills": 36,
+          "frameKills": 36,
+          "leaks": [],
+          "frameLost": [],
+          "margin": 0.3,
+          "earlyThreat": 0.3
+        },
+        {
+          "at": 204,
+          "kills": 35,
+          "frameKills": 35,
+          "leaks": [
+            {
+              "id": 34,
+              "at": 222.9,
+              "cell": "L3",
+              "margin": 0,
+              "by": "leak",
+              "kind": "leak"
+            }
+          ],
+          "frameLost": [
+            {
+              "id": 34,
+              "at": 222.9,
+              "hp": 9680
+            }
+          ],
+          "margin": 0.433,
+          "earlyThreat": 1.6
+        }
+      ],
+      "frames": [
+        90,
+        96
+      ],
+      "sensitivity": {
+        "seed": 26009101,
+        "total": 2048,
+        "held": 1936,
+        "misses": [
+          24,
+          29,
+          34,
+          25,
+          25,
+          34,
+          34,
+          34,
+          34,
+          34,
+          29,
+          25,
+          34,
+          29,
+          25,
+          24,
+          34,
+          34,
+          34,
+          29,
+          9,
+          29,
+          24,
+          25,
+          34,
+          34,
+          25,
+          34,
+          34,
+          25,
+          25,
+          25,
+          29,
+          34,
+          34,
+          24,
+          34,
+          24,
+          25,
+          25,
+          34,
+          34,
+          24,
+          29,
+          9,
+          34,
+          34,
+          24,
+          34,
+          25,
+          34,
+          34,
+          25,
+          34,
+          34,
+          34,
+          34,
+          24,
+          34,
+          25,
+          34,
+          29,
+          34,
+          34,
+          24,
+          24,
+          29,
+          34,
+          29,
+          29,
+          34,
+          34,
+          25,
+          34,
+          29,
+          25,
+          34,
+          34,
+          34,
+          34,
+          24,
+          34,
+          34,
+          34,
+          29,
+          34,
+          29,
+          24,
+          29,
+          25,
+          29,
+          25,
+          29,
+          26,
+          34,
+          25,
+          34,
+          29,
+          25,
+          29,
+          25,
+          25,
+          29,
+          25,
+          25,
+          34,
+          29,
+          29,
+          25,
+          29,
+          25,
+          34
+        ]
+      },
+      "rendered": false
+    },
+    "request": {
+      "stage": "H6-2",
+      "challenge": "frost",
+      "strict": false,
+      "maxLeaks": 0,
+      "noDeaths": true,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 10,
+      "trust": true,
+      "onlyClasses": [
+        "SNIPER"
+      ],
+      "styles": [
+        "ninja",
+        "no_rng",
+        "no_block"
+      ],
+      "maxOperators": 3,
+      "required": [
+        "白金",
+        "能天使",
+        "蓝毒"
+      ],
+      "noModules": true
+    },
+    "steps": [
+      {
+        "n": 1,
+        "name": "蓝毒",
+        "operatorId": "char_129_bluep",
+        "action": "deploy",
+        "cell": "F4",
+        "row": 4,
+        "col": 5,
+        "facing": "E",
+        "at": 12,
+        "cost": 13,
+        "dp": 22,
+        "level": 80,
+        "elite": 2,
+        "potential": 1,
+        "trust": true,
+        "skill": 2,
+        "skillType": "MANUAL",
+        "skillName": "毒液散射",
+        "skillId": "skchr_bluep_2",
+        "skillLevel": 10,
+        "gear": "none",
+        "module": null
+      },
+      {
+        "n": 2,
+        "name": "能天使",
+        "operatorId": "char_103_angel",
+        "action": "deploy",
+        "cell": "H4",
+        "row": 4,
+        "col": 7,
+        "facing": "S",
+        "at": 37,
+        "cost": 14,
+        "dp": 34,
+        "level": 90,
+        "elite": 2,
+        "potential": 1,
+        "trust": true,
+        "skill": 3,
+        "skillType": "AUTO",
+        "skillName": "过载模式",
+        "skillId": "skchr_angel_3",
+        "skillLevel": 10,
+        "gear": "none",
+        "module": null
+      },
+      {
+        "n": 3,
+        "name": "白金",
+        "operatorId": "char_204_platnm",
+        "action": "deploy",
+        "cell": "C4",
+        "row": 4,
+        "col": 2,
+        "facing": "S",
+        "at": 39,
+        "cost": 13,
+        "dp": 22,
+        "level": 80,
+        "elite": 2,
+        "potential": 1,
+        "trust": true,
+        "skill": 2,
+        "skillType": "AUTO",
+        "skillName": "天马视域",
+        "skillId": "skchr_platnm_2",
+        "skillLevel": 10,
+        "gear": "none",
+        "module": null
+      }
+    ],
+    "plan": [
+      {
+        "name": "蓝毒",
+        "cell": "F4",
+        "facing": "E",
+        "skillId": "skchr_bluep_2",
+        "earliest": 12,
+        "casts": [
+          {
+            "after": "start",
+            "at": 133
+          },
+          {
+            "after": "start",
+            "at": 204
+          }
+        ]
+      },
+      {
+        "name": "能天使",
+        "cell": "H4",
+        "facing": "S",
+        "skillId": "skchr_angel_3",
+        "earliest": 37
+      },
+      {
+        "name": "白金",
+        "cell": "C4",
+        "facing": "S",
+        "skillId": "skchr_platnm_2",
+        "earliest": 39
+      }
+    ],
+    "summary": {
+      "eligible": true,
+      "perfect": true,
+      "kills": 36,
+      "total": 36,
+      "leaks": 0,
+      "casualties": [],
+      "remaining": 0,
+      "time": 238.833,
+      "finish": 39,
+      "checks": [
+        20,
+        24
+      ],
+      "grid": [
+        80,
+        96
+      ],
+      "failed": [
+        "移速增加",
+        "输出减少",
+        "生命增加",
+        "不计蓄力"
+      ],
+      "minHp": 1,
+      "manualActions": 2,
+      "actions": [
+        {
+          "action": "deploy",
+          "index": 0,
+          "name": "蓝毒",
+          "cell": "F4",
+          "facing": "E",
+          "at": 12,
+          "cost": 13,
+          "dp": 22
+        },
+        {
+          "action": "deploy",
+          "index": 1,
+          "name": "能天使",
+          "cell": "H4",
+          "facing": "S",
+          "at": 37,
+          "cost": 14,
+          "dp": 34
+        },
+        {
+          "action": "deploy",
+          "index": 2,
+          "name": "白金",
+          "cell": "C4",
+          "facing": "S",
+          "at": 39,
+          "cost": 13,
+          "dp": 22
+        },
+        {
+          "action": "skill",
+          "index": 0,
+          "name": "蓝毒",
+          "cell": "F4",
+          "at": 133,
+          "until": 163
+        },
+        {
+          "action": "skill",
+          "index": 0,
+          "name": "蓝毒",
+          "cell": "F4",
+          "at": 204,
+          "until": 234
+        }
+      ],
+      "peakSlots": 3,
+      "damageEvents": 0,
+      "split": [
+        {
+          "name": "蓝毒",
+          "kills": 12
+        },
+        {
+          "name": "能天使",
+          "kills": 17
+        },
+        {
+          "name": "白金",
+          "kills": 3
+        }
+      ],
+      "lastAction": 204,
+      "style": {
+        "version": "rules/1",
+        "complete": true,
+        "ok": true,
+        "matched": [
+          "忍宗",
+          "零阻挡",
+          "禁治疗",
+          "禁医疗",
+          "不靠随机"
+        ],
+        "unknown": [],
+        "facts": {
+          "people": 3,
+          "stars": 16,
+          "tiles": [
+            "F4",
+            "H4",
+            "C4"
+          ],
+          "classes": [
+            "SNIPER"
+          ],
+          "peak": 3,
+          "actions": 5,
+          "seconds": 238.833,
+          "deployments": 3,
+          "redeploys": 0,
+          "hitsTaken": 0,
+          "mitigations": 0,
+          "heals": 0,
+          "blocks": 0,
+          "normalStarts": 479,
+          "skillStarts": 8,
+          "nonSkillDamage": 116764,
+          "skillDamage": 336913,
+          "maxAttacks": 189,
+          "longest": 226.833,
+          "randomOpportunities": 0
+        },
+        "checks": [
+          {
+            "rule": "ninja",
+            "label": "忍宗",
+            "pass": true
+          },
+          {
+            "rule": "no_rng",
+            "label": "不靠随机",
+            "pass": true
+          },
+          {
+            "rule": "no_block",
+            "label": "零阻挡",
+            "pass": true
+          },
+          {
+            "rule": "limit",
+            "label": "职业限定",
+            "pass": true,
+            "actual": [
+              "SNIPER"
+            ]
+          }
+        ],
+        "stints": [
+          {
+            "name": "蓝毒",
+            "cell": "F4",
+            "stars": 5,
+            "job": "SNIPER",
+            "kills": 12,
+            "skillKills": 6,
+            "basics": 182,
+            "attacks": 182,
+            "casts": 2,
+            "duration": 226.833,
+            "otherDamage": 59055,
+            "skillDamage": 69795,
+            "damage": 128849,
+            "fast": false,
+            "noBasicTrait": false
+          },
+          {
+            "name": "能天使",
+            "cell": "H4",
+            "stars": 6,
+            "job": "SNIPER",
+            "kills": 17,
+            "skillKills": 13,
+            "basics": 189,
+            "attacks": 189,
+            "casts": 5,
+            "duration": 201.833,
+            "otherDamage": 49181,
+            "skillDamage": 167532,
+            "damage": 216712,
+            "fast": false,
+            "noBasicTrait": false
+          },
+          {
+            "name": "白金",
+            "cell": "C4",
+            "stars": 5,
+            "job": "SNIPER",
+            "kills": 3,
+            "skillKills": 3,
+            "basics": 108,
+            "attacks": 108,
+            "casts": 1,
+            "duration": 199.833,
+            "otherDamage": 8528,
+            "skillDamage": 99586,
+            "damage": 108114,
+            "fast": false,
+            "noBasicTrait": false
+          }
+        ]
+      },
+      "team": 3,
+      "deployments": 3,
+      "redeployed": 0,
+      "headless": true,
+      "headline": {
+        "ok": true,
+        "stage": "H6-2",
+        "people": 3,
+        "classes": [
+          "SNIPER"
+        ],
+        "stars": 6,
+        "fewMax": 1,
+        "topics": [
+          {
+            "id": "ninja",
+            "label": "忍宗"
+          },
+          {
+            "id": "profession",
+            "label": "全狙击"
+          },
+          {
+            "id": "no_modules",
+            "label": "零模组"
+          }
+        ],
+        "title": "H6-2 · 零模组 · 开服三速射手同排忍宗",
+        "reason": null
+      },
+      "sensitivity": {
+        "seed": 26009101,
+        "total": 2048,
+        "held": 1936,
+        "misses": [
+          24,
+          29,
+          34,
+          25,
+          25,
+          34,
+          34,
+          34,
+          34,
+          34,
+          29,
+          25,
+          34,
+          29,
+          25,
+          24,
+          34,
+          34,
+          34,
+          29,
+          9,
+          29,
+          24,
+          25,
+          34,
+          34,
+          25,
+          34,
+          34,
+          25,
+          25,
+          25,
+          29,
+          34,
+          34,
+          24,
+          34,
+          24,
+          25,
+          25,
+          34,
+          34,
+          24,
+          29,
+          9,
+          34,
+          34,
+          24,
+          34,
+          25,
+          34,
+          34,
+          25,
+          34,
+          34,
+          34,
+          34,
+          24,
+          34,
+          25,
+          34,
+          29,
+          34,
+          34,
+          24,
+          24,
+          29,
+          34,
+          29,
+          29,
+          34,
+          34,
+          25,
+          34,
+          29,
+          25,
+          34,
+          34,
+          34,
+          34,
+          24,
+          34,
+          34,
+          34,
+          29,
+          34,
+          29,
+          24,
+          29,
+          25,
+          29,
+          25,
+          29,
+          26,
+          34,
+          25,
+          34,
+          29,
+          25,
+          29,
+          25,
+          25,
+          29,
+          25,
+          25,
+          34,
+          29,
+          29,
+          25,
+          29,
+          25,
+          34
+        ]
+      }
+    },
+    "stageId": "hard_06-02",
+    "stage": "H6-2",
+    "name": "冰狱行动-2",
+    "mode": "hard",
+    "group": "main_6",
+    "topic": "第六章 · 局部坏死",
+    "difficulty": "NORMAL",
+    "environment": "NONE",
+    "rev": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+    "model": "H6-2/ranged-1",
+    "dependency": {
+      "hash": "dd91bc71a4ed96f0cdc50c105c536a82bb4b25bdd0ddc5bfee2e327af0a552b3",
+      "stamps": {
+        "stage:hard_06-02": "e6edb25d2f748fba0e56c805529fd3c7d455fb67bdd956869a01b23ba138e5b7",
+        "tile:tile_infection": "06e57efbe41cd528104fdb6e9e6a5ec49f46c8bd439685c5b304f5a35f62ca55",
+        "enemy:enemy_1043_zomsbr_2": "7dd67c99241e211e8a60d8db4318c74cecc77ee5d4ea2870622699ab792ea1f9",
+        "enemy:enemy_1044_zomstr_2": "c7f419d60971033ef4562f8d322a07cb5464d8373fdaf2452c2f3e45017ed8fb",
+        "enemy:enemy_1062_rager_2": "a041c89f4d57b6ea6ac2bd6657a04e894a574e95610aaa5f4442195cecdd7af8",
+        "enemy:enemy_1062_rager": "d6816daffca7180a3b6679bb0d12f5ccde00bf19d52b4d9f43209ea197c64542",
+        "enemy:enemy_1063_rageth": "30e1078d618c24cd55c18187853ac5dec8fe09a7441941256ae6dac4370c9b82",
+        "operator:char_129_bluep": "91bb305cd00b56d7a270f1964868cc0300d14dbe54de45b309f4b89fd30a0e9f",
+        "operator:char_103_angel": "2f1377fe0ab214bc79da1df528204eece2fc6c146bb9147dd5f92c5c68004811",
+        "operator:char_204_platnm": "c313dfc350907f7b07c106b1104b1fccf332433282becb94006531f6df9eaa91",
+        "rules": "cf4e98626c238bee42abb8f2c694b7fb8bdd7b9399c3efdead23f88df75b72b2"
+      }
+    },
+    "digest": "57ac3398d902a355e9ebf88744e2adfa5dc0a4cbfdfd78a24295d9ca5e273596",
+    "id": "example-h62-classic",
+    "revision": 1,
+    "saved": "2026-12-17T04:37:26.000Z"
+  }
+]

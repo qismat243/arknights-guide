@@ -1,0 +1,107 @@
+{
+  "topicVersion": "challenge/1",
+  "runs": [
+    {
+      "input": "requests/H8-4-precision.json",
+      "stage": "H8-4",
+      "ref": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+      "run": "battle-2b1c2f3f5fa7ada9",
+      "state": "no_headline",
+      "stats": {
+        "generated": 700,
+        "coarsePass": 109,
+        "exactTested": 4,
+        "exactPass": 2,
+        "uniqueRoutes": 0,
+        "causalTested": 0,
+        "compared": 0,
+        "screened": 0,
+        "verified": 0,
+        "robust": 0,
+        "shortlisted": 0,
+        "rendered": 0,
+        "failures": {
+          "constraint": 184,
+          "leak": 318,
+          "civil": 13,
+          "down": 66,
+          "branch": 10
+        },
+        "families": {
+          "clock": 121,
+          "two": 238,
+          "three": 143,
+          "four": 102,
+          "rush": 49,
+          "cross": 47
+        },
+        "passedFamilies": {
+          "clock": 109
+        },
+        "themeCoarse": 0,
+        "noThemeCoarse": 109,
+        "themePass": 0,
+        "noThemeExact": 2,
+        "themeLeaders": 0,
+        "retestedRejected": 4,
+        "rescued": 0,
+        "simulated": 704
+      },
+      "winner": null
+    },
+    {
+      "input": "requests/H6-2-hunt.json",
+      "stage": "H6-2",
+      "ref": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+      "run": "frost-6a597f24d93c7af1",
+      "state": "precision_candidate",
+      "stats": {
+        "generated": 110784,
+        "gridAvailable": 110784,
+        "seeded": 0,
+        "core": "开服三速射手，同排忍宗，三步",
+        "themeBeforeCombat": 110784,
+        "coarsePass": 2229,
+        "screened": 484,
+        "uniqueRoutes": 215,
+        "verified": 269,
+        "shortlisted": 1,
+        "rendered": 0,
+        "refined": 334,
+        "refinedPass": 257,
+        "fixedPass": 6
+      },
+      "winner": "5b3add44f28b963bf0"
+    },
+    {
+      "input": "requests/H6-2-classic-hunt.json",
+      "stage": "H6-2",
+      "ref": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+      "run": "frost-e9e99a2f54fc6cea",
+      "state": "precision_candidate",
+      "stats": {
+        "core": "H6-2 · 零模组 · 开服三速射手同排忍宗",
+        "generated": 110784,
+        "gridAvailable": 110784,
+        "seeded": 0,
+        "themeBeforeCombat": 110784,
+        "coarsePass": 33,
+        "screened": 12,
+        "uniqueRoutes": 11,
+        "verified": 12,
+        "shortlisted": 1,
+        "rendered": 0,
+        "refined": 332,
+        "refinedPass": 158,
+        "sampled": 115,
+        "perSample": 96,
+        "rechecked": 12,
+        "perRecheck": 384
+      },
+      "winner": "fa07728893e04dd780"
+    }
+  ],
+  "rendered": false,
+  "playtest": "unverified",
+  "note": "三批输入相互独立。H8-4 测试混编高光能否绕过筛选。H6-2 固定三人、技能和同一排，穷举指定离散网格，再局部细调。未搜索所有阵容。"
+}

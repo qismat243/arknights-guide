@@ -1,0 +1,771 @@
+[
+  {
+    "id": "example-h84-duet",
+    "title": "五人 · 双换位",
+    "notes": "塔露拉先在 J4 清无人机，撤退后换到 J5。斩业星熊先守 H6 再去 J2。两轮都在黑蛇血条清空约 2 秒后开逻各斯，约 6 秒后开斩业星熊。 星熊技能自然结束，两人分别间隔 75 和 73 秒再部署。",
+    "request": {
+      "stage": "H8-4",
+      "challenge": "rescue",
+      "maxOperators": 5,
+      "maxLeaks": 0,
+      "noDeaths": true,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 10,
+      "trust": true,
+      "minRedeploys": 2,
+      "requireMove": true
+    },
+    "plan": [
+      {
+        "name": "塔露拉",
+        "cell": "J4",
+        "facing": "W",
+        "earliest": 13,
+        "casts": [
+          {
+            "after": "start",
+            "at": 22
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 59
+        }
+      },
+      {
+        "name": "逻各斯",
+        "cell": "I5",
+        "facing": "W",
+        "earliest": 34,
+        "casts": [
+          {
+            "after": "start",
+            "at": 68
+          },
+          {
+            "after": "first",
+            "at": 2
+          },
+          {
+            "after": "second",
+            "at": 2
+          }
+        ]
+      },
+      {
+        "name": "纯烬艾雅法拉",
+        "cell": "K3",
+        "facing": "W",
+        "earliest": 50,
+        "casts": []
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "H6",
+        "facing": "W",
+        "earliest": 76,
+        "casts": [
+          {
+            "after": "start",
+            "at": 89
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 125
+        }
+      },
+      {
+        "name": "乌尔比安",
+        "cell": "H4",
+        "facing": "W",
+        "earliest": 100,
+        "casts": []
+      },
+      {
+        "name": "塔露拉",
+        "cell": "J5",
+        "facing": "W",
+        "earliest": 134,
+        "casts": [
+          {
+            "after": "start",
+            "at": 175
+          },
+          {
+            "after": "open",
+            "at": 6
+          }
+        ]
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "J2",
+        "facing": "S",
+        "earliest": 198,
+        "casts": [
+          {
+            "after": "first",
+            "at": 6
+          },
+          {
+            "after": "second",
+            "at": 6
+          }
+        ]
+      }
+    ],
+    "trials": 164
+  },
+  {
+    "id": "example-h84-move",
+    "title": "五人 · 星熊转线",
+    "notes": "保留塔露拉在 J4。斩业星熊清掉下路后撤退，去 J2 拦截第 2 行火雨。第一轮落地后等够技力再开。",
+    "request": {
+      "stage": "H8-4",
+      "challenge": "rescue",
+      "maxOperators": 5,
+      "maxLeaks": 0,
+      "noDeaths": true,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 10,
+      "trust": true,
+      "minRedeploys": 1,
+      "requireMove": true
+    },
+    "plan": [
+      {
+        "name": "塔露拉",
+        "cell": "J4",
+        "facing": "W",
+        "earliest": 13,
+        "casts": [
+          {
+            "after": "start",
+            "at": 22
+          },
+          {
+            "after": "start",
+            "at": 162
+          },
+          {
+            "after": "open",
+            "at": 12
+          }
+        ]
+      },
+      {
+        "name": "逻各斯",
+        "cell": "I5",
+        "facing": "W",
+        "earliest": 34,
+        "casts": [
+          {
+            "after": "start",
+            "at": 68
+          },
+          {
+            "after": "first",
+            "at": 2
+          },
+          {
+            "after": "second",
+            "at": 2
+          }
+        ]
+      },
+      {
+        "name": "纯烬艾雅法拉",
+        "cell": "K3",
+        "facing": "W",
+        "earliest": 50,
+        "casts": []
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "H6",
+        "facing": "W",
+        "earliest": 76,
+        "casts": [
+          {
+            "after": "start",
+            "at": 89
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 120
+        }
+      },
+      {
+        "name": "乌尔比安",
+        "cell": "H4",
+        "facing": "W",
+        "earliest": 100,
+        "casts": []
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "J2",
+        "facing": "S",
+        "earliest": 192,
+        "casts": [
+          {
+            "after": "first",
+            "at": 5
+          },
+          {
+            "after": "second",
+            "at": 5
+          }
+        ]
+      }
+    ],
+    "trials": 164
+  },
+  {
+    "id": "example-h84-logos",
+    "title": "五人 · 逻各斯换台",
+    "notes": "先用 G6 朝左清中路，再撤退去 I5 朝左拦火雨。部分压力测试失败，尤其注意下路术师。",
+    "request": {
+      "stage": "H8-4",
+      "challenge": "rescue",
+      "maxOperators": 5,
+      "maxLeaks": 0,
+      "noDeaths": true,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 10,
+      "trust": true,
+      "minRedeploys": 1,
+      "requireMove": true
+    },
+    "plan": [
+      {
+        "name": "塔露拉",
+        "cell": "J4",
+        "facing": "W",
+        "earliest": 13,
+        "casts": [
+          {
+            "after": "start",
+            "at": 22
+          },
+          {
+            "after": "start",
+            "at": 104,
+            "stop": 13
+          },
+          {
+            "after": "start",
+            "at": 163
+          },
+          {
+            "after": "open",
+            "at": 12
+          }
+        ]
+      },
+      {
+        "name": "逻各斯",
+        "cell": "G6",
+        "facing": "W",
+        "earliest": 34,
+        "casts": [
+          {
+            "after": "start",
+            "at": 68
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 97
+        }
+      },
+      {
+        "name": "纯烬艾雅法拉",
+        "cell": "K3",
+        "facing": "W",
+        "earliest": 50,
+        "casts": []
+      },
+      {
+        "name": "乌尔比安",
+        "cell": "H4",
+        "facing": "W",
+        "earliest": 74,
+        "casts": []
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "J2",
+        "facing": "S",
+        "earliest": 100,
+        "casts": [
+          {
+            "after": "first",
+            "at": 6
+          },
+          {
+            "after": "second",
+            "at": 6
+          }
+        ]
+      },
+      {
+        "name": "逻各斯",
+        "cell": "I5",
+        "facing": "W",
+        "earliest": 170,
+        "casts": [
+          {
+            "after": "first",
+            "at": 2
+          },
+          {
+            "after": "second",
+            "at": 2
+          }
+        ]
+      }
+    ],
+    "trials": 192
+  },
+  {
+    "id": "example-h84-six",
+    "title": "六人 · 原地分工",
+    "notes": "原地对照。保留六人，不撤退。用歌蕾蒂娅负责下路。",
+    "request": {
+      "stage": "H8-4",
+      "challenge": "rescue",
+      "maxOperators": 6,
+      "maxLeaks": 0,
+      "noDeaths": true,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 10,
+      "trust": true,
+      "noRetreat": true
+    },
+    "plan": [
+      {
+        "name": "塔露拉",
+        "cell": "J4",
+        "facing": "W",
+        "earliest": 13,
+        "casts": [
+          {
+            "after": "start",
+            "at": 22
+          },
+          {
+            "after": "start",
+            "at": 105
+          },
+          {
+            "after": "start",
+            "at": 186
+          },
+          {
+            "after": "open",
+            "at": 10
+          }
+        ]
+      },
+      {
+        "name": "逻各斯",
+        "cell": "I5",
+        "facing": "W",
+        "earliest": 34,
+        "casts": [
+          {
+            "after": "start",
+            "at": 68
+          },
+          {
+            "after": "first",
+            "at": 2
+          },
+          {
+            "after": "second",
+            "at": 2
+          }
+        ]
+      },
+      {
+        "name": "纯烬艾雅法拉",
+        "cell": "K3",
+        "facing": "W",
+        "earliest": 50,
+        "casts": []
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "J2",
+        "facing": "W",
+        "earliest": 76,
+        "casts": [
+          {
+            "after": "first",
+            "at": 5
+          },
+          {
+            "after": "second",
+            "at": 5
+          }
+        ]
+      },
+      {
+        "name": "乌尔比安",
+        "cell": "H4",
+        "facing": "W",
+        "earliest": 100,
+        "casts": []
+      },
+      {
+        "name": "歌蕾蒂娅",
+        "cell": "J6",
+        "facing": "W",
+        "earliest": 116,
+        "casts": []
+      }
+    ],
+    "trials": 164
+  },
+  {
+    "id": "example-h84-five",
+    "title": "五人 · 提前收招",
+    "notes": "原地对照。塔露拉第二次开技 22 秒后主动停止，173 秒再开。无人换位。",
+    "request": {
+      "stage": "H8-4",
+      "challenge": "rescue",
+      "maxOperators": 5,
+      "maxLeaks": 0,
+      "noDeaths": true,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 10,
+      "trust": true,
+      "noRetreat": true
+    },
+    "plan": [
+      {
+        "name": "塔露拉",
+        "cell": "J4",
+        "facing": "W",
+        "earliest": 13,
+        "casts": [
+          {
+            "after": "start",
+            "at": 22
+          },
+          {
+            "after": "start",
+            "at": 105,
+            "stop": 22
+          },
+          {
+            "after": "start",
+            "at": 173
+          },
+          {
+            "after": "open",
+            "at": 10
+          }
+        ]
+      },
+      {
+        "name": "逻各斯",
+        "cell": "I5",
+        "facing": "W",
+        "earliest": 34,
+        "casts": [
+          {
+            "after": "start",
+            "at": 68
+          },
+          {
+            "after": "first",
+            "at": 2
+          },
+          {
+            "after": "second",
+            "at": 2
+          }
+        ]
+      },
+      {
+        "name": "纯烬艾雅法拉",
+        "cell": "K3",
+        "facing": "W",
+        "earliest": 50,
+        "casts": []
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "J2",
+        "facing": "S",
+        "earliest": 76,
+        "casts": [
+          {
+            "after": "first",
+            "at": 5
+          },
+          {
+            "after": "second",
+            "at": 5
+          }
+        ]
+      },
+      {
+        "name": "乌尔比安",
+        "cell": "J6",
+        "facing": "W",
+        "earliest": 100,
+        "casts": []
+      }
+    ],
+    "trials": 192
+  },
+  {
+    "id": "example-h84-triple",
+    "title": "五人 · 三换位",
+    "notes": "额外让逻各斯先在 G6 清场，撤退后去 I5 帮忙消除火球。早期无人机存活或中路输出不够时可能失败。",
+    "request": {
+      "stage": "H8-4",
+      "challenge": "rescue",
+      "maxOperators": 5,
+      "maxLeaks": 0,
+      "noDeaths": true,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 10,
+      "trust": true,
+      "minRedeploys": 3,
+      "requireMove": true
+    },
+    "trials": 164,
+    "plan": [
+      {
+        "name": "塔露拉",
+        "cell": "J4",
+        "facing": "W",
+        "earliest": 13,
+        "casts": [
+          {
+            "after": "start",
+            "at": 22
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 59
+        }
+      },
+      {
+        "name": "逻各斯",
+        "cell": "G6",
+        "facing": "W",
+        "earliest": 34,
+        "casts": [
+          {
+            "after": "start",
+            "at": 68
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 97
+        }
+      },
+      {
+        "name": "纯烬艾雅法拉",
+        "cell": "K3",
+        "facing": "W",
+        "earliest": 50,
+        "casts": []
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "H6",
+        "facing": "W",
+        "earliest": 76,
+        "casts": [
+          {
+            "after": "start",
+            "at": 89
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 125
+        }
+      },
+      {
+        "name": "乌尔比安",
+        "cell": "H4",
+        "facing": "W",
+        "earliest": 100,
+        "casts": []
+      },
+      {
+        "name": "塔露拉",
+        "cell": "J5",
+        "facing": "W",
+        "earliest": 134,
+        "casts": [
+          {
+            "after": "start",
+            "at": 175
+          },
+          {
+            "after": "open",
+            "at": 6
+          }
+        ]
+      },
+      {
+        "name": "逻各斯",
+        "cell": "I5",
+        "facing": "W",
+        "earliest": 170,
+        "casts": [
+          {
+            "after": "first",
+            "at": 2
+          },
+          {
+            "after": "second",
+            "at": 2
+          }
+        ]
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "J2",
+        "facing": "S",
+        "earliest": 198,
+        "casts": [
+          {
+            "after": "first",
+            "at": 6
+          },
+          {
+            "after": "second",
+            "at": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "example-h84-four",
+    "title": "四人 · 高风险",
+    "notes": "省下乌尔比安。塔露拉撤退再到 H5 扛黑蛇，星熊从 H6 去 I2。两次血条清空约 2 秒后开逻各斯。第一次火雨结束、无敌消失后约 3 秒开星熊，约 9 秒开塔露拉。此解容易在第二阶段倒下，只作实验。",
+    "request": {
+      "stage": "H8-4",
+      "challenge": "rescue",
+      "maxOperators": 4,
+      "maxLeaks": 0,
+      "noDeaths": true,
+      "elite": 2,
+      "level": 90,
+      "skillLevel": 10,
+      "trust": true,
+      "minRedeploys": 2,
+      "requireMove": true
+    },
+    "trials": 164,
+    "plan": [
+      {
+        "name": "塔露拉",
+        "cell": "J4",
+        "facing": "W",
+        "earliest": 13,
+        "casts": [
+          {
+            "after": "start",
+            "at": 22
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 59
+        }
+      },
+      {
+        "name": "逻各斯",
+        "cell": "I5",
+        "facing": "W",
+        "earliest": 34,
+        "casts": [
+          {
+            "after": "start",
+            "at": 68
+          },
+          {
+            "after": "first",
+            "at": 2
+          },
+          {
+            "after": "second",
+            "at": 2
+          }
+        ]
+      },
+      {
+        "name": "纯烬艾雅法拉",
+        "cell": "K3",
+        "facing": "W",
+        "earliest": 50,
+        "casts": []
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "H6",
+        "facing": "W",
+        "earliest": 76,
+        "casts": [
+          {
+            "after": "start",
+            "at": 89
+          }
+        ],
+        "retire": {
+          "after": "start",
+          "at": 125
+        }
+      },
+      {
+        "name": "塔露拉",
+        "cell": "H5",
+        "facing": "W",
+        "earliest": 134,
+        "casts": [
+          {
+            "after": "start",
+            "at": 154
+          },
+          {
+            "after": "open",
+            "at": 9
+          }
+        ]
+      },
+      {
+        "name": "斩业星熊",
+        "cell": "I2",
+        "facing": "S",
+        "earliest": 198,
+        "casts": [
+          {
+            "after": "open",
+            "at": 3
+          }
+        ]
+      }
+    ]
+  }
+]

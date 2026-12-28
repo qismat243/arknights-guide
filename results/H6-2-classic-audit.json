@@ -1,0 +1,3215 @@
+{
+  "stage": "H6-2",
+  "name": "冰狱行动-2",
+  "ref": "9aeb1e8b025ba6719a299dd915161b92a989af3e",
+  "model": "H6-2/ranged-1",
+  "scene": "643c8b28b6c238ada2fe1cb669e9d544cca42c83995a22c110b47f8831a16d53",
+  "run": "frost-e9e99a2f54fc6cea",
+  "item": "fa07728893e04dd780",
+  "request": {
+    "stage": "H6-2",
+    "challenge": "frost",
+    "strict": false,
+    "maxLeaks": 0,
+    "noDeaths": true,
+    "elite": 2,
+    "level": 90,
+    "skillLevel": 10,
+    "trust": true,
+    "onlyClasses": [
+      "SNIPER"
+    ],
+    "styles": [
+      "ninja",
+      "no_rng",
+      "no_block"
+    ],
+    "maxOperators": 3,
+    "required": [
+      "白金",
+      "能天使",
+      "蓝毒"
+    ],
+    "noModules": true
+  },
+  "plan": [
+    {
+      "name": "蓝毒",
+      "cell": "F4",
+      "facing": "E",
+      "skillId": "skchr_bluep_2",
+      "earliest": 12,
+      "casts": [
+        {
+          "after": "start",
+          "at": 133
+        },
+        {
+          "after": "start",
+          "at": 204
+        }
+      ]
+    },
+    {
+      "name": "能天使",
+      "cell": "H4",
+      "facing": "S",
+      "skillId": "skchr_angel_3",
+      "earliest": 37
+    },
+    {
+      "name": "白金",
+      "cell": "C4",
+      "facing": "S",
+      "skillId": "skchr_platnm_2",
+      "earliest": 39
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "name": "蓝毒",
+      "operatorId": "char_129_bluep",
+      "action": "deploy",
+      "cell": "F4",
+      "row": 4,
+      "col": 5,
+      "facing": "E",
+      "at": 12,
+      "cost": 13,
+      "dp": 22,
+      "level": 80,
+      "elite": 2,
+      "potential": 1,
+      "trust": true,
+      "skill": 2,
+      "skillType": "MANUAL",
+      "skillName": "毒液散射",
+      "skillId": "skchr_bluep_2",
+      "skillLevel": 10,
+      "gear": "none",
+      "module": null
+    },
+    {
+      "n": 2,
+      "name": "能天使",
+      "operatorId": "char_103_angel",
+      "action": "deploy",
+      "cell": "H4",
+      "row": 4,
+      "col": 7,
+      "facing": "S",
+      "at": 37,
+      "cost": 14,
+      "dp": 34,
+      "level": 90,
+      "elite": 2,
+      "potential": 1,
+      "trust": true,
+      "skill": 3,
+      "skillType": "AUTO",
+      "skillName": "过载模式",
+      "skillId": "skchr_angel_3",
+      "skillLevel": 10,
+      "gear": "none",
+      "module": null
+    },
+    {
+      "n": 3,
+      "name": "白金",
+      "operatorId": "char_204_platnm",
+      "action": "deploy",
+      "cell": "C4",
+      "row": 4,
+      "col": 2,
+      "facing": "S",
+      "at": 39,
+      "cost": 13,
+      "dp": 22,
+      "level": 80,
+      "elite": 2,
+      "potential": 1,
+      "trust": true,
+      "skill": 2,
+      "skillType": "AUTO",
+      "skillName": "天马视域",
+      "skillId": "skchr_platnm_2",
+      "skillLevel": 10,
+      "gear": "none",
+      "module": null
+    }
+  ],
+  "actions": [
+    {
+      "action": "deploy",
+      "index": 0,
+      "name": "蓝毒",
+      "cell": "F4",
+      "facing": "E",
+      "at": 12,
+      "cost": 13,
+      "dp": 22
+    },
+    {
+      "action": "deploy",
+      "index": 1,
+      "name": "能天使",
+      "cell": "H4",
+      "facing": "S",
+      "at": 37,
+      "cost": 14,
+      "dp": 34
+    },
+    {
+      "action": "deploy",
+      "index": 2,
+      "name": "白金",
+      "cell": "C4",
+      "facing": "S",
+      "at": 39,
+      "cost": 13,
+      "dp": 22
+    },
+    {
+      "action": "skill",
+      "index": 0,
+      "name": "蓝毒",
+      "cell": "F4",
+      "at": 133,
+      "until": 163
+    },
+    {
+      "action": "skill",
+      "index": 0,
+      "name": "蓝毒",
+      "cell": "F4",
+      "at": 204,
+      "until": 234
+    }
+  ],
+  "headline": {
+    "ok": true,
+    "stage": "H6-2",
+    "people": 3,
+    "classes": [
+      "SNIPER"
+    ],
+    "stars": 6,
+    "fewMax": 1,
+    "topics": [
+      {
+        "id": "ninja",
+        "label": "忍宗"
+      },
+      {
+        "id": "profession",
+        "label": "全狙击"
+      },
+      {
+        "id": "no_modules",
+        "label": "零模组"
+      }
+    ],
+    "title": "H6-2 · 零模组 · 开服三速射手同排忍宗",
+    "reason": null
+  },
+  "rendered": false,
+  "playtest": "unverified",
+  "style": {
+    "version": "rules/1",
+    "complete": true,
+    "ok": true,
+    "matched": [
+      "忍宗",
+      "零阻挡",
+      "禁治疗",
+      "禁医疗",
+      "不靠随机"
+    ],
+    "unknown": [],
+    "facts": {
+      "people": 3,
+      "stars": 16,
+      "tiles": [
+        "F4",
+        "H4",
+        "C4"
+      ],
+      "classes": [
+        "SNIPER"
+      ],
+      "peak": 3,
+      "actions": 5,
+      "seconds": 238.833,
+      "deployments": 3,
+      "redeploys": 0,
+      "hitsTaken": 0,
+      "mitigations": 0,
+      "heals": 0,
+      "blocks": 0,
+      "normalStarts": 479,
+      "skillStarts": 8,
+      "nonSkillDamage": 116764,
+      "skillDamage": 336913,
+      "maxAttacks": 189,
+      "longest": 226.833,
+      "randomOpportunities": 0
+    },
+    "checks": [
+      {
+        "rule": "ninja",
+        "label": "忍宗",
+        "pass": true
+      },
+      {
+        "rule": "no_rng",
+        "label": "不靠随机",
+        "pass": true
+      },
+      {
+        "rule": "no_block",
+        "label": "零阻挡",
+        "pass": true
+      },
+      {
+        "rule": "limit",
+        "label": "职业限定",
+        "pass": true,
+        "actual": [
+          "SNIPER"
+        ]
+      }
+    ],
+    "stints": [
+      {
+        "name": "蓝毒",
+        "cell": "F4",
+        "stars": 5,
+        "job": "SNIPER",
+        "kills": 12,
+        "skillKills": 6,
+        "basics": 182,
+        "attacks": 182,
+        "casts": 2,
+        "duration": 226.833,
+        "otherDamage": 59055,
+        "skillDamage": 69795,
+        "damage": 128849,
+        "fast": false,
+        "noBasicTrait": false
+      },
+      {
+        "name": "能天使",
+        "cell": "H4",
+        "stars": 6,
+        "job": "SNIPER",
+        "kills": 17,
+        "skillKills": 13,
+        "basics": 189,
+        "attacks": 189,
+        "casts": 5,
+        "duration": 201.833,
+        "otherDamage": 49181,
+        "skillDamage": 167532,
+        "damage": 216712,
+        "fast": false,
+        "noBasicTrait": false
+      },
+      {
+        "name": "白金",
+        "cell": "C4",
+        "stars": 5,
+        "job": "SNIPER",
+        "kills": 3,
+        "skillKills": 3,
+        "basics": 108,
+        "attacks": 108,
+        "casts": 1,
+        "duration": 199.833,
+        "otherDamage": 8528,
+        "skillDamage": 99586,
+        "damage": 108114,
+        "fast": false,
+        "noBasicTrait": false
+      }
+    ]
+  },
+  "log": {
+    "kills": 36,
+    "leaks": 0,
+    "time": 238.833,
+    "events": [
+      {
+        "id": 1,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 26.467,
+        "by": "蓝毒",
+        "kind": "basic",
+        "cell": "H5",
+        "margin": 32.167
+      },
+      {
+        "id": 4,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 44.333,
+        "by": "能天使",
+        "kind": "basic",
+        "cell": "I5",
+        "margin": 29.467
+      },
+      {
+        "id": 2,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 48.133,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "H7",
+        "margin": 15.6
+      },
+      {
+        "id": 5,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 49.3,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "H5",
+        "margin": 33.567
+      },
+      {
+        "id": 3,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 51.2,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "I7",
+        "margin": 17.567
+      },
+      {
+        "id": 6,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 52.367,
+        "by": "蓝毒",
+        "kind": "basic",
+        "cell": "G4",
+        "margin": 36.6
+      },
+      {
+        "id": 7,
+        "name": "宿主流浪者",
+        "spawn": "A5",
+        "at": 57.4,
+        "by": "蓝毒",
+        "kind": "basic",
+        "cell": "G5",
+        "margin": 19.967
+      },
+      {
+        "id": 9,
+        "name": "宿主流浪者",
+        "spawn": "A5",
+        "at": 79.9,
+        "by": "蓝毒",
+        "kind": "basic",
+        "cell": "H3",
+        "margin": 10.533
+      },
+      {
+        "id": 11,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 84.033,
+        "by": "蓝毒",
+        "kind": "basic",
+        "cell": "J5",
+        "margin": 29.1
+      },
+      {
+        "id": 8,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 92.467,
+        "by": "能天使",
+        "kind": "basic",
+        "cell": "F7",
+        "margin": 10.567
+      },
+      {
+        "id": 10,
+        "name": "宿主士兵组长",
+        "spawn": "A3",
+        "at": 94,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "H7",
+        "margin": 14.1
+      },
+      {
+        "id": 12,
+        "name": "狂暴宿主组长",
+        "spawn": "A3",
+        "at": 99.9,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "H7",
+        "margin": 10.267
+      },
+      {
+        "id": 13,
+        "name": "狂暴宿主组长",
+        "spawn": "A3",
+        "at": 106.833,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "I5",
+        "margin": 23.367
+      },
+      {
+        "id": 14,
+        "name": "狂暴宿主士兵",
+        "spawn": "A5",
+        "at": 110.6,
+        "by": "蓝毒",
+        "kind": "basic",
+        "cell": "G4",
+        "margin": 9.4
+      },
+      {
+        "id": 17,
+        "name": "狂暴宿主组长",
+        "spawn": "A5",
+        "at": 136.967,
+        "by": "蓝毒",
+        "kind": "skill",
+        "cell": "I3",
+        "margin": 5.233
+      },
+      {
+        "id": 16,
+        "name": "狂暴宿主投掷手",
+        "spawn": "L7",
+        "at": 138.5,
+        "by": "白金",
+        "kind": "skill",
+        "cell": "C7",
+        "margin": 6
+      },
+      {
+        "id": 18,
+        "name": "宿主流浪者",
+        "spawn": "A5",
+        "at": 139.533,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "G5",
+        "margin": 20.567
+      },
+      {
+        "id": 15,
+        "name": "狂暴宿主组长",
+        "spawn": "A3",
+        "at": 141.8,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "G7",
+        "margin": 8.633
+      },
+      {
+        "id": 21,
+        "name": "狂暴宿主投掷手",
+        "spawn": "L7",
+        "at": 146.667,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "H7",
+        "margin": 20.033
+      },
+      {
+        "id": 19,
+        "name": "宿主流浪者",
+        "spawn": "A5",
+        "at": 152.067,
+        "by": "蓝毒",
+        "kind": "skill",
+        "cell": "G5",
+        "margin": 21.067
+      },
+      {
+        "id": 20,
+        "name": "狂暴宿主组长",
+        "spawn": "A3",
+        "at": 152.2,
+        "by": "蓝毒",
+        "kind": "skill",
+        "cell": "I5",
+        "margin": 23.467
+      },
+      {
+        "id": 22,
+        "name": "狂暴宿主士兵",
+        "spawn": "A5",
+        "at": 163.133,
+        "by": "蓝毒",
+        "kind": "skill",
+        "cell": "G4",
+        "margin": 9.267
+      },
+      {
+        "id": 23,
+        "name": "宿主流浪者",
+        "spawn": "A5",
+        "at": 169.867,
+        "by": "能天使",
+        "kind": "basic",
+        "cell": "G4",
+        "margin": 16.4
+      },
+      {
+        "id": 25,
+        "name": "狂暴宿主组长",
+        "spawn": "A5",
+        "at": 184.4,
+        "by": "持续伤害",
+        "kind": "持续伤害",
+        "cell": "J3",
+        "margin": 3.1
+      },
+      {
+        "id": 26,
+        "name": "狂暴宿主投掷手",
+        "spawn": "L7",
+        "at": 185.433,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "F7",
+        "margin": 14.533
+      },
+      {
+        "id": 27,
+        "name": "宿主流浪者",
+        "spawn": "A5",
+        "at": 189.4,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "G4",
+        "margin": 16.1
+      },
+      {
+        "id": 24,
+        "name": "狂暴宿主组长",
+        "spawn": "A3",
+        "at": 194.2,
+        "by": "白金",
+        "kind": "skill",
+        "cell": "B7",
+        "margin": 1.6
+      },
+      {
+        "id": 30,
+        "name": "狂暴宿主组长",
+        "spawn": "A5",
+        "at": 196.667,
+        "by": "持续伤害",
+        "kind": "持续伤害",
+        "cell": "H3",
+        "margin": 6.1
+      },
+      {
+        "id": 28,
+        "name": "宿主流浪者",
+        "spawn": "A5",
+        "at": 200.867,
+        "by": "能天使",
+        "kind": "basic",
+        "cell": "G4",
+        "margin": 17.667
+      },
+      {
+        "id": 32,
+        "name": "宿主流浪者",
+        "spawn": "A5",
+        "at": 209.8,
+        "by": "蓝毒",
+        "kind": "skill",
+        "cell": "G5",
+        "margin": 21.867
+      },
+      {
+        "id": 31,
+        "name": "狂暴宿主投掷手",
+        "spawn": "L7",
+        "at": 216.633,
+        "by": "白金",
+        "kind": "skill",
+        "cell": "C7",
+        "margin": 3.5
+      },
+      {
+        "id": 34,
+        "name": "狂暴宿主组长",
+        "spawn": "A5",
+        "at": 220.067,
+        "by": "蓝毒",
+        "kind": "skill",
+        "cell": "J3",
+        "margin": 2.833
+      },
+      {
+        "id": 29,
+        "name": "狂暴宿主组长",
+        "spawn": "A3",
+        "at": 220.633,
+        "by": "持续伤害",
+        "kind": "持续伤害",
+        "cell": "B7",
+        "margin": 0.433
+      },
+      {
+        "id": 33,
+        "name": "狂暴宿主组长",
+        "spawn": "A3",
+        "at": 229.567,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "H7",
+        "margin": 11.633
+      },
+      {
+        "id": 36,
+        "name": "狂暴宿主组长",
+        "spawn": "A5",
+        "at": 234.167,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "G4",
+        "margin": 8.8
+      },
+      {
+        "id": 35,
+        "name": "狂暴宿主组长",
+        "spawn": "A3",
+        "at": 238.833,
+        "by": "持续伤害",
+        "kind": "持续伤害",
+        "cell": "I5",
+        "margin": 22.433
+      }
+    ]
+  },
+  "controls": {
+    "throwers": [
+      {
+        "id": 16,
+        "name": "狂暴宿主投掷手",
+        "spawn": "L7",
+        "at": 138.5,
+        "by": "白金",
+        "kind": "skill",
+        "cell": "C7",
+        "margin": 6
+      },
+      {
+        "id": 21,
+        "name": "狂暴宿主投掷手",
+        "spawn": "L7",
+        "at": 146.667,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "H7",
+        "margin": 20.033
+      },
+      {
+        "id": 26,
+        "name": "狂暴宿主投掷手",
+        "spawn": "L7",
+        "at": 185.433,
+        "by": "能天使",
+        "kind": "skill",
+        "cell": "F7",
+        "margin": 14.533
+      },
+      {
+        "id": 31,
+        "name": "狂暴宿主投掷手",
+        "spawn": "L7",
+        "at": 216.633,
+        "by": "白金",
+        "kind": "skill",
+        "cell": "C7",
+        "margin": 3.5
+      }
+    ],
+    "drop": [
+      {
+        "omit": "蓝毒",
+        "kills": 28,
+        "leaks": 8,
+        "first": {
+          "i": 9,
+          "at": 90.433,
+          "name": "宿主流浪者",
+          "hp": 8249,
+          "origin": "A5"
+        }
+      },
+      {
+        "omit": "能天使",
+        "kills": 14,
+        "leaks": 22,
+        "first": {
+          "i": 2,
+          "at": 63.733,
+          "name": "宿主士兵组长",
+          "hp": 1930,
+          "origin": "A3"
+        }
+      },
+      {
+        "omit": "白金",
+        "kills": 27,
+        "leaks": 9,
+        "first": {
+          "i": 14,
+          "at": 120,
+          "name": "狂暴宿主士兵",
+          "hp": 1655,
+          "origin": "A5"
+        }
+      }
+    ],
+    "remove": [
+      {
+        "at": 133,
+        "kills": 36,
+        "frameKills": 36,
+        "leaks": [],
+        "frameLost": [],
+        "margin": 0.3,
+        "earlyThreat": 0.3
+      },
+      {
+        "at": 204,
+        "kills": 35,
+        "frameKills": 35,
+        "leaks": [
+          {
+            "id": 34,
+            "at": 222.9,
+            "cell": "L3",
+            "margin": 0,
+            "by": "leak",
+            "kind": "leak"
+          }
+        ],
+        "frameLost": [
+          {
+            "id": 34,
+            "at": 222.9,
+            "hp": 9680
+          }
+        ],
+        "margin": 0.433,
+        "earlyThreat": 1.6
+      }
+    ],
+    "decisive": {
+      "at": 204,
+      "kills": 35,
+      "frameKills": 35,
+      "leaks": [
+        {
+          "id": 34,
+          "at": 222.9,
+          "cell": "L3",
+          "margin": 0,
+          "by": "leak",
+          "kind": "leak"
+        }
+      ],
+      "frameLost": [
+        {
+          "id": 34,
+          "at": 222.9,
+          "hp": 9680
+        }
+      ],
+      "margin": 0.433,
+      "earlyThreat": 1.6
+    },
+    "finish": {
+      "lanes": [
+        {
+          "id": 34,
+          "at": 220.067,
+          "cell": "J3",
+          "margin": 2.833,
+          "by": "蓝毒",
+          "kind": "skill"
+        },
+        {
+          "id": 29,
+          "at": 220.633,
+          "cell": "B7",
+          "margin": 0.433,
+          "by": "持续伤害",
+          "kind": "持续伤害"
+        }
+      ],
+      "hit": {
+        "at": 220.467,
+        "id": 29,
+        "by": "白金",
+        "skill": true,
+        "damage": 1074,
+        "hp": 126
+      },
+      "frameHit": {
+        "at": 220.367,
+        "id": 29,
+        "src": "白金",
+        "skill": true,
+        "damage": 1074,
+        "hp": 126
+      },
+      "frameLanes": [
+        {
+          "id": 34,
+          "by": "蓝毒",
+          "at": 220,
+          "x": 8.92,
+          "y": 2
+        },
+        {
+          "id": 29,
+          "by": "自身流失",
+          "at": 220.633,
+          "x": 0.6,
+          "y": 6
+        }
+      ],
+      "split": true
+    },
+    "frame": {
+      "ok": true,
+      "kills": 36,
+      "spans": [
+        {
+          "name": "蓝毒",
+          "shots": 182,
+          "trigger": [
+            133,
+            204
+          ]
+        },
+        {
+          "name": "能天使",
+          "shots": 188,
+          "trigger": [
+            47,
+            92,
+            137,
+            182,
+            227
+          ]
+        },
+        {
+          "name": "白金",
+          "shots": 105,
+          "trigger": [
+            89
+          ]
+        }
+      ],
+      "caught": [],
+      "lost": [],
+      "end": 238.833
+    },
+    "counters": [
+      {
+        "at": 133,
+        "kills": 14
+      },
+      {
+        "at": 204,
+        "kills": 29
+      }
+    ]
+  },
+  "potential": {
+    "order": [
+      "蓝毒",
+      "能天使",
+      "白金"
+    ],
+    "total": 216,
+    "pass": 216,
+    "failures": [],
+    "feeRanges": [
+      [
+        22,
+        22
+      ],
+      [
+        34,
+        36
+      ],
+      [
+        22,
+        26
+      ]
+    ],
+    "sameTiers": [
+      {
+        "tiers": [
+          1,
+          1,
+          1
+        ],
+        "fees": [
+          22,
+          34,
+          22
+        ],
+        "kills": 36,
+        "frame": 36,
+        "margin": 0.433,
+        "finish": [
+          {
+            "id": 34,
+            "by": "蓝毒",
+            "at": 220,
+            "x": 8.92,
+            "y": 2
+          },
+          {
+            "id": 29,
+            "by": "自身流失",
+            "at": 220.633,
+            "x": 0.6,
+            "y": 6
+          }
+        ],
+        "lastHit": {
+          "at": 220.367,
+          "id": 29,
+          "src": "白金",
+          "skill": true,
+          "damage": 1074,
+          "hp": 126
+        }
+      },
+      {
+        "tiers": [
+          2,
+          2,
+          2
+        ],
+        "fees": [
+          22,
+          35,
+          24
+        ],
+        "kills": 36,
+        "frame": 36,
+        "margin": 0.433,
+        "finish": [
+          {
+            "id": 34,
+            "by": "蓝毒",
+            "at": 220,
+            "x": 8.92,
+            "y": 2
+          },
+          {
+            "id": 29,
+            "by": "自身流失",
+            "at": 220.633,
+            "x": 0.6,
+            "y": 6
+          }
+        ],
+        "lastHit": {
+          "at": 220.367,
+          "id": 29,
+          "src": "白金",
+          "skill": true,
+          "damage": 1074,
+          "hp": 126
+        }
+      },
+      {
+        "tiers": [
+          3,
+          3,
+          3
+        ],
+        "fees": [
+          22,
+          35,
+          24
+        ],
+        "kills": 36,
+        "frame": 36,
+        "margin": 2.433,
+        "finish": [
+          {
+            "id": 29,
+            "by": "自身流失",
+            "at": 218.633,
+            "x": 1.8,
+            "y": 6
+          },
+          {
+            "id": 34,
+            "by": "蓝毒",
+            "at": 220,
+            "x": 8.92,
+            "y": 2
+          }
+        ],
+        "lastHit": {
+          "at": 217.833,
+          "id": 29,
+          "src": "白金",
+          "skill": true,
+          "damage": 1074,
+          "hp": 322
+        }
+      },
+      {
+        "tiers": [
+          4,
+          4,
+          4
+        ],
+        "fees": [
+          22,
+          35,
+          24
+        ],
+        "kills": 36,
+        "frame": 36,
+        "margin": 3.133,
+        "finish": [
+          {
+            "id": 29,
+            "by": "白金",
+            "at": 217.833,
+            "x": 2.28,
+            "y": 6
+          },
+          {
+            "id": 34,
+            "by": "蓝毒",
+            "at": 218.967,
+            "x": 8.3,
+            "y": 2
+          }
+        ],
+        "lastHit": {
+          "at": 217.833,
+          "id": 29,
+          "src": "白金",
+          "skill": true,
+          "damage": 1126,
+          "hp": 0
+        }
+      },
+      {
+        "tiers": [
+          5,
+          5,
+          5
+        ],
+        "fees": [
+          22,
+          35,
+          25
+        ],
+        "kills": 36,
+        "frame": 36,
+        "margin": 3.433,
+        "finish": [
+          {
+            "id": 29,
+            "by": "自身流失",
+            "at": 217.633,
+            "x": 2.4,
+            "y": 6
+          },
+          {
+            "id": 34,
+            "by": "蓝毒",
+            "at": 218.967,
+            "x": 8.3,
+            "y": 2
+          }
+        ],
+        "lastHit": {
+          "at": 216.6,
+          "id": 29,
+          "src": "白金",
+          "skill": true,
+          "damage": 1144,
+          "hp": 569
+        }
+      },
+      {
+        "tiers": [
+          6,
+          6,
+          6
+        ],
+        "fees": [
+          22,
+          36,
+          26
+        ],
+        "kills": 36,
+        "frame": 36,
+        "margin": 3.867,
+        "finish": [
+          {
+            "id": 29,
+            "by": "自身流失",
+            "at": 216.633,
+            "x": 3,
+            "y": 6
+          },
+          {
+            "id": 34,
+            "by": "蓝毒",
+            "at": 218.967,
+            "x": 8.3,
+            "y": 2
+          }
+        ],
+        "lastHit": {
+          "at": 216.6,
+          "id": 29,
+          "src": "白金",
+          "skill": true,
+          "damage": 1144,
+          "hp": 268
+        }
+      }
+    ],
+    "sameLastHit": 24
+  },
+  "window": [
+    {
+      "input": "蓝毒",
+      "dt": -5,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "蓝毒",
+      "dt": -4,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "蓝毒",
+      "dt": -3,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "蓝毒",
+      "dt": -2,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "蓝毒",
+      "dt": -1,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "蓝毒",
+      "dt": 0,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "蓝毒",
+      "dt": 1,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "蓝毒",
+      "dt": 2,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "蓝毒",
+      "dt": 3,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "蓝毒",
+      "dt": 4,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "蓝毒",
+      "dt": 5,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "能天使",
+      "dt": -5,
+      "kills": 34,
+      "frameKills": 34,
+      "first": 30,
+      "frameLosses": [
+        30,
+        29
+      ]
+    },
+    {
+      "input": "能天使",
+      "dt": -4,
+      "kills": 35,
+      "frameKills": 35,
+      "first": 29,
+      "frameLosses": [
+        29
+      ]
+    },
+    {
+      "input": "能天使",
+      "dt": -3,
+      "kills": 35,
+      "frameKills": 35,
+      "first": 29,
+      "frameLosses": [
+        29
+      ]
+    },
+    {
+      "input": "能天使",
+      "dt": -2,
+      "kills": 35,
+      "frameKills": 35,
+      "first": 29,
+      "frameLosses": [
+        29
+      ]
+    },
+    {
+      "input": "能天使",
+      "dt": -1,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "能天使",
+      "dt": 0,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "能天使",
+      "dt": 1,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "白金",
+      "dt": -1,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "白金",
+      "dt": 0,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "白金",
+      "dt": 1,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "白金",
+      "dt": 2,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "白金",
+      "dt": 3,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "白金",
+      "dt": 4,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "白金",
+      "dt": 5,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "第一次开技",
+      "dt": -5,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "第一次开技",
+      "dt": -4,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "第一次开技",
+      "dt": -3,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "第一次开技",
+      "dt": -2,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "第一次开技",
+      "dt": -1,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "第一次开技",
+      "dt": 0,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "第一次开技",
+      "dt": 1,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "第二次开技",
+      "dt": -1,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "第二次开技",
+      "dt": 0,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "第二次开技",
+      "dt": 1,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "第二次开技",
+      "dt": 2,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "第二次开技",
+      "dt": 3,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "第二次开技",
+      "dt": 4,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "第二次开技",
+      "dt": 5,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "两次一起",
+      "dt": -5,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "两次一起",
+      "dt": -4,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "两次一起",
+      "dt": -3,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "两次一起",
+      "dt": -2,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "两次一起",
+      "dt": -1,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "两次一起",
+      "dt": 0,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "两次一起",
+      "dt": 1,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "两次一起",
+      "dt": 2,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "两次一起",
+      "dt": 3,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "两次一起",
+      "dt": 4,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    },
+    {
+      "input": "两次一起",
+      "dt": 5,
+      "kills": 36,
+      "frameKills": 36,
+      "first": null,
+      "frameLosses": []
+    }
+  ],
+  "checks": {
+    "single": [
+      20,
+      24
+    ],
+    "failed": [
+      "移速增加",
+      "输出减少",
+      "生命增加",
+      "不计蓄力"
+    ],
+    "cross": [
+      80,
+      96
+    ],
+    "frames": [
+      90,
+      96
+    ],
+    "miss": [
+      {
+        "i": 32,
+        "lost": [
+          {
+            "id": 29,
+            "at": 220.5,
+            "hp": 126
+          }
+        ],
+        "caught": []
+      },
+      {
+        "i": 34,
+        "lost": [
+          {
+            "id": 29,
+            "at": 220.5,
+            "hp": 126
+          }
+        ],
+        "caught": []
+      },
+      {
+        "i": 80,
+        "lost": [
+          {
+            "id": 29,
+            "at": 220.483,
+            "hp": 156
+          }
+        ],
+        "caught": []
+      },
+      {
+        "i": 81,
+        "lost": [
+          {
+            "id": 29,
+            "at": 220.483,
+            "hp": 156
+          }
+        ],
+        "caught": []
+      },
+      {
+        "i": 82,
+        "lost": [
+          {
+            "id": 29,
+            "at": 220.483,
+            "hp": 156
+          }
+        ],
+        "caught": []
+      },
+      {
+        "i": 83,
+        "lost": [
+          {
+            "id": 29,
+            "at": 220.483,
+            "hp": 156
+          }
+        ],
+        "caught": []
+      }
+    ],
+    "paired": {
+      "total": 96,
+      "both": 42,
+      "onlyBothCasts": 48,
+      "onlyLast": 0,
+      "neither": 6
+    },
+    "timing": {
+      "offsets": [
+        -0.5,
+        0,
+        0.5
+      ],
+      "expected": 243,
+      "total": 243,
+      "both": 243,
+      "minimumMargin": 0.433,
+      "failed": []
+    },
+    "screening": {
+      "seed": 902341,
+      "total": 512,
+      "held": 491,
+      "histogram": {
+        "9": 2,
+        "24": 6,
+        "25": 4,
+        "29": 5,
+        "34": 4
+      },
+      "failed": [
+        {
+          "index": 2,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.567,
+            "name": "狂暴宿主组长",
+            "hp": 189,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 25,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.433,
+            "name": "狂暴宿主组长",
+            "hp": 1420,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 39,
+          "firstLeak": {
+            "i": 25,
+            "at": 186.867,
+            "name": "狂暴宿主组长",
+            "hp": 219,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 145,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.033,
+            "name": "狂暴宿主组长",
+            "hp": 972,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 185,
+          "firstLeak": {
+            "i": 25,
+            "at": 187.233,
+            "name": "狂暴宿主组长",
+            "hp": 193,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 253,
+          "firstLeak": {
+            "i": 24,
+            "at": 195,
+            "name": "狂暴宿主组长",
+            "hp": 115,
+            "origin": "A3"
+          },
+          "kills": 34
+        },
+        {
+          "index": 294,
+          "firstLeak": {
+            "i": 9,
+            "at": 89.3,
+            "name": "宿主流浪者",
+            "hp": 613,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 317,
+          "firstLeak": {
+            "i": 24,
+            "at": 194.933,
+            "name": "狂暴宿主组长",
+            "hp": 164,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 337,
+          "firstLeak": {
+            "i": 29,
+            "at": 219.967,
+            "name": "狂暴宿主组长",
+            "hp": 2458,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 345,
+          "firstLeak": {
+            "i": 24,
+            "at": 195.067,
+            "name": "狂暴宿主组长",
+            "hp": 141,
+            "origin": "A3"
+          },
+          "kills": 34
+        },
+        {
+          "index": 361,
+          "firstLeak": {
+            "i": 24,
+            "at": 195.467,
+            "name": "狂暴宿主组长",
+            "hp": 129,
+            "origin": "A3"
+          },
+          "kills": 34
+        },
+        {
+          "index": 365,
+          "firstLeak": {
+            "i": 24,
+            "at": 195.467,
+            "name": "狂暴宿主组长",
+            "hp": 530,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 420,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.867,
+            "name": "狂暴宿主组长",
+            "hp": 133,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 432,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.9,
+            "name": "狂暴宿主组长",
+            "hp": 289,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 433,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.233,
+            "name": "狂暴宿主组长",
+            "hp": 181,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 440,
+          "firstLeak": {
+            "i": 29,
+            "at": 218.567,
+            "name": "狂暴宿主组长",
+            "hp": 243,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 465,
+          "firstLeak": {
+            "i": 24,
+            "at": 194.7,
+            "name": "狂暴宿主组长",
+            "hp": 263,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 475,
+          "firstLeak": {
+            "i": 25,
+            "at": 187.2,
+            "name": "狂暴宿主组长",
+            "hp": 206,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 484,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.867,
+            "name": "狂暴宿主组长",
+            "hp": 179,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 485,
+          "firstLeak": {
+            "i": 25,
+            "at": 187.7,
+            "name": "狂暴宿主组长",
+            "hp": 252,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 490,
+          "firstLeak": {
+            "i": 9,
+            "at": 88.667,
+            "name": "宿主流浪者",
+            "hp": 523,
+            "origin": "A5"
+          },
+          "kills": 35
+        }
+      ]
+    },
+    "holdout": {
+      "seed": 26009101,
+      "total": 2048,
+      "held": 1936,
+      "histogram": {
+        "9": 2,
+        "24": 12,
+        "25": 26,
+        "26": 1,
+        "29": 23,
+        "34": 48
+      },
+      "failed": [
+        {
+          "index": 21,
+          "firstLeak": {
+            "i": 24,
+            "at": 195.767,
+            "name": "狂暴宿主组长",
+            "hp": 336,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 25,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.133,
+            "name": "狂暴宿主组长",
+            "hp": 135,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 41,
+          "firstLeak": {
+            "i": 34,
+            "at": 222.333,
+            "name": "狂暴宿主组长",
+            "hp": 74,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 91,
+          "firstLeak": {
+            "i": 25,
+            "at": 187.3,
+            "name": "狂暴宿主组长",
+            "hp": 501,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 97,
+          "firstLeak": {
+            "i": 25,
+            "at": 187.1,
+            "name": "狂暴宿主组长",
+            "hp": 364,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 104,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.767,
+            "name": "狂暴宿主组长",
+            "hp": 171,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 120,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.867,
+            "name": "狂暴宿主组长",
+            "hp": 26,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 121,
+          "firstLeak": {
+            "i": 34,
+            "at": 222.333,
+            "name": "狂暴宿主组长",
+            "hp": 46,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 156,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.667,
+            "name": "狂暴宿主组长",
+            "hp": 137,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 160,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.533,
+            "name": "狂暴宿主组长",
+            "hp": 857,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 173,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.767,
+            "name": "狂暴宿主组长",
+            "hp": 810,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 185,
+          "firstLeak": {
+            "i": 25,
+            "at": 187.033,
+            "name": "狂暴宿主组长",
+            "hp": 1033,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 192,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.733,
+            "name": "狂暴宿主组长",
+            "hp": 322,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 205,
+          "firstLeak": {
+            "i": 29,
+            "at": 219.867,
+            "name": "狂暴宿主组长",
+            "hp": 1309,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 213,
+          "firstLeak": {
+            "i": 25,
+            "at": 186.867,
+            "name": "狂暴宿主组长",
+            "hp": 455,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 241,
+          "firstLeak": {
+            "i": 24,
+            "at": 194.7,
+            "name": "狂暴宿主组长",
+            "hp": 399,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 276,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.667,
+            "name": "狂暴宿主组长",
+            "hp": 154,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 308,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.7,
+            "name": "狂暴宿主组长",
+            "hp": 166,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 312,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.5,
+            "name": "狂暴宿主组长",
+            "hp": 17,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 325,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.533,
+            "name": "狂暴宿主组长",
+            "hp": 175,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 334,
+          "firstLeak": {
+            "i": 9,
+            "at": 88.8,
+            "name": "宿主流浪者",
+            "hp": 542,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 337,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.233,
+            "name": "狂暴宿主组长",
+            "hp": 2303,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 341,
+          "firstLeak": {
+            "i": 24,
+            "at": 195.7,
+            "name": "狂暴宿主组长",
+            "hp": 53,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 343,
+          "firstLeak": {
+            "i": 25,
+            "at": 186.967,
+            "name": "狂暴宿主组长",
+            "hp": 91,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 348,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.7,
+            "name": "狂暴宿主组长",
+            "hp": 564,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 353,
+          "firstLeak": {
+            "i": 34,
+            "at": 222.667,
+            "name": "狂暴宿主组长",
+            "hp": 72,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 359,
+          "firstLeak": {
+            "i": 25,
+            "at": 187.167,
+            "name": "狂暴宿主组长",
+            "hp": 585,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 370,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.633,
+            "name": "狂暴宿主组长",
+            "hp": 45,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 378,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.833,
+            "name": "狂暴宿主组长",
+            "hp": 214,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 417,
+          "firstLeak": {
+            "i": 25,
+            "at": 187,
+            "name": "狂暴宿主组长",
+            "hp": 991,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 461,
+          "firstLeak": {
+            "i": 25,
+            "at": 187.667,
+            "name": "狂暴宿主组长",
+            "hp": 2173,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 475,
+          "firstLeak": {
+            "i": 25,
+            "at": 187.633,
+            "name": "狂暴宿主组长",
+            "hp": 1766,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 481,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.4,
+            "name": "狂暴宿主组长",
+            "hp": 432,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 482,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.967,
+            "name": "狂暴宿主组长",
+            "hp": 37,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 500,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.4,
+            "name": "狂暴宿主组长",
+            "hp": 72,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 513,
+          "firstLeak": {
+            "i": 24,
+            "at": 195.767,
+            "name": "狂暴宿主组长",
+            "hp": 798,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 524,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.733,
+            "name": "狂暴宿主组长",
+            "hp": 151,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 565,
+          "firstLeak": {
+            "i": 24,
+            "at": 195.8,
+            "name": "狂暴宿主组长",
+            "hp": 315,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 573,
+          "firstLeak": {
+            "i": 25,
+            "at": 186.8,
+            "name": "狂暴宿主组长",
+            "hp": 310,
+            "origin": "A5"
+          },
+          "kills": 34
+        },
+        {
+          "index": 583,
+          "firstLeak": {
+            "i": 25,
+            "at": 187.733,
+            "name": "狂暴宿主组长",
+            "hp": 530,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 598,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.567,
+            "name": "狂暴宿主组长",
+            "hp": 221,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 618,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.633,
+            "name": "狂暴宿主组长",
+            "hp": 128,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 625,
+          "firstLeak": {
+            "i": 24,
+            "at": 195.467,
+            "name": "狂暴宿主组长",
+            "hp": 20,
+            "origin": "A3"
+          },
+          "kills": 34
+        },
+        {
+          "index": 661,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.533,
+            "name": "狂暴宿主组长",
+            "hp": 976,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 686,
+          "firstLeak": {
+            "i": 9,
+            "at": 89.167,
+            "name": "宿主流浪者",
+            "hp": 793,
+            "origin": "A5"
+          },
+          "kills": 34
+        },
+        {
+          "index": 688,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.833,
+            "name": "狂暴宿主组长",
+            "hp": 887,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 700,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.8,
+            "name": "狂暴宿主组长",
+            "hp": 355,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 709,
+          "firstLeak": {
+            "i": 24,
+            "at": 195.4,
+            "name": "狂暴宿主组长",
+            "hp": 61,
+            "origin": "A3"
+          },
+          "kills": 34
+        },
+        {
+          "index": 732,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.333,
+            "name": "狂暴宿主组长",
+            "hp": 236,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 759,
+          "firstLeak": {
+            "i": 25,
+            "at": 186.967,
+            "name": "狂暴宿主组长",
+            "hp": 993,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 765,
+          "firstLeak": {
+            "i": 34,
+            "at": 222.433,
+            "name": "狂暴宿主组长",
+            "hp": 58,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 817,
+          "firstLeak": {
+            "i": 34,
+            "at": 222.467,
+            "name": "狂暴宿主组长",
+            "hp": 86,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 831,
+          "firstLeak": {
+            "i": 25,
+            "at": 188,
+            "name": "狂暴宿主组长",
+            "hp": 670,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 842,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.733,
+            "name": "狂暴宿主组长",
+            "hp": 852,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 849,
+          "firstLeak": {
+            "i": 34,
+            "at": 222.367,
+            "name": "狂暴宿主组长",
+            "hp": 144,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 866,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.6,
+            "name": "狂暴宿主组长",
+            "hp": 3,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 878,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.6,
+            "name": "狂暴宿主组长",
+            "hp": 316,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 901,
+          "firstLeak": {
+            "i": 24,
+            "at": 195.233,
+            "name": "狂暴宿主组长",
+            "hp": 687,
+            "origin": "A3"
+          },
+          "kills": 34
+        },
+        {
+          "index": 908,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.967,
+            "name": "狂暴宿主组长",
+            "hp": 11,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 913,
+          "firstLeak": {
+            "i": 25,
+            "at": 186.833,
+            "name": "狂暴宿主组长",
+            "hp": 870,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 928,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.867,
+            "name": "狂暴宿主组长",
+            "hp": 154,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 929,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.033,
+            "name": "狂暴宿主组长",
+            "hp": 1128,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 934,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.833,
+            "name": "狂暴宿主组长",
+            "hp": 14,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 936,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.7,
+            "name": "狂暴宿主组长",
+            "hp": 247,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 985,
+          "firstLeak": {
+            "i": 24,
+            "at": 195.2,
+            "name": "狂暴宿主组长",
+            "hp": 519,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1081,
+          "firstLeak": {
+            "i": 24,
+            "at": 195.267,
+            "name": "狂暴宿主组长",
+            "hp": 579,
+            "origin": "A3"
+          },
+          "kills": 34
+        },
+        {
+          "index": 1133,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.133,
+            "name": "狂暴宿主组长",
+            "hp": 1384,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1138,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.6,
+            "name": "狂暴宿主组长",
+            "hp": 556,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1141,
+          "firstLeak": {
+            "i": 29,
+            "at": 219.967,
+            "name": "狂暴宿主组长",
+            "hp": 115,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1153,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.533,
+            "name": "狂暴宿主组长",
+            "hp": 91,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1192,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.533,
+            "name": "狂暴宿主组长",
+            "hp": 103,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1200,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.8,
+            "name": "狂暴宿主组长",
+            "hp": 217,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1215,
+          "firstLeak": {
+            "i": 25,
+            "at": 187.3,
+            "name": "狂暴宿主组长",
+            "hp": 761,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1216,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.833,
+            "name": "狂暴宿主组长",
+            "hp": 189,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1221,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.1,
+            "name": "狂暴宿主组长",
+            "hp": 370,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1269,
+          "firstLeak": {
+            "i": 25,
+            "at": 187.7,
+            "name": "狂暴宿主组长",
+            "hp": 346,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1280,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.433,
+            "name": "狂暴宿主组长",
+            "hp": 169,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1306,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.9,
+            "name": "狂暴宿主组长",
+            "hp": 124,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1308,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.567,
+            "name": "狂暴宿主组长",
+            "hp": 173,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1316,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.7,
+            "name": "狂暴宿主组长",
+            "hp": 100,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1317,
+          "firstLeak": {
+            "i": 24,
+            "at": 195.633,
+            "name": "狂暴宿主组长",
+            "hp": 91,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1356,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.867,
+            "name": "狂暴宿主组长",
+            "hp": 12,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1360,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.633,
+            "name": "狂暴宿主组长",
+            "hp": 167,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1372,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.567,
+            "name": "狂暴宿主组长",
+            "hp": 58,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1377,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.033,
+            "name": "狂暴宿主组长",
+            "hp": 1442,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1412,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.8,
+            "name": "狂暴宿主组长",
+            "hp": 15,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1417,
+          "firstLeak": {
+            "i": 29,
+            "at": 220,
+            "name": "狂暴宿主组长",
+            "hp": 209,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1425,
+          "firstLeak": {
+            "i": 24,
+            "at": 195.267,
+            "name": "狂暴宿主组长",
+            "hp": 1138,
+            "origin": "A3"
+          },
+          "kills": 34
+        },
+        {
+          "index": 1533,
+          "firstLeak": {
+            "i": 29,
+            "at": 220,
+            "name": "狂暴宿主组长",
+            "hp": 164,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1561,
+          "firstLeak": {
+            "i": 25,
+            "at": 187.267,
+            "name": "狂暴宿主组长",
+            "hp": 956,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1577,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.167,
+            "name": "狂暴宿主组长",
+            "hp": 48,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1591,
+          "firstLeak": {
+            "i": 25,
+            "at": 187.367,
+            "name": "狂暴宿主组长",
+            "hp": 87,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1621,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.6,
+            "name": "狂暴宿主组长",
+            "hp": 188,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1664,
+          "firstLeak": {
+            "i": 26,
+            "at": 197.667,
+            "name": "狂暴宿主投掷手",
+            "hp": 64,
+            "origin": "L7"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1694,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.4,
+            "name": "狂暴宿主组长",
+            "hp": 212,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1735,
+          "firstLeak": {
+            "i": 25,
+            "at": 187.5,
+            "name": "狂暴宿主组长",
+            "hp": 300,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1748,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.533,
+            "name": "狂暴宿主组长",
+            "hp": 222,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1757,
+          "firstLeak": {
+            "i": 29,
+            "at": 221,
+            "name": "狂暴宿主组长",
+            "hp": 860,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1769,
+          "firstLeak": {
+            "i": 25,
+            "at": 187,
+            "name": "狂暴宿主组长",
+            "hp": 30,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1773,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.133,
+            "name": "狂暴宿主组长",
+            "hp": 864,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1783,
+          "firstLeak": {
+            "i": 25,
+            "at": 186.9,
+            "name": "狂暴宿主组长",
+            "hp": 687,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1796,
+          "firstLeak": {
+            "i": 25,
+            "at": 185.767,
+            "name": "狂暴宿主组长",
+            "hp": 222,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1797,
+          "firstLeak": {
+            "i": 29,
+            "at": 219.967,
+            "name": "狂暴宿主组长",
+            "hp": 186,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1861,
+          "firstLeak": {
+            "i": 25,
+            "at": 187.667,
+            "name": "狂暴宿主组长",
+            "hp": 236,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1886,
+          "firstLeak": {
+            "i": 25,
+            "at": 185.667,
+            "name": "狂暴宿主组长",
+            "hp": 235,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1896,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.667,
+            "name": "狂暴宿主组长",
+            "hp": 275,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1905,
+          "firstLeak": {
+            "i": 29,
+            "at": 220.267,
+            "name": "狂暴宿主组长",
+            "hp": 1234,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1912,
+          "firstLeak": {
+            "i": 29,
+            "at": 218.433,
+            "name": "狂暴宿主组长",
+            "hp": 160,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1930,
+          "firstLeak": {
+            "i": 25,
+            "at": 185.767,
+            "name": "狂暴宿主组长",
+            "hp": 25,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1933,
+          "firstLeak": {
+            "i": 29,
+            "at": 219.867,
+            "name": "狂暴宿主组长",
+            "hp": 236,
+            "origin": "A3"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1959,
+          "firstLeak": {
+            "i": 25,
+            "at": 187.1,
+            "name": "狂暴宿主组长",
+            "hp": 260,
+            "origin": "A5"
+          },
+          "kills": 35
+        },
+        {
+          "index": 1996,
+          "firstLeak": {
+            "i": 34,
+            "at": 220.4,
+            "name": "狂暴宿主组长",
+            "hp": 41,
+            "origin": "A5"
+          },
+          "kills": 35
+        }
+      ]
+    }
+  },
+  "note": "仅为两种数值模型的结果。共享底表、基本移动、蓄力与伤害假设。时间、余血随练度和模型变化。不代表实战胜率或全服纪录。"
+}

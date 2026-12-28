@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>H8-4 · 双向火雨</title>
+<link rel="icon" href="data:,">
+<style>:root{color-scheme:light;--ink:#182d39;--dark:#102a38;--muted:#526a78;--border:#d9e2e4;--accent:#006858;--mono:"Cascadia Mono",Consolas,monospace;--sans:"Microsoft YaHei UI","PingFang SC",sans-serif;font:15px/1.55 var(--sans);color:var(--ink);background:#f1f5f4;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}.page{max-width:1560px;width:calc(100% - 74px);margin:auto}
+#cooldown{color:#795014;font-size:12px;background:#fff1da;padding:5px 9px;margin-top:6px;border-radius:5px}
+#lineup{font-size:13px;font-weight:600}
+button,input,select{font:inherit;color:inherit;accent-color:var(--accent)}
+button,select{cursor:pointer;border:0;border-radius:7px;background:#edf3f3;font-weight:600;white-space:nowrap;padding:7px 12px;font-size:14px}
+button:hover{background:#ddece9}button:disabled{opacity:.5;cursor:default}button.primary,button[aria-pressed=true]{color:white;background:var(--accent)}
+:focus-visible{outline:3px solid #edac3c;outline-offset:2px}
+header,nav,.titlebox,.buttons,.dash,.tools,.fieldfoot,.bossbar>div:first-child,.heading,.controls,.check,#jumps,.compare,#variants2,#variants,#scores,footer,#seek,.row{display:flex;align-items:center;gap:10px}
+header,nav,.bossbar>div:first-child,.heading,footer{justify-content:space-between}
+header{min-height:92px;border-bottom:1px solid var(--border)}.seal{width:49px;height:49px;background:var(--dark);border-radius:13px;color:#b4ecdc;display:grid;place-items:center;margin-right:5px}
+.over{color:#54727b;letter-spacing:.1em;font-size:12px;font-weight:600}
+h1{font-size:25px;letter-spacing:.03em;line-height:1.3}h1 em{font:700 32px/1 var(--mono);letter-spacing:-.06em;margin-right:10px}
+header button:not(.primary),#variants button[aria-pressed=false]{background:white;border:1px solid var(--border)}
+nav{min-height:67px}#variants{gap:7px;overflow:auto;scrollbar-width:thin}
+#variants button{min-height:37px;padding:6px 16px}#tag{font-size:13px;color:#805012;background:#fbebca;padding:4px 11px;border-radius:5px;white-space:nowrap}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,28%,428px);gap:18px;align-items:start}
+#view,aside,.lower{border-radius:15px;overflow:hidden;background:white;border:1px solid var(--border)}
+#view{color:white;background:var(--dark);min-width:0}aside,.lower{padding:17px 19px}
+.dash{padding:12px 20px 8px;color:#d3e7ed;font-size:14px;gap:21px}.dash b{font:700 21px var(--mono);color:white}.dash small{font:14px var(--mono)}
+#none{color:#92f0c9}#dp{color:#ffc77e}.tools{margin-left:auto;gap:5px}.tools button{background:#274654;color:#e9f7fc;font-size:13px;padding:5px 9px}.tools button[aria-pressed=true]{background:#bcf4de;color:#154536}
+.field{background:radial-gradient(ellipse at 45% 42%,#294856,#102a38 75%);padding:0 12px}
+#map{width:100%;height:clamp(330px,calc(100dvh - 530px),530px);display:block;overflow:visible;touch-action:manipulation}
+#map text{font-family:var(--sans);pointer-events:none}#map .num{font-family:var(--mono)}#map [data-op]{cursor:pointer}#map [data-op]:hover rect:first-child{stroke:#fff59a;stroke-width:3px}
+.fieldfoot{padding:8px 20px 10px;font-size:12px;color:#c8dfe6;gap:14px}.fieldfoot i{display:inline-block;width:9px;height:9px;margin:0 5px 0 0;border-radius:2px}.fieldfoot .red{background:#f38c74;border-radius:50%}.fieldfoot .gold{background:#ffbf67;transform:rotate(45deg)}.fieldfoot .blue{background:#74d6ff}.fieldfoot .mint{background:#83edc3}.fieldfoot #fieldHint{margin-left:auto;text-align:right}
+.bossbar{padding:4px 20px 17px}.bossbar>div{font-size:14px}.bossbar b{font:600 15px var(--mono)}.track{height:6px;background:#32505b;border-radius:5px;margin-top:6px;overflow:hidden}#bar{height:100%;background:#efa053}
+.player{padding:14px 18px;background:white;color:var(--ink)}
+.controls{gap:7px}.controls button{padding:5px 9px;height:34px}#play{color:white;background:var(--accent);border-radius:50%;height:38px;width:38px}#speed{margin-left:auto}
+#seek{gap:0;border:1px solid var(--border);border-radius:7px;overflow:hidden}#time{font:600 16px var(--mono);background:white;width:62px;border:0;text-align:center}#seek button{padding:0 6px;height:31px}
+#duration,.check{font:13px var(--mono);color:var(--muted)}.check{gap:3px;font-family:var(--sans);white-space:nowrap;cursor:pointer}
+.timeline{position:relative;height:73px;margin:9px 8px 3px}#phases{display:flex;position:absolute;top:25px;height:11px;width:100%;border-radius:4px;overflow:hidden}#ticks{display:flex;justify-content:space-between;position:absolute;width:100%;bottom:0;font:12px var(--mono);color:var(--muted)}
+#scrub{width:100%;margin:0;position:absolute;top:30px;height:22px;cursor:pointer}
+#pins button{position:absolute;top:0;transform:translateX(-50%);font:600 12px var(--mono);padding:1px 4px;border:1px solid white;min-width:20px;height:20px;border-radius:5px;color:white;background:var(--c)}
+#pins .low{top:17px}#pins button:hover{z-index:2;outline:2px solid #f7c47c}
+#jumps,#variants2{gap:5px;flex-wrap:wrap}
+#jumps button,.compare button{padding:5px 9px;font-size:13px}#jumps button.pale{color:var(--accent);background:#e2f4ed}#jumps button.negative{background:#ffecd9;color:#903517}
+.compare{border-top:1px solid var(--border);padding-top:10px;margin-top:11px;font-size:13px;font-weight:600;flex-wrap:wrap}
+h2{font-size:18px}#training{font-size:13px;color:var(--accent);background:transparent;padding:0 2px}
+.clue{background:#e4f5ef;color:#0a564a;padding:10px 13px;border-radius:9px;margin:10px 0 11px;min-height:75px}.clue b,.clue span{display:block}.clue b{font-size:15px}.clue span{font-size:13px;margin-top:3px}
+#commands{overflow:auto;max-height:clamp(250px,calc(100dvh - 521px),535px);scrollbar-width:thin;scrollbar-color:#87a6a4 #e8eeed;padding-right:5px;overscroll-behavior:contain}
+.move{background:white;border:1px solid var(--border);padding:8px 9px;margin:0 0 6px;text-align:left;display:flex;gap:10px;width:100%;border-radius:8px;line-height:1.4}
+.move .order{font:700 14px var(--mono);width:26px;height:26px;border-radius:6px;display:grid;place-items:center;background:var(--c);color:white}
+.move .inside{flex:1;min-width:0}.move time{margin-left:auto;font:600 14px var(--mono);color:#415964}
+.move .row{font-size:15px;gap:7px}.move .hint{white-space:normal;color:var(--muted);font-weight:400;font-size:12px;display:block;margin-top:3px}
+.move[aria-current=true]{background:#edf9f4;border-color:#76b69f}.move.past .order{opacity:.72}
+.tally{border-top:1px solid var(--border);margin-top:10px;padding-top:9px}.tally #state{font-size:12px;font-weight:500;background:#e3f4ee;padding:3px 7px;border-radius:6px;color:#075849}
+#result{font-size:15px;font-weight:bold;margin:4px 0}
+#scores{gap:10px;flex-wrap:wrap}#scores span{font-size:12px;color:var(--muted)}#scores b{margin-left:5px;color:var(--accent);font:600 14px var(--mono)}
+.minor{font-size:12px;color:var(--muted);margin-top:4px}.clue.negative,.tally #state.negative{background:#ffebdf;color:#993b1f}
+.lower{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:start;margin-top:17px;padding:19px 22px}
+.lower h2{margin-top:4px}.lower p,#modal-body p{color:var(--muted);line-height:1.8;font-size:14px;margin:6px 0 10px}
+#evidence{display:flex;gap:7px;flex-wrap:wrap}#evidence button{font-size:13px;padding:6px 8px}#split{margin-top:9px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 5px;border-bottom:1px solid #e7eceb}td{text-align:center}th{color:var(--muted);font-weight:500}td:first-child,th:first-child{text-align:left}td.safe{color:var(--accent);font-weight:700}td.bad{color:#ad4117;font-weight:700}
+footer{font-size:12px;color:var(--muted);padding:14px 0 20px;flex-wrap:wrap}
+dialog{color:var(--ink);border:0;border-radius:16px;width:min(620px,94vw);max-height:86vh;padding:22px;box-shadow:0 20px 90px #00182548}dialog::backdrop{background:#0d263990;backdrop-filter:blur(3px)}
+dialog h3{font-size:15px;margin:13px 0 4px}dialog a{color:#006757}dialog textarea{width:100%;height:260px}#close{font:20px var(--sans)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:11px 16px;border-radius:9px;background:#143241;color:white;z-index:10;font-size:14px}
+#view:fullscreen{overflow:auto}#view:fullscreen #map{height:calc(100vh - 380px)}
+@media(max-width:1200px){.page{width:calc(100% - 34px)}main{gap:12px;grid-template-columns:minmax(0,1fr) 330px}.desktop{display:none}.controls,.dash{gap:6px}.dash{font-size:13px}.player{padding:11px 12px}.field{padding:0 6px}aside{padding:14px}.controls button{font-size:13px;padding:5px 7px}}
+@media(max-width:1020px){.page{width:min(860px,calc(100% - 24px))}main{grid-template-columns:1fr}#map{height:auto;aspect-ratio:1024/552}#commands{max-height:375px}.lower{gap:18px}.clue{min-height:0}.move{padding:10px}.fieldfoot #fieldHint{display:none}}
+@media(max-width:640px){.page{width:calc(100% - 16px)}header{min-height:70px}h1{font-size:18px}h1 em{font-size:23px;margin-right:4px}.seal,.over{display:none}.titlebox{gap:2px}.buttons,nav,#variants{gap:5px}.buttons button{font-size:12px;padding:6px 8px}.buttons button:first-child{font-size:0}.buttons button:first-child:after{content:"说明";font-size:12px}#variants button{font-size:12px;min-height:31px;padding:5px 8px}#tag{display:none}nav{min-height:48px}.dash{gap:10px;padding:10px 10px;font-size:12px}.dash small,.dash b{font-size:14px}.tools{gap:3px}.tools button{font-size:12px;padding:5px}.fieldfoot{font-size:11px;gap:10px;padding:6px 11px}.bossbar{padding:5px 11px 11px}.bossbar>div:first-child,.bossbar b{font-size:12px}.controls{flex-wrap:wrap;gap:4px}.controls button{height:32px;font-size:12px;padding:4px 6px}#play{width:32px;height:32px}#seek input{font-size:13px;width:50px}#speed{padding:5px 2px;font-size:12px}.timeline{margin-top:7px}#pins button{font-size:10px;min-width:14px;padding:1px 2px}.check{font-size:12px}.compare{gap:7px}.compare button,#jumps button{font-size:12px;padding:5px 7px}.lower{grid-template-columns:1fr;padding:14px}footer{gap:4px}.move .row{font-size:14px}#toast{width:85vw}}
+@media(max-width:385px){#duration{display:none}.tools #full{display:none}.dash{gap:6px}}
+#delays:not([hidden]){display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;margin-top:9px;padding-top:9px;border-top:1px solid #dce5e9}
+#delays input{flex:1;min-width:84px;accent-color:#26655c;cursor:ew-resize}
+#delays button,#delays select{font:inherit;padding:4px 7px;min-height:29px}
+#lagValue{font-variant-numeric:tabular-nums;min-width:39px}
+#shift{width:100%;color:#355565;font-variant-numeric:tabular-nums}
+@media(max-width:640px){#delays:not([hidden]){gap:4px}#delays #edge{display:none}#delays select,#delays button{padding:3px 4px}#delays>label{font-size:11px}}</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="titlebox"><div class="seal"><svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 14h28l-8-8M36 26H8l8 8M8 9v10m24 2v10"/></svg></div>
+  <div><div class="over">绝境作战　/　第八章　怒号光明</div><h1><em>H8-4</em> 狂夜行动-4</h1></div></div>
+  <div class="buttons"><button id="info">计算依据</button><button id="copy" class="primary">复制步骤</button></div>
+</header>
+<nav><div id="variants"></div><span id="tag">模型推演 · 未实战</span></nav>
+<main>
+  <section id="view">
+    <div class="dash"><span>歼敌 <b id="kills"></b><small>/39</small></span><span>平民受伤 <b id="none"></b><small>/12</small></span><span class="desktop">费用 <b id="dp"></b></span><span class="desktop">漏怪 <b id="leaks"></b></span><div class="tools"><button id="routes" aria-pressed="false">路线</button><button id="range" aria-pressed="true">范围</button><button id="full" aria-label="全屏">⛶</button></div></div>
+    <div class="field"><svg id="map" role="img" aria-label="关卡示意图与动态数值" viewBox="0 0 1024 552"></svg></div>
+    <div class="fieldfoot"><span><i class="red"></i>敌人</span><span><i class="gold"></i>黑蛇火球</span><span><i class="blue"></i>我方簇火</span><span><i class="mint"></i>平民</span><span id="fieldHint"></span></div>
+    <div class="bossbar"><div><span id="phase"></span><b id="hp"></b></div><div class="track"><div id="bar"></div></div></div>
+    <div class="player">
+      <div class="controls">
+        <button id="restart">从头演示</button><button id="prev" aria-label="倒退五秒">−5</button><button id="play" aria-label="播放">▶</button><button id="next" aria-label="快进五秒">+5</button>
+        <form id="seek"><input id="time" aria-label="输入时间或秒数" value="00:00" autocomplete="off"><button title="跳转" aria-label="跳转">↵</button></form><span id="duration"></span>
+        <select id="speed" aria-label="回放倍速"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select>
+        <label class="check"><input type="checkbox" id="pause-step">操作暂停</label>
+      </div>
+      <div class="timeline"><div id="phases"></div><div id="ticks"></div><input type="range" step=".0333333" min="0" max="420" id="scrub" aria-label="拖动定位"><div id="pins"></div></div>
+      <div id="jumps"></div>
+      <div class="compare"><span>对照试算</span><div id="variants2"></div></div>
+      <div id="delays" hidden>
+        <label for="actor">晚撤测试</label><select id="actor" aria-label="选择晚撤干员"></select>
+        <input id="lag" type="range" aria-label="撤退推迟秒数" min="0" max="60" step="1" value="0">
+        <output id="lagValue" for="lag">0 秒</output>
+        <button id="edge" title="把当前干员的撤退推迟 43 秒">+43 秒</button><button id="clearLag">还原</button>
+        <div id="shift" role="status"></div>
+      </div>
+    </div>
+  </section>
+  <aside>
+    <div class="heading"><h2>操作顺序</h2><button id="training">练度与模组 ↗</button></div>
+    <div id="lineup" class="minor"></div><div id="cooldown" hidden></div>
+    <div class="clue" id="cue"></div>
+    <div id="commands"></div>
+    <div class="tally"><div class="heading"><h2>推演结果</h2><b id="state"></b></div>
+    <p id="result"></p><div id="scores"></div><div class="minor" id="description"></div></div>
+  </aside>
+</main>
+<section class="lower">
+  <div class="explain"><div class="over">目标　/　两轮各 60 枚</div><h2 id="concept">让火雨停在平民前面</h2><p id="strategy"></p><div id="evidence"></div></div>
+  <div><div class="over">按行查看　/　含未命中</div><h2>每一枚去了哪里</h2><div id="split"></div></div>
+</section>
+<footer><span>左上角 A1，外圈算一格　·　时间按一倍速　·　空格暂停，方向键跳转</span><span id="source"></span></footer>
+</div>
+<dialog id="panel"><div class="heading"><h2 id="modal-title"></h2><button id="close" aria-label="关闭">×</button></div><div id="modal-body"></div></dialog>
+<div id="toast" hidden role="status"></div>
+<script id="payload" type="application/json">{"d":{"model":"H8-4/1.0","rev":"9aeb1e8b025ba6719a299dd915161b92a989af3e","manifest":"fa82b2ec19d0e01dd7b776f5ddb080ced7c50f86f2b2586aed12cbb620394ed9","date":"26-12-04-09-48-45-58069949","stageId":"hard_08-04","code":"H8-4","name":"狂夜行动-4","level":"obt/hard/level_hard_08-04","grid":["###############","#S.m#mhmmmhh.S#","###m#mmm#mhh.##","#S.mmm#mmmEhE##","#S.m#mmmhmEhE##","###mmmhmmmhh.##","#S.m#mmm##hh.S#","###############"],"options":{"characterLimit":9,"maxLifePoint":2,"initialCost":10,"maxCost":99,"costIncreaseTime":1,"moveMultiplier":0.5,"steeringEnabled":true,"reachableCheckIgnoreStartTile":false,"isTrainingLevel":false,"isHardTrainingLevel":false,"isPredefinedCardsSelectable":false,"displayRestTime":false,"maxPlayTime":-1,"functionDisableMask":"NONE","configBlackBoard":null},"waves":[{"spawns":[{"key":"enemy_3001_upeopl","route":0,"civil":true,"time":0,"raw":0,"id":1,"kind":"civil"},{"key":"enemy_3001_upeopl","route":1,"civil":true,"time":0.03333333333333333,"raw":0,"id":2,"kind":"civil"},{"key":"enemy_3001_upeopl","route":2,"civil":true,"time":0.06666666666666667,"raw":0,"id":3,"kind":"civil"},{"key":"enemy_3001_upeopl","route":3,"civil":true,"time":0.1,"raw":0,"id":4,"kind":"civil"},{"key":"enemy_1112_emppnt_2","route":4,"civil":false,"time":3.3,"raw":3,"id":5,"kind":"drone"},{"key":"enemy_1112_emppnt_2","route":5,"civil":false,"time":3.3333333333333335,"raw":3,"id":6,"kind":"drone"},{"key":"enemy_1107_uoffcr_2","route":6,"civil":false,"time":18.433333333333334,"raw":18,"id":7,"kind":"guard"},{"key":"enemy_1107_uoffcr_2","route":6,"civil":false,"time":23.466666666666665,"raw":23,"id":8,"kind":"guard"},{"key":"enemy_1107_uoffcr_2","route":7,"civil":false,"time":24.5,"raw":24,"id":9,"kind":"guard"},{"key":"enemy_1107_uoffcr_2","route":7,"civil":false,"time":28.533333333333335,"raw":28,"id":10,"kind":"guard"},{"key":"enemy_1107_uoffcr_2","route":8,"civil":false,"time":32.56666666666667,"raw":32,"id":11,"kind":"guard"},{"key":"enemy_1107_uoffcr_2","route":8,"civil":false,"time":37.6,"raw":37,"id":12,"kind":"guard"},{"key":"enemy_1107_uoffcr_2","route":9,"civil":false,"time":38.666666666666664,"raw":38,"id":13,"kind":"guard"},{"key":"enemy_1107_uoffcr_2","route":9,"civil":false,"time":42.7,"raw":42,"id":14,"kind":"guard"},{"key":"enemy_1107_uoffcr_2","route":9,"civil":false,"time":46.733333333333334,"raw":46,"id":15,"kind":"guard"},{"key":"enemy_1108_uterer_2","route":12,"civil":false,"time":62.8,"raw":62,"id":16,"kind":"hound"},{"key":"enemy_1108_uterer_2","route":14,"civil":false,"time":69.83333333333333,"raw":69,"id":17,"kind":"hound"},{"key":"enemy_1108_uterer_2","route":16,"civil":false,"time":74.9,"raw":74,"id":18,"kind":"hound"},{"key":"enemy_1108_uterer_2","route":15,"civil":false,"time":75.93333333333334,"raw":75,"id":19,"kind":"hound"},{"key":"enemy_1107_uoffcr_2","route":17,"civil":false,"time":78.96666666666667,"raw":78,"id":20,"kind":"guard"},{"key":"enemy_1107_uoffcr_2","route":17,"civil":false,"time":84,"raw":83,"id":21,"kind":"guard"},{"key":"enemy_1107_uoffcr_2","route":18,"civil":false,"time":84.03333333333333,"raw":83,"id":22,"kind":"guard"},{"key":"enemy_1107_uoffcr_2","route":18,"civil":false,"time":90.1,"raw":89,"id":23,"kind":"guard"},{"key":"enemy_1108_uterer_2","route":20,"civil":false,"time":90.13333333333334,"raw":89,"id":24,"kind":"hound"},{"key":"enemy_1110_uamord_2","route":21,"civil":false,"time":93.16666666666667,"raw":92,"id":25,"kind":"caster"},{"key":"enemy_1110_uamord_2","route":23,"civil":false,"time":96.2,"raw":95,"id":26,"kind":"caster"},{"key":"enemy_1108_uterer_2","route":22,"civil":false,"time":97.23333333333333,"raw":96,"id":27,"kind":"hound"},{"key":"enemy_1110_uamord_2","route":25,"civil":false,"time":103.26666666666667,"raw":102,"id":28,"kind":"caster"},{"key":"enemy_1110_uamord_2","route":26,"civil":false,"time":107.33333333333333,"raw":106,"id":29,"kind":"caster"},{"key":"enemy_1515_bsnake","route":27,"civil":false,"time":142.46666666666667,"raw":141,"id":30,"kind":"boss"},{"key":"enemy_1108_uterer_2","route":32,"civil":false,"time":147.56666666666666,"raw":146,"id":31,"kind":"hound"},{"key":"enemy_1108_uterer_2","route":32,"civil":false,"time":152.6,"raw":151,"id":32,"kind":"hound"},{"key":"enemy_1108_uterer_2","route":33,"civil":false,"time":154.63333333333333,"raw":153,"id":33,"kind":"hound"},{"key":"enemy_1108_uterer_2","route":33,"civil":false,"time":159.66666666666666,"raw":158,"id":34,"kind":"hound"},{"key":"enemy_1108_uterer_2","route":34,"civil":false,"time":160.7,"raw":159,"id":35,"kind":"hound"},{"key":"enemy_1108_uterer_2","route":34,"civil":false,"time":165.76666666666668,"raw":164,"id":36,"kind":"hound"},{"key":"enemy_1108_uterer_2","route":35,"civil":false,"time":167.8,"raw":166,"id":37,"kind":"hound"},{"key":"enemy_1108_uterer_2","route":34,"civil":false,"time":170.83333333333334,"raw":169,"id":38,"kind":"hound"},{"key":"enemy_1110_uamord_2","route":36,"civil":false,"time":170.86666666666667,"raw":169,"id":39,"kind":"caster"},{"key":"enemy_1108_uterer_2","route":35,"civil":false,"time":172.9,"raw":171,"id":40,"kind":"hound"},{"key":"enemy_1110_uamord_2","route":37,"civil":false,"time":175.93333333333334,"raw":174,"id":41,"kind":"caster"},{"key":"enemy_1108_uterer_2","route":35,"civil":false,"time":177.96666666666667,"raw":176,"id":42,"kind":"hound"},{"key":"enemy_1110_uamord_2","route":36,"civil":false,"time":178,"raw":176,"id":43,"kind":"caster"}],"finish":179.1,"rawFinish":177},{"spawns":[{"key":"enemy_3001_upeopl","route":38,"civil":true,"time":3,"raw":3,"id":44,"kind":"civil"},{"key":"enemy_3001_upeopl","route":43,"civil":true,"time":3.066666666666667,"raw":3,"id":45,"kind":"civil"},{"key":"enemy_3001_upeopl","route":44,"civil":true,"time":5.1,"raw":5,"id":46,"kind":"civil"},{"key":"enemy_3001_upeopl","route":45,"civil":true,"time":5.133333333333334,"raw":5,"id":47,"kind":"civil"}],"finish":57.3,"rawFinish":57},{"spawns":[{"key":"enemy_3001_upeopl","route":46,"civil":true,"time":3,"raw":3,"id":48,"kind":"civil"},{"key":"enemy_3001_upeopl","route":49,"civil":true,"time":3.033333333333333,"raw":3,"id":49,"kind":"civil"},{"key":"enemy_3001_upeopl","route":50,"civil":true,"time":5.066666666666666,"raw":5,"id":50,"kind":"civil"},{"key":"enemy_3001_upeopl","route":51,"civil":true,"time":5.1,"raw":5,"id":51,"kind":"civil"}],"finish":21.233333333333334,"rawFinish":21}],"routes":{"0":[{"x":12,"y":2,"wait":270,"length":1,"left":1},{"x":12,"y":3,"wait":0}],"1":[{"x":12,"y":1,"wait":270,"length":2,"left":2},{"x":12,"y":3,"wait":0}],"2":[{"x":12,"y":5,"wait":270,"length":1,"left":1},{"x":12,"y":4,"wait":0}],"3":[{"x":12,"y":6,"wait":270,"length":2,"left":2},{"x":12,"y":4,"wait":0}],"4":[{"x":1,"y":3,"wait":0,"length":1,"left":11},{"x":2,"y":3,"wait":0,"length":1,"left":10},{"x":2,"y":2,"wait":17,"length":2,"left":9},{"x":4,"y":2,"wait":17,"length":2,"left":7},{"x":6,"y":2,"wait":17,"length":2,"left":5},{"x":8,"y":2,"wait":17,"length":2,"left":3},{"x":10,"y":2,"wait":17,"length":1,"left":1},{"x":10,"y":3,"wait":0}],"5":[{"x":1,"y":4,"wait":0,"length":1,"left":11},{"x":2,"y":4,"wait":0,"length":1,"left":10},{"x":2,"y":5,"wait":17,"length":2,"left":9},{"x":4,"y":5,"wait":17,"length":2,"left":7},{"x":6,"y":5,"wait":17,"length":2,"left":5},{"x":8,"y":5,"wait":17,"length":2,"left":3},{"x":10,"y":5,"wait":17,"length":1,"left":1},{"x":10,"y":4,"wait":0}],"6":[{"x":1,"y":3,"wait":0,"length":4,"left":11},{"x":5,"y":3,"wait":0,"length":1,"left":7},{"x":5,"y":2,"wait":0,"length":2,"left":6},{"x":7,"y":2,"wait":0,"length":1,"left":4},{"x":7,"y":3,"wait":0,"length":3,"left":3},{"x":10,"y":3,"wait":0}],"7":[{"x":1,"y":6,"wait":0,"length":2,"left":13},{"x":3,"y":6,"wait":0,"length":1,"left":11},{"x":3,"y":5,"wait":0,"length":2,"left":10},{"x":5,"y":5,"wait":0,"length":1,"left":8},{"x":5,"y":6,"wait":0,"length":2,"left":7},{"x":7,"y":6,"wait":0,"length":1,"left":5},{"x":7,"y":5,"wait":0,"length":2,"left":4},{"x":9,"y":5,"wait":0,"length":1,"left":2},{"x":9,"y":4,"wait":0,"length":1,"left":1},{"x":10,"y":4,"wait":0}],"8":[{"x":1,"y":3,"wait":0,"length":2,"left":11},{"x":3,"y":3,"wait":0,"length":2,"left":9},{"x":5,"y":3,"wait":0,"length":1,"left":7},{"x":5,"y":4,"wait":0,"length":2,"left":6},{"x":7,"y":4,"wait":0,"length":1,"left":4},{"x":7,"y":3,"wait":0,"length":3,"left":3},{"x":10,"y":3,"wait":0}],"9":[{"x":1,"y":4,"wait":0,"length":2,"left":13},{"x":3,"y":4,"wait":0,"length":1,"left":11},{"x":3,"y":5,"wait":0,"length":2,"left":10},{"x":5,"y":5,"wait":0,"length":1,"left":8},{"x":5,"y":4,"wait":0,"length":2,"left":7},{"x":7,"y":4,"wait":0,"length":1,"left":5},{"x":7,"y":5,"wait":0,"length":2,"left":4},{"x":9,"y":5,"wait":0,"length":1,"left":2},{"x":9,"y":4,"wait":0,"length":1,"left":1},{"x":10,"y":4,"wait":0}],"12":[{"x":1,"y":3,"wait":0,"length":1,"left":11},{"x":2,"y":3,"wait":2,"length":3,"left":10},{"x":5,"y":3,"wait":0,"length":1,"left":7},{"x":5,"y":2,"wait":0,"length":2,"left":6},{"x":7,"y":2,"wait":0,"length":1,"left":4},{"x":7,"y":3,"wait":0,"length":3,"left":3},{"x":10,"y":3,"wait":0}],"14":[{"x":1,"y":4,"wait":0,"length":1,"left":13},{"x":2,"y":4,"wait":2,"length":1,"left":12},{"x":3,"y":4,"wait":0,"length":1,"left":11},{"x":3,"y":5,"wait":0,"length":2,"left":10},{"x":5,"y":5,"wait":0,"length":1,"left":8},{"x":5,"y":4,"wait":0,"length":2,"left":7},{"x":7,"y":4,"wait":0,"length":1,"left":5},{"x":7,"y":5,"wait":0,"length":2,"left":4},{"x":9,"y":5,"wait":0,"length":1,"left":2},{"x":9,"y":4,"wait":0,"length":1,"left":1},{"x":10,"y":4,"wait":0}],"15":[{"x":1,"y":6,"wait":0,"length":1,"left":13},{"x":2,"y":6,"wait":2,"length":1,"left":12},{"x":3,"y":6,"wait":0,"length":1,"left":11},{"x":3,"y":5,"wait":0,"length":2,"left":10},{"x":5,"y":5,"wait":0,"length":1,"left":8},{"x":5,"y":6,"wait":0,"length":2,"left":7},{"x":7,"y":6,"wait":0,"length":1,"left":5},{"x":7,"y":5,"wait":0,"length":2,"left":4},{"x":9,"y":5,"wait":0,"length":1,"left":2},{"x":9,"y":4,"wait":0,"length":1,"left":1},{"x":10,"y":4,"wait":0}],"16":[{"x":1,"y":3,"wait":0,"length":1,"left":11},{"x":2,"y":3,"wait":2,"length":3,"left":10},{"x":5,"y":3,"wait":0,"length":1,"left":7},{"x":5,"y":4,"wait":0,"length":2,"left":6},{"x":7,"y":4,"wait":0,"length":1,"left":4},{"x":7,"y":3,"wait":0,"length":3,"left":3},{"x":10,"y":3,"wait":0}],"17":[{"x":1,"y":3,"wait":0,"length":4,"left":11},{"x":5,"y":3,"wait":0,"length":1,"left":7},{"x":5,"y":2,"wait":0,"length":2,"left":6},{"x":7,"y":2,"wait":0,"length":1,"left":4},{"x":7,"y":3,"wait":0,"length":3,"left":3},{"x":10,"y":3,"wait":0}],"18":[{"x":1,"y":6,"wait":0,"length":2,"left":13},{"x":3,"y":6,"wait":0,"length":1,"left":11},{"x":3,"y":5,"wait":0,"length":2,"left":10},{"x":5,"y":5,"wait":0,"length":1,"left":8},{"x":5,"y":6,"wait":0,"length":2,"left":7},{"x":7,"y":6,"wait":0,"length":1,"left":5},{"x":7,"y":5,"wait":0,"length":2,"left":4},{"x":9,"y":5,"wait":0,"length":1,"left":2},{"x":9,"y":4,"wait":0,"length":1,"left":1},{"x":10,"y":4,"wait":0}],"20":[{"x":1,"y":3,"wait":0,"length":1,"left":11},{"x":2,"y":3,"wait":2,"length":3,"left":10},{"x":5,"y":3,"wait":0,"length":1,"left":7},{"x":5,"y":4,"wait":0,"length":2,"left":6},{"x":7,"y":4,"wait":0,"length":1,"left":4},{"x":7,"y":3,"wait":0,"length":3,"left":3},{"x":10,"y":3,"wait":0}],"21":[{"x":1,"y":3,"wait":0,"length":4,"left":11},{"x":5,"y":3,"wait":0,"length":1,"left":7},{"x":5,"y":2,"wait":0,"length":2,"left":6},{"x":7,"y":2,"wait":0,"length":1,"left":4},{"x":7,"y":3,"wait":0,"length":3,"left":3},{"x":10,"y":3,"wait":0}],"22":[{"x":1,"y":4,"wait":0,"length":1,"left":13},{"x":2,"y":4,"wait":2,"length":1,"left":12},{"x":3,"y":4,"wait":0,"length":1,"left":11},{"x":3,"y":5,"wait":0,"length":2,"left":10},{"x":5,"y":5,"wait":0,"length":1,"left":8},{"x":5,"y":4,"wait":0,"length":2,"left":7},{"x":7,"y":4,"wait":0,"length":1,"left":5},{"x":7,"y":5,"wait":0,"length":2,"left":4},{"x":9,"y":5,"wait":0,"length":1,"left":2},{"x":9,"y":4,"wait":0,"length":1,"left":1},{"x":10,"y":4,"wait":0}],"23":[{"x":1,"y":6,"wait":0,"length":2,"left":13},{"x":3,"y":6,"wait":0,"length":1,"left":11},{"x":3,"y":5,"wait":0,"length":2,"left":10},{"x":5,"y":5,"wait":0,"length":1,"left":8},{"x":5,"y":6,"wait":0,"length":2,"left":7},{"x":7,"y":6,"wait":0,"length":1,"left":5},{"x":7,"y":5,"wait":0,"length":2,"left":4},{"x":9,"y":5,"wait":0,"length":1,"left":2},{"x":9,"y":4,"wait":0,"length":1,"left":1},{"x":10,"y":4,"wait":0}],"25":[{"x":1,"y":3,"wait":0,"length":4,"left":11},{"x":5,"y":3,"wait":0,"length":1,"left":7},{"x":5,"y":4,"wait":0,"length":2,"left":6},{"x":7,"y":4,"wait":0,"length":1,"left":4},{"x":7,"y":3,"wait":0,"length":3,"left":3},{"x":10,"y":3,"wait":0}],"26":[{"x":1,"y":4,"wait":0,"length":2,"left":13},{"x":3,"y":4,"wait":0,"length":1,"left":11},{"x":3,"y":5,"wait":0,"length":2,"left":10},{"x":5,"y":5,"wait":0,"length":1,"left":8},{"x":5,"y":4,"wait":0,"length":2,"left":7},{"x":7,"y":4,"wait":0,"length":1,"left":5},{"x":7,"y":5,"wait":0,"length":2,"left":4},{"x":9,"y":5,"wait":0,"length":1,"left":2},{"x":9,"y":4,"wait":0,"length":1,"left":1},{"x":10,"y":4,"wait":0}],"27":[{"x":1,"y":1,"wait":0,"length":1,"left":21},{"x":2,"y":1,"wait":20,"length":1,"left":20},{"x":3,"y":1,"wait":0,"length":4,"left":19},{"x":3,"y":5,"wait":0,"length":2,"left":15},{"x":5,"y":5,"wait":0,"length":3,"left":13},{"x":5,"y":2,"wait":0,"length":2,"left":10},{"x":7,"y":2,"wait":0,"length":3,"left":8},{"x":7,"y":5,"wait":0,"length":2,"left":5},{"x":9,"y":5,"wait":0,"length":2,"left":3},{"x":9,"y":3,"wait":0,"length":1,"left":1},{"x":10,"y":3,"wait":0}],"32":[{"x":1,"y":3,"wait":0,"length":4,"left":11},{"x":5,"y":3,"wait":0,"length":1,"left":7},{"x":5,"y":2,"wait":0,"length":2,"left":6},{"x":7,"y":2,"wait":0,"length":1,"left":4},{"x":7,"y":3,"wait":0,"length":3,"left":3},{"x":10,"y":3,"wait":0}],"33":[{"x":1,"y":6,"wait":0,"length":2,"left":13},{"x":3,"y":6,"wait":0,"length":1,"left":11},{"x":3,"y":5,"wait":0,"length":2,"left":10},{"x":5,"y":5,"wait":0,"length":1,"left":8},{"x":5,"y":6,"wait":0,"length":2,"left":7},{"x":7,"y":6,"wait":0,"length":1,"left":5},{"x":7,"y":5,"wait":0,"length":2,"left":4},{"x":9,"y":5,"wait":0,"length":1,"left":2},{"x":9,"y":4,"wait":0,"length":1,"left":1},{"x":10,"y":4,"wait":0}],"34":[{"x":1,"y":3,"wait":0,"length":4,"left":11},{"x":5,"y":3,"wait":0,"length":1,"left":7},{"x":5,"y":4,"wait":0,"length":2,"left":6},{"x":7,"y":4,"wait":0,"length":1,"left":4},{"x":7,"y":3,"wait":0,"length":3,"left":3},{"x":10,"y":3,"wait":0}],"35":[{"x":1,"y":4,"wait":0,"length":2,"left":13},{"x":3,"y":4,"wait":0,"length":1,"left":11},{"x":3,"y":5,"wait":0,"length":2,"left":10},{"x":5,"y":5,"wait":0,"length":1,"left":8},{"x":5,"y":4,"wait":0,"length":2,"left":7},{"x":7,"y":4,"wait":0,"length":1,"left":5},{"x":7,"y":5,"wait":0,"length":2,"left":4},{"x":9,"y":5,"wait":0,"length":1,"left":2},{"x":9,"y":4,"wait":0,"length":1,"left":1},{"x":10,"y":4,"wait":0}],"36":[{"x":1,"y":3,"wait":0,"length":4,"left":11},{"x":5,"y":3,"wait":0,"length":1,"left":7},{"x":5,"y":2,"wait":0,"length":2,"left":6},{"x":7,"y":2,"wait":0,"length":1,"left":4},{"x":7,"y":3,"wait":0,"length":3,"left":3},{"x":10,"y":3,"wait":0}],"37":[{"x":1,"y":4,"wait":0,"length":2,"left":13},{"x":3,"y":4,"wait":0,"length":1,"left":11},{"x":3,"y":5,"wait":0,"length":2,"left":10},{"x":5,"y":5,"wait":0,"length":1,"left":8},{"x":5,"y":4,"wait":0,"length":2,"left":7},{"x":7,"y":4,"wait":0,"length":1,"left":5},{"x":7,"y":5,"wait":0,"length":2,"left":4},{"x":9,"y":5,"wait":0,"length":1,"left":2},{"x":9,"y":4,"wait":0,"length":1,"left":1},{"x":10,"y":4,"wait":0}],"38":[{"x":13,"y":6,"wait":0,"length":1,"left":3},{"x":12,"y":6,"wait":0,"length":1,"left":2},{"x":12,"y":5,"wait":200,"length":1,"left":1},{"x":12,"y":4,"wait":0}],"43":[{"x":13,"y":1,"wait":0,"length":1,"left":3},{"x":12,"y":1,"wait":0,"length":1,"left":2},{"x":12,"y":2,"wait":200,"length":1,"left":1},{"x":12,"y":3,"wait":0}],"44":[{"x":13,"y":6,"wait":0,"length":1,"left":3},{"x":12,"y":6,"wait":200,"length":1,"left":2},{"x":12,"y":5,"wait":0,"length":1,"left":1},{"x":12,"y":4,"wait":0}],"45":[{"x":13,"y":1,"wait":0,"length":1,"left":3},{"x":12,"y":1,"wait":200,"length":2,"left":2},{"x":12,"y":3,"wait":0}],"46":[{"x":13,"y":6,"wait":0,"length":1,"left":3},{"x":12,"y":6,"wait":0,"length":1,"left":2},{"x":12,"y":5,"wait":30,"length":1,"left":1},{"x":12,"y":4,"wait":0}],"49":[{"x":13,"y":1,"wait":0,"length":1,"left":3},{"x":12,"y":1,"wait":0,"length":1,"left":2},{"x":12,"y":2,"wait":30,"length":1,"left":1},{"x":12,"y":3,"wait":0}],"50":[{"x":13,"y":6,"wait":0,"length":1,"left":3},{"x":12,"y":6,"wait":30,"length":1,"left":2},{"x":12,"y":5,"wait":0,"length":1,"left":1},{"x":12,"y":4,"wait":0}],"51":[{"x":13,"y":1,"wait":0,"length":1,"left":3},{"x":12,"y":1,"wait":30,"length":2,"left":2},{"x":12,"y":3,"wait":0}]},"enemies":{"enemy_1515_bsnake":{"maxHp":60000,"atk":1000,"def":800,"magicResistance":50,"moveSpeed":0.5,"attackSpeed":100,"baseAttackTime":4.5,"massLevel":6,"stunImmune":true,"silenceImmune":true,"sleepImmune":true,"frozenImmune":true,"levitateImmune":true,"id":"enemy_1515_bsnake","kind":"boss","name":"“不死的黑蛇”","radius":2,"level":1,"fly":false,"skills":{"SummonFlame":{"initial":75,"cooldown":50,"branch_id":"bsnake_flame"},"Ignite":{"initial":19,"cooldown":19,"dragon_fire.duration":30.5,"dragon_fire.baseDamage":50,"dragon_fire.addOnDamage":180,"dragon_fire.addOnDuration":30},"DragonFireExplode":{"initial":35,"cooldown":35,"atk_scale":1,"dragon_fire.duration":30.5,"dragon_fire.baseDamage":50,"dragon_fire.addOnDamage":180,"dragon_fire.addOnDuration":30},"ScreenAttack":{"initial":0,"cooldown":0,"atk_scale":1,"duration":28,"interval":2,"trig_cnt":10,"invincible":15}}},"enemy_3001_upeopl":{"maxHp":3500,"atk":0,"def":50,"moveSpeed":0.65,"attackSpeed":100,"massLevel":1,"id":"enemy_3001_upeopl","kind":"civil","name":"乌萨斯平民","radius":0,"level":0,"fly":false,"skills":{}},"enemy_1107_uoffcr_2":{"maxHp":4300,"atk":400,"def":150,"magicResistance":20,"moveSpeed":1.1,"attackSpeed":100,"baseAttackTime":2,"massLevel":1,"id":"enemy_1107_uoffcr_2","kind":"guard","name":"感染者高级纠察官","radius":0,"level":0,"fly":false,"skills":{}},"enemy_1108_uterer_2":{"maxHp":4600,"atk":450,"def":100,"magicResistance":20,"moveSpeed":1.7,"attackSpeed":100,"baseAttackTime":1.5,"massLevel":0,"id":"enemy_1108_uterer_2","kind":"hound","name":"乌萨斯裂兽族母","radius":0,"level":0,"fly":false,"skills":{}},"enemy_1112_emppnt_2":{"maxHp":16000,"atk":1200,"def":800,"magicResistance":50,"moveSpeed":0.5,"attackSpeed":100,"baseAttackTime":5,"massLevel":4,"id":"enemy_1112_emppnt_2","kind":"drone","name":"帝国炮火中枢先兆者","radius":2,"level":0,"fly":true,"skills":{}},"enemy_1110_uamord_2":{"maxHp":6500,"atk":420,"def":500,"magicResistance":50,"moveSpeed":0.9,"attackSpeed":100,"baseAttackTime":2.8,"massLevel":2,"id":"enemy_1110_uamord_2","kind":"caster","name":"乌萨斯高级着铠术师","radius":2.2,"level":0,"fly":false,"skills":{}}},"pool":{"T":{"id":"char_4247_oxi","name":"塔露拉","code":"T","job":"WARRIOR","position":"MELEE","stars":6,"number":3,"limit":90,"trust":{"atk":90,"def":0,"maxHp":0,"magicResistance":0,"cost":0,"blockCnt":0,"baseAttackTime":0,"attackSpeed":0,"respawnTime":0},"stats":[{"level":1,"atk":743,"def":361,"maxHp":2415,"magicResistance":10,"cost":23,"blockCnt":2,"baseAttackTime":1.2,"attackSpeed":100,"respawnTime":70},{"level":90,"atk":875,"def":425,"maxHp":2910,"magicResistance":10,"cost":23,"blockCnt":2,"baseAttackTime":1.2,"attackSpeed":100,"respawnTime":70}],"talent":[{"arcane_idle_delay":3,"arcane_step_interval":0.5,"arcane_step":0.025,"arcane_max":0.15,"ep_damage_ratio":0.11},{"field_duration":3,"field_interval":0.3,"field_atk_scale":0.12,"max_count":25}],"skillId":"skchr_oxi_3","skills":[{"name":"日冕重烈","cost":45,"initial":38,"kind":"MANUAL","duration":36,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":1,"heatwave_atk_scale":1,"normal_interval":2.67,"overload_interval":2,"wave_speed":2.3,"normal_half_width":2,"overload_half_width":6,"projectile_range":0.5,"range_radius":1.5,"random_birth_delay":0,"wave_exit_distance":5,"same_wave_repeat_damage_scale":0.15}},{"name":"日冕重烈","cost":45,"initial":38,"kind":"MANUAL","duration":36,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":1.02,"heatwave_atk_scale":1.075,"normal_interval":2.67,"overload_interval":2,"wave_speed":2.3,"normal_half_width":2,"overload_half_width":6,"projectile_range":0.5,"range_radius":1.5,"random_birth_delay":0,"wave_exit_distance":5,"same_wave_repeat_damage_scale":0.15}},{"name":"日冕重烈","cost":45,"initial":38,"kind":"MANUAL","duration":36,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":1.04,"heatwave_atk_scale":1.15,"normal_interval":2.67,"overload_interval":2,"wave_speed":2.3,"normal_half_width":2,"overload_half_width":6,"projectile_range":0.5,"range_radius":1.5,"random_birth_delay":0,"wave_exit_distance":5,"same_wave_repeat_damage_scale":0.15}},{"name":"日冕重烈","cost":45,"initial":38,"kind":"MANUAL","duration":36,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":1.08,"heatwave_atk_scale":1.3,"normal_interval":2.67,"overload_interval":2,"wave_speed":2.3,"normal_half_width":2,"overload_half_width":6,"projectile_range":0.5,"range_radius":1.5,"random_birth_delay":0,"wave_exit_distance":5,"same_wave_repeat_damage_scale":0.15}},{"name":"日冕重烈","cost":45,"initial":38,"kind":"MANUAL","duration":36,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":1.12,"heatwave_atk_scale":1.45,"normal_interval":2.67,"overload_interval":2,"wave_speed":2.3,"normal_half_width":2,"overload_half_width":6,"projectile_range":0.5,"range_radius":1.5,"random_birth_delay":0,"wave_exit_distance":5,"same_wave_repeat_damage_scale":0.15}},{"name":"日冕重烈","cost":45,"initial":38,"kind":"MANUAL","duration":36,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":1.16,"heatwave_atk_scale":1.6,"normal_interval":2.67,"overload_interval":2,"wave_speed":2.3,"normal_half_width":2,"overload_half_width":6,"projectile_range":0.5,"range_radius":1.5,"random_birth_delay":0,"wave_exit_distance":5,"same_wave_repeat_damage_scale":0.15}},{"name":"日冕重烈","cost":45,"initial":38,"kind":"MANUAL","duration":36,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":1.2,"heatwave_atk_scale":1.75,"normal_interval":2.67,"overload_interval":2,"wave_speed":2.3,"normal_half_width":2,"overload_half_width":6,"projectile_range":0.5,"range_radius":1.5,"random_birth_delay":0,"wave_exit_distance":5,"same_wave_repeat_damage_scale":0.15}},{"name":"日冕重烈","cost":45,"initial":38,"kind":"MANUAL","duration":36,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":1.24,"heatwave_atk_scale":1.9,"normal_interval":2.67,"overload_interval":2,"wave_speed":2.3,"normal_half_width":2,"overload_half_width":6,"projectile_range":0.5,"range_radius":1.5,"random_birth_delay":0,"wave_exit_distance":5,"same_wave_repeat_damage_scale":0.15}},{"name":"日冕重烈","cost":45,"initial":38,"kind":"MANUAL","duration":36,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":1.32,"heatwave_atk_scale":2.2,"normal_interval":2.67,"overload_interval":2,"wave_speed":2.3,"normal_half_width":2,"overload_half_width":6,"projectile_range":0.5,"range_radius":1.5,"random_birth_delay":0,"wave_exit_distance":5,"same_wave_repeat_damage_scale":0.15}},{"name":"日冕重烈","cost":45,"initial":38,"kind":"MANUAL","duration":36,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":1.4,"heatwave_atk_scale":2.5,"normal_interval":2.67,"overload_interval":2,"wave_speed":2.3,"normal_half_width":2,"overload_half_width":6,"projectile_range":0.5,"range_radius":1.5,"random_birth_delay":0,"wave_exit_distance":5,"same_wave_repeat_damage_scale":0.15}}],"baseRange":"1-1","codeRange":"1-1","gearId":null,"gear":"none","gearName":"","bonus":{},"parts":[]},"L":{"id":"char_4133_logos","name":"逻各斯","code":"L","job":"CASTER","position":"RANGED","stars":6,"number":3,"limit":90,"trust":{"atk":90,"def":0,"maxHp":0,"magicResistance":0,"cost":0,"blockCnt":0,"baseAttackTime":0,"attackSpeed":0,"respawnTime":0},"stats":[{"level":1,"atk":556,"def":106,"maxHp":1297,"magicResistance":20,"cost":21,"blockCnt":1,"baseAttackTime":1.6,"attackSpeed":100,"respawnTime":70},{"level":90,"atk":671,"def":119,"maxHp":1663,"magicResistance":20,"cost":21,"blockCnt":1,"baseAttackTime":1.6,"attackSpeed":100,"respawnTime":70}],"talent":[{"prob":0.4,"atk_scale":0.6,"sluggish":0.8},{"duration":5,"magic_resistance":-10,"atk_addition":150}],"skillId":"skchr_logos_3","skills":[{"name":"延异视阈","cost":45,"initial":0,"kind":"MANUAL","duration":30,"recovery":"INCREASE_WITH_TIME","range":"3-4","params":{"atk":1,"attack@max_target":3,"projectile_move_scale":0.05}},{"name":"延异视阈","cost":45,"initial":3,"kind":"MANUAL","duration":30,"recovery":"INCREASE_WITH_TIME","range":"3-4","params":{"atk":1.2,"attack@max_target":3,"projectile_move_scale":0.05}},{"name":"延异视阈","cost":45,"initial":6,"kind":"MANUAL","duration":30,"recovery":"INCREASE_WITH_TIME","range":"3-4","params":{"atk":1.4,"attack@max_target":3,"projectile_move_scale":0.05}},{"name":"延异视阈","cost":45,"initial":9,"kind":"MANUAL","duration":30,"recovery":"INCREASE_WITH_TIME","range":"3-4","params":{"atk":1.6,"attack@max_target":3,"projectile_move_scale":0.05}},{"name":"延异视阈","cost":45,"initial":12,"kind":"MANUAL","duration":30,"recovery":"INCREASE_WITH_TIME","range":"3-4","params":{"atk":1.8,"attack@max_target":3,"projectile_move_scale":0.05}},{"name":"延异视阈","cost":45,"initial":15,"kind":"MANUAL","duration":30,"recovery":"INCREASE_WITH_TIME","range":"3-4","params":{"atk":2,"attack@max_target":3,"projectile_move_scale":0.05}},{"name":"延异视阈","cost":45,"initial":18,"kind":"MANUAL","duration":30,"recovery":"INCREASE_WITH_TIME","range":"3-4","params":{"atk":2.2,"attack@max_target":3,"projectile_move_scale":0.05}},{"name":"延异视阈","cost":45,"initial":22,"kind":"MANUAL","duration":30,"recovery":"INCREASE_WITH_TIME","range":"3-4","params":{"atk":2.4,"attack@max_target":4,"projectile_move_scale":0.05}},{"name":"延异视阈","cost":45,"initial":26,"kind":"MANUAL","duration":30,"recovery":"INCREASE_WITH_TIME","range":"3-4","params":{"atk":2.6,"attack@max_target":4,"projectile_move_scale":0.05}},{"name":"延异视阈","cost":45,"initial":30,"kind":"MANUAL","duration":30,"recovery":"INCREASE_WITH_TIME","range":"3-4","params":{"atk":3,"attack@max_target":4,"projectile_move_scale":0.05}}],"baseRange":"3-1","codeRange":"3-4","gearId":"uniequip_002_logos","gear":"D3","gearName":"来自河谷的笔盒","bonus":{"max_hp":170,"atk":67},"parts":[{},{"ep_damage_ratio":0.08},{"prob":0.6,"atk_scale":0.6,"sluggish":0.8,"element_atk_scale":0.6}]},"H":{"id":"char_1044_hsgma2","name":"斩业星熊","code":"H","job":"TANK","position":"MELEE","stars":6,"number":3,"limit":90,"trust":{"atk":55,"def":55,"maxHp":0,"magicResistance":0,"cost":0,"blockCnt":0,"baseAttackTime":0,"attackSpeed":0,"respawnTime":0},"stats":[{"level":1,"atk":533,"def":431,"maxHp":2592,"magicResistance":15,"cost":26,"blockCnt":3,"baseAttackTime":1.6,"attackSpeed":100,"respawnTime":70},{"level":90,"atk":667,"def":561,"maxHp":3551,"magicResistance":15,"cost":26,"blockCnt":3,"baseAttackTime":1.6,"attackSpeed":100,"respawnTime":70}],"talent":[{"max_minus_hp_ratio":2,"hsgma2_t_1[heal].interval":5,"hsgma2_t_1[heal].hp_recovery_per_sec_by_max_hp_ratio":0.05,"interval":0.03},{"max_hp_ratio":1,"min_hp_ratio":0.3,"min_atk":0.35,"max_atk":0,"min_magic_resistance":50,"max_magic_resistance":0},{}],"skillId":"skchr_hsgma2_3","skills":[{"name":"地狱变相","cost":60,"initial":25,"kind":"MANUAL","duration":32,"recovery":"INCREASE_WITH_TIME","range":"x-2","params":{"max_hp":0.4,"atk":1.2,"attack@max_target":2,"before_dead_duration":11}},{"name":"地狱变相","cost":60,"initial":26,"kind":"MANUAL","duration":32,"recovery":"INCREASE_WITH_TIME","range":"x-2","params":{"max_hp":0.45,"atk":1.3,"attack@max_target":2,"before_dead_duration":11}},{"name":"地狱变相","cost":60,"initial":27,"kind":"MANUAL","duration":32,"recovery":"INCREASE_WITH_TIME","range":"x-2","params":{"max_hp":0.5,"atk":1.4,"attack@max_target":2,"before_dead_duration":11}},{"name":"地狱变相","cost":55,"initial":28,"kind":"MANUAL","duration":32,"recovery":"INCREASE_WITH_TIME","range":"x-2","params":{"max_hp":0.55,"atk":1.5,"attack@max_target":2,"before_dead_duration":11}},{"name":"地狱变相","cost":55,"initial":29,"kind":"MANUAL","duration":32,"recovery":"INCREASE_WITH_TIME","range":"x-2","params":{"max_hp":0.6,"atk":1.6,"attack@max_target":2,"before_dead_duration":11}},{"name":"地狱变相","cost":55,"initial":30,"kind":"MANUAL","duration":32,"recovery":"INCREASE_WITH_TIME","range":"x-2","params":{"max_hp":0.65,"atk":1.7,"attack@max_target":2,"before_dead_duration":11}},{"name":"地狱变相","cost":50,"initial":31,"kind":"MANUAL","duration":32,"recovery":"INCREASE_WITH_TIME","range":"x-2","params":{"max_hp":0.7,"atk":1.8,"attack@max_target":2,"before_dead_duration":11}},{"name":"地狱变相","cost":48,"initial":33,"kind":"MANUAL","duration":32,"recovery":"INCREASE_WITH_TIME","range":"x-2","params":{"max_hp":0.8,"atk":1.9,"attack@max_target":3,"before_dead_duration":11}},{"name":"地狱变相","cost":47,"initial":35,"kind":"MANUAL","duration":32,"recovery":"INCREASE_WITH_TIME","range":"x-2","params":{"max_hp":0.9,"atk":2.1,"attack@max_target":3,"before_dead_duration":11}},{"name":"地狱变相","cost":45,"initial":37,"kind":"MANUAL","duration":32,"recovery":"INCREASE_WITH_TIME","range":"x-2","params":{"max_hp":1,"atk":2.3,"attack@max_target":3,"before_dead_duration":11}}],"baseRange":"1-1","codeRange":"x-2","gearId":"uniequip_002_hsgma2","gear":"X3","gearName":"无迹","bonus":{"max_hp":325,"atk":80},"parts":[{"atk_scale":0.1},{"max_hp_ratio":1,"min_hp_ratio":0.5,"min_atk":0.35,"max_atk":0,"min_magic_resistance":50,"max_magic_resistance":0,"atk":0.15}]},"E":{"id":"char_1016_agoat2","name":"纯烬艾雅法拉","code":"E","job":"MEDIC","position":"RANGED","stars":6,"number":1,"limit":90,"trust":{"atk":45,"def":0,"maxHp":200,"magicResistance":0,"cost":0,"blockCnt":0,"baseAttackTime":0,"attackSpeed":0,"respawnTime":0},"stats":[{"level":1,"atk":339,"def":87,"maxHp":1237,"magicResistance":10,"cost":16,"blockCnt":1,"baseAttackTime":2.85,"attackSpeed":100,"respawnTime":70},{"level":90,"atk":424,"def":109,"maxHp":1439,"magicResistance":10,"cost":16,"blockCnt":1,"baseAttackTime":2.85,"attackSpeed":100,"respawnTime":70}],"talent":[{"heal_scale":0.1,"duration":6,"max_stack_cnt":3},{"max_hp":0.06,"ep_damage_resistance":0.12}],"skillId":"skchr_agoat2_1","skills":[{"name":"无声润物","cost":80,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":0.1,"agoat2_s_1[aura].ep_heal_ratio":0.02}},{"name":"无声润物","cost":78,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":0.1,"agoat2_s_1[aura].ep_heal_ratio":0.03}},{"name":"无声润物","cost":76,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":0.1,"agoat2_s_1[aura].ep_heal_ratio":0.04}},{"name":"无声润物","cost":74,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":0.2,"agoat2_s_1[aura].ep_heal_ratio":0.04}},{"name":"无声润物","cost":72,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":0.2,"agoat2_s_1[aura].ep_heal_ratio":0.05}},{"name":"无声润物","cost":70,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":0.2,"agoat2_s_1[aura].ep_heal_ratio":0.06}},{"name":"无声润物","cost":68,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":0.3,"agoat2_s_1[aura].ep_heal_ratio":0.06}},{"name":"无声润物","cost":64,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":0.3,"agoat2_s_1[aura].ep_heal_ratio":0.07}},{"name":"无声润物","cost":62,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":0.3,"agoat2_s_1[aura].ep_heal_ratio":0.08}},{"name":"无声润物","cost":60,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk":0.4,"agoat2_s_1[aura].ep_heal_ratio":0.08}}],"baseRange":"3-17","codeRange":"3-17","gearId":"uniequip_003_agoat2","gear":"Y3","gearName":"想要留下的生命","bonus":{"atk":60},"parts":[{"attack_speed":8,"ep_heal_ratio":0.5},{"heal_scale":0.13,"duration":8,"max_stack_cnt":3}]},"U":{"id":"char_4145_ulpia","name":"乌尔比安","code":"U","job":"WARRIOR","position":"MELEE","stars":6,"number":2,"limit":90,"trust":{"atk":80,"def":0,"maxHp":500,"magicResistance":0,"cost":0,"blockCnt":0,"baseAttackTime":0,"attackSpeed":0,"respawnTime":0},"stats":[{"level":1,"atk":1317,"def":0,"maxHp":4697,"magicResistance":0,"cost":24,"blockCnt":2,"baseAttackTime":2.5,"attackSpeed":100,"respawnTime":70},{"level":90,"atk":1569,"def":0,"maxHp":6022,"magicResistance":0,"cost":24,"blockCnt":2,"baseAttackTime":2.5,"attackSpeed":100,"respawnTime":70}],"talent":[{"hp_ratio":0.5,"value1":100,"value2":160},{"max_stack_cnt":9,"max_hp":120,"atk":30,"ulpia_t_1[abyssal].max_hp":60,"ulpia_t_1[abyssal].atk":15,"ulpia_t_1[abyssal].max_stack_cnt":9},{}],"skillId":"skchr_ulpia_2","skills":[{"name":"必须维系的界限","cost":90,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"talent_scale":1.5,"atk":1,"max_hp":0.2,"block_cnt":1}},{"name":"必须维系的界限","cost":88,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"talent_scale":1.5,"atk":1.05,"max_hp":0.2,"block_cnt":1}},{"name":"必须维系的界限","cost":86,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"talent_scale":1.5,"atk":1.1,"max_hp":0.2,"block_cnt":1}},{"name":"必须维系的界限","cost":84,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"talent_scale":1.6,"atk":1.15,"max_hp":0.3,"block_cnt":1}},{"name":"必须维系的界限","cost":82,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"talent_scale":1.6,"atk":1.2,"max_hp":0.3,"block_cnt":1}},{"name":"必须维系的界限","cost":80,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"talent_scale":1.6,"atk":1.25,"max_hp":0.3,"block_cnt":1}},{"name":"必须维系的界限","cost":78,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"talent_scale":1.8,"atk":1.3,"max_hp":0.4,"block_cnt":1}},{"name":"必须维系的界限","cost":76,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"talent_scale":1.8,"atk":1.4,"max_hp":0.45,"block_cnt":1}},{"name":"必须维系的界限","cost":74,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"talent_scale":1.8,"atk":1.5,"max_hp":0.5,"block_cnt":1}},{"name":"必须维系的界限","cost":70,"initial":0,"kind":"AUTO","duration":-1,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"talent_scale":2,"atk":1.6,"max_hp":0.6,"block_cnt":1}}],"baseRange":"1-1","codeRange":"1-1","gearId":"uniequip_003_ulpia","gear":"Y3","gearName":"“前路”","bonus":{"max_hp":460,"atk":150},"parts":[{"damage_scale":1.1},{"max_stack_cnt":9,"max_hp":150,"atk":38,"ulpia_t_1[abyssal].max_hp":90,"ulpia_t_1[abyssal].atk":22.799999,"ulpia_t_1[abyssal].max_stack_cnt":9,"block_cnt":1,"add_block_cnt_stack_cnt":9},{}]},"G":{"id":"char_474_glady","name":"歌蕾蒂娅","code":"G","job":"SPECIAL","position":"MELEE","stars":6,"number":1,"limit":90,"trust":{"atk":50,"def":50,"maxHp":0,"magicResistance":0,"cost":0,"blockCnt":0,"baseAttackTime":0,"attackSpeed":0,"respawnTime":0},"stats":[{"level":1,"atk":640,"def":281,"maxHp":1754,"magicResistance":0,"cost":16,"blockCnt":2,"baseAttackTime":1.8,"attackSpeed":100,"respawnTime":80},{"level":90,"atk":801,"def":331,"maxHp":2309,"magicResistance":0,"cost":16,"blockCnt":2,"baseAttackTime":1.8,"attackSpeed":100,"respawnTime":80}],"talent":[{"hp_recovery_per_sec_by_max_hp_ratio":0.025,"damage_resistance":0.25},{"value":3,"atk_scale":1.3}],"skillId":"skchr_glady_1","skills":[{"name":"缺水的大洋裂断","cost":7,"initial":0,"kind":"AUTO","duration":0,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk_scale":1.2,"force":0,"cnt":1}},{"name":"缺水的大洋裂断","cost":7,"initial":0,"kind":"AUTO","duration":0,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk_scale":1.3,"force":0,"cnt":1}},{"name":"缺水的大洋裂断","cost":7,"initial":0,"kind":"AUTO","duration":0,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk_scale":1.4,"force":0,"cnt":1}},{"name":"缺水的大洋裂断","cost":6,"initial":0,"kind":"AUTO","duration":0,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk_scale":1.5,"force":1,"cnt":2}},{"name":"缺水的大洋裂断","cost":6,"initial":0,"kind":"AUTO","duration":0,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk_scale":1.6,"force":1,"cnt":2}},{"name":"缺水的大洋裂断","cost":6,"initial":0,"kind":"AUTO","duration":0,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk_scale":1.7,"force":1,"cnt":2}},{"name":"缺水的大洋裂断","cost":5,"initial":0,"kind":"AUTO","duration":0,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk_scale":1.8,"force":1,"cnt":2}},{"name":"缺水的大洋裂断","cost":5,"initial":0,"kind":"AUTO","duration":0,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk_scale":1.9,"force":1,"cnt":3}},{"name":"缺水的大洋裂断","cost":5,"initial":0,"kind":"AUTO","duration":0,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk_scale":2,"force":1,"cnt":3}},{"name":"缺水的大洋裂断","cost":4,"initial":0,"kind":"AUTO","duration":0,"recovery":"INCREASE_WITH_TIME","range":null,"params":{"atk_scale":2.1,"force":2,"cnt":3}}],"baseRange":"3-2","codeRange":"3-2","gearId":"uniequip_002_glady","gear":"X3","gearName":"执政官手镜","bonus":{"max_hp":210,"atk":70},"parts":[{"dist":1,"value":800,"interval":0.066},{"hp_recovery_per_sec_by_max_hp_ratio":0.035,"damage_resistance":0.3}]},"X":{"id":"char_1028_texas2","name":"缄默德克萨斯","code":"X","job":"SPECIAL","position":"MELEE","stars":6,"number":2,"limit":90,"trust":{"atk":90,"def":0,"maxHp":0,"magicResistance":0,"cost":0,"blockCnt":0,"baseAttackTime":0,"attackSpeed":0,"respawnTime":0},"stats":[{"level":1,"atk":443,"def":268,"maxHp":1246,"magicResistance":0,"cost":10,"blockCnt":1,"baseAttackTime":0.93,"attackSpeed":100,"respawnTime":18},{"level":90,"atk":569,"def":320,"maxHp":1598,"magicResistance":0,"cost":10,"blockCnt":1,"baseAttackTime":0.93,"attackSpeed":100,"respawnTime":18}],"talent":[{"atk":0.2,"hp_ratio":1},{"attack_speed":8,"damage_resistance":0.25}],"skillId":"skchr_texas2_2","skills":[{"name":"阵雨连绵","cost":0,"initial":0,"kind":"PASSIVE","duration":8,"recovery":8,"range":"x-4","params":{"atk":0.2,"magic_resistance":-0.1,"atk_scale":1.2,"debuff_duration":8}},{"name":"阵雨连绵","cost":0,"initial":0,"kind":"PASSIVE","duration":8,"recovery":8,"range":"x-4","params":{"atk":0.23,"magic_resistance":-0.1,"atk_scale":1.3,"debuff_duration":8}},{"name":"阵雨连绵","cost":0,"initial":0,"kind":"PASSIVE","duration":8,"recovery":8,"range":"x-4","params":{"atk":0.26,"magic_resistance":-0.1,"atk_scale":1.4,"debuff_duration":8}},{"name":"阵雨连绵","cost":0,"initial":0,"kind":"PASSIVE","duration":8,"recovery":8,"range":"x-4","params":{"atk":0.3,"magic_resistance":-0.15,"atk_scale":1.5,"debuff_duration":8}},{"name":"阵雨连绵","cost":0,"initial":0,"kind":"PASSIVE","duration":8,"recovery":8,"range":"x-4","params":{"atk":0.33,"magic_resistance":-0.15,"atk_scale":1.6,"debuff_duration":8}},{"name":"阵雨连绵","cost":0,"initial":0,"kind":"PASSIVE","duration":8,"recovery":8,"range":"x-4","params":{"atk":0.36,"magic_resistance":-0.15,"atk_scale":1.7,"debuff_duration":8}},{"name":"阵雨连绵","cost":0,"initial":0,"kind":"PASSIVE","duration":10,"recovery":8,"range":"x-4","params":{"atk":0.4,"magic_resistance":-0.2,"atk_scale":1.8,"debuff_duration":10}},{"name":"阵雨连绵","cost":0,"initial":0,"kind":"PASSIVE","duration":10,"recovery":8,"range":"x-4","params":{"atk":0.45,"magic_resistance":-0.25,"atk_scale":2,"debuff_duration":10}},{"name":"阵雨连绵","cost":0,"initial":0,"kind":"PASSIVE","duration":10,"recovery":8,"range":"x-4","params":{"atk":0.5,"magic_resistance":-0.3,"atk_scale":2.2,"debuff_duration":10}},{"name":"阵雨连绵","cost":0,"initial":0,"kind":"PASSIVE","duration":10,"recovery":8,"range":"x-4","params":{"atk":0.55,"magic_resistance":-0.3,"atk_scale":2.4,"debuff_duration":10}}],"baseRange":"1-1","codeRange":"x-4","gearId":"uniequip_002_texas2","gear":"Y3","gearName":"蓝莓与黑巧","bonus":{"max_hp":180,"atk":65},"parts":[{"atk":0.1},{"atk":0.28,"hp_ratio":1}]}},"ranges":{"1-1":[{"row":0,"col":0},{"row":0,"col":1}],"3-1":[{"row":1,"col":0},{"row":1,"col":1},{"row":1,"col":2},{"row":0,"col":0},{"row":0,"col":1},{"row":0,"col":2},{"row":0,"col":3},{"row":-1,"col":0},{"row":-1,"col":1},{"row":-1,"col":2}],"3-4":[{"row":2,"col":0},{"row":2,"col":1},{"row":2,"col":2},{"row":1,"col":0},{"row":1,"col":1},{"row":1,"col":2},{"row":1,"col":3},{"row":0,"col":0},{"row":0,"col":1},{"row":0,"col":2},{"row":0,"col":3},{"row":-1,"col":0},{"row":-1,"col":1},{"row":-1,"col":2},{"row":-1,"col":3},{"row":-2,"col":0},{"row":-2,"col":1},{"row":-2,"col":2}],"x-2":[{"row":2,"col":-1},{"row":2,"col":0},{"row":2,"col":1},{"row":1,"col":-2},{"row":1,"col":-1},{"row":1,"col":0},{"row":1,"col":1},{"row":1,"col":2},{"row":0,"col":-2},{"row":0,"col":-1},{"row":0,"col":0},{"row":0,"col":1},{"row":0,"col":2},{"row":-1,"col":-2},{"row":-1,"col":-1},{"row":-1,"col":0},{"row":-1,"col":1},{"row":-1,"col":2},{"row":-2,"col":-1},{"row":-2,"col":0},{"row":-2,"col":1}],"3-17":[{"row":2,"col":1},{"row":2,"col":2},{"row":2,"col":3},{"row":1,"col":0},{"row":1,"col":1},{"row":1,"col":2},{"row":1,"col":3},{"row":0,"col":0},{"row":0,"col":1},{"row":0,"col":2},{"row":0,"col":3},{"row":-1,"col":0},{"row":-1,"col":1},{"row":-1,"col":2},{"row":-1,"col":3},{"row":-2,"col":1},{"row":-2,"col":2},{"row":-2,"col":3}],"3-2":[{"row":0,"col":0},{"row":0,"col":1},{"row":0,"col":2},{"row":0,"col":3}],"x-4":[{"row":1,"col":-1},{"row":1,"col":0},{"row":1,"col":1},{"row":0,"col":-1},{"row":0,"col":0},{"row":0,"col":1},{"row":-1,"col":-1},{"row":-1,"col":0},{"row":-1,"col":1}]},"flames":[[{"x":2,"y":2},{"x":4,"y":4},{"x":4,"y":6},{"x":6,"y":3},{"x":8,"y":6}],[{"x":2,"y":5},{"x":4,"y":1},{"x":6,"y":3},{"x":8,"y":2},{"x":9,"y":6}],[{"x":2,"y":5},{"x":4,"y":2},{"x":4,"y":6},{"x":8,"y":6},{"x":9,"y":6}],[{"x":2,"y":2},{"x":4,"y":1},{"x":4,"y":4},{"x":6,"y":3},{"x":8,"y":2}],[{"x":2,"y":2},{"x":2,"y":5},{"x":4,"y":1},{"x":4,"y":4},{"x":4,"y":6}],[{"x":2,"y":5},{"x":4,"y":4},{"x":4,"y":6},{"x":8,"y":6},{"x":9,"y":6}],[{"x":2,"y":2},{"x":4,"y":1},{"x":4,"y":2},{"x":6,"y":3},{"x":8,"y":2}]],"fireSpec":{"hp":6000,"def":200,"res":20,"charge":25,"damage":1500},"element":{"heat":7000,"duration":10,"resist":-20,"necro":{"atk_down":-0.5,"duration":15,"damage":800,"interval":1}},"digest":"2ae3f8d440fe8573a3534cc6046a54f76aef6c62fa1837cbb95c893c0ca77828"},"cards":[{"id":"example-h84-duet","title":"五人 · 双换位","notes":"塔露拉先在 J4 清无人机，撤退后换到 J5。斩业星熊先守 H6 再去 J2。两轮都在黑蛇血条清空约 2 秒后开逻各斯，约 6 秒后开斩业星熊。 星熊技能自然结束，两人分别间隔 75 和 73 秒再部署。","request":{"stage":"H8-4","challenge":"rescue","maxOperators":5,"maxLeaks":0,"noDeaths":true,"elite":2,"level":90,"skillLevel":10,"trust":true,"minRedeploys":2,"requireMove":true},"plan":[{"name":"塔露拉","cell":"J4","facing":"W","earliest":13,"casts":[{"after":"start","at":22}],"retire":{"after":"start","at":59}},{"name":"逻各斯","cell":"I5","facing":"W","earliest":34,"casts":[{"after":"start","at":68},{"after":"first","at":2},{"after":"second","at":2}]},{"name":"纯烬艾雅法拉","cell":"K3","facing":"W","earliest":50,"casts":[]},{"name":"斩业星熊","cell":"H6","facing":"W","earliest":76,"casts":[{"after":"start","at":89}],"retire":{"after":"start","at":125}},{"name":"乌尔比安","cell":"H4","facing":"W","earliest":100,"casts":[]},{"name":"塔露拉","cell":"J5","facing":"W","earliest":134,"casts":[{"after":"start","at":175},{"after":"open","at":6}]},{"name":"斩业星熊","cell":"J2","facing":"S","earliest":198,"casts":[{"after":"first","at":6},{"after":"second","at":6}]}],"checks":[32,32],"grid":[96,96],"trials":[164,164],"robust":true,"risk":[]},{"id":"example-h84-move","title":"五人 · 星熊转线","notes":"保留塔露拉在 J4。斩业星熊清掉下路后撤退，去 J2 拦截第 2 行火雨。第一轮落地后等够技力再开。","request":{"stage":"H8-4","challenge":"rescue","maxOperators":5,"maxLeaks":0,"noDeaths":true,"elite":2,"level":90,"skillLevel":10,"trust":true,"minRedeploys":1,"requireMove":true},"plan":[{"name":"塔露拉","cell":"J4","facing":"W","earliest":13,"casts":[{"after":"start","at":22},{"after":"start","at":162},{"after":"open","at":12}]},{"name":"逻各斯","cell":"I5","facing":"W","earliest":34,"casts":[{"after":"start","at":68},{"after":"first","at":2},{"after":"second","at":2}]},{"name":"纯烬艾雅法拉","cell":"K3","facing":"W","earliest":50,"casts":[]},{"name":"斩业星熊","cell":"H6","facing":"W","earliest":76,"casts":[{"after":"start","at":89}],"retire":{"after":"start","at":120}},{"name":"乌尔比安","cell":"H4","facing":"W","earliest":100,"casts":[]},{"name":"斩业星熊","cell":"J2","facing":"S","earliest":192,"casts":[{"after":"first","at":5},{"after":"second","at":5}]}],"checks":[32,32],"grid":[96,96],"trials":[164,164],"robust":true,"risk":[]},{"id":"example-h84-logos","title":"五人 · 逻各斯换台","notes":"先用 G6 朝左清中路，再撤退去 I5 朝左拦火雨。部分压力测试失败，尤其注意下路术师。","request":{"stage":"H8-4","challenge":"rescue","maxOperators":5,"maxLeaks":0,"noDeaths":true,"elite":2,"level":90,"skillLevel":10,"trust":true,"minRedeploys":1,"requireMove":true},"plan":[{"name":"塔露拉","cell":"J4","facing":"W","earliest":13,"casts":[{"after":"start","at":22},{"after":"start","at":104,"stop":13},{"after":"start","at":163},{"after":"open","at":12}]},{"name":"逻各斯","cell":"G6","facing":"W","earliest":34,"casts":[{"after":"start","at":68}],"retire":{"after":"start","at":97}},{"name":"纯烬艾雅法拉","cell":"K3","facing":"W","earliest":50,"casts":[]},{"name":"乌尔比安","cell":"H4","facing":"W","earliest":74,"casts":[]},{"name":"斩业星熊","cell":"J2","facing":"S","earliest":100,"casts":[{"after":"first","at":6},{"after":"second","at":6}]},{"name":"逻各斯","cell":"I5","facing":"W","earliest":170,"casts":[{"after":"first","at":2},{"after":"second","at":2}]}],"checks":[30,32],"grid":[96,96],"trials":[157,192],"robust":false,"risk":["我方输出 -10%","无人机由逻各斯独立处理"]},{"id":"example-h84-six","title":"六人 · 原地分工","notes":"原地对照。保留六人，不撤退。用歌蕾蒂娅负责下路。","request":{"stage":"H8-4","challenge":"rescue","maxOperators":6,"maxLeaks":0,"noDeaths":true,"elite":2,"level":90,"skillLevel":10,"trust":true,"noRetreat":true},"plan":[{"name":"塔露拉","cell":"J4","facing":"W","earliest":13,"casts":[{"after":"start","at":22},{"after":"start","at":105},{"after":"start","at":186},{"after":"open","at":10}]},{"name":"逻各斯","cell":"I5","facing":"W","earliest":34,"casts":[{"after":"start","at":68},{"after":"first","at":2},{"after":"second","at":2}]},{"name":"纯烬艾雅法拉","cell":"K3","facing":"W","earliest":50,"casts":[]},{"name":"斩业星熊","cell":"J2","facing":"W","earliest":76,"casts":[{"after":"first","at":5},{"after":"second","at":5}]},{"name":"乌尔比安","cell":"H4","facing":"W","earliest":100,"casts":[]},{"name":"歌蕾蒂娅","cell":"J6","facing":"W","earliest":116,"casts":[]}],"checks":[32,32],"grid":[96,96],"trials":[164,164],"robust":true,"risk":[]},{"id":"example-h84-five","title":"五人 · 提前收招","notes":"原地对照。塔露拉第二次开技 22 秒后主动停止，173 秒再开。无人换位。","request":{"stage":"H8-4","challenge":"rescue","maxOperators":5,"maxLeaks":0,"noDeaths":true,"elite":2,"level":90,"skillLevel":10,"trust":true,"noRetreat":true},"plan":[{"name":"塔露拉","cell":"J4","facing":"W","earliest":13,"casts":[{"after":"start","at":22},{"after":"start","at":105,"stop":22},{"after":"start","at":173},{"after":"open","at":10}]},{"name":"逻各斯","cell":"I5","facing":"W","earliest":34,"casts":[{"after":"start","at":68},{"after":"first","at":2},{"after":"second","at":2}]},{"name":"纯烬艾雅法拉","cell":"K3","facing":"W","earliest":50,"casts":[]},{"name":"斩业星熊","cell":"J2","facing":"S","earliest":76,"casts":[{"after":"first","at":5},{"after":"second","at":5}]},{"name":"乌尔比安","cell":"J6","facing":"W","earliest":100,"casts":[]}],"checks":[31,32],"grid":[96,96],"trials":[192,192],"robust":false,"risk":["灼息不触发乌尔比安自疗"]},{"id":"example-h84-triple","title":"五人 · 三换位","notes":"额外让逻各斯先在 G6 清场，撤退后去 I5 帮忙消除火球。早期无人机存活或中路输出不够时可能失败。","request":{"stage":"H8-4","challenge":"rescue","maxOperators":5,"maxLeaks":0,"noDeaths":true,"elite":2,"level":90,"skillLevel":10,"trust":true,"minRedeploys":3,"requireMove":true},"plan":[{"name":"塔露拉","cell":"J4","facing":"W","earliest":13,"casts":[{"after":"start","at":22}],"retire":{"after":"start","at":59}},{"name":"逻各斯","cell":"G6","facing":"W","earliest":34,"casts":[{"after":"start","at":68}],"retire":{"after":"start","at":97}},{"name":"纯烬艾雅法拉","cell":"K3","facing":"W","earliest":50,"casts":[]},{"name":"斩业星熊","cell":"H6","facing":"W","earliest":76,"casts":[{"after":"start","at":89}],"retire":{"after":"start","at":125}},{"name":"乌尔比安","cell":"H4","facing":"W","earliest":100,"casts":[]},{"name":"塔露拉","cell":"J5","facing":"W","earliest":134,"casts":[{"after":"start","at":175},{"after":"open","at":6}]},{"name":"逻各斯","cell":"I5","facing":"W","earliest":170,"casts":[{"after":"first","at":2},{"after":"second","at":2}]},{"name":"斩业星熊","cell":"J2","facing":"S","earliest":198,"casts":[{"after":"first","at":6},{"after":"second","at":6}]}],"checks":[31,32],"grid":[96,96],"trials":[161,164],"robust":false,"risk":["无人机由逻各斯独立处理"]}]}</script>
+<script>'use strict';
+(()=>{
+// An analytical H8-4 model. Coordinates x,y start at the top-left tile.
+// No game process, game graphics, input automation or private API.
+const EPS=1e-7;
+const fix=n=>Math.round(n*100)/100;
+const dirs={E:[1,0],W:[-1,0],N:[0,-1],S:[0,1]};
+function cellH(p){return String.fromCharCode(65+Math.round(p.x))+(Math.round(p.y)+1);}
+function whereH(s){
+  const m=/^([A-O])([1-8])$/.exec(s);
+  if(!m)throw Error('本关坐标为左上 A1 至右下 O8');
+  return {x:m[1].charCodeAt(0)-65,y:+m[2]-1};
+}
+const near=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
+const art=(a,r)=>a*Math.max(.05,1-r/100);
+const phys=(a,d)=>Math.max(a*.05,a-d);
+const ok=(x,m)=>{if(!x)throw Error(m);};
+function rangeH(d,at,facing,key){
+  const [a,b]=dirs[facing];
+  return d.ranges[key].map(p=>[at.x+a*p.col+b*p.row,at.y+b*p.col-a*p.row])
+    .filter(([x,y])=>x>=0&&x<15&&y>=0&&y<8);
+}
+const covers=(mask,p,r=.5)=>mask.some(([x,y])=>Math.abs(x-p.x)<=r+EPS&&Math.abs(y-p.y)<=r+EPS);
+function redeployCost(base,pass){return Math.floor(base*(1+Math.min(2,pass-1)*.5));}
+const anchorsH=['start','boss','first','return','open','second'];
+function availableH(plan,key){
+  const count=n=>plan.filter(p=>p.name===n).length;
+  if(key==='hold'||key==='top')return count('斩业星熊')===2;
+  if(key==='keepL')return count('逻各斯')===2;
+  if(key==='stayT')return count('塔露拉')===2;
+  if(key==='omit')return count('斩业星熊')===1;
+  return true;
+}
+function contrastH(input,mode){
+  const plan=structuredClone(input);
+  if(mode==='late')for(const p of plan)if(p.name==='逻各斯')for(const a of p.casts??[])if(a.after==='first'||a.after==='second')a.at+=8;
+  if(mode==='noT')plan.findLast(p=>p.name==='塔露拉'&&p.casts?.length)?.casts.pop();
+  if(mode==='omit')return plan.filter(p=>p.name!=='斩业星熊');
+  const target=({hold:'斩业星熊',top:'斩业星熊',keepL:'逻各斯',stayT:'塔露拉'})[mode];
+  if(target){
+    const [a,b]=plan.filter(p=>p.name===target);
+    ok(a&&b,'没有可对照的二次部署');
+    if(mode==='top'){a.cell=b.cell;a.facing=b.facing;}
+    delete a.retire;(a.casts??=[]).push(...b.casts??[]);
+    return plan.filter(p=>p!==b);
+  }
+  return plan;
+}
+function layoutH(d,plan,q={}){
+  ok(Array.isArray(plan)&&plan.length>=1&&plan.length<=36,'部署次数越界');
+  const units=[],cells=new Map(),names=new Set(),history=new Map(),refunds=[];
+  let t=-1,ticks=0,balance=d.options.initialCost,spent=0;
+  for(const [i,p] of plan.entries()){
+    const raw=Object.values(d.pool).find(o=>o.name===p.name);
+    ok(raw&&['T','L','H','E','U','G','X'].includes(raw.code),'未适配 '+p.name);
+    ok(Object.keys(p).every(k=>['name','cell','facing','earliest','skillId','casts','retire','deployAfter'].includes(k)),'未知操作字段');
+    const previous=history.get(p.name),occupied=cells.get(p.cell),pass=(previous?.pass??0)+1;
+    ok(!previous||previous.retire,'同一干员需先撤退 '+p.name);
+    ok(!occupied||occupied.retire,'同一地块被占用 '+p.cell);
+    const pos=whereH(p.cell),tile=d.grid[pos.y][pos.x];
+    const tr=q.training?.[p.name]??{},level=tr.level??Math.min(q.level??90,raw.limit),sl=tr.skillLevel??q.skillLevel??10;
+    ok(!q.allow?.length||q.allow.includes(p.name),'不在允许名单 '+p.name);
+    ok(!q.exclude?.includes(p.name)&&!q.banClasses?.includes(raw.job),'干员或职业已禁用 '+p.name);
+    ok(raw.stars>=(q.minRarity??1)&&raw.stars<=(q.maxRarity??6),'星级不符合条件 '+p.name);
+    ok((q.elite??2)===2&&(tr.elite??2)===2&&(tr.potential??1)===1&&(tr.trust??q.trust??true),'只实现一潜精二、信赖属性满');
+    ok((tr.skill??raw.number)===raw.number&&(tr.module??raw.gear)===raw.gear,'本专项未实现其他技能或模组 '+p.name);
+    ok(raw.gear==='none'||level>=(raw.stars===6?60:50),'未达到模组等级 '+p.name);
+    ok(Number.isInteger(level)&&level>=1&&level<=raw.limit&&level<=(q.level??90)&&Number.isInteger(sl)&&sl>=7&&sl<=10&&sl<=(q.skillLevel??10),'等级或技能不符 '+p.name);
+    ok(Object.hasOwn(dirs,p.facing)&&((raw.position==='MELEE'&&tile==='m')||(tile==='h'&&(raw.position==='RANGED'||raw.code==='G'))),'部署地块或朝向不符 '+p.name+' '+p.cell);
+    const [lo,hi]=raw.stats,skill=raw.skills[sl-1];
+    ok(!p.skillId||p.skillId===raw.skillId,'技能不符 '+p.name);
+    ok((q.allowManualEquipped??true)||skill.kind!=='MANUAL','限制禁止手动技能');
+    const stat=k=>Math.round(lo[k]+(hi[k]-lo[k])*(level-1)/(raw.limit-1))+raw.trust[k];
+    const cost=redeployCost(lo.cost,pass),cooldown=lo.respawnTime;
+    ok(Number.isFinite(p.earliest??0)&&(p.earliest??0)>=0,'无效部署时刻');
+    if(p.deployAfter)ok(anchorsH.includes(p.deployAfter.after??'start')&&Number.isFinite(p.deployAfter.at)&&p.deployAfter.at>=0&&p.deployAfter.at<=600,'不支持的部署锚点');
+    t=Math.max(t+1,p.earliest??0);
+    for(const [prior,wait] of [[previous,cooldown],[occupied,.5]]){
+      if(!prior)continue;
+      const a=prior.retire;
+      if((a.after??'start')==='start'){
+        if(p.earliest!=null&&!p.deployAfter)ok(t+EPS>=a.at+wait,'未到再部署时间 '+p.name+'，至少等到 '+(a.at+wait)+' 秒');
+        t=Math.max(t,a.at+wait);
+      }else if(p.deployAfter?.after===a.after)ok(p.deployAfter.at+EPS>=a.at+wait,'锚点相同，未满足再部署冷却');
+    }
+    const inc=v=>{const now=Math.floor(v/d.options.costIncreaseTime+EPS);balance=Math.min(d.options.maxCost,balance+now-ticks);ticks=now;};
+    for(const r of refunds)if(!r.used&&r.at<=t){inc(Math.max(ticks*d.options.costIncreaseTime,r.at));balance=Math.min(d.options.maxCost,balance+r.value);r.used=true;}
+    inc(t);
+    if(balance<cost){t=(ticks+cost-balance)*d.options.costIncreaseTime;inc(t);}
+    ok(balance>=cost,'费用不足');spent+=cost;
+    const casts=p.casts??[];
+    ok(Array.isArray(casts)&&casts.length<=10,'技能操作太多');
+    for(const a of casts){
+      ok(skill.kind==='MANUAL'&&['start','boss','first','return','open','second'].includes(a.after??'start')&&
+        Number.isFinite(a.at)&&a.at>=0&&a.at<=600,'技能触发条件无效 '+p.name);
+      ok(a.stop==null||raw.code==='T'&&a.stop>=2&&a.stop<=skill.duration,'仅实现塔露拉提前收技能');
+    }
+    if(p.retire){
+      const after=p.retire.after??'start';
+      ok(Number.isFinite(p.retire.at)&&p.retire.at>=0&&p.retire.at<=600&&anchorsH.includes(after),'撤退条件无效');
+      if(after==='start'){
+        ok(p.retire.at>t,'不能在落地之前撤退');
+        refunds.push({at:p.retire.at,value:Math.floor(cost/2),used:false});refunds.sort((a,b)=>a.at-b.at);
+      }
+    }
+    const unit={i,code:raw.code,id:raw.id,name:p.name,cell:p.cell,facing:p.facing,...pos,at:t,cost,dp:balance,level,sl,pass,cooldown,
+      previous:previous?.i??-1,occupant:occupied?.i??-1,deployAfter:p.deployAfter,deadline:q.finishBy??600,
+      skill,skillId:raw.skillId,number:raw.number,gear:raw.gear,gearName:raw.gearName,talent:raw.talent,parts:raw.parts,casts,retire:p.retire,
+      hp0:stat('maxHp')+(raw.bonus.max_hp??0),atk0:stat('atk')+(raw.bonus.atk??0),def:stat('def')+(raw.bonus.def??0),
+      res0:stat('magicResistance')+(raw.bonus.magic_resistance??0),block0:tile==='h'?0:lo.blockCnt,interval:lo.baseAttackTime,
+      // Y speed needs allied elemental injury. Burning Breath is a status.
+      speed:lo.attackSpeed+(raw.bonus.attack_speed??0),
+      normal:rangeH(d,pos,p.facing,raw.baseRange),area:rangeH(d,pos,p.facing,raw.codeRange)};
+    cells.set(p.cell,unit);history.set(p.name,unit);names.add(p.name);balance-=cost;units.push(unit);
+  }
+  ok((q.required??[]).every(n=>names.has(n)),'必带干员未出场');
+  ok(names.size>=(q.minOperators??1)&&names.size<=(q.maxOperators??12),'编队人数不符');
+  const count=units.length-names.size;
+  ok(count>=(q.minRedeploys??0)&&count<=(q.maxRedeploys??36),'再部署次数不符');
+  ok(!q.requireMove||units.some(u=>u.previous>=0&&u.cell!==units[u.previous].cell),'未发生撤退换位');
+  ok(!q.noRetreat||units.every(u=>!u.retire),'只允许无撤退方案');
+  ok(spent<=(q.maxCost??999)&&t<=(q.finishBy??600),'总费或下场期限不符');
+  return units;
+}
+function runH(d,tm,opts={}){
+  const {hz=30,trace=false,capture=false,step=3,raw=false,output=1,enemyHp=1,enemyAtk=1,speed=1,wind=.42,
+    slow=1,regen=1,heal=1,clock=1,bulletSpeed=1.6,firstGap=1,rad=.52,projectileRadius=.27,stopLoss=false,
+    blockRadius=.655,enemyWind=.45,triggerLag=0,shotDelay=0,ignDelay=0,includeBonus=false,
+    markPenalty=.5,damageTick=true,maxTime=680}=opts;
+  ok(hz>=5&&hz<=90&&Number.isInteger(hz),'步进无效');
+  const dt=1/hz,frames=[],events=[],outcomes=[],leaks=[],deaths=[],actions=[],hits=[],fires=[],rain=[],balls=[],enemyQueue=[],explosions=[],live=[],civilians=[],escaped=[],neutralLoss=[],logs=[];
+  const phases={start:0},stats={castDelay:0,civHits:0,damageTaken:0,projectiles:0,swallowed:0,hitAlly:0,hitCivil:0,missed:0,remnant:0,early:0,ashes:0};
+  const cfg=d.options,b=d.enemies.enemy_1515_bsnake,skills=b.skills,ign=skills.Ignite,shower=skills.ScreenAttack,tiles=new Map();
+  const team=tm.map(u=>({...u,active:false,dead:false,gone:false,skillOn:false,index:0,taken:0,healing:0,kills:0,damage:0,
+    sp:u.skill.initial,until:-1,low:1,lowAt:0,lastHit:-100,hots:[],burnEnd:-1,burnStart:-1,burnTick:Infinity,ready:0,
+    block:0,tied:0,lock:null,hp:u.hp0,max:u.hp0,base:u.atk0,at:u.at+(opts.delays?.[u.code]??opts.delay??0),nextBullet:0,
+    attacks:0,stacks:0,chargeBase:0,autocasts:0,bossDamage:[0,0],fireHits:[0,0],status:0}));
+  const current={};let T,L,H,E,U,G,X;
+  const updateRoster=u=>{
+    current[u.code]=u;
+    ({T,L,H,E,U,G,X}=current);
+  };
+  for(let i=1;i<team.length;i++)team[i].at=Math.max(team[i].at,team[i-1].at+.5);
+  let t=0,tick=0,next=0,dp=cfg.initialCost,nextDP=cfg.costIncreaseTime,currentWave=0,start=0,waveId=0,waveTime=0,foe=null,defeated=0,totalSent=0,
+    civCount=0,damaged=0,low=1,lowInfo=null,done=false,invalid=null,field=null,sequence=0,stacks=0,seed=opts.seed??4030;
+  const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+  const tag=(key,detail,more={})=>{if(trace||capture)events.push({at:fix(t),key,detail,...more});};
+  const log=(key,detail,more={})=>{if(trace)logs.push({at:fix(t),key,detail,...more});};
+  const doAction=(kind,u,extra)=>{actions.push({at:fix(t),kind,name:u.name,code:u.code,index:u.i,pass:u.pass,cell:u.cell,facing:u.facing,kills:defeated,...extra});};
+  const when=a=>a?(phases[a.after??'start']??Infinity)+a.at:Infinity;
+  const area=u=>u.skillOn&&u.code!=='X'?u.area:u.normal;
+  const hasBurn=u=>u&&u.burnEnd>t+EPS;
+  const nearAll=(u,p)=>covers(area(u),p,rad);
+  const pulse=(u,e,k)=>{if(capture)hits.push([fix(t),u.x,u.y,fix(e.x),fix(e.y),k]);};
+  const draw=(u,amount)=>{
+    if(!u?.active||u.hp<0&&u===H&&t-u.lastHit<5)return;
+    const gain=Math.max(0,Math.min(u.max-u.hp,amount));
+    u.hp+=gain;u.healing+=gain;
+  };
+  function refresh(){
+    for(const u of team){
+      const s=u.skillOn?u.skill.params:{},bonus=E?.active&&covers(E.normal,u)?E.talent[1].max_hp:0;
+      const h=U?.active&&stacks?(u===U?U.parts[1].max_hp:u===G?U.parts[1]['ulpia_t_1[abyssal].max_hp']:0)*stacks:0;
+      const a=U?.active&&stacks?(u===U?U.parts[1].atk:u===G?U.parts[1]['ulpia_t_1[abyssal].atk']:0)*stacks:0;
+      const max=Math.floor((u.hp0+h)*(1+bonus+(s.max_hp??0))+EPS);
+      if(u.max!==max){u.hp=u.hp>0?u.hp*max/u.max:u.hp;u.max=max;}
+      u.base=Math.floor((u.atk0+a)*(1+(s.atk??0))+EPS);
+      u.block=u.block0+(s.block_cnt??0)+(u===U&&stacks>=U.parts[1].add_block_cnt_stack_cnt?1:0);
+      u.intervalNow=Math.round((u.interval+(s.base_attack_time??0))*slow*30*100/u.speed)/30;
+    }
+  }
+  const frac=u=>u===H?(u.hp+2*u.max)/(3*u.max):u.hp/u.max;
+  function retire(u,dead=false){
+    if(u===L&&u.skillOn&&!dead&&opts.clearOnRetire)clearField();
+    u.active=false;u.dead=dead;u.gone=true;u.leftAt=t;u.lock=null;u.skillOn=false;u.hots=[];
+    if(!dead){
+      const refund=Math.floor(u.cost/2);
+      dp=Math.min(cfg.maxCost,dp+refund);doAction('retreat',u,{dp,refund,readyAt:fix(t+u.cooldown),after:u.retire.after??'start',delta:u.retire.at});
+    }
+    for(const e of live)if(e.blocker===u)free(e);
+    if(dead)deaths.push({at:fix(t),name:u.name});
+    tag(dead?'倒下':'撤退',u.name);
+    if(u===U)stacks=0;
+    refresh();
+  }
+  function hurt(u,attack,type,cause,e=null){
+    if(!u?.active)return;
+    let res=u.res0;
+    if(u===H)res+=H.parts[1].min_magic_resistance*Math.min(1,(1-Math.max(0,u.hp)/u.max)/(1-H.parts[1].min_hp_ratio));
+    const loss=(type==='true'?attack:(type==='arts'?art(attack,res):phys(attack,u.def))*
+      ((u===U||u===G)&&G?.active?1-G.parts[1].damage_resistance:u===X&&!u.kills?1-u.talent[1].damage_resistance:1));
+    if(u===U&&(cause!=='灼息'||damageTick)){
+      const a=U.talent[0];draw(U,(u.hp<u.max*a.hp_ratio?a.value2:a.value1)*(u.skillOn?u.skill.params.talent_scale:1)*regen);
+    }
+    u.hp-=loss;u.lastHit=t;u.taken+=loss;
+    stats.damageTaken+=loss;
+    const f=frac(u);
+    if(f<u.low){u.low=f;u.lowAt=t;}
+    if(f<low){low=f;lowInfo={at:fix(t),name:u.name,hp:Math.ceil(u.hp),max:u.max,cause};}
+    if(e)pulse(e,u,'hit');
+    if(trace&&cause!=='灼息')log(cause,u.name,{hp:Math.ceil(u.hp),loss:Math.round(loss)});
+    if(u===H&&u.hp<=0&&!u.status){u.status=1;tag('我执',u.name);}
+    if(f<=EPS)retire(u,true);
+  }
+  function burn(u){
+    if(!u.active)return;
+    if(!hasBurn(u)||opts.resetBurn){u.burnStart=t;u.burnTick=t+1;}
+    u.burnEnd=t+ign['dragon_fire.duration'];tag('灼息',u.name);
+  }
+  function harmCivil(c,amount,cause){
+    if(c.gone)return;
+    if(!c.wounded){damaged++;c.wounded=true;}
+    stats.civHits++;c.hp-=amount;tag('平民受伤',cause+' #'+c.id,{row:cellH(c),hp:Math.ceil(c.hp)});
+    if(c.hp<=EPS){c.gone=true;neutralLoss.push({at:fix(t),id:c.id,cause});}
+  }
+  function free(e){if(e.blocker){e.blocker.tied--;e.blocker=null;}}
+  function gone(e,u,cause=''){
+    if(e.gone)return;
+    free(e);
+    if(e===foe){
+      const first=e.phase===1;
+      const label=first?'first':'second';phases[label]=t;
+      tag(first?'第一条血归零':'第二条血归零',cellH(e),{x:fix(e.x),y:fix(e.y),source:u?.name??cause});
+      e.phase=first?0:3;e.hp=0;e.firing=null;e.rainAt=t+5+(opts.rainShift??0);e.hideEnd=e.rainAt+shower.duration;e.nextSummon=Infinity;
+      e.stageHits=0;e.burn=0;e.burstEnd=0;e.logosEnd=0;e.erosion=0;e.necroEnd=0;e.melted=0;
+      return;
+    }
+    if(e.kind==='stone'){e.gone=true;stats.ashes++;tag('聚合体消失',cellH(e));return;}
+    e.gone=true;defeated++;
+    if(u)u.kills++;
+    if(u===X&&u?.active&&u.kills===1){u.hp=u.max;u.recast=t+(opts.texasLag??.2);}
+    if(U?.active&&(u===U||u===G)&&stacks<U.parts[1].max_stack_cnt){stacks++;refresh();}
+    if(trace||capture)outcomes.push({id:e.id,at:fix(t),by:u?.name??cause,name:e.name,cell:cellH(e)});
+  }
+  function valid(e){return !e.gone&&(e!==foe||e.phase===1||e.phase===2&&t+EPS>=e.immune);}
+  function hit(u,e,amount,type,origin='',scale=1){
+    if(!valid(e))return;
+    const debuff=t<e.logosEnd;
+    const res=(e.res+(debuff?L.talent[1].magic_resistance:0)+(t<e.burstEnd?d.element.resist:0))*(t<e.texUntil?e.texScale:1);
+    let dmg=type==='arts'?art(amount,res)+(debuff?150:0):type==='phys'?phys(amount,e.def):amount;
+    dmg*=scale*output;
+    if(e===foe&&hasBurn(u)&&origin!=='灼燃'&&origin!=='凋亡')dmg*=markPenalty;
+    const actual=Math.max(0,Math.min(e.hp,dmg));
+    if(u){u.damage+=actual;if(e===foe)u.bossDamage[e.phase-1]+=actual;}
+    if(e===foe&&trace)log('命中黑蛇',u?.name??origin,{phase:e.phase,damage:Math.round(dmg),hp:Math.max(0,Math.ceil(e.hp-dmg)),source:origin});
+    e.hp-=dmg;
+    if(e.hp<=EPS){gone(e,u,origin);return;}
+    if(u===L&&type==='arts'){
+      e.logosEnd=t+L.talent[1].duration;
+      if(!opts.noElement&&t>=e.necroEnd&&t>=e.burstEnd){
+        e.erosion+=actual*L.parts[1].ep_damage_ratio;
+        if(e.erosion>=(e===foe?2000:1000)){
+          e.necroEnd=t+d.element.necro.duration;e.necroTick=t+d.element.necro.interval;
+          e.erosion=e.burn=0;tag('凋亡爆发',e.name);
+        }
+      }
+    }
+    if(!opts.noElement&&u===T&&type==='arts'&&t>=e.burstEnd&&t>=e.necroEnd&&origin!=='灼燃'){
+      e.burn+=actual*u.talent[0].ep_damage_ratio;
+      if(e.burn>=(e===foe?2000:1000)){
+        e.burstEnd=t+d.element.duration;e.burn=e.erosion=0;e.trailUntil=t+5;
+        tag('灼燃爆发',e.name);hit(T,e,d.element.heat,'element','灼燃');
+      }
+    }
+  }
+
+  function spawn(a){
+    const p=d.routes[a.route],o=d.enemies[a.key],first=p[0],civil=a.civil;
+    const e={id:a.id,kind:o.kind,name:o.name,path:p,x:first.x,y:first.y,node:0,walk:0,left:first.left,wait:t+first.wait,spawn:t,air:o.fly,
+      speed:o.moveSpeed*cfg.moveMultiplier*(civil?1:o.kind==='boss'?opts.bossSpeed??1:speed),res:o.magicResistance??0,def:o.def,
+      max:o.maxHp*(civil?1:enemyHp),hp:o.maxHp*(civil?1:enemyHp),atk:o.atk*enemyAtk,period:o.baseAttackTime??0,range:o.radius,
+      ready:t+.3,slowUntil:0,dead:false,gone:false,blocker:null,firing:null,phase:1,immune:0,logosEnd:0,burn:0,burstEnd:0,necroEnd:0,erosion:0};
+    if(civil){civCount++;civilians.push(e);tag('平民进入','第 '+civCount+' 位 · '+cellH(e));return;}
+    totalSent++;
+    if(e.kind==='boss'){
+      foe=e;phases.boss=t;tag('黑蛇登场','B2 → C2');
+      e.ignite=t+ign.initial+ignDelay;e.boom=t+skills.DragonFireExplode.initial+ignDelay;e.nextSummon=Infinity;
+    }
+    live.push(e);
+  }
+  function arrivals(){
+    const w=d.waves[currentWave];
+    while(w&&waveId<w.spawns.length&&start+w.spawns[waveId][raw?'raw':'time']<=t+EPS)spawn(w.spawns[waveId++]);
+    if(!w||waveId<w.spawns.length||t<start+w[raw?'rawFinish':'finish']-EPS)return;
+    // Non-hostile civilians do not block escalation. The boss releases
+    // its current wave on each HP bar, but other hostiles must be resolved.
+    if(currentWave<2&&((currentWave===0?phases.first:phases.second)==null||
+      live.some(e=>e!==foe&&e.kind!=='stone'&&!e.gone)))return;
+    if(currentWave<2){
+      start=t;currentWave++;waveId=0;phases['wave'+(currentWave+1)]=t;
+      tag('新一批平民','第 '+(currentWave+1)+' 批');
+    }
+  }
+  function advance(e,neutral=false){
+    if(e.blocker||e.kind==='stone')return;
+    const hold=e.wait>t+EPS||(e.firing&&e.firing.stop);
+    const path=e.path;
+    if(!hold&&t>e.spawn+EPS){
+      e.walk+=dt*e.speed*(t<e.slowUntil?.2:1);
+      while(e.node<path.length-1&&e.walk+EPS>=path[e.node].length){
+        e.walk-=path[e.node++].length;
+        if(path[e.node].wait){e.wait=t+path[e.node].wait;e.walk=0;break;}
+      }
+    }
+    const p=path[e.node],q=path[e.node+1]??p;
+    e.x=p.x+Math.sign(q.x-p.x)*e.walk;e.y=p.y+Math.sign(q.y-p.y)*e.walk;
+    e.left=(p.left??0)-e.walk;
+    if(e.left<=(opts.exitPad??.36)){
+      e.gone=true;
+      if(neutral){escaped.push({id:e.id,at:fix(t),hp:Math.ceil(e.hp)});tag('平民撤离',cellH(e));}
+      else {leaks.push({at:fix(t),name:e.name,id:e.id,cell:cellH(e),hp:Math.ceil(e.hp)});tag('漏怪',e.name);}
+      return;
+    }
+    if(neutral||e.air||e===foe&&t<e.immune&&opts.bossPass)return;
+    for(const u of team){
+      if(!u.active||u.tied>=u.block||near(u,e)>blockRadius**2)continue;
+      e.blocker=u;u.tied++;
+      if(e===foe){phases['block'+e.phase]=t;tag('阻挡黑蛇',u.name+' · '+u.cell);}
+      break;
+    }
+  }
+  function enemyTurn(e){
+    if(e.gone||e.kind==='stone'||e===foe&&![1,2].includes(e.phase))return;
+    advance(e);if(e.gone)return;
+    if(e.firing&&t+EPS>=e.firing.due){
+      const {target,amount}=e.firing;e.firing=null;
+      if(e.air){
+        explosions.push({due:t+3,x:target.x,y:target.y,amount});
+      }else if(target.kind==='civil'&&!target.gone)harmCivil(target,e.kind==='caster'?amount:phys(amount,target.def),e.name);
+      else if(target.active){
+        hurt(target,amount,e===foe?'true':e.kind==='caster'?'arts':'phys',e.name,e);
+        if(e===foe)burn(target);
+      }
+    }
+    if(e.firing||e.ready>t+EPS)return;
+    let target=e.blocker;
+    const reach=e.range+(opts.collision??.2);
+    if(!target&&(e.kind==='caster'||e.kind==='guard')){
+      target=civilians.find(c=>!c.gone&&near(e,c)<=(e.kind==='guard'?2.4:reach)**2);
+    }
+    if(!target&&e.range>0){
+      for(let i=team.length-1;i>=0;i--){
+        const u=team[i];if(u.active&&near(e,u)<=reach*reach){target=u;break;}
+      }
+    }
+    if(!target)return;
+    e.ready=t+e.period*(opts.enemyInterval??1);
+    const factor=t<e.necroEnd?1+d.element.necro.atk_down*((e.necroEnd-t)/d.element.necro.duration):1;
+    e.firing={target,amount:e.atk*factor,due:t+enemyWind,stop:true};
+  }
+  function newVolley(stage){
+    const first=stage===1;
+    const startAt=t+firstGap;
+    const list={start:t,phase:stage,first:startAt,end:t+shower.duration,created:0,clean:0,pass:0,blocked:0,civil:0,rows:{},last:-1};
+    for(let y=1;y<=6;y++)list.rows[y+1]={removed:0,ally:0,civil:0,passed:0};
+    rain.push(list);
+    phases[first?'rain1':'rain2']=t;tag('第'+(first?'一':'二')+'轮火雨','每两秒一列，共十列');
+  }
+  function bossTurn(){
+    const e=foe;
+    if(!e||e.gone)return;
+    if(e.phase===0||e.phase===3){
+      const first=e.phase===0;
+      if(t+EPS>=e.rainAt){
+        newVolley(first?1:2);e.rainAt=Infinity;
+      }
+      if(t+EPS>=e.hideEnd){
+        if(!first){
+          e.gone=true;defeated++;phases.end=t;
+          if(trace||capture)outcomes.push({id:e.id,at:fix(t),by:'第二轮火雨结束',name:e.name,cell:cellH(e)});
+          tag('黑蛇退场','两轮火雨结束');return;
+        }
+        e.phase=2;e.atk*=1.5;e.max*=1.5;e.hp=e.max;e.immune=t+shower.invincible+(opts.extraImmune??0);
+        phases.return=t;phases.open=e.immune;e.ready=t+.45;e.ignite=t+ign.initial+ignDelay;e.boom=t+skills.DragonFireExplode.initial+ignDelay;
+        e.nextSummon=t+skills.SummonFlame.initial+(opts.summonShift??0);
+        tag('狂暴阶段','黑蛇重现，仍有 '+shower.invincible+' 秒无敌');return;
+      }
+      return;
+    }
+    if(e.phase===2&&t+EPS>=e.immune&&!e.exposed){tag('无敌结束','第二条血开放');e.exposed=true;}
+    if(t+EPS>=e.nextSummon){
+      stats.remnant++;tag('召唤分支','能量聚合体 · 待复核');
+      // Do not certify simulations that require unmodeled aggregate shots.
+      e.nextSummon+=skills.SummonFlame.cooldown;
+    }
+    if(t+EPS>=e.ignite){
+      e.ignite=t+ign.cooldown;
+      const targets=team.filter(u=>u.active&&!hasBurn(u)).sort((a,b)=>b.i-a.i).slice(0,2);
+      for(const u of targets)burn(u);
+      tag('点燃',targets.map(u=>u.name).join(' / '));
+    }
+    if(t+EPS>=e.boom){
+      e.boom=t+skills.DragonFireExplode.cooldown;
+      const targets=team.filter(u=>u.active&&hasBurn(u));
+      tag('引爆',targets.map(u=>u.name).join(' / '));
+      for(const u of targets){
+        hurt(u,e.atk,'arts','引爆',e);u.burnEnd=t;
+        for(const v of team)if(v!==u&&v.active&&near(u,v)<=1+EPS){
+          hurt(v,e.atk,'arts','引爆波及',u);burn(v);
+        }
+      }
+    }
+  }
+  function hitBall(ball,actor,player){
+    const hit=ball.vol,record=hit.rows[ball.y+1];
+    if(player){
+      hit.blocked++;record.ally++;stats.hitAlly++;
+      actor.fireHits[hit.phase-1]++;
+      hurt(actor,ball.damage,'arts','火雨',ball);
+    }else{
+      hit.civil++;record.civil++;stats.hitCivil++;harmCivil(actor,ball.damage,'火雨');
+    }
+  }
+  function fieldAt(z){return L?.active&&L.skillOn&&covers(L.area,z,.5);}
+  function clearField(){
+    let n=0;
+    for(const a of balls){
+      if(a.out||!covers(L.area,a,.5)||opts.noErase)continue;
+      a.out=true;a.vol.clean++;a.vol.rows[a.y+1].removed++;stats.swallowed++;n++;
+    }
+    if(n)tag('清除火球','逻各斯 · '+n+' 枚',{number:n});
+  }
+  function weather(){
+    for(const v of rain)while(v.created<shower.trig_cnt&&t+EPS>=v.first+v.created*shower.interval){
+      const id=++v.created;v.last=t;
+      for(let y=1;y<=6;y++){
+        balls.push({x:opts.ballStart??0,y,damage:b.atk*enemyAtk*(v.phase===1?(opts.rain1Atk??1.5):1.5),vol:v,out:false,id});
+        stats.projectiles++;
+      }
+    }
+    for(let j=balls.length-1;j>=0;j--){
+      const a=balls[j];if(a.out){balls.splice(j,1);continue;}
+      const slow=fieldAt(a)&&!opts.noSlow;
+      a.x+=dt*bulletSpeed*(slow?L.skill.params.projectile_move_scale:1);
+      let victim=null,x=100;
+      for(const u of team)if(u.active&&u.y===a.y&&Math.abs(a.x-u.x)<=projectileRadius&&u.x<x){victim=u;x=u.x;}
+      for(const c of civilians)if(!c.gone&&near(a,c)<=projectileRadius**2&&c.x<x){victim=c;x=c.x;}
+      if(victim){hitBall(a,victim,!victim.kind);balls.splice(j,1);}
+      else if(a.x>14.5){a.vol.pass++;a.vol.rows[a.y+1].passed++;stats.missed++;balls.splice(j,1);}
+    }
+    for(let i=explosions.length-1;i>=0;i--){
+      const m=explosions[i];if(t+EPS<m.due)continue;
+      for(const u of team)if(u.active&&near(u,m)<=(1.2+(opts.dronePad??0))**2)hurt(u,m.amount,'phys','无人机溅射',m);
+      for(const c of civilians)if(!c.gone&&near(c,m)<=1.2**2)harmCivil(c,phys(m.amount,c.def),'无人机溅射');
+      explosions.splice(i,1);
+    }
+  }
+
+  function fireBurst(){
+    if(!T?.skillOn||!T.active||t+EPS<T.nextBullet||opts.skipWaves)return;
+    const s=T.skill.params,over=t+EPS>=T.lastCast+T.skill.duration*.5;
+    const [dx,dy]=dirs[T.facing],vertical=dx===0;
+    const half=over?s.overload_half_width:s.normal_half_width,source=vertical?T.x:T.y;
+    const side=vertical?7:14,sgn=dx||dy;
+    const from=Math.min(side,Math.max(0,(vertical?T.y:T.x)-sgn*11));
+    const amount=T.base*s.heatwave_atk_scale*(opts.noArcane?1:1+T.arcane);
+    const salvo=++sequence;
+    for(let k=Math.max(0,source-half);k<=Math.min(source+half,vertical?14:7);k++)
+      fires.push({x:vertical?k:from,y:vertical?from:k,dx,dy,amount,salvo,owner:T});
+    T.nextBullet+=over?s.overload_interval:80/30;
+    if(over&&!T.over){T.over=true;tag('过载','我方火雨加速');}
+  }
+  function runFires(){
+    if(!fires.length)return;
+    const s=T.skill.params;
+    for(let i=fires.length-1;i>=0;i--){
+      const f=fires[i];f.x+=dt*s.wave_speed*f.dx;f.y+=dt*s.wave_speed*f.dy;
+      if(f.x<-.95||f.x>14.95||f.y<-.95||f.y>7.95){fires.splice(i,1);continue;}
+      let first=null,dist=Infinity;
+      for(const e of live){
+        if(!valid(e)||e.air&&opts.noFireAir)continue;
+        const dst=near(f,e);
+        if(dst<=((opts.talRadius??s.projectile_range+.14)**2)+EPS&&dst<dist){first=e;dist=dst;}
+      }
+      if(!first)continue;
+      for(const e of live)if(valid(e)&&(!e.air||!opts.noFireAir)&&near(e,first)<=s.range_radius**2+EPS){
+        const scale=e.lastWave===f.salvo?s.same_wave_repeat_damage_scale:1;e.lastWave=f.salvo;
+        hit(f.owner,e,f.amount,t<e.burstEnd?'element':'arts','簇火',scale);pulse(first,e,'flame');
+      }
+      fires.splice(i,1);
+    }
+  }
+  function elements(){
+    if(opts.noElement)return;
+    for(const e of live){
+      if(!valid(e))continue;
+      if(e.necroEnd>0&&t<=e.necroEnd+EPS&&t>=e.necroTick-EPS){
+        e.necroTick+=d.element.necro.interval;hit(L,e,d.element.necro.damage,'element','凋亡');
+      }
+      if(e.trailUntil>t&&T?.active&&!opts.noTrail){
+        const x=Math.round(e.x),y=Math.round(e.y),key=y*15+x;
+        if(['m','.','S','E'].includes(d.grid[y]?.[x])){
+          const a=tiles.get(key);
+          if(a)a.end=t+T.talent[1].field_duration;
+          else tiles.set(key,{x,y,next:t+T.talent[1].field_interval,end:t+T.talent[1].field_duration});
+        }
+      }
+    }
+    for(const [key,m] of tiles){
+      if(t>m.end+EPS||!T?.active){tiles.delete(key);continue;}
+      if(t+EPS<m.next)continue;
+      m.next+=T.talent[1].field_interval;
+      for(const e of live)if(!e.air&&valid(e)&&Math.round(e.x)===m.x&&Math.round(e.y)===m.y)
+        hit(T,e,T.base*T.talent[1].field_atk_scale,'arts','足迹');
+    }
+  }
+  function cast(u){
+    const skill=u.skill,a=u.casts[u.index];
+    if(u.skillOn||u.sp+EPS<skill.cost)return;
+    if(skill.kind==='AUTO'&&u!==G){
+      u.skillOn=true;u.until=Infinity;u.sp=0;refresh();tag('自动开启',u.name+' · '+skill.name);return;
+    }
+    if(!a||t+EPS<when(a)+triggerLag+(opts.offsets?.[u.code]?.[u.index]??0))return;
+    const delay=fix(t-when(a));
+    stats.castDelay=Math.max(stats.castDelay,delay);
+    u.index++;u.lastCast=t;u.sp=0;u.skillOn=true;u.until=t+(a.stop??skill.duration);
+    if(u===T){u.nextBullet=t+(opts.firstFire??.3);u.over=false;u.lock=null;}
+    refresh();tag('手动开技',u.name+' · '+skill.name,{name:u.name,index:u.index,at:fix(t)});
+    doAction('skill',u,{name:u.name,skill:skill.name,number:u.number,after:a.after??'start',delta:a.at,until:fix(u.until),late:delay});
+  }
+  function texasAtk(u){
+    const alone=!team.some(a=>a.active&&a!==u&&near(u,a)===1);
+    return u.atk0*(1+(u.skillOn?u.parts[1].atk+u.skill.params.atk:0)+(alone?u.parts[0].atk:0));
+  }
+  function texasPulse(u){
+    const params=u.skill.params;
+    u.skillOn=true;u.until=t+u.skill.duration;u.recast=Infinity;
+    for(const e of live)if(valid(e)&&!e.air&&covers(u.area,e,rad)){
+      if(!opts.noTexasDebuff){e.texUntil=t+params.debuff_duration;e.texScale=1+params.magic_resistance;}
+      hit(u,e,texasAtk(u)*params.atk_scale,'arts','阵雨连绵');pulse(u,e,'atk');
+    }
+    tag('落地技能',u.name+' · '+u.cell);
+  }
+  let peak=0,lastDeployment=-1,redeployed=0,movements=0;
+  function unitTimers(){
+    while(t+EPS>=nextDP){dp=Math.min(cfg.maxCost,dp+1);nextDP+=cfg.costIncreaseTime;}
+    for(const u of team)if(u.active&&u.retire&&t>=when(u.retire)+(opts.exitOffsets?.[u.code]??opts.retreatDelay??0)-EPS)retire(u);
+    while(next<team.length&&team[next].at<=t+EPS&&dp>=team[next].cost){
+      const u=team[next],old=team[u.previous],atCell=team[u.occupant];
+      if(t+EPS<lastDeployment+.5||u.deployAfter&&t+EPS<when(u.deployAfter)+(opts.deployLag??0))break;
+      if(old&&(!old.gone||t+EPS<old.leftAt+u.cooldown))break;
+      if(atCell&&(!atCell.gone||t+EPS<atCell.leftAt+.5))break;
+      if(team.filter(a=>a.active).length>=cfg.characterLimit)break;
+      if(u.retire&&when(u.retire)<=t+EPS||t>u.deadline+EPS){invalid='部署时机无效 '+u.name;break;}
+      next++;lastDeployment=t;updateRoster(u);
+      u.active=true;u.since=t;u.ready=t+.4;u.arcane=0;u.lastAtk=t;u.nextArc=t+3;
+      if(old){redeployed++;if(old.cell!==u.cell)movements++;}
+      peak=Math.max(peak,team.filter(a=>a.active).length);
+      doAction(old?'redeploy':'deploy',u,{dp,cost:u.cost,from:old?.cell,cooldown:old?u.cooldown:undefined,
+        waited:old?fix(t-old.leftAt):undefined,after:u.deployAfter?.after,delta:u.deployAfter?.at});
+      dp-=u.cost;
+      tag(old?'再部署':'部署',u.name+' · '+u.cell,{x:u.x,y:u.y,name:u.name});
+      refresh();
+      if(u===X)texasPulse(u);
+    }
+    for(const u of team)if(u.active){
+      if(u.skillOn&&t+EPS>=u.until){
+        if(u===L)clearField();
+        u.skillOn=false;u.since=t;refresh();
+        if(u===T&&u.casts[u.index-1]?.stop&&u.casts[u.index-1].stop<u.skill.duration)doAction('stop',u,{skill:u.skill.name});
+        tag('技能结束',u.name);
+        if(u===H&&u.hp<=-2*u.max){retire(u,true);continue;}
+      }
+      if(G?.active&&(u===U||u===G))draw(u,u.max*G.parts[1].hp_recovery_per_sec_by_max_hp_ratio*regen*dt);
+      if(u===H&&u.hp<=0&&t-u.lastHit>=H.talent[0]['hsgma2_t_1[heal].interval']){
+        u.hp+=u.max*.05*dt*regen;
+        if(u.hp>0){u.status=0;tag('我执结束',u.name);}
+      }
+      if(t+EPS>=u.burnTick&&hasBurn(u)){
+        const loss=ign['dragon_fire.baseDamage']+ign['dragon_fire.addOnDamage']*Math.min(1,(t-u.burnStart)/ign['dragon_fire.addOnDuration']);
+        hurt(u,loss*(opts.dot??1),'true','灼息');u.burnTick+=1;
+      }
+      if(!u.active)continue;
+      if(u===T&&t>=u.nextArc-EPS){
+        T.arcane=Math.min(T.talent[0].arcane_max,T.arcane+T.talent[0].arcane_step);
+        T.nextArc=t+T.talent[0].arcane_step_interval;
+      }
+      for(let j=u.hots.length-1;j>=0;j--){
+        const h=u.hots[j];
+        if(t+EPS<h.next)continue;
+        if(u!==H||u.hp>0)draw(u,h.amount);
+        h.next++;if(!--h.count)u.hots.splice(j,1);
+      }
+      if(u===X&&t+EPS>=u.recast)texasPulse(u);
+      if(!u.skillOn&&t>u.since+EPS&&t>=(u.spLock??0)){
+        u.sp=Math.min(u.skill.cost*(u===G?u.skill.params.cnt:1),u.sp+dt*clock);
+      }
+      cast(u);
+    }
+  }
+  function choose(u){
+    const medic=u===E;
+    const list=[];
+    if(medic){
+      for(const a of team)if(a.active&&a.hp>0&&a.hp<a.max-EPS&&nearAll(u,a))list.push(a);
+      list.sort((a,b)=>a.hp/a.max-b.hp/b.max);
+      return list.slice(0,u===E?(u.skillOn?2:1):3);
+    }
+    if(u===T&&u.skillOn)return list;
+    const air=u===L||u===G||u===H&&u.skillOn;
+    for(const e of live)if(valid(e)&&(!e.air||air)&&(e.blocker===u||nearAll(u,e)))list.push(e);
+    const score=e=>(e.blocker===u?10000:0)+(e.kind==='stone'?500:0)-e.left-e.id*.0001;
+    list.sort((a,b)=>score(b)-score(a));
+    const cap=u===U?u.block:u.skillOn?u.skill.params['attack@max_target']??1:1;
+    return list.slice(0,cap);
+  }
+  function execute(u,lock){
+    const buff=u.skillOn?u.skill.params:{};
+    for(const e of lock.targets){
+      if(u===E){
+        if(!e.active||e.hp<=0)continue;
+        draw(e,heal*u.base);pulse(u,e,'heal');
+        if(u===E){
+          const b=E.parts[1];if(e.hots.length>=b.max_stack_cnt)e.hots.shift();
+          e.hots.push({next:t+1,count:b.duration,amount:b.heal_scale*heal*u.base});
+        }
+        continue;
+      }
+      if(!valid(e))continue;
+      pulse(u,e,'atk');
+      if(u===H){
+        const extra=Math.min(1,(1-Math.max(0,u.hp)/u.max)/(1-u.parts[1].min_hp_ratio));
+        const atk=u.atk0*(1+(buff.atk??0)+extra*u.parts[1].min_atk+(extra>=1?u.parts[1].atk:0));
+        for(let k=0;k<(u.skillOn?2:1);k++){
+          hit(u,e,atk,u.skillOn?'arts':'phys','地狱变相');
+          hit(u,e,atk*u.parts[0].atk_scale,'arts','无迹');
+        }
+      }else if(u===U)hit(u,e,u.base,'phys','普攻',e.blocker?u.parts[0].damage_scale:1);
+      else if(u===G)hit(u,e,u.base*(lock.hook?u.skill.params.atk_scale:1)*(e.kind!=='drone'&&e!==foe?u.talent[1].atk_scale:1),'phys','普攻');
+      else if(u===T)hit(u,e,u.base*(1+u.arcane),'arts','普攻');
+      else if(u===L){
+        hit(u,e,u.base,'arts','普攻');
+        if(includeBonus&&rnd()<L.parts[2].prob){
+          const add=live.filter(o=>valid(o)&&nearAll(L,o));
+          if(add.length){const z=add[Math.floor(rnd()*add.length)];hit(L,z,u.base*L.parts[2].atk_scale,'arts','语汇演化');
+            if(t<z.necroEnd)hit(L,z,u.base*L.parts[2].element_atk_scale,'element','语汇演化');
+            z.slowUntil=t+L.parts[2].sluggish;}
+        }
+      }else if(u===X){
+        if(u.skillOn)for(let k=0;k<2;k++)hit(u,e,texasAtk(u),'arts','阵雨连绵');
+        else hit(u,e,texasAtk(u),'phys','普攻');
+      }
+    }
+  }
+  function action(u){
+    if(!u.active)return;
+    if(u.lock&&t>=u.lock.due-EPS){execute(u,u.lock);u.lock=null;}
+    if(t+EPS<u.ready||u.lock)return;
+    const targets=choose(u);if(!targets.length)return;
+    const hook=u===G&&u.sp>=G.skill.cost&&!opts.noHook;
+    if(hook){u.autocasts++;u.sp-=u.skill.cost;u.spLock=t+1.25;}
+    u.lock={targets,hook,due:t+Math.min(u.intervalNow*.87,wind+(u.block0?0:.17)+shotDelay)};
+    if(u===T){u.arcane=Math.max(0,u.arcane-u.talent[0].arcane_step);u.lastAtk=t;u.nextArc=t+3;}
+    u.attacks++;u.ready=t+u.intervalNow/(u===X&&!u.kills?1+u.talent[1].attack_speed/100:1);
+  }
+  function takeFrame(){
+    frames.push({t:fix(t),dp,k: defeated,wave:currentWave+1,safe:escaped.length,loss:neutralLoss.length,injured:damaged,leak:leaks.length,
+      team:team.map(u=>!u.active?u.dead?[0,0,0,0,0,0]:null:[Math.ceil(u.hp),u.max,u.skillOn?Math.ceil(u.until===Infinity?-1:u.until-t):0,Math.floor(u.sp),u.tied,hasBurn(u)?Math.ceil(u.burnEnd-t):0]),
+      boss:foe&&!foe.gone?[fix(foe.x),fix(foe.y),Math.ceil(foe.hp),foe.max,foe.phase,foe.phase===2?Math.ceil(Math.max(0,foe.immune-t)):0]:null,
+      mob:live.filter(e=>e!==foe&&!e.gone).map(e=>[e.id,fix(e.x),fix(e.y),e.kind,Math.ceil(e.hp),e.max,e.blocker?.i??-1]),
+      civ:civilians.filter(e=>!e.gone).map(e=>[e.id,fix(e.x),fix(e.y),Math.ceil(e.hp)]),
+      balls:balls.filter(a=>!a.out).map(a=>[fix(a.x),a.y]),fires:fires.map(a=>[fix(a.x),fix(a.y)]),stacks,swallowed:stats.swallowed,blocked:stats.hitAlly});
+  }
+  refresh();
+  for(tick=0;tick<=maxTime*hz;tick++){
+    t=tick/hz;
+    unitTimers();arrivals();bossTurn();
+    for(const e of civilians)if(!e.gone)advance(e,true);
+    for(const e of live)enemyTurn(e);
+    weather();fireBurst();runFires();elements();
+    for(const u of team)action(u);
+    for(let i=live.length-1;i>=0;i--)if(live[i].gone)live.splice(i,1);
+    done=defeated+leaks.length===39&&civCount===12&&civilians.every(c=>c.gone)&&!balls.length;
+    if(capture&&(tick%step===0||done))takeFrame();
+    if(invalid||done||stopLoss&&(leaks.length||deaths.length||damaged||stats.remnant))break;
+    if(foe?.gone&&foe.hp>0&&!phases.end)break;
+  }
+  const missing=team.filter(u=>u.index<u.casts.length||u.retire&&!u.gone||!u.gone&&!u.active).map(u=>u.name);
+  const perfect=!invalid&&done&&defeated===39&&escaped.length===12&&!leaks.length&&!deaths.length&&!neutralLoss.length&&!missing.length&&stats.remnant===0;
+  return {eligible:perfect&&!damaged,perfect,total:39,kills:defeated,evacuated:escaped.length,civHit:damaged,deadCiv:neutralLoss.length,leaks:leaks.length,
+    losses:leaks,deaths,neutralLoss,missing,stats,invalid,peak,redeployed,movements,used:new Set(team.map(u=>u.code)).size,
+    time:fix(t),phases:Object.fromEntries(Object.entries(phases).map(([k,v])=>[k,fix(v)])),actions,low:fix(low),lowInfo,rain,
+    details:team.map(u=>({name:u.name,code:u.code,max:u.max,low:fix(u.low),at:fix(u.lowAt),hp:Math.ceil(u.hp),kills:u.kills,damage:Math.round(u.damage),
+      boss:u.bossDamage.map(Math.round),fire:u.fireHits,taken:Math.round(u.taken),healed:Math.round(u.healing),casts:u.index})),
+    ...(trace||capture?{events,outcomes,escaped}:{}),...(trace?{logs}:{}),...(capture?{frames,hits}:{})};
+}
+const $=id=>document.getElementById(id);
+const {d,cards}=JSON.parse($('payload').textContent);
+const xml=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const fmt=t=>!Number.isFinite(t)?'—':String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+const stamp=t=>fmt(Math.round(t));
+const num=x=>Math.round(x).toLocaleString('zh-CN');
+const tile=64,cx=x=>66+tile*x,cy=y=>51+tile*y;
+const arrow={N:'↑',E:'→',W:'←',S:'↓'};
+const color={T:'#ac4637',L:'#2564ae',E:'#00775f',H:'#73528d',G:'#156b72',U:'#8c5326',X:'#674292'};
+const short={T:'塔',L:'逻',E:'羊',U:'乌',G:'歌',H:'熊',X:'德'};
+const roles={T:'日冕重烈朝左覆盖战场',L:'三技能覆盖范围内的火球',E:'持续治疗 · 一技能自动',H:'单独防守未覆盖的平民路',U:'阻挡后续路线 · 二技能自动',G:'防守下方路线，给深海猎人减伤'};
+const nameSkill=u=>u.skill.name+' · '+u.number+' 技能'+(u.sl>7?'专'+['','一','二','三'][u.sl-7]:u.sl+'级');
+const text=(x,y,s,size=16,c='#f3ffff',w=600,cls='')=>'<text text-anchor="middle" class="'+cls+'" x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" font-weight="'+w+'">'+xml(s)+'</text>';
+const rect=(x,y,w,h,fill,r=7,stroke='none',sw=1)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" stroke="'+stroke+'" stroke-width="'+sw+'" fill="'+fill+'"/>';
+const dot=(x,y,r,c,s='none',n=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+n+'"/>';
+const line=(s,c,w,f='none')=>'<path d="'+s+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
+const group=(x,y,s,a='')=>'<g transform="translate('+x+' '+y+')" '+a+'>'+s+'</g>';
+let index=0,selected,mode='base',movie,units,time=0,playing=false,raf,last,follow=true,focus=0,area=true,routes=false,frame=-1,mostRecent=-1,toastTimer;
+const options=[['base','原方案'],['delay','晚撤试算'],['hold','星熊留在下路'],['top','星熊直上顶路'],['keepL','逻各斯不换台'],['stayT','塔露拉不撤'],['late','逻各斯晚 8 秒'],['omit','去掉斩业星熊'],['noT','取消最后一次日冕']];
+const stage=$('map'),slider=$('scrub');
+const rate=()=>Number($('speed').value);
+const liveAt=(code,f)=>units.findIndex((u,j)=>u.code===code&&f.team[j]?.[1]>0);
+function toast(s){clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,2700);}
+function build(){
+  let base='';
+  for(let i=0;i<15;i++)base+=text(cx(i),13,String.fromCharCode(65+i),15,'#a9c8d5',600,'num');
+  for(const [y,row]of d.grid.entries()){
+    base+=text(15,cy(y)+5,y+1,16,'#a9c8d5',600,'num');
+    for(const [x,k]of [...row].entries()){
+      const col=({'#':'#1c3949',m:'#d3cdb5',h:'#698c9e','.':'#918d80',E:'#205a86',S:'#743f3a'})[k];
+      let body=rect(-30.6,-30.6,61.2,61.2,col,5,k==='S'?'#fe8f7e':k==='E'?'#80d2ff':'none',1.8);
+      if(k==='#')body+=dot(0,0,2,'#3a5564');
+      if(k==='h')body+=line('M-10 3L0-7 10 3M-10 11L0 1 10 11','#96b7c5',2.5);
+      if(k==='S'||k==='E')body+=text(0,0,k==='E'?'◇':x>10?'«':'»',28,k==='E'?'#b0e2ff':'#ffc7bd')+text(0,21,k==='E'?'目标':x>10?'平民':'入口',13);
+      if(k==='.')body+=line('M-30 0L0-30M-30 20L20-30M-20 30L30-20M0 30L30 0','#c5bca7',1);
+      base+=group(cx(x),cy(y),body);
+    }
+  }
+  stage.innerHTML=base+'<g id="overlay" pointer-events="none"></g><g id="groupOps"></g><g id="groupMob" pointer-events="none"></g><g id="fx" pointer-events="none"></g>';
+}
+function drawOverlay(f){
+  let layer='';
+  if(routes){
+    for(const [i,r]of [[27,'#85322e'],[6,'#35718a'],[7,'#35718a']]){
+      const a=d.routes[i];layer+='<path d="M'+a.map(p=>cx(p.x)+' '+cy(p.y)).join('L')+'" stroke="'+r+'" stroke-width="3.2" stroke-dasharray="8 6" opacity=".85" fill="none"/>';
+      for(const p of a)if(p.wait)layer+=group(cx(p.x),cy(p.y),rect(-20,-12,40,24,'#813e32')+text(0,6,p.wait+'s',15));
+    }
+  }
+  if(area&&units[focus]){
+    const u=units[focus],active=f.team[focus]?.[2];
+    const box=u.code==='L'||active?u.area:u.normal;
+    for(const [x,y]of box)layer+=group(cx(x),cy(y),rect(-30,-30,60,60,'#5ee0bd44',5,'#27b59d',2.8));
+    $('fieldHint').textContent=u.name+' · '+(u.code==='L'||active?'技能范围':'普通范围');
+    if(u.code==='T'&&active)$('fieldHint').textContent='塔露拉 · 簇火自右向左';
+  }else $('fieldHint').textContent=routes?'红线为黑蛇原路径':'点击干员看范围';
+  const returning=movie.actions.find(x=>x.kind==='redeploy'&&x.from!==x.cell&&x.at>=time-2&&x.at<=time+9);
+  if(returning){
+    const p=whereH(returning.from),q=whereH(returning.cell);
+    const x=cx(p.x),y=cy(p.y),v=cx(q.x),w=cy(q.y);
+    const mid=(x+v)/2+30;
+    layer+='<path d="M'+x+' '+y+' Q '+mid+' '+(y+w)/2+' '+v+' '+w+'" stroke="#ffc068" stroke-width="4" stroke-dasharray="6 5" fill="none"/>'+
+      group(x,y,dot(0,0,20,'#2a4454','#ffcd7e',2)+text(0,5,'原',15,'#ffe4b6'))+
+      group(v,w,rect(-30,-29,60,58,'none',9,'#ffbd60',3));
+    $('fieldHint').textContent=returning.name+'　'+returning.from+' → '+returning.cell;
+  }
+  $('overlay').innerHTML=layer;
+}
+function draw(f){
+  let friends='',mobs='',effects='';
+  const next=movie.actions.find(a=>['deploy','redeploy'].includes(a.kind)&&a.at>time+.001);
+  for(const [j,u] of units.entries()){
+    const a=f.team[j],c=color[u.code];
+    if(!a&&(u.i!==next?.index||units.some((p,j)=>p.cell===u.cell&&f.team[j]?.[1])))continue;
+    const k=a?.[0],on=a?.[2],name=u.name==='纯烬艾雅法拉'?'纯烬艾雅':u.name;
+    let body='';
+    if(!a)body=rect(-26,-25,52,50,'#173647c4',7,'#fff',2).replace('<rect','<rect stroke-dasharray="4 5"')+text(0,-3,short[u.code]+arrow[u.facing],20)+text(0,17,u.pass>1?'再部署':'待放',13);
+    else if(!a[1])body=text(0,8,'×',29,'#9a311e',700);
+    else{
+      body=rect(-26,-26,52,50,c,7,on?'#ffe5a1':'#e1f6ff',on?3:1.6)+text(0,-3,short[u.code]+arrow[u.facing],20)+text(0,15,name,name.length>=4?11:13)+
+        rect(-24,26,48,4,'#284156',2)+rect(-24,26,Math.min(48,48*Math.abs(k)/a[1]),4,k>0?'#5ce8b4':'#e67f42',2);
+      if(on>0)body+=group(20,-21,dot(0,0,12,'#ffe5a1','#624a25',1)+text(0,4,on,13,'#503319',700,'num'));
+      if(a[5])body+=group(-22,-22,dot(0,0,10,'#a93c2d','#ffa970',2)+text(0,4,'灼',11));
+    }
+    friends+=group(cx(u.x),cy(u.y),'<title>'+xml(u.name+' '+u.cell+' '+(a?'生命 '+k+'/'+a[1]:'待部署'))+'</title>'+body,'data-op="'+j+'"');
+  }
+  const stacked={};
+  for(const [id,x,y,hp] of f.civ){
+    const g=Math.round(x*2)+','+Math.round(y*2),n=stacked[g]??0;stacked[g]=n+1;
+    const c=hp<3500?'#f6a994':'#80efbe';
+    mobs+=group(cx(x)+13*n,cy(y)-10*n,dot(0,0,16,c,'#235e53',2)+text(0,5,'民',14,'#16443f',750));
+  }
+  for(const [id,x,y,k,hp,max,blocked] of f.mob){
+    const u=units[blocked],a=x-(u?.x??0),b=y-(u?.y??0),len=Math.hypot(a,b)||1;
+    const x0=cx(u?u.x+.66*a/len:x),y0=cy(u?u.y+.66*b/len:y);
+    const size=k==='drone'?17:k==='caster'?15:12;
+    mobs+=group(x0,y0,dot(0,0,size,k==='drone'?'#7f4d6f':'#b74939','#502c28',2)+text(0,5,({drone:'机',caster:'术',guard:'兵',hound:'兽'})[k],13)+
+      (hp<max?rect(-17,-size-7,34,3,'#512916',1)+rect(-17,-size-7,34*hp/max,3,'#ff9377',1):''));
+  }
+  let label='等待黑蛇登场',life='60,000 + 90,000',frac=0;
+  if(f.boss){
+    const [x,y,hp,max,phase,shield]=f.boss;label=phase===1?'第一阶段':phase===0?'首次归零 · 火雨':phase===3?'二次归零 · 火雨':shield?'狂暴 · 无敌 '+shield+' 秒':'第二阶段 · 狂暴';
+    life=num(hp)+' / '+num(max);frac=hp/max;
+    if(phase===1||phase===2){
+      mobs+=group(cx(x),cy(y),line('M0 -25L24 0L0 25L-24 0Z',shield?'#bb99ee':'#ffb584',3,shield?'#554573':'#812f25')+text(0,6,shield?'免':'蛇',17));
+    }
+  }else if(f.k===39){label='黑蛇已退场';life='等待平民撤离';}
+  $('phase').textContent=label;$('hp').textContent=life;$('bar').style.width=(frac*100)+'%';
+  for(const [x,y] of f.fires)if(y>=1&&y<=6)effects+=group(cx(x),cy(y),line('M13 -4L-9 0L13 4','#8fdbff',3,'#5588a3'));
+  const accum=new Map();
+  for(const [x,y] of f.balls){
+    const key=Math.round(x*4)+'@'+y;
+    if(!accum.has(key))accum.set(key,[x,y,0]);accum.get(key)[2]++;
+  }
+  for(const [x,y,n] of accum.values()){
+    const idx=liveAt('L',f),speed=f.team[idx]?.[2]&&covers(units[idx].area,{x,y});
+    const star=speed?'#ffdb94':'#ffab57';
+    effects+=group(cx(x),cy(y),line('M-12 -4L9 0L-12 4',star,3,'#944413')+dot(4,0,5.6,star,'#a65b22',1));
+  }
+  for(const [at,x,y,v,w,k] of movie.hits){
+    if(at>time+.01)break;
+    if(time-at>.18||k==='flame')continue;
+    const c=k==='heal'?'#76f2ab':k==='hit'?'#f9a685':'#8be8ff';
+    effects+=line('M'+cx(x)+' '+cy(y)+'L'+cx(v)+' '+cy(w),c,2.4);
+  }
+  const erased=movie.events.findLast(e=>e.key==='清除火球'&&e.at<=time&&time-e.at<1.15);
+  if(erased)effects+=group(511,235,rect(-108,-24,216,48,'#0c4e49',10,'#90ffe5',2)+text(0,7,'清除 '+erased.number+' 枚火球',22));
+  $('groupOps').innerHTML=friends;$('groupMob').innerHTML=mobs;$('fx').innerHTML=effects;
+  drawOverlay(f);
+}
+const cueText=a=>a.kind==='deploy'?a.name+' '+a.cell+' '+arrow[a.facing]:a.kind==='redeploy'?'再部署 '+a.name+' '+a.cell+arrow[a.facing]:a.kind==='retreat'?'撤退 '+a.name+' '+a.cell:a.kind==='stop'?'关闭 '+a.name+'技能':'开 '+a.name+' '+a.number+' 技能';
+function detail(a){
+  if(a.kind==='deploy')return a.cost+' 费 · '+(a.code==='H'&&a.cell[1]!=='2'?'先拦截下路，再转去上路':a.code==='L'&&a.cell!=='I5'?'先在高台清场':a.code==='X'?'落地触发二技能':roles[a.code]);
+  if(a.kind==='retreat')return '返 '+a.refund+' 费 · '+fmt(a.readyAt)+' 起可再部署';
+  if(a.kind==='redeploy')return a.from+' → '+a.cell+' · '+a.cost+' 费 · 间隔 '+a.waited+' 秒';
+  if(a.kind==='stop')return '提前结束本轮，开始回技力';
+  if(a.after==='first'||a.after==='second')return (a.after==='first'?'第一次':'第二次')+'血条清空后约 '+a.delta+' 秒，技力够就开';
+  if(a.after==='open')return '第二阶段无敌结束后约 '+a.delta+' 秒，技力足够再开';
+  return a.skill+(a.code==='T'?' · 等技能就绪':'');
+}
+function setPanel(){
+  const a=movie.actions;
+  $('commands').innerHTML=a.map((o,i)=>'<button class="move" style="--c:'+color[o.code]+'" data-jump="'+o.at+'"><span class="order">'+(i+1)+'</span><span class="inside"><span class="row"><strong>'+xml(cueText(o))+'</strong><time>'+stamp(o.at)+'</time></span><span class="hint">'+xml(detail(o))+'</span></span></button>').join('');
+  $('state').textContent=mode!=='base'?(movie.eligible?'对照达标':'对照未达标'):selected.robust?'模拟通过':'部分检查未过';
+  $('state').classList.toggle('negative',!movie.eligible||mode==='base'&&!selected.robust);
+  $('result').textContent='歼敌 '+movie.kills+'/39　平民受伤 '+movie.civHit+'　漏怪 '+movie.leaks;
+  const s=selected;
+  $('scores').innerHTML=mode==='base'?[['专项',s.checks],['交叉',s.grid],['扰动',s.trials]].filter(([key,p])=>p?.[1]).map(([key,p])=>'<span>'+key+'<b>'+p.join('/')+'</b></span>').join(''):'';
+  $('description').textContent=movie.stats.remnant?'触发未覆盖的聚合体分支，后续仅供定位。':mode==='base'?(s.robust?'结果基于模型，不能折算通关概率。':'仅供挑战，实战留意下路和点燃目标。'):'只改变所选条件。歼敌 '+movie.kills+'，干员倒下 '+movie.deaths.length+'，平民阵亡 '+movie.deadCiv+'。';
+  $('strategy').textContent=mode==='base'?s.notes+' 时刻按一倍速估算，击杀数用于定位。':({delay:'只推迟所选干员的撤退。冷却未好时暂缓再部署，费用、后续技能和战况一并重算。修改后只计算基准战斗。',hold:'保留第一次站位，全程不撤斩业星熊。中段仍能守住下路，第 2 行无人接火球。',top:'斩业星熊从第一次部署就守顶路，下路失去了中段输出。',keepL:'逻各斯继续留在初始高台，观察火雨到达后哪些格子不再受到保护。',stayT:'塔露拉第一次部署后不撤退，按原开技时机继续推演。',late:'防守用的两次延异视阈均推迟 8 秒，观察右侧平民与上路输出。',omit:'移除斩业星熊，其他部署仍按原时刻等待。逻各斯覆盖不到第 2 行。',noT:'取消塔露拉最后一次开技。若进入能量聚合体分支，后续仅供定位。'})[mode];
+  $('lineup').textContent=movie.used+' 人编队　·　'+movie.actions.filter(a=>a.kind==='retreat').length+' 次撤退　·　'+movie.redeployed+' 次再部署';
+  const marks=movie.events.filter(e=>['过载','清除火球','第一条血归零','第二条血归零','阻挡黑蛇','平民受伤'].includes(e.key));
+  $('evidence').innerHTML=marks.slice(0,12).map(e=>'<button data-jump="'+e.at+'">'+fmt(e.at)+' '+xml(e.key)+'</button>').join('');
+  const rows=movie.rain;
+  $('split').innerHTML='<table><thead><tr><th>轮次</th><th>清除</th><th>干员接住</th><th>击中平民</th><th>飞出</th></tr></thead><tbody>'+rows.map((r,j)=>'<tr><td>第 '+(j+1)+' 轮</td><td class="safe">'+r.clean+'</td><td>'+r.blocked+'</td><td class="'+(r.civil?'bad':'safe')+'">'+r.civil+'</td><td>'+r.pass+'</td></tr>').join('')+'</tbody></table><p>按第 2 至第 7 行统计。现场共 '+movie.stats.projectiles+' 枚，'+movie.stats.swallowed+' 枚被清除。平民是单独的保护目标。</p>';
+}
+
+function timeline(){
+  const z=movie.phases,max=movie.time;
+  const bars=[[0,'#dce7e4'],[z.boss,'#a9d4dd'],[z.first,'#f5b36e'],[z.return,'#b5aacc'],[z.open,'#d18a85'],[z.second,'#f5b36e'],[z.end,'#dce7e4'],[max,'']].filter(a=>Number.isFinite(a[0])&&a[0]<=max).sort((a,b)=>a[0]-b[0]);
+  $('phases').innerHTML=bars.slice(0,-1).map(([a,c],i)=>'<span style="background:'+c+';width:'+100*(bars[i+1][0]-a)/max+'%"></span>').join('');
+  $('ticks').innerHTML=Array.from({length:6},(_,i)=>'<span>'+fmt(max*i/5)+'</span>').join('');
+  let prev=-100;
+  $('pins').innerHTML=movie.actions.map((a,i)=>{
+    const lower=a.at-prev<max*.054;if(!lower)prev=a.at;
+    return '<button data-jump="'+a.at+'" class="'+(lower?'low':'')+'" style="left:'+100*a.at/max+'%;--c:'+color[a.code]+'" title="'+stamp(a.at)+' '+xml(cueText(a))+'">'+(i+1)+'</button>';
+  }).join('');
+  slider.max=max;$('duration').textContent='/ '+fmt(max);
+  const fail=movie.events.find(e=>['平民受伤','漏怪','倒下','召唤分支'].includes(e.key));
+  const moves=movie.actions.filter(a=>a.kind==='redeploy').map(a=>[(a.code==='H'?'星熊':a.name)+'换位',a.at-4]);
+  const key=[['开局',0],...moves,['首轮火雨',z.first],['清除前',z.first+29],['无敌结束',z.open],['第二轮',z.second],['黑蛇退场',z.end],['撤离完毕',max]];
+  if(fail)key.unshift(['首个偏差',Math.max(0,fail.at-2)]);
+  $('jumps').innerHTML=key.filter(v=>Number.isFinite(v[1])).map(([name,v])=>'<button data-jump="'+v+'" class="'+(name==='首个偏差'?'negative':name.includes('火雨')||name==='第二轮'?'pale':'')+'">'+name+'</button>').join('');
+}
+function paint(force=false){
+  let a=0,b=movie.frames.length-1;
+  while(a<b){const mid=Math.ceil((a+b)/2);if(movie.frames[mid].t<=time+.001)a=mid;else b=mid-1;}
+  if(frame===a&&!force)return;
+  frame=a;const f=movie.frames[a];
+  const curr=movie.actions.findLastIndex(o=>time>=o.at-.001);
+  const next=movie.actions[curr+1],just=movie.actions[curr]&&time-movie.actions[curr].at<1.35;
+  const now=just?movie.actions[curr]:next;
+  const cueIndex=just||!next?curr:curr+1;
+  if(force||cueIndex!==mostRecent){
+    mostRecent=cueIndex;
+    if(follow){
+      const during=f.balls.length>0&&units.some(u=>u.code==='L');
+      const target=during?liveAt('L',f):now?.index??liveAt('L',f);
+      if(target>=0)focus=target;
+    }
+    const holder=$('commands'),children=[...holder.children];
+    children.forEach((btn,i)=>{btn.setAttribute('aria-current',String(i===cueIndex));btn.classList.toggle('past',i<cueIndex);});
+    const el=children[cueIndex];
+    if(el){
+      const y=el.offsetTop-children[0].offsetTop;
+      if(y<holder.scrollTop||y+el.offsetHeight>holder.scrollTop+holder.clientHeight)holder.scrollTop=Math.max(0,y-holder.clientHeight*.30);
+    }
+  }
+  $('kills').textContent=f.k;$('leaks').textContent=f.leak;$('dp').textContent=f.dp;
+  $('none').textContent=f.injured;$('none').style.color=f.injured?'#ff907e':'#92f0c9';
+  $('none').parentElement.title='已撤离 '+f.safe+' 人，场内 '+f.civ.length+' 人，已受伤 '+f.injured+' 人';
+  let title='',body='';
+  const negative=!!(f.leak||f.injured||f.team.some(a=>a&&a[1]===0));
+  if(negative){
+    title='出现偏差 · '+(f.injured?f.injured+' 位平民受伤':f.leak?f.leak+' 个漏怪':'干员倒下');
+    body='本轮对照仅供复盘，切回原方案查看同一时刻。';
+  }else if(just){title=cueText(now);body=detail(now);}
+  else if(f.balls.length){
+    title='场上火球 '+f.balls.length+' 枚 · 已清除 '+f.swallowed;
+    body='累计由干员接下 '+f.blocked+' 枚，注意右侧平民。'+(next&&next.at-time<6?'即将操作 '+cueText(next):'');
+  }else if(next){
+    title='下一步 · '+cueText(next);body=detail(next)+'，约 '+Math.ceil(next.at-time)+' 秒后。';
+  }else{
+    title=f.k===39?'敌人已清完 · '+f.safe+' 人已撤离':'无需继续操作';
+    body='累计清除 '+f.swallowed+' 枚，干员接下 '+f.blocked+' 枚。'+(f.safe<12?'模型延伸至最后一人撤离。':'平民全部安全撤离。');
+  }
+  $('cue').innerHTML='<b>'+xml(title)+'</b><span>'+xml(body)+'</span>';$('cue').classList.toggle('negative',negative);
+  const cooling=movie.actions.filter(a=>a.kind==='retreat'&&a.at<=time&&movie.actions.some(b=>b.kind==='redeploy'&&b.code===a.code&&b.pass===a.pass+1&&b.at>time));
+  $('cooldown').hidden=!cooling.length;
+  $('cooldown').textContent=cooling.map(a=>a.name+(a.readyAt>time?' 冷却 '+Math.ceil(a.readyAt-time)+' 秒':' 已就绪')).join('　');
+  $('time').value=document.activeElement===$('time')?$('time').value:fmt(time);slider.value=time;
+  draw(f);
+}
+function pause(){
+  playing=false;cancelAnimationFrame(raf);$('play').textContent='▶';$('play').setAttribute('aria-label','播放');
+}
+function seek(v){if(!Number.isFinite(v))return;pause();follow=true;time=Math.max(0,Math.min(movie.time,v));paint(true);}
+function tick(now){
+  if(!playing)return;
+  const next=Math.min(movie.time,time+Math.min(160,now-last)*.001*rate());last=now;
+  if($('pause-step').checked){
+    const action=movie.actions.find(a=>a.at>time+.001&&a.at<=next+.001);
+    if(action){seek(action.at);return;}
+  }
+  time=next;paint();if(time>=movie.time)pause();else raf=requestAnimationFrame(tick);
+}
+function play(){
+  if(playing){pause();return;}
+  if(time>=movie.time)time=0;
+  playing=true;follow=true;last=performance.now();
+  $('play').textContent='Ⅱ';$('play').setAttribute('aria-label','暂停');raf=requestAnimationFrame(tick);
+}
+// A single changed input. The simulation still enforces deployment order,
+ // actual DP and the cooldown after the revised retreat.
+function setDelay(v){
+  $('lag').value=String(v);
+  select(index,+v?'delay':'base');
+}
+$('lag').oninput=()=>{pause();$('lagValue').textContent='+'+$('lag').value+' 秒';};
+$('lag').onchange=()=>setDelay(+$('lag').value);
+$('actor').onchange=()=>setDelay(+$('lag').value);
+$('edge').onclick=()=>setDelay(43);
+$('clearLag').onclick=()=>setDelay(0);
+function canCompare(key){
+  if(key==='base')return true;
+  try{
+    const {training,level,elite,skillLevel,trust}=selected.request;
+    layoutH(d,contrastH(selected.plan,key),{training,level,elite,skillLevel,trust});
+    return true;
+  }catch{return false;}
+}
+function select(i,m='base',at=null){
+  if(!cards[i])i=0;
+  if(selected!==cards[i]){
+    const choices=cards[i].plan.filter(a=>a.retire&&cards[i].plan.some(b=>b!==a&&a.name===b.name))
+      .map(a=>Object.values(d.pool).find(p=>p.name===a.name)).filter(Boolean);
+    $('actor').innerHTML=[...new Set(choices)].map(p=>'<option value="'+p.code+'">'+xml(p.name)+'</option>').join('');
+    if(choices.some(a=>a.code==='H'))$('actor').value='H';
+    $('delays').hidden=!choices.length;
+  }
+  if(m!=='delay')$('lag').value=0;
+  const lag=+$('lag').value,code=$('actor').value;
+  $('lagValue').textContent='+'+lag+' 秒';
+  pause();selected=cards[i];mode=m;index=i;
+  const plan=contrastH(selected.plan,m);
+  let opts={capture:true,trace:true,step:2};
+  if(lag)opts.exitOffsets={[code]:lag};
+  const {training,level,elite,skillLevel,trust}=selected.request;
+  // Controls on the comparison panel are counterfactuals. Keep training
+  // constant even when the alternative deliberately violates the request.
+  units=layoutH(d,plan,mode==='base'?selected.request:{training,level,elite,skillLevel,trust});
+  movie=runH(d,units,opts);
+  const left=movie.actions.find(a=>a.kind==='retreat'&&a.code===code);
+  const again=movie.actions.find(a=>a.kind==='redeploy'&&a.code===code);
+  $('shift').textContent=left?left.name+'　'+stamp(left.at)+' 撤退　'+stamp(left.readyAt)+' 就绪　'+(again?stamp(again.at)+' 再部署':'未再部署')+
+    (lag?'　·　'+(movie.eligible?'基准达标':'未达标')+'，漏怪 '+movie.leaks+'，平民受伤 '+movie.civHit:''):'释放滑块，按原方案重算晚撤的影响。';
+  frame=-1;mostRecent=-1;
+  $('variants').innerHTML=cards.map((c,j)=>'<button aria-pressed="'+(j===index)+'" data-pick="'+j+'">'+xml(c.title)+'</button>').join('');
+  $('variants2').innerHTML=options.filter(([key])=>key!=='delay'&&availableH(selected.plan,key)&&canCompare(key)).map(([key,title])=>'<button data-compare="'+key+'" aria-pressed="'+(key===mode)+'">'+title+'</button>').join('');
+  $('source').textContent='CN '+d.rev.slice(0,8)+' · 模型 '+d.model;
+  build();setPanel();timeline();
+  const failure=movie.events.find(e=>['平民受伤','漏怪','倒下','召唤分支'].includes(e.key));
+  const change=lag?again:movie.actions.findLast(a=>a.kind==='redeploy');
+  seek(at??(failure?Math.max(0,failure.at-2):change?change.at-4:Math.max(0,(movie.phases.first??0)+25)));
+}
+function modal(title,s){
+  pause();$('modal-title').textContent=title;$('modal-body').innerHTML=s;$('panel').showModal();
+}
+$('info').onclick=()=>{
+  const a=selected,z=movie.phases;
+  modal('证据、假设和风险',
+    '<p>H8-4 独立数值模拟，尚未实战。39 个敌人、12 名平民，分别计数。平民无伤为额外挑战。模型追踪至三批平民全部走出，不以此推断实际结算时刻。</p>'+
+    '<h3>两次血条清空</h3><p>黑蛇 60,000 → 90,000。第一条血归零后 5 秒进入持续 28 秒的火雨，再有 15 秒无敌。第二次再触发一轮火雨。模型只认可第二条血在召唤能量聚合体前结束的路线。</p>'+
+    '<p>本次第一条血 '+fmt(z.first)+'，第二条血 '+fmt(z.second)+'。实际按血条归零重新计时，技能未好时等就绪。灼息、引爆、同帧先后、敌方火球速度和撞击、转角、占格、普通攻击前摇、过载和自动回复均有近似。</p>'+
+    '<h3>为什么用这个站位</h3><p>逻各斯 I5 向左时，延异视阈横跨 3 至 7 行。来袭火球在范围内按 5% 移速估算，技能结束清除留在范围内的部分。第 2 行交给斩业星熊。基准不依赖逻各斯的随机追加攻击，另测随机触发。</p>'+
+    '<p>专项、组合和扰动均为同一模型内的测试。组数不能代表胜率。'+(a.risk?.length?'专项失败包括 '+xml(a.risk.join('、'))+'。':'')+'</p>'+
+    '<p><a target="_blank" href="https://prts.wiki/w/H8-4" rel="noreferrer">关卡资料</a>　<a target="_blank" rel="noreferrer" href="https://prts.wiki/w/BSN">黑蛇机制</a>　<a target="_blank" rel="noreferrer" href="https://prts.wiki/w/逻各斯">逻各斯</a>　<a target="_blank" href="https://prts.wiki/w/塔露拉" rel="noreferrer">塔露拉</a></p>');
+};
+$('training').onclick=()=>modal('阵容与练度','<p>按潜能 1、精二、信赖属性满计算。名称后的数字为等级。模组名称和等级按本回放绑定。</p>'+
+  units.map((u,i)=>'<h3>'+xml(u.name)+'　'+u.level+'　'+u.cell+arrow[u.facing]+' · 第 '+u.pass+' 次上场</h3><p>'+xml(nameSkill(u))+'　'+(u.gear==='none'?'无模组':(u.gear==='D3'?'Δ3':u.gear)+' '+xml(u.gearName))+'<br>对黑蛇两阶段的有效输出约 '+movie.details[i].boss.map(num).join(' / ')+'。承接火球 '+movie.details[i].fire.join(' / ')+' 枚。</p>').join(''));
+$('copy').onclick=async()=>{
+  const note=['H8-4 · '+selected.title+' · '+options.find(a=>a[0]===mode)[1]+(mode==='delay'?' · '+$('shift').textContent:'')+(mode==='base'?' · 模拟候选，尚未实战':' · 对照试验，非攻略'),
+    '一潜，精二，信赖属性满。按血条归零时机操作，视技能充能略作延后。',...units.filter(u=>u.pass===1).map(u=>u.name+' '+u.level+' 级 '+nameSkill(u)+' '+(u.gear==='none'?'无模组':(u.gear==='D3'?'Δ3':u.gear)+' '+u.gearName)),
+    ...movie.actions.map(a=>stamp(a.at)+'　'+cueText(a)+'　'+detail(a)),'本次推演歼敌 '+movie.kills+'/39，平民受伤 '+movie.civHit+' 人。'].join('\n');
+  try{await navigator.clipboard.writeText(note);toast('已复制当前方案的练度和逐步指令');}
+  catch{modal('复制当前方案','<textarea readonly>'+xml(note)+'</textarea>');$('modal-body').querySelector('textarea').select();}
+};
+$('close').onclick=()=>$('panel').close();
+$('prev').onclick=()=>seek(time-5);$('next').onclick=()=>seek(time+5);$('play').onclick=play;$('restart').onclick=()=>{seek(0);play();};
+$('routes').onclick=()=>{routes=!routes;$('routes').setAttribute('aria-pressed',String(routes));paint(true);};
+$('range').onclick=()=>{area=!area;$('range').setAttribute('aria-pressed',String(area));paint(true);};
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('view').requestFullscreen();}catch{toast('浏览器暂不支持全屏');}};
+slider.oninput=e=>seek(+e.target.value);slider.onpointerdown=pause;
+$('time').onfocus=()=>{pause();$('time').select();};
+$('seek').onsubmit=e=>{
+  e.preventDefault();const s=$('time').value.trim().replace('：',':'),m=s.match(/^(\d+):([0-5]?\d(?:\.\d+)?)$/),v=m?+m[1]*60+(+m[2]):/^\d+(?:\.\d+)?$/.test(s)?+s:NaN;
+  $('time').blur();if(Number.isFinite(v))seek(v);else{toast('请输入秒数或分秒，如 03:30');paint(true);}
+};
+document.addEventListener('click',e=>{
+  const q=e.target.closest('[data-jump],[data-pick],[data-op],[data-compare]')?.dataset;if(!q)return;
+  if(q.jump!=null)seek(+q.jump);
+  if(q.pick!=null)select(+q.pick);
+  if(q.op!=null){pause();focus=+q.op;follow=false;area=true;$('range').setAttribute('aria-pressed','true');paint(true);}
+  if(q.compare)select(index,q.compare,q.compare==='base'?time:null);
+});
+document.addEventListener('keydown',e=>{
+  if($('panel').open||e.target.matches('input,select,textarea')||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.code==='Space'){e.preventDefault();play();}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(time+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?1:5));}
+  if(e.key==='Home'||e.key==='End'){e.preventDefault();seek(e.key==='End'?movie.time:0);}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+const params=new URLSearchParams(location.hash.slice(1));
+select(Math.max(0,cards.findIndex(o=>o.id===params.get('plan'))),'base',params.has('t')?+params.get('t'):null);
+if(location.protocol==='http:'&&location.hostname==='127.0.0.1'&&parent!==window){
+  window.addEventListener('message',e=>{
+    if(e.source!==parent||e.origin!==location.origin||e.data?.type!=='ark-request-layout')return;
+    pause();parent.postMessage({type:'ark-layout',compare:mode!=='base',ref:d.rev,stage:d.stageId,request:selected.request,plan:selected.plan},location.origin);
+  });
+  parent.postMessage({type:'ark-ready'},location.origin);
+}
+})();</script>
+</body></html>
